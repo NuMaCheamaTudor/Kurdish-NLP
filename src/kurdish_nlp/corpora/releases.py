@@ -212,8 +212,7 @@ def kurmanji_pos(root: Path, lock: dict):
         if sha256(path) != pinned["files"][split]["sha256"]:
             raise ValueError("Pinned UD Kurmanji source changed")
         ud[split] = [
-            finalize(r, "ud-kmr-kurmanji")
-            for r in read_conllu(path, f"ud-kmr-{split}")
+            finalize(r, "ud-kmr-kurmanji") for r in read_conllu(path, f"ud-kmr-{split}")
         ]
     base = root / lock["sources"]["ud-kmr-bezeyni"]["directory"]
     bezeyni = {
@@ -307,7 +306,11 @@ def build(root: Path, name: str, output: Path | None = None) -> dict:
             "notes": notes,
             "sources": {
                 s: {k: v for k, v in lock["sources"][s].items() if k != "files"}
-                | {"files": {n: f["sha256"] for n, f in lock["sources"][s]["files"].items()}}
+                | {
+                    "files": {
+                        n: f["sha256"] for n, f in lock["sources"][s]["files"].items()
+                    }
+                }
                 for s in sources
             },
             "splits": {split: describe(records) for split, records in splits.items()},

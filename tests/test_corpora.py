@@ -43,7 +43,9 @@ def workbook(path, rows):
 def test_sorani_reader_masks_bad_labels_and_splits_repeated_passages(tmp_path):
     path = tmp_path / "pos.xlsx"
     passage = [("ab", "ناو ", "ab cd"), ("cd", "#N/A", "ab cd")]
-    workbook(path, [("Token", "POS", "Sentence"), *passage, *passage, ("e", "کار", "e")])
+    workbook(
+        path, [("Token", "POS", "Sentence"), *passage, *passage, ("e", "کار", "e")]
+    )
     records, audit = read_sorani_pos(path)
     assert [r["tokens"] for r in records] == [["ab", "cd"], ["ab", "cd"], ["e"]]
     assert records[0]["labels"] == ["NOUN", None]  # padding stripped, junk masked
@@ -65,7 +67,9 @@ def test_conll_reader_rejects_malformed_rows(tmp_path):
 
 def test_morad_reader_keeps_raw_text(tmp_path):
     path = tmp_path / "gold.tsv"
-    path.write_text("ab c.\n\t\nab\tNOUN\t\nc\tVERB\t\n.\tPUNCT  \t\n\t\nx\n\t\nx\tADJ\n")
+    path.write_text(
+        "ab c.\n\t\nab\tNOUN\t\nc\tVERB\t\n.\tPUNCT  \t\n\t\nx\n\t\nx\tADJ\n"
+    )
     first, second = read_morad_gold(path)
     assert (first["text"], first["labels"]) == ("ab c.", ["NOUN", "VERB", "PUNCT"])
     assert second["tokens"] == ["x"]

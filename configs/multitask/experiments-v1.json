@@ -1,0 +1,253 @@
+{
+  "format": 1,
+  "id": "multitask-v1",
+  "seeds": [
+    1729,
+    42,
+    7
+  ],
+  "defaults": {
+    "epochs": 3,
+    "batch_size": 16,
+    "accumulate": 1,
+    "sampling": "proportional",
+    "loss_balancing": "fixed",
+    "loss_weights": {},
+    "encoder_lr": 2e-05,
+    "head_lr": 0.0005,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "dropout": 0.1,
+    "max_subwords": 160,
+    "mixed_precision": true,
+    "gradient_checkpointing": false,
+    "save_every": 600,
+    "log_every": 100
+  },
+  "arms": {
+    "pilot-lr2e5": {
+      "pilot": true,
+      "train": {
+        "kmr-ner": {}
+      }
+    },
+    "pilot-lr5e5": {
+      "pilot": true,
+      "train": {
+        "kmr-ner": {}
+      },
+      "settings": {
+        "encoder_lr": 5e-05
+      }
+    },
+    "single-ckb-ner": {
+      "train": {
+        "ckb-ner": {
+          "limit": 6223
+        }
+      }
+    },
+    "single-kmr-ner": {
+      "train": {
+        "kmr-ner": {}
+      }
+    },
+    "single-ckb-pos": {
+      "train": {
+        "ckb-pos": {}
+      }
+    },
+    "single-kmr-pos": {
+      "train": {
+        "kmr-pos": {}
+      },
+      "settings": {
+        "epochs": 20
+      }
+    },
+    "ner-shared": {
+      "train": {
+        "ckb-ner": {
+          "limit": 6223
+        },
+        "kmr-ner": {}
+      }
+    },
+    "pos-donors": {
+      "train": {
+        "fa-pos": {
+          "limit": 2000
+        },
+        "tr-pos": {
+          "limit": 2000
+        }
+      },
+      "evaluate": [
+        "kmr-pos"
+      ]
+    },
+    "pos-donors-kmr": {
+      "train": {
+        "fa-pos": {
+          "limit": 2000
+        },
+        "tr-pos": {
+          "limit": 2000
+        },
+        "kmr-pos": {
+          "repeat": 5
+        }
+      },
+      "evaluate": [
+        "kmr-pos"
+      ]
+    },
+    "pos-ckb-kmr": {
+      "train": {
+        "ckb-pos": {},
+        "kmr-pos": {
+          "repeat": 5
+        }
+      },
+      "evaluate": [
+        "ckb-pos",
+        "kmr-pos"
+      ]
+    },
+    "pos-shared": {
+      "train": {
+        "ckb-pos": {},
+        "fa-pos": {
+          "limit": 2000
+        },
+        "tr-pos": {
+          "limit": 2000
+        },
+        "kmr-pos": {
+          "repeat": 5
+        }
+      },
+      "evaluate": [
+        "ckb-pos",
+        "kmr-pos"
+      ]
+    },
+    "pos-shared-latin": {
+      "train": {
+        "ckb-pos": {
+          "latin": true
+        },
+        "fa-pos": {
+          "limit": 2000
+        },
+        "tr-pos": {
+          "limit": 2000
+        },
+        "kmr-pos": {
+          "repeat": 5
+        }
+      },
+      "evaluate": [
+        "kmr-pos"
+      ]
+    },
+    "joint": {
+      "train": {
+        "ckb-ner": {
+          "limit": 6223
+        },
+        "kmr-ner": {},
+        "ckb-pos": {},
+        "fa-pos": {
+          "limit": 2000
+        },
+        "tr-pos": {
+          "limit": 2000
+        },
+        "kmr-pos": {
+          "repeat": 5
+        },
+        "lid": {
+          "limit": 400
+        }
+      },
+      "evaluate": [
+        "ckb-ner",
+        "kmr-ner",
+        "ckb-pos",
+        "kmr-pos",
+        "lid"
+      ]
+    },
+    "kmr-ner-from-v2": {
+      "encoder": "ner-v2",
+      "train": {
+        "kmr-ner": {}
+      }
+    },
+    "kmr-ner-100": {
+      "train": {
+        "kmr-ner": {
+          "limit": 100
+        }
+      },
+      "settings": {
+        "epochs": 20
+      }
+    },
+    "kmr-ner-100-from-v2": {
+      "encoder": "ner-v2",
+      "train": {
+        "kmr-ner": {
+          "limit": 100
+        }
+      },
+      "settings": {
+        "epochs": 20
+      }
+    },
+    "kmr-ner-500": {
+      "train": {
+        "kmr-ner": {
+          "limit": 500
+        }
+      },
+      "settings": {
+        "epochs": 10
+      }
+    },
+    "kmr-ner-500-from-v2": {
+      "encoder": "ner-v2",
+      "train": {
+        "kmr-ner": {
+          "limit": 500
+        }
+      },
+      "settings": {
+        "epochs": 10
+      }
+    },
+    "kmr-ner-2000": {
+      "train": {
+        "kmr-ner": {
+          "limit": 2000
+        }
+      },
+      "settings": {
+        "epochs": 5
+      }
+    },
+    "kmr-ner-2000-from-v2": {
+      "encoder": "ner-v2",
+      "train": {
+        "kmr-ner": {
+          "limit": 2000
+        }
+      },
+      "settings": {
+        "epochs": 5
+      }
+    }
+  }
+}
