@@ -14,7 +14,9 @@ configuration uses `ner.spacy` for both training and development. They are kept
 here only as a historical record and must not be compared with V2 results.
 The [Sorani NER V2 foundation](docs/sorani-ner-v2.md) provides an independently
 audited corpus, frozen leakage-aware splits, and a validated real XLM-R smoke
-test. A full V2 model and held-out test results are not available yet.
+test. The verified continued V2 model is now available for local installation:
+development entity F1 **0.8783928845**, held-out test entity F1 **0.869034**.
+See [portable installation and Studio integration](docs/sorani-ner-v2-deployment.md).
 
 | Metric | Score |
 |--------|-------|
@@ -41,6 +43,12 @@ test. A full V2 model and held-out test results are not available yet.
 
 ### POS — POS Tagging + Morphology + Dependency Parsing (Kurmanji Kurdish)
 
+The following V1 figures are historical notebook results, **not held-out UD
+test performance**. The notebook repartitioned the official test corpus and
+reported 93.55% UPOS accuracy on its derived development subset. The current
+[POS v2 audit](docs/kurmanji-pos-v2-data-audit.md) records the evidence and a
+NO-GO decision for XLM-R training with the available 20-sentence training pool.
+
 | Metric | Score |
 |--------|-------|
 | POS Accuracy | **93.55%** |
@@ -66,6 +74,7 @@ test. A full V2 model and held-out test results are not available yet.
 
 | Model | Dialect | Task | Download |
 |-------|---------|------|----------|
+| sorani-ner-v2 | Sorani | NER (15 labels) | Verified private export; local installation procedure above |
 | kurdish-ner-v1 | Sorani | NER (16 labels) | Coming soon |
 | kurdish-pos-v1 | Kurmanji | POS + Morphology + Dependencies | Coming soon |
 
@@ -180,8 +189,11 @@ required. See [the Language ID documentation](docs/language-identification.md).
 
 A local workspace for language identification: a FastAPI service (`apps/api`)
 in front of the trained baseline-v1 classifiers, and a React app (`apps/web`).
-Named entities and grammar appear as unavailable until a complete spaCy
-pipeline is installed; nothing is simulated.
+Sorani named entities use the verified v2 model when installed, with lazy loading,
+original-text offsets and interactive highlighting. The legacy NER and Kurmanji
+grammar pipelines remain registered; unavailable models are reported honestly.
+For the combined application use the pinned Python 3.12 environment and startup
+commands in [the NER deployment guide](docs/sorani-ner-v2-deployment.md).
 
 ### Model files
 
