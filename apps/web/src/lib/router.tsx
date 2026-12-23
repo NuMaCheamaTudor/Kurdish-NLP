@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from "react";
 
-// Two pages do not justify a routing dependency: history API plus one hook.
+// Three pages do not justify a routing dependency: history API plus one hook.
 
-export type Route = "studio" | "models";
+export type Route = "studio" | "models" | "benchmarks";
 
-const PATHS: Record<Route, string> = { studio: "/", models: "/models" };
+const PATHS: Record<Route, string> = { studio: "/", models: "/models", benchmarks: "/benchmarks" };
 
 function routeFromPath(pathname: string): Route {
-  return pathname.replace(/\/+$/, "") === "/models" ? "models" : "studio";
+  const path = pathname.replace(/\/+$/, "");
+  return path === "/models" ? "models" : path === "/benchmarks" ? "benchmarks" : "studio";
 }
 
 export function useRoute(): Route {

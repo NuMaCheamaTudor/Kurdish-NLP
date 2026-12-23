@@ -9,6 +9,7 @@ const REPOSITORY_URL = "https://github.com/NuMaCheamaTudor/Kurdish-NLP";
 const NAV: { route: Route; label: string }[] = [
   { route: "studio", label: "Studio" },
   { route: "models", label: "Models" },
+  { route: "benchmarks", label: "Benchmarks" },
 ];
 
 export function Header({ route }: { route: Route }) {
