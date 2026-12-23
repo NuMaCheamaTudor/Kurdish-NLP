@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from app.schemas.common import LanguageDetail, Task
 from app.schemas.detect import PolicyInfo
 
-Status = Literal["ready", "unavailable"]
+Status = Literal["ready", "installed", "unavailable"]
 
 
 class InternalTestMetrics(BaseModel):

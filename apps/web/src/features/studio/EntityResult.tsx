@@ -118,6 +118,7 @@ export function EntityResult({ text, result }: { text: string; result: EntitiesR
       <p className="mt-4 text-[12px] text-ink-3">
         {result.model.name}
         {result.model.version ? ` · v${result.model.version}` : ""}
+        {result.metadata ? ` · ${result.labels.length} labels` : ""}
       </p>
     </div>
   );

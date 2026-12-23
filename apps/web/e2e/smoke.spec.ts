@@ -52,6 +52,8 @@ test.describe("Studio", () => {
   });
 
   test("reports NER as not installed", async ({ page, request }) => {
+    const capabilities = await (await request.get("/api/v1/models")).json();
+    test.skip(capabilities.tasks.find((task: { id: string; available: boolean }) => task.id === "entities")?.available, "NER is installed on this server; missing-model flow is covered by unit tests.");
     await page.goto("/");
     await editor(page).fill("Ez diçim malê");
     await page.getByRole("radio", { name: "Entities" }).click();
@@ -59,6 +61,21 @@ test.describe("Studio", () => {
     await expect(page.getByRole("button", { name: /Analyze/ })).toBeDisabled();
     const response = await request.post("/api/v1/analyze", { data: { text: "Ez diçim malê", task: "entities" } });
     expect(response.status()).toBe(503);
+  });
+
+  test("highlights real Sorani v2 entities", async ({ page, request }) => {
+    const capabilities = await (await request.get("/api/v1/models")).json();
+    const v2 = capabilities.models.find((model: { id: string }) => model.id === "sorani-ner-v2");
+    test.skip(!v2 || v2.status === "unavailable", "Install the verified v2 model and use the Python 3.12 inference environment.");
+    await page.goto("/");
+    await editor(page).fill("ئەمڕۆ لە هەولێر و عێراق کۆبوونەوەیەک بەڕێوەچوو.");
+    await page.getByRole("radio", { name: "Entities" }).click();
+    await page.getByRole("combobox", { name: "Language" }).selectOption("ckb");
+    await page.getByRole("button", { name: /Analyze/ }).click();
+    // First use verifies and loads the 1.1 GB encoder before doing inference.
+    await expect(results(page).getByRole("button", { name: "هەولێر, LOC" })).toBeVisible({ timeout: 25_000 });
+    await expect(results(page).getByRole("button", { name: "عێراق, COUNTRY" })).toBeVisible();
+    await expect(results(page).getByText(/Sorani NER v2/)).toBeVisible();
   });
 
   test("keeps the draft and settings after a reload", async ({ page }) => {
@@ -94,9 +111,11 @@ test("fits a phone screen @mobile", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
 
-test("models page shows real metadata", async ({ page }) => {
+test("models page shows real metadata", async ({ page, request }) => {
   await page.goto("/models");
   await expect(page.getByRole("heading", { name: "TF-IDF + Logistic Regression" })).toBeVisible();
   await expect(page.getByText("99.65%")).toBeVisible();
-  await expect(page.getByText("Not installed", { exact: true })).toHaveCount(2);
+  const capabilities = await (await request.get("/api/v1/models")).json();
+  const missing = capabilities.models.filter((model: { task: string; status: string }) => model.task !== "language" && model.status === "unavailable");
+  await expect(page.getByText("Not installed", { exact: true })).toHaveCount(missing.length);
 });

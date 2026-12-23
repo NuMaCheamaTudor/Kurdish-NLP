@@ -85,6 +85,17 @@ export interface EntitiesResult {
   model: TaskModelRef;
   labels: string[];
   entities: Entity[];
+  metadata?: {
+    archive_sha256: string;
+    run_id: string;
+    best_update: number;
+    training_finished_at_update: number;
+    dev_entity_f1: number;
+    test_entity_f1: number;
+    encoder_revision: string;
+    device: string;
+    offset_unit: "unicode_code_points";
+  } | null;
 }
 
 export interface Token {
@@ -138,7 +149,7 @@ export interface ModelInfo {
   task: Task;
   description: string;
   languages: string[];
-  status: "ready" | "unavailable";
+  status: "ready" | "installed" | "unavailable";
   default: boolean;
   unavailable_reasons: string[];
   identifier: string | null;
@@ -175,6 +186,7 @@ export interface AnalyzeRequest {
   task: Task;
   language: LanguageSetting;
   model?: string;
+  task_model?: string;
   policy?: PolicyName;
 }
 

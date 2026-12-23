@@ -18,6 +18,7 @@ class AnalyzeRequest(StrictModel):
         description="'auto' routes by Language ID; a code overrides detection for routing.",
     )
     model: str | None = Field(default=None, description="Language ID model id.")
+    task_model: str | None = Field(default=None, description="Optional NER/grammar model id.")
     policy: PolicyName = "tuned"
 
 
@@ -38,6 +39,7 @@ class EntitiesResult(BaseModel):
     model: TaskModelRef
     labels: list[str]
     entities: list[Entity]
+    metadata: dict[str, str | int | float] | None = None
 
 
 class Token(BaseModel):

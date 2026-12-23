@@ -49,6 +49,23 @@ def legacy_task_specs(ner_path: Path | None, grammar_path: Path | None) -> list[
     ]
 
 
+def sorani_v2_spec(path: Path | None, device: str = "cpu") -> TaskModelSpec:
+    return TaskModelSpec(
+        id="sorani-ner-v2",
+        task="entities",
+        name="Sorani NER v2",
+        description=(
+            "Verified spaCy + XLM-RoBERTa model with 15 entity labels. "
+            "Development entity F1 0.878393; held-out test entity F1 0.869034."
+        ),
+        languages=("ckb",),
+        path=path,
+        required_components=(("transformer",), ("ner",)),
+        deployment=True,
+        device=device,
+    )
+
+
 class AnalysisService:
     def __init__(
         self,
@@ -63,7 +80,7 @@ class AnalysisService:
     def load(self) -> None:
         self.langid.load()
         for model in self.task_models:
-            model.load()
+            model.prepare()
 
     # Discovery ---------------------------------------------------------------
 
@@ -79,7 +96,7 @@ class AnalysisService:
             )
         ]
         for task in ("entities", "grammar"):
-            ready = [m for m in self.task_models if m.spec.task == task and m.ready]
+            ready = [m for m in self.task_models if m.spec.task == task and m.available]
             infos.append(
                 TaskInfo(
                     id=task,
@@ -100,11 +117,16 @@ class AnalysisService:
                 task=model.spec.task,
                 description=model.spec.description,
                 languages=list(model.spec.languages),
-                status="ready" if model.ready else "unavailable",
+                status="ready"
+                if model.ready
+                else "installed"
+                if model.available
+                else "unavailable",
                 default=False,
                 unavailable_reasons=list(model.reasons),
                 version=model.version,
-                framework="spaCy",
+                framework="spaCy + XLM-RoBERTa" if model.spec.deployment else "spaCy",
+                artifact_sha256=_archive_sha256() if model.spec.deployment else None,
             )
             for model in self.task_models
         ]
@@ -135,7 +157,12 @@ class AnalysisService:
         needs_detection = request.task == "language" or request.language == "auto"
 
         if request.task != "language":
-            candidates = [m for m in self.task_models if m.spec.task == request.task and m.ready]
+            candidates = [m for m in self.task_models if m.spec.task == request.task]
+            if request.task_model is not None:
+                candidates = [m for m in candidates if m.spec.id == request.task_model]
+                if not candidates:
+                    raise ApiError(422, "unknown_task_model", "Unknown model for this task.")
+            candidates = [m for m in candidates if m.available]
             if not candidates:
                 raise ApiError(
                     503,
@@ -181,6 +208,14 @@ class AnalysisService:
                 TASK_UNSUPPORTED_LANGUAGE[request.task].format(language=info.name),
                 {"task": request.task, "language": routed, "supported": supported},
             )
+        task_model.load()
+        if not task_model.ready:
+            raise ApiError(
+                503,
+                "task_unavailable",
+                task_model.reasons[0] if task_model.reasons else TASK_UNAVAILABLE[request.task],
+                {"task": request.task, "reasons": task_model.reasons},
+            )
         result = task_model.run(request.text)
         if request.task == "entities":
             response.entities = result  # type: ignore[assignment]
@@ -192,3 +227,9 @@ class AnalysisService:
 def _langid_languages(langid: LanguageIdService) -> list[str]:
     ready = [info for info in langid.describe() if info.status == "ready"]
     return ready[0].languages if ready else []
+
+
+def _archive_sha256() -> str:
+    from kurdish_nlp.ner.deployment import ARCHIVE_SHA256
+
+    return ARCHIVE_SHA256

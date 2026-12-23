@@ -5,6 +5,19 @@ import { App } from "../App";
 import { fixtures, mockApi } from "../test/mockApi";
 
 describe("Models page", () => {
+  it("distinguishes an installed lazy NER model from a loaded model", async () => {
+    window.history.replaceState(null, "", "/models");
+    const data = structuredClone(fixtures.models);
+    const ner = data.models.find((model) => model.id === "kurdish-ner-v1")!;
+    Object.assign(ner, { id: "sorani-ner-v2", name: "Sorani NER v2", status: "installed", unavailable_reasons: [] });
+    mockApi({ "GET /api/v1/models": () => ({ body: data }) });
+    render(<App />);
+    const row = (await screen.findByRole("heading", { name: "Sorani NER v2" })).closest("li")!;
+    expect(within(row).getByText("Installed")).toBeInTheDocument();
+    expect(within(row).getByText(/Loads on first use/)).toBeInTheDocument();
+    expect(within(row).queryByText("Not installed")).not.toBeInTheDocument();
+  });
+
   it("shows measured metrics labelled as internal, and unavailable pipelines", async () => {
     window.history.replaceState(null, "", "/models");
     mockApi({ "GET /api/v1/models": () => ({ body: fixtures.models }) });
