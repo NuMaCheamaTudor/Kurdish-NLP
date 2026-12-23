@@ -1,0 +1,105 @@
+# Methodology and architecture
+
+The evaluation rules are in the [protocol](evaluation-protocol.md), the corpora in the
+[dataset cards](datasets.md). This page explains how the system is built and why.
+
+## From source to result
+
+```mermaid
+flowchart LR
+  A[Pinned sources<br/>revision + SHA-256] --> B[Frozen releases<br/>leakage screening]
+  B --> C[Training<br/>17 arms x 3 seeds]
+  C --> D[Development scores]
+  D --> E[Selection lock<br/>weight hashes in Git]
+  E --> F[One test evaluation<br/>per locked run]
+  E --> G[Inference bundle]
+  G --> H[FastAPI] --> I[Studio]
+```
+
+Test data is reachable only through the selection lock. The code refuses a run that is not
+in the lock and refuses to replace an existing test result.
+
+## Model
+
+```mermaid
+flowchart TB
+  T[Words] --> S[XLM-R subwords]
+  S --> X[Shared XLM-R base encoder<br/>12 layers, word embeddings frozen]
+  X -->|first subword of each word| N1[Sorani NER<br/>31 BIO labels]
+  X -->|first subword| N2[Kurmanji NER<br/>9 BIO labels]
+  X -->|first subword| P1[Sorani POS<br/>8 tags]
+  X -->|first subword| P2[UPOS<br/>17 tags]
+  X -->|mean over subwords| L[Language ID<br/>7 classes]
+```
+
+- **One linear layer per label inventory.** Kurmanji, Persian and Turkish POS share the UPOS
+  head. The two NER corpora have different type inventories and the Sorani POS corpus has its
+  own tags, so these get separate heads. Merging them would need label mappings that lose
+  information.
+- **One task per batch.** Only that task's head receives a gradient; the encoder receives all of
+  them. No missing label has to be invented.
+- **BIO decoding.** NER takes the best label sequence that is valid under BIO. This is a
+  constraint, not a trained CRF.
+- **Long inputs** are split into windows. No word is dropped.
+- **Frozen word embeddings.** They hold 192M of the 278M parameters. On the 16 GB machine
+  used here, freezing them took part in raising speed from 0.09 to 2.84 updates per second.
+  Every arm uses the same setting.
+
+## Training
+
+| Setting | Value |
+| --- | --- |
+| Optimizer | AdamW, weight decay 0.01, gradient clipping 1.0 |
+| Learning rate | encoder 5e-5 (selected on dev), heads 5e-4, linear warm-up over 10%, linear decay |
+| Batch | 16 sentences of one task |
+| Passes over the data | 3; more for the very small training sets (see the config) |
+| Task mixing | shuffled batches in proportion to each task's size |
+| Task weighting | equal |
+| Checkpoint | the last one; no early stopping |
+| Seeds | 1729, 42, 7 |
+
+The batch plan is a pure function of the configuration and the seed. A saved state holds the
+model, optimizer, scheduler, scaler and all random generators, is hashed, and is moved into
+place only when complete. On CPU, a resumed run is tested to be bit-identical to an
+uninterrupted one. GPU kernels are not guaranteed to be bit-reproducible.
+
+## Baselines
+
+- **Lexicon.** POS: each word's most frequent training tag. NER: longest match against training
+  mentions. It shows what memorization alone achieves.
+- **Linear.** Logistic regression over the word, its affixes and shape, and two neighbours on
+  each side, with the same BIO decoding.
+- **TF-IDF with logistic regression, and fastText,** for language identification, from the frozen
+  `baseline-v1` experiment.
+
+## Statistics
+
+Intervals come from resampling test sentences. System comparisons resample the same
+sentences for both systems and average over seeds first. The four primary comparisons are
+corrected with Holm's method. Three seeds describe variation between runs but are too few
+to infer the seed population, so every per-seed score is shown.
+
+## Hardware and software
+
+Apple M1 Pro, 16 GB unified memory, macOS 27; Python 3.12, PyTorch 2.6.0 (MPS),
+Transformers 4.49.0. Training one arm of about 1,200 updates takes 7 to 12 minutes. A Colab
+notebook covers CUDA with float16; it has not been run on a real GPU yet.
+
+## Reproduction
+
+```bash
+pip install -e '.[ner]' scikit-learn==1.9.1
+python -m kurdish_nlp.corpora fetch && python -m kurdish_nlp.corpora build
+python scripts/ner_download_encoder.py
+python -m kurdish_nlp.multitask run                  # all arms, all seeds
+python -m kurdish_nlp.multitask.classical dev
+python -m kurdish_nlp.multitask.results dev
+# After the selection lock is committed:
+python -m kurdish_nlp.multitask test
+python -m kurdish_nlp.multitask.classical test
+python -m kurdish_nlp.multitask.external
+python -m kurdish_nlp.multitask.results test
+```
+
+The Sorani NER release and Dataset V1 must be built first with their own commands.
+The `from-v2` arms also need the installed Sorani NER v2 model, which is not public.
