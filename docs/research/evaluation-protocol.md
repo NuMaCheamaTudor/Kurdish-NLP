@@ -129,3 +129,9 @@ confirmatory significance. Negative and null results are reported the same way.
   numbers of batches per task, and no language-ID task. Each uses seed 1729 and
   development data only. They describe sensitivity; none can replace `joint` in the
   primary comparisons, and none is evaluated on test data.
+- **2026-12-23, after ten seed-1729 runs, before any joint run.** Training with a language-ID
+  task stopped with a shape error: its labels were padded to the text length although the
+  head makes one prediction per text. The batching code was corrected. Its hash therefore
+  differs between the first ten runs and all later ones. The ten runs were kept: none
+  uses language ID, and the 1,690 NER and POS batches compared (one ordered pass over every
+  training pool) were identical before and after the change.

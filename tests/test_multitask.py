@@ -2,6 +2,8 @@
 
 import json
 import random
+import shutil
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -21,9 +23,10 @@ from kurdish_nlp.multitask.encoding import (
     schedule,
 )
 from kurdish_nlp.multitask.model import MultitaskModel, task_loss
-from kurdish_nlp.multitask.tasks import HEADS, subsample
+from kurdish_nlp.multitask.tasks import HEADS, TASKS, subsample
 
 CPU = torch.device("cpu")
+ROOT = Path(__file__).resolve().parents[1]
 CONFIG = {
     "seed": 3, "epochs": 2, "batch_size": 2, "accumulate": 2, "sampling": "proportional",
     "encoder_lr": 1e-3, "head_lr": 1e-2, "warmup_fraction": 0.1, "weight_decay": 0.01,
@@ -248,3 +251,62 @@ def test_romanization_keeps_every_token_visible():
     assert romanize("و") == "û"
     assert romanize("٢٠٢٤") == "2024"
     assert romanize("ـ") == "ـ"
+
+
+def synthetic_records(root, task, split, *, limit=None, latin=False):
+    """Six records of any task, with the id prefixes the reports rely on."""
+    spec = TASKS[task]
+    labels = HEADS[spec.head]
+    rng = random.Random(f"{task}{split}")
+    prefixes = ("ud-kmr-", "bezeyni-") if task == "kmr-pos" else (f"{task}-",)
+    result = []
+    for i in range(6):
+        tokens = [f"w{rng.randrange(9)}" for _ in range(4)]
+        if spec.kind == "lid":
+            gold = labels[i % len(labels)]
+        elif spec.kind == "ner":
+            gold = ["O", next(x for x in labels if x.startswith("B-")), "O", "O"]
+        else:
+            gold = [rng.choice(labels) for _ in tokens]
+        name = f"{prefixes[i % len(prefixes)]}{split}-{i}"
+        result.append({"id": name, "tokens": tokens, "labels": gold})
+    return result
+
+
+ARMS = [
+    (path.name, arm)
+    for path in (
+        ROOT / "configs/multitask/experiments-v1.json",
+        ROOT / "configs/multitask/ablations-v1.json",
+    )
+    for arm in json.loads(path.read_text("utf-8"))["arms"]
+]
+
+
+@pytest.mark.parametrize(("config", "arm"), ARMS)
+def test_every_registered_arm_trains_and_evaluates(tmp_path, monkeypatch, config, arm):
+    target = tmp_path / "configs/multitask"
+    target.mkdir(parents=True)
+    shutil.copyfile(ROOT / "configs/multitask" / config, target / config)
+    monkeypatch.setattr(experiment, "records", synthetic_records)
+    monkeypatch.setattr(experiment, "tokenizer_for", lambda root: FakeTokenizer())
+    monkeypatch.setattr(experiment, "build_model", lambda root, c: tiny(list(c["train"])))
+    result = experiment.run(
+        tmp_path, Path("configs/multitask") / config, arm, 1, device="cpu"
+    )
+    resolved = result["identity"]["config"]
+    assert result["training"]["completed"]
+    assert set(result["training"]["batches_per_task"]) == set(resolved["train"])
+    assert set(resolved["evaluate"]) <= set(result["development"])
+
+
+def test_language_id_batches_have_one_label_and_reach_the_loss():
+    rows = synthetic_records(None, "lid", "train")
+    batch = collate(encode(FakeTokenizer(), rows, "lid", 20), FakeTokenizer(), CPU)
+    assert batch["labels"].shape == batch["starts"].shape == (6, 1)
+    model = tiny(["lid"])
+    logits = model("lid", batch["input_ids"], batch["attention_mask"], batch["starts"])
+    assert logits.shape == (6, 1, len(HEADS[TASKS["lid"].head]))
+    loss = task_loss(logits, batch["labels"])
+    expected = torch.nn.functional.cross_entropy(logits[:, 0], batch["labels"][:, 0])
+    assert torch.allclose(loss, expected)

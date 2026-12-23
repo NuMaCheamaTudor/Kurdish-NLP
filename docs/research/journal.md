@@ -25,6 +25,10 @@ Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated ga
   against 1.67 and 1.76 for Kurmanji. For 17% to 23% of Sorani words the first subword is a bare
   word marker. Pooling over all subwords of a word is a promising follow-up. It was not
   added to this study after seeing results. (Measured on up to 500 dev sentences per task.)
+- **Defect found and fixed.** The first `joint` run failed on its first language-ID batch. No test
+  had trained that head. A new test now trains and evaluates every registered arm with a
+  tiny encoder; it fails on the old code. The finished runs are unaffected (see the
+  protocol amendment).
 
 ## 2026-12-23: Milestone 2, corpora, CI, inference and Studio
 
