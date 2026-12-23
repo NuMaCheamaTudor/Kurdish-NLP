@@ -89,6 +89,7 @@ class Settings:
     grammar_model_path: Path | None = DEFAULT_GRAMMAR_MODEL
     multitask_model_path: Path | None = DEFAULT_MULTITASK_MODEL
     multitask_device: str = "cpu"
+    results_dir: Path = REPO_ROOT / "docs" / "research" / "results"
     max_text_chars: int = 5000
     max_body_bytes: int = 64 * 1024
     inference_concurrency: int = 4

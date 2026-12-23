@@ -5,9 +5,11 @@ import time
 
 from fastapi import APIRouter, Request
 
+from app.errors import ApiError
 from app.languages import LANGUAGES
 from app.routes.deps import Service, run_inference
 from app.schemas.analyze import AnalyzeRequest, AnalyzeResponse
+from app.schemas.benchmarks import BenchmarksResponse
 from app.schemas.common import ErrorResponse, LanguageDetail
 from app.schemas.detect import DetectRequest, DetectResponse
 from app.schemas.models import Limits, ModelsResponse
@@ -48,6 +50,17 @@ async def list_models(request: Request, service: Service) -> ModelsResponse:
         default_model=service.langid.default_model,
         documentation_url=DOCUMENTATION_URL,
     )
+
+
+@router.get("/benchmarks", response_model=BenchmarksResponse, tags=["models"])
+def benchmarks(request: Request) -> BenchmarksResponse:
+    """Test results when they exist, otherwise development results."""
+    folder = request.app.state.settings.results_dir
+    for split in ("test", "dev"):
+        path = folder / f"{split}.json"
+        if path.is_file():
+            return BenchmarksResponse.model_validate_json(path.read_bytes())
+    raise ApiError(404, "no_benchmarks", "No benchmark results have been published yet.")
 
 
 @router.post("/detect", response_model=DetectResponse, tags=["language"])

@@ -209,3 +209,42 @@ export interface DetectRequest {
   policy?: PolicyName;
   top_k?: number;
 }
+
+export interface Interval {
+  low: number;
+  high: number;
+}
+
+export interface SystemScore {
+  mean: number;
+  std: number | null;
+  seeds: Record<string, number>;
+  macro_f1_mean: number;
+  test_sampling_interval_95: Interval;
+}
+
+export interface Comparison {
+  question: string;
+  task: string;
+  left: string;
+  right: string;
+  difference: number;
+  low: number;
+  high: number;
+  p_two_sided: number;
+  p_holm: number | null;
+  difference_by_seed: number[];
+}
+
+export interface BenchmarksResponse {
+  split: "dev" | "test";
+  missing_runs: string[];
+  scores: Record<string, Record<string, SystemScore>>;
+  classical: Record<string, Record<string, { headline: number; interval: Interval }>>;
+  primary: Comparison[];
+  secondary: Comparison[];
+  external: Record<
+    string,
+    Record<"agackner" | "adyan_test_three_types", { headline: number; boundary_only_f1: number; confidence_interval_95: Interval }>
+  >;
+}

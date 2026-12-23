@@ -62,3 +62,24 @@ def test_every_figure_renders(tmp_path):
 
     assert len(draw(synthetic(), tmp_path)) == 4
     assert all(p.stat().st_size > 1000 for p in tmp_path.iterdir())
+
+
+def test_each_entity_error_gets_exactly_one_category():
+    from kurdish_nlp.multitask.errors import entity_errors, tag_errors
+
+    tokens = [f"w{i}" for i in range(10)]
+    gold = ["B-PER", "I-PER", "O", "B-LOC", "O", "B-ORG", "O", "B-LOC", "O", "O"]
+    guess = ["B-PER", "O", "O", "B-ORG", "O", "O", "O", "B-LOC", "O", "B-PER"]
+    row = [{"tokens": tokens, "labels": gold}]
+    totals, examples = entity_errors(row, [{"labels": guess}])
+    assert totals == {
+        "correct": 1, "wrong boundary": 1, "wrong type": 1, "spurious": 1, "missed": 1,
+    }  # fmt: skip
+    assert examples["wrong type"] == [
+        {"text": "w0 w1 w2 [ w3 ] w4 w5 w6", "detail": "LOC read as ORG"}
+    ]
+    totals, _ = tag_errors(
+        [{"tokens": ["a", "b", "c"], "labels": ["X", None, "Y"]}],
+        [{"labels": ["X", "X", "X"]}],
+    )
+    assert totals == {"correct": 1, "Y read as X": 1}

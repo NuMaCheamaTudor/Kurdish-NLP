@@ -1,6 +1,7 @@
 import type {
   AnalyzeRequest,
   AnalyzeResponse,
+  BenchmarksResponse,
   DetectRequest,
   DetectResponse,
   ModelsResponse,
@@ -66,6 +67,9 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 export const api = {
   models(signal?: AbortSignal): Promise<ModelsResponse> {
     return request("/api/v1/models", { signal });
+  },
+  benchmarks(signal?: AbortSignal): Promise<BenchmarksResponse> {
+    return request("/api/v1/benchmarks", { signal });
   },
   detect(body: DetectRequest, signal?: AbortSignal): Promise<DetectResponse> {
     return request("/api/v1/detect", { method: "POST", body: JSON.stringify(body), signal });

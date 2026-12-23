@@ -42,6 +42,7 @@ def encode(tokenizer, rows: list[dict], task: str, max_subwords: int) -> list[di
                     "ids": flat,
                     "starts": [0],
                     "labels": [index[row["labels"]]],
+                    "pooled": True,
                 }
             )
             continue
@@ -72,13 +73,16 @@ def encode(tokenizer, rows: list[dict], task: str, max_subwords: int) -> list[di
 def collate(items: list[dict], tokenizer, device):
     """Pad to a multiple of BUCKET, with word and subword axes of equal length.
 
+    Language ID pools the whole text, so its batches have exactly one "word".
+
     A handful of fixed shapes avoids recompiling the MPS graph for every batch,
     which was measured to be about ten times slower on Apple hardware.
     """
     import torch
 
     width = max(max(len(i["ids"]) + 2, len(i["starts"])) for i in items)
-    width = words = -(-width // BUCKET) * BUCKET
+    width = -(-width // BUCKET) * BUCKET
+    words = 1 if items[0].get("pooled") else width
     bos, eos, pad = (
         tokenizer.bos_token_id,
         tokenizer.eos_token_id,

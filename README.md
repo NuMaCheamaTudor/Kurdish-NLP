@@ -15,6 +15,9 @@ to be checkable.
 | One joint model for all tasks | Experiments running | [Protocol](docs/research/evaluation-protocol.md) |
 | Dependency parsing, lemmatization | Not available | Historical v1 weights are missing |
 
+See the [capability inventory](docs/research/inventory.md) for the full list and the
+[research journal](docs/research/journal.md) for progress.
+
 ### How to read the Sorani NER score
 
 The Adyan corpus was labelled automatically by matching a 12,030-entry lexicon; its authors
