@@ -1,5 +1,7 @@
 # API runtime. Install the ML package first from the repository root:
 #   pip install -e '.[experiments]'
+# For combined Sorani NER v2 + Studio, use the pinned Python 3.12 runtime in
+# configs/ner/requirements-inference-py312.lock.txt (see docs/sorani-ner-v2-deployment.md).
 fastapi>=0.115,<1
 uvicorn>=0.30,<1
 # Tests

@@ -161,3 +161,11 @@ tmp/
 /data/ner/cache/
 /artifacts/ner/
 /models/ner/
+/artifacts/models/
+/.venv-inference/
+
+# Kurmanji POS v2: immutable generated data, experiment state and private weights.
+/data/pos/
+/artifacts/pos/
+/models/pos/
+/.venv-pos/

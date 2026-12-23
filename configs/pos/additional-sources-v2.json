@@ -1,0 +1,60 @@
+{
+  "reviewed_at": "2026-10-29",
+  "acquired_during_this_phase": false,
+  "sources": [
+    {
+      "id": "northern-kurdish-pos-tagging-2024-gold",
+      "url": "https://github.com/peshmerge/northern-kurdish-pos-tagging",
+      "paper": "https://aclanthology.org/2024.mwe-1.11/",
+      "license": "CC-BY-SA-4.0 (repository README declaration)",
+      "reported_sentences": 136,
+      "reported_tokens": 2937,
+      "original_role": "external test in the paper",
+      "schema": "fine-grained Northern Kurdish tagset including IZAFE; tokenization differs from UD",
+      "training_eligible_now": false,
+      "reason": "Published test set, not a new training pool. Requires version/license capture, context-sensitive UD mapping, tokenization audit and duplicate screening before any future independent evaluation role."
+    },
+    {
+      "id": "northern-kurdish-pos-tagging-2024-augmented-ud",
+      "url": "https://github.com/peshmerge/northern-kurdish-pos-tagging",
+      "license": "CC-BY-SA-4.0 (repository README declaration)",
+      "schema": "retagged/retokenized UD Kurmanji with additional fine-grained distinctions",
+      "training_eligible_now": false,
+      "reason": "Derived from the same UD corpus, including protected official-test content; not independent additional training data and not plug-compatible UD UPOS."
+    },
+    {
+      "id": "ud-persian-seraji-donor",
+      "url": "https://universaldependencies.org/treebanks/fa_seraji/index.html",
+      "repository": "https://github.com/UniversalDependencies/UD_Persian-Seraji/tree/r2.18",
+      "license": "CC-BY-SA-4.0",
+      "schema": "UD v2 UPOS/FEATS; related Iranian language, different script/tokenization; lacks some Kurmanji tag usages",
+      "potential_role": "supervised multilingual transfer using official donor TRAIN only",
+      "training_eligible_now": false,
+      "reason": "Not locally acquired/pinned/audited. No donor dev/test may be moved to training; no claim that donor-language performance establishes Kurmanji quality."
+    },
+    {
+      "id": "ud-turkish-imst-donor",
+      "url": "https://universaldependencies.org/treebanks/tr_imst/index.html",
+      "repository": "https://github.com/UniversalDependencies/UD_Turkish-IMST/tree/r2.18",
+      "license": "CC-BY-NC-SA-4.0",
+      "schema": "UD v2; Turkish morphology/segmentation differs and some UPOS tags are absent",
+      "potential_role": "non-commercial supervised multilingual transfer using official TRAIN only, if its license fits the project",
+      "training_eligible_now": false,
+      "reason": "Not acquired/audited; non-commercial restriction; preserve current document-level official partitions."
+    },
+    {
+      "id": "new-manual-kurmanji-ud-annotation",
+      "potential_role": "additional genuine target-language training/development and a new untouched final test",
+      "license": "must be established from rights-cleared source texts and annotation contributions before admission",
+      "schema": "UD v2 UPOS/FEATS, explicit document ids, independent annotation and adjudication",
+      "training_eligible_now": false,
+      "reason": "Future acquisition/annotation work, not an existing resource. Freeze document-level roles before annotation/model selection; never relabel official-test sentences as training."
+    }
+  ],
+  "excluded_as_gold": [
+    "raw Wikipedia/Tatoeba/parallel corpora have no gold POS labels",
+    "automatically tagged or projected labels must be marked silver, not counted as new gold",
+    "Sorani NER, Sorani POS corpora and Garrusi sdh test data are not Kurmanji gold POS training",
+    "a multilingual POS model may already have seen UD Kurmanji test; audit model training provenance before treating its predictions as a clean baseline"
+  ]
+}

@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
+from app.errors import ApiError
 from app.schemas.analyze import (
     EntitiesResult,
     Entity,
@@ -45,6 +46,8 @@ class TaskModelSpec:
     path: Path | None
     # Any one of each inner tuple must be present in the loaded pipeline.
     required_components: tuple[tuple[str, ...], ...]
+    deployment: bool = False
+    device: str = "cpu"
 
 
 def spacy_installed() -> bool:
@@ -79,6 +82,27 @@ class SpacyTaskModel:
     version: str | None = None
     labels: list[str] = field(default_factory=list)
     lock: threading.Lock = field(default_factory=threading.Lock)
+    checked: bool = False
+    attempted: bool = False
+
+    @property
+    def available(self) -> bool:
+        return self.ready or (self.spec.deployment and self.checked and not self.reasons)
+
+    def prepare(self) -> None:
+        """Discover a v2 bundle without allocating XLM-R; retain legacy loading."""
+        if not self.spec.deployment:
+            self.load()
+            return
+        from kurdish_nlp.ner.deployment import DeploymentError, inspect_installation
+
+        self.checked = True
+        try:
+            if self.spec.path is None:
+                raise DeploymentError("Sorani NER v2 is disabled in server settings.")
+            inspect_installation(self.spec.path)
+        except (DeploymentError, OSError) as error:
+            self.reasons = [str(error)]
 
     @property
     def ready(self) -> bool:
@@ -87,6 +111,13 @@ class SpacyTaskModel:
     def load(self) -> None:
         """Load the pipeline if every prerequisite holds; otherwise record why not."""
 
+        with self.lock:
+            if self.nlp is not None or self.attempted:
+                return
+            self.attempted = True
+            self._load()
+
+    def _load(self) -> None:
         if self.nlp is not None:
             return
         loader = self.loader
@@ -94,20 +125,30 @@ class SpacyTaskModel:
         if self.spec.path is None:
             self.reasons.append("No model is configured.")
             return
-        self.reasons.extend(missing_files(self.spec.path))
+        if not self.spec.deployment:
+            self.reasons.extend(missing_files(self.spec.path))
         if loader is None and not spacy_installed():
             self.reasons.append("spaCy is not installed.")
         if self.reasons:
             return
         try:
             if loader is None:
-                import spacy
+                if self.spec.deployment:
+                    from kurdish_nlp.ner.deployment import load_pipeline
 
-                loader = spacy.load
+                    loader = lambda path: load_pipeline(path, device=self.spec.device)
+                else:
+                    import spacy
+
+                    loader = spacy.load
             nlp = loader(self.spec.path)
         except Exception as error:  # noqa: BLE001 - reported as unavailable
             logger.warning("%s failed to load: %s", self.spec.id, type(error).__name__)
-            self.reasons.append("The model failed to load.")
+            from kurdish_nlp.ner.deployment import DeploymentError
+
+            self.reasons.append(
+                str(error) if isinstance(error, DeploymentError) else "The model failed to load."
+            )
             return
         missing = [
             "/".join(options)
@@ -128,17 +169,40 @@ class SpacyTaskModel:
     def run(self, text: str) -> EntitiesResult | GrammarResult:
         assert self.nlp is not None
         with self.lock:
-            doc = self.nlp(text)
+            try:
+                doc = self.nlp(text)
+            except Exception as error:
+                if not self.spec.deployment:
+                    raise
+                logger.warning("%s inference failed: %s", self.spec.id, type(error).__name__)
+                raise ApiError(
+                    503,
+                    "task_inference_failed",
+                    "Sorani NER v2 inference failed. Check the pinned runtime and try the CPU device.",
+                ) from error
         if self.spec.task == "entities":
-            return entities_from_doc(doc, self.ref(), self.labels)
+            result = entities_from_doc(doc, self.ref(), self.labels, text)
+            if self.spec.deployment:
+                result.metadata = self.nlp.meta["deployment"]
+            return result
         return grammar_from_doc(doc, self.ref())
 
 
-def entities_from_doc(doc: Any, model: TaskModelRef, labels: list[str]) -> EntitiesResult:
+def entities_from_doc(
+    doc: Any, model: TaskModelRef, labels: list[str], text: str
+) -> EntitiesResult:
     entities = [
         Entity(text=ent.text, label=ent.label_, start=ent.start_char, end=ent.end_char)
         for ent in doc.ents
     ]
+    for entity in entities:
+        if (
+            not 0 <= entity.start < entity.end <= len(text)
+            or text[entity.start : entity.end] != entity.text
+        ):
+            raise ValueError("Entity offsets do not match the submitted text")
+        if labels and entity.label not in labels:
+            raise ValueError("Entity label is outside the model inventory")
     return EntitiesResult(
         model=model,
         labels=labels or sorted({entity.label for entity in entities}),

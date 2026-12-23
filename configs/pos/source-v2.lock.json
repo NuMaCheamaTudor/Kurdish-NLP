@@ -1,0 +1,30 @@
+{
+  "dataset_id": "kurmanji-pos-v2.0",
+  "language": "kmr",
+  "release": "UD r2.18",
+  "upstream": "https://github.com/UniversalDependencies/UD_Northern_Kurdish-Kurmanji/tree/r2.18",
+  "license": "CC-BY-SA-4.0",
+  "archive": {
+    "path": "data/langid/raw/ud/v2.18/kmr_kurmanji-r2.18.tar.gz",
+    "sha256": "68593a04cde66d285602f08d33c2afe2cd3c2c6d9986e3f12beae3f2b6f851c6",
+    "prefix": "UD_Northern_Kurdish-Kurmanji-r2.18"
+  },
+  "files": {
+    "train": {
+      "path": "data/raw/kmr_kurmanji-ud-train.conllu",
+      "sha256": "12b4ba91cca2748fb4bcdca03d6fb31c8792ee5e649b17f3209c68abd9ad17db"
+    },
+    "test": {
+      "path": "data/raw/kmr_kurmanji-ud-test.conllu",
+      "sha256": "db9501d607afa1480f958558823e733568ce6b10696de80b7c6cbc408827467a"
+    }
+  },
+  "archive_metadata": {
+    "README.md": "561b522d5b6bf9b706b3db09eee3cd5cbafb6a32baadef251144995c6592fbed",
+    "LICENSE.txt": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+  },
+  "restrictions": {
+    "test": "audit_only; no training, development or hyperparameter selection",
+    "language_id": "All existing UD language-identification benchmark records remain quarantined from language-ID training and calibration."
+  }
+}

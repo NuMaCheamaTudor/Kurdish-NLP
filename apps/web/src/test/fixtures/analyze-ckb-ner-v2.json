@@ -1,0 +1,60 @@
+{
+  "task": "entities",
+  "language": {
+    "code": "ckb",
+    "name": "Sorani",
+    "alt_name": "Central Kurdish",
+    "mode": "manual"
+  },
+  "detection": null,
+  "entities": {
+    "model": {
+      "id": "sorani-ner-v2",
+      "name": "Sorani NER v2",
+      "version": "2.0.0"
+    },
+    "labels": [
+      "COUNTRY",
+      "CURRENCY",
+      "DAY",
+      "EQUIPMENT",
+      "EVENT",
+      "LOC",
+      "MISC",
+      "MONTH",
+      "ORG",
+      "PER",
+      "POLITICAL_PARTY",
+      "POSITION",
+      "RELIGION",
+      "SEASON",
+      "SPORT"
+    ],
+    "entities": [
+      {
+        "text": "هەولێر",
+        "label": "LOC",
+        "start": 9,
+        "end": 15
+      },
+      {
+        "text": "عێراق",
+        "label": "COUNTRY",
+        "start": 18,
+        "end": 23
+      }
+    ],
+    "metadata": {
+      "archive_sha256": "69559e3ec773a2fdde2b932957a36456f03a96595b09944c06b7365e4b01d85a",
+      "run_id": "sorani-ner-v2-t4-continued-20261029-114426-eccc900a",
+      "best_update": 800,
+      "training_finished_at_update": 1400,
+      "dev_entity_f1": 0.8783928845269131,
+      "test_entity_f1": 0.8690343235797781,
+      "encoder_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "device": "cpu",
+      "offset_unit": "unicode_code_points"
+    }
+  },
+  "grammar": null
+}

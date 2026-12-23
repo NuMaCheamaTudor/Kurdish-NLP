@@ -171,7 +171,7 @@ def fit(
         improved = False
         if scored:
             scores = evaluate(nlp, dev_records)
-            score = float(scores["ents_f"]) / 100.0
+            score = float(scores["ents_f"])  # spaCy evaluate() returns fractions.
             if not math.isfinite(score):
                 raise NumericalFailure("nonfinite_development_score", {})
             progress["last_scores"] = scores

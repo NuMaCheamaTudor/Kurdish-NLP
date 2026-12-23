@@ -207,16 +207,18 @@ function Stat({ label, note, value }: { label: string; note: string; value: stri
 
 function TaskModelRow({ model, languages }: { model: ModelInfo; languages: LanguageDetail[] }) {
   const ready = model.status === "ready";
+  const installed = model.status === "installed";
   return (
     <li className="flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h3 className="text-[14.5px] font-semibold">{model.name}</h3>
-          <StatusBadge tone={ready ? "ready" : "muted"}>{ready ? "Ready" : "Not installed"}</StatusBadge>
+          <StatusBadge tone={ready ? "ready" : "muted"}>{ready ? "Ready" : installed ? "Installed" : "Not installed"}</StatusBadge>
         </div>
         <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{model.description}</p>
         <p className="mt-1.5 text-[12px] text-ink-3">
           {TASK_LABELS[model.task]} · {languageNames(model.languages, languages)} · {model.framework}
+          {installed ? " · Loads on first use" : ""}
         </p>
       </div>
       {!ready && model.unavailable_reasons.length > 0 && (
