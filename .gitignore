@@ -169,3 +169,8 @@ tmp/
 /artifacts/pos/
 /models/pos/
 /.venv-pos/
+
+# Frozen corpus releases and multitask experiment state (rebuilt from pinned sources).
+/data/corpora/
+/artifacts/multitask/
+/models/multitask/

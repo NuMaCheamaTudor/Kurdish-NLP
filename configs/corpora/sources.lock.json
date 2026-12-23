@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "retrieved": "2026-12-23",
+  "sources": {
+    "kuner": {
+      "directory": "data/ner/raw/kuner",
+      "language": "kmr",
+      "script": "Latn",
+      "task": "ner",
+      "license": "CC-BY-4.0",
+      "revision": "4469be2a92370e3fef786124b1f012c119a0a2ec",
+      "annotation": "manual (native speakers; per the authors)",
+      "citation": "https://aclanthology.org/2025.winlp-main.8/",
+      "files": {
+        "LICENSE.md": {
+          "url": "https://raw.githubusercontent.com/akam-ot/kuNER/4469be2a92370e3fef786124b1f012c119a0a2ec/LICENSE.md",
+          "sha256": "b001c63cd196f3efaefe86458283a293871c17f8fc62b26d9dcd5de2520f2290"
+        },
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/akam-ot/kuNER/4469be2a92370e3fef786124b1f012c119a0a2ec/README.md",
+          "sha256": "917cf5cc3ff0dfade9dd26ad5aad8f6ad63caee4f8f0c9296d757897bd9ccf86"
+        },
+        "train.txt": {
+          "url": "https://raw.githubusercontent.com/akam-ot/kuNER/4469be2a92370e3fef786124b1f012c119a0a2ec/train.txt",
+          "sha256": "09feae04ba96a41c803c352ad1b0f8614adb59f37188bbf9079849f5205e272d"
+        },
+        "dev.txt": {
+          "url": "https://raw.githubusercontent.com/akam-ot/kuNER/4469be2a92370e3fef786124b1f012c119a0a2ec/dev.txt",
+          "sha256": "c317d48381f3507a683624874edcd85894b6892d75a7e99f8c4b12c59d271e9a"
+        },
+        "test.txt": {
+          "url": "https://raw.githubusercontent.com/akam-ot/kuNER/4469be2a92370e3fef786124b1f012c119a0a2ec/test.txt",
+          "sha256": "a9a21aacc87a649ee04b9443c76262c6b3ad8345bddabcc011d7a6f0cf417915"
+        }
+      }
+    },
+    "kurdish-pos-hf": {
+      "directory": "data/pos/external/kurdish-pos-hf",
+      "language": "ckb",
+      "script": "Arab",
+      "task": "pos",
+      "license": "CC-BY-4.0",
+      "revision": "ec1a899a737bd58c2802365110579daaad9394be",
+      "annotation": "CRF pre-tagged, then corrected by two experts (per the authors)",
+      "citation": "https://doi.org/10.57967/hf/9940",
+      "files": {
+        "README.md": {
+          "url": "https://huggingface.co/datasets/sarkhel1234/Kurdish_POS/resolve/ec1a899a737bd58c2802365110579daaad9394be/README.md",
+          "sha256": "f89c6a804012f16074da58bb0ee2ff09f806563f782629197bca774d637ae183"
+        },
+        "Kurdish_POS.xlsx": {
+          "url": "https://huggingface.co/datasets/sarkhel1234/Kurdish_POS/resolve/ec1a899a737bd58c2802365110579daaad9394be/Kurdish_POS.xlsx",
+          "sha256": "5603c49e78c6a4757968d49db17c2edd18cd0de44a9a3de1e5090dcda9a0e7ac"
+        }
+      }
+    },
+    "ud-kmr-bezeyni": {
+      "directory": "data/pos/external/bezeyni",
+      "language": "kmr",
+      "script": "Latn",
+      "task": "pos",
+      "license": "CC-BY-SA-4.0",
+      "revision": "2ce6c8e3947c0b01e7bec242aecb02a31004ed2b",
+      "annotation": "manual native UD; unreleased dev branch",
+      "citation": "https://github.com/UniversalDependencies/UD_Northern_Kurdish-Bezeyni",
+      "files": {
+        "LICENSE.txt": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Northern_Kurdish-Bezeyni/2ce6c8e3947c0b01e7bec242aecb02a31004ed2b/LICENSE.txt",
+          "sha256": "efa1691c65dd655f5a0a1b2808ac882dc14d0416d51b1644e198d1de14c5bfb3"
+        },
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Northern_Kurdish-Bezeyni/2ce6c8e3947c0b01e7bec242aecb02a31004ed2b/README.md",
+          "sha256": "cad3ddbdc60d4abad1f4454193b250f88d877a8f9c100a3c506108f2b77efba9"
+        },
+        "kmr_bezeyni-ud-train.conllu": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Northern_Kurdish-Bezeyni/2ce6c8e3947c0b01e7bec242aecb02a31004ed2b/kmr_bezeyni-ud-train.conllu",
+          "sha256": "ad873f1b5121db8e79890517a822eede894c0d219650a9c305377117623aa0b8"
+        },
+        "kmr_bezeyni-ud-dev.conllu": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Northern_Kurdish-Bezeyni/2ce6c8e3947c0b01e7bec242aecb02a31004ed2b/kmr_bezeyni-ud-dev.conllu",
+          "sha256": "6d098fce2844c4d4223940cfb7f6868e13b7a01fa730aa3110c6f4c6a0722e8b"
+        },
+        "kmr_bezeyni-ud-test.conllu": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Northern_Kurdish-Bezeyni/2ce6c8e3947c0b01e7bec242aecb02a31004ed2b/kmr_bezeyni-ud-test.conllu",
+          "sha256": "7ea5d0ba813348abb524e6ccb105c7bc56d762528c7dd4d5f3e3b307affccf5e"
+        }
+      }
+    },
+    "ud-ckb-mukri": {
+      "directory": "data/pos/external/mukri",
+      "language": "ckb",
+      "script": "Latn",
+      "task": "pos",
+      "license": "CC-BY-SA-4.0",
+      "revision": "df446f1b5e90c292d63e9946b69283efdf5cbc6f",
+      "annotation": "manual native UD (r2.19)",
+      "citation": "https://universaldependencies.org/treebanks/ckb_mukri/",
+      "files": {
+        "LICENSE.txt": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Central_Kurdish-Mukri/df446f1b5e90c292d63e9946b69283efdf5cbc6f/LICENSE.txt",
+          "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+        },
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Central_Kurdish-Mukri/df446f1b5e90c292d63e9946b69283efdf5cbc6f/README.md",
+          "sha256": "d4b8e6600254d5ed95f8e7cd572250a9c15b186a474086981da39ec77542006f"
+        },
+        "ckb_mukri-ud-train.conllu": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Central_Kurdish-Mukri/df446f1b5e90c292d63e9946b69283efdf5cbc6f/ckb_mukri-ud-train.conllu",
+          "sha256": "2f59cccb0fca74049e09c0d94a5873b9667f7d44a906ecda42e2dae55bb7d49a"
+        },
+        "ckb_mukri-ud-dev.conllu": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Central_Kurdish-Mukri/df446f1b5e90c292d63e9946b69283efdf5cbc6f/ckb_mukri-ud-dev.conllu",
+          "sha256": "42c1b3cf910d10983906947d7f3c1efeeddc0f789c89275521445c0c0956b993"
+        },
+        "ckb_mukri-ud-test.conllu": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Central_Kurdish-Mukri/df446f1b5e90c292d63e9946b69283efdf5cbc6f/ckb_mukri-ud-test.conllu",
+          "sha256": "614fb68983ec38598cdce713c223e5bdfcd83e6c81ca97c3f5382846ca8bb081"
+        }
+      }
+    },
+    "morad2024": {
+      "directory": "data/pos/external/morad2024",
+      "language": "kmr",
+      "script": "Latn",
+      "task": "pos",
+      "license": "CC-BY-SA-4.0",
+      "revision": "feeaa474ac314a35558dfd1fd8fbe99f17637b50",
+      "annotation": "manual, custom fine-grained scheme (not UD)",
+      "citation": "https://aclanthology.org/2024.mwe-1.11/",
+      "files": {
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/peshmerge/northern-kurdish-pos-tagging/feeaa474ac314a35558dfd1fd8fbe99f17637b50/README.md",
+          "sha256": "df609191120105a691ee66c45a20f74714ef258f1333803aadedf3eee7ac07d3"
+        },
+        "gold_data.tsv": {
+          "url": "https://raw.githubusercontent.com/peshmerge/northern-kurdish-pos-tagging/feeaa474ac314a35558dfd1fd8fbe99f17637b50/datasets/gold_data.tsv",
+          "sha256": "b23d192ca63bdafcbe7913e0a54840cfa210ec5fae4b9d577a15924b71238f94"
+        }
+      }
+    },
+    "ud-fa-seraji": {
+      "directory": "data/pos/external/fa_seraji",
+      "language": "fa",
+      "script": "Arab",
+      "task": "pos",
+      "license": "CC-BY-SA-4.0",
+      "revision": "7dfc5e06a954f2d9489879698e85574dffc2d530",
+      "annotation": "UD, converted from manual (r2.19); donor train split only",
+      "citation": "https://universaldependencies.org/treebanks/fa_seraji/",
+      "files": {
+        "LICENSE.txt": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Persian-Seraji/7dfc5e06a954f2d9489879698e85574dffc2d530/LICENSE.txt",
+          "sha256": "4765b622058793e9153bbb2100b0caf01e97ff0a1cb18d6c5759b8b9a0074db7"
+        },
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Persian-Seraji/7dfc5e06a954f2d9489879698e85574dffc2d530/README.md",
+          "sha256": "4e5f18a4b007a4a941812b8a8b0c2ffdfaab1cecc50e035e4da9b956b00a5172"
+        },
+        "fa_seraji-ud-train.conllu": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Persian-Seraji/7dfc5e06a954f2d9489879698e85574dffc2d530/fa_seraji-ud-train.conllu",
+          "sha256": "2b16673c1b2ecd87156dacfef336f0988a7f7c74088ccb47ca916553f77d3646"
+        }
+      }
+    },
+    "ud-tr-boun": {
+      "directory": "data/pos/external/tr_boun",
+      "language": "tr",
+      "script": "Latn",
+      "task": "pos",
+      "license": "CC-BY-SA-4.0",
+      "revision": "0def94a229dcbc28d32192b0138b560c075c6d87",
+      "annotation": "manual native UD (r2.19); donor train split only",
+      "citation": "https://universaldependencies.org/treebanks/tr_boun/",
+      "files": {
+        "LICENSE.txt": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Turkish-BOUN/0def94a229dcbc28d32192b0138b560c075c6d87/LICENSE.txt",
+          "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+        },
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Turkish-BOUN/0def94a229dcbc28d32192b0138b560c075c6d87/README.md",
+          "sha256": "b3dfa89603a5cc303eeef758f9384596b30d321a632f95a14fef843791a9292e"
+        },
+        "tr_boun-ud-train.conllu": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Turkish-BOUN/0def94a229dcbc28d32192b0138b560c075c6d87/tr_boun-ud-train.conllu",
+          "sha256": "ae54aef82e69cb7ccc54703a07e2ebcde66c2e4453a5debfac1eb78dfed60e9f"
+        }
+      }
+    }
+  }
+}

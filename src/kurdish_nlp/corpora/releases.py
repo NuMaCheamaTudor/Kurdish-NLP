@@ -1,0 +1,347 @@
+"""Build immutable, manifest-hashed releases from authenticated sources.
+
+Official held-out files are never repartitioned. When a training record overlaps
+a held-out record, the *training* record is quarantined and the held-out set is
+left byte-for-byte as published.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import tempfile
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from kurdish_nlp.ner.dataset import sha256
+from kurdish_nlp.ner.grouping import group_records, normalized_tokens, shingles
+from kurdish_nlp.pos.conllu import UPOS
+
+from .acquire import load_lock, verify_source
+from .readers import (
+    KUNER_TYPES,
+    SORANI_POS_TAGS,
+    read_conll_ner,
+    read_conllu,
+    read_sorani_pos,
+)
+
+SPLITS = ("train", "dev", "test")
+POLICY = {
+    "seed": 1729,
+    "near_duplicate_shingle": 5,
+    "near_duplicate_containment": 0.5,
+    "group_jaccard": 0.6,
+    "group_min_tokens": 8,
+    "sorani_pos_fractions": {"train": 0.8, "dev": 0.1, "test": 0.1},
+}
+
+
+def encoded(value) -> bytes:
+    return (
+        json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    ).encode()
+
+
+def finalize(record: dict, source: str) -> dict:
+    if len(record["tokens"]) != len(record["labels"]) or not record["tokens"]:
+        raise ValueError(f"{record['id']}: tokens and labels must align")
+    text = " ".join(record["tokens"])
+    return {
+        **record,
+        "source": source,
+        "text_sha256": hashlib.sha256(text.encode()).hexdigest(),
+    }
+
+
+def screen(candidates: list[dict], protected: list[dict]) -> tuple[list, list]:
+    """Split candidates into (clean, overlapping-with-protected)."""
+    width, limit = (
+        POLICY["near_duplicate_shingle"],
+        POLICY["near_duplicate_containment"],
+    )
+    exact, index, sizes = {}, defaultdict(set), []
+    for i, record in enumerate(protected):
+        norm = normalized_tokens(record["tokens"])
+        if norm:
+            exact.setdefault(norm, record["id"])
+        grams = shingles(norm, width)
+        sizes.append(len(grams))
+        for gram in grams:
+            index[gram].add(i)
+    clean, removed = [], []
+    for record in candidates:
+        norm = normalized_tokens(record["tokens"])
+        match = (exact[norm], 1.0) if norm in exact else None
+        grams = shingles(norm, width)
+        if match is None and grams:
+            shared = Counter(i for gram in grams for i in index.get(gram, ()))
+            scored = [
+                (count / min(len(grams), sizes[i]), -i) for i, count in shared.items()
+            ]
+            if scored and max(scored)[0] >= limit:
+                score, negative = max(scored)
+                match = (protected[-negative]["id"], score)
+        if match is None:
+            clean.append(record)
+        else:
+            removed.append(
+                {**record, "overlaps": match[0], "overlap_score": round(match[1], 4)}
+            )
+    return clean, removed
+
+
+def collapse_exact(records: list[dict]) -> tuple[list[dict], dict]:
+    """Merge identical token sequences; mask positions whose labels disagree."""
+    merged: dict[tuple, dict] = {}
+    copies, disagreements, compared = 0, 0, 0
+    for record in records:
+        key = tuple(record["tokens"])
+        if key not in merged:
+            merged[key] = {**record, "labels": list(record["labels"]), "copies": 1}
+            continue
+        kept = merged[key]
+        kept["copies"] += 1
+        copies += 1
+        for i, (left, right) in enumerate(zip(kept["labels"], record["labels"])):
+            if left is None or right is None:
+                continue
+            compared += 1
+            if left != right:
+                disagreements += 1
+                kept["labels"][i] = None
+    return list(merged.values()), {
+        "duplicate_passages_removed": copies,
+        "duplicate_token_pairs_compared": compared,
+        "duplicate_token_labels_disagreeing": disagreements,
+    }
+
+
+def assign_groups(records: list[dict]) -> dict[str, list[dict]]:
+    """Whole near-duplicate groups go to one split, by seeded hash order."""
+    groups, _ = group_records(
+        records, POLICY["group_jaccard"], POLICY["group_min_tokens"]
+    )
+    members = defaultdict(list)
+    for record in records:
+        record["group"] = groups[record["id"]]
+        members[record["group"]].append(record)
+    order = sorted(
+        members, key=lambda g: hashlib.sha256(f"{POLICY['seed']}:{g}".encode()).digest()
+    )
+    total = sum(len(record["tokens"]) for record in records)
+    fractions = POLICY["sorani_pos_fractions"]
+    result, filled = {split: [] for split in SPLITS}, 0
+    for group in order:
+        position = filled / total
+        split = (
+            "test"
+            if position < fractions["test"]
+            else "dev"
+            if position < fractions["test"] + fractions["dev"]
+            else "train"
+        )
+        result[split].extend(members[group])
+        filled += sum(len(record["tokens"]) for record in members[group])
+    for split in SPLITS:
+        result[split].sort(key=lambda record: record["id"])
+    return result
+
+
+def isolate(splits: dict[str, list[dict]]) -> tuple[dict, list[dict]]:
+    """Protect test first, then dev. Never removes a test record."""
+    dev, from_dev = screen(splits["dev"], splits["test"])
+    train, from_train = screen(splits["train"], dev + splits["test"])
+    quarantine = [{**r, "removed_from": "dev"} for r in from_dev]
+    quarantine += [{**r, "removed_from": "train"} for r in from_train]
+    return {"train": train, "dev": dev, "test": splits["test"]}, quarantine
+
+
+def describe(records: list[dict]) -> dict:
+    labels = Counter(
+        "<masked>" if label is None else label for r in records for label in r["labels"]
+    )
+    lengths = sorted(len(r["tokens"]) for r in records) or [0]
+    return {
+        "records": len(records),
+        "tokens": sum(len(r["tokens"]) for r in records),
+        "by_source": dict(sorted(Counter(r["source"] for r in records).items())),
+        "labels": dict(sorted(labels.items())),
+        "length_median": lengths[len(lengths) // 2],
+        "length_p95": lengths[int(0.95 * (len(lengths) - 1))],
+        "length_max": lengths[-1],
+    }
+
+
+def kurmanji_ner(root: Path, lock: dict):
+    source = lock["sources"]["kuner"]
+    base = root / source["directory"]
+    splits = {
+        s: [
+            finalize(r, "kuner")
+            for r in read_conll_ner(base / f"{s}.txt", f"kuner-{s}")
+        ]
+        for s in SPLITS
+    }
+    splits, quarantine = isolate(splits)
+    return splits, quarantine, {}, ["kuner"], ["O"] + _bio(KUNER_TYPES)
+
+
+def sorani_pos(root: Path, lock: dict):
+    source = lock["sources"]["kurdish-pos-hf"]
+    records, audit = read_sorani_pos(root / source["directory"] / "Kurdish_POS.xlsx")
+    records = [finalize(r, "kurdish-pos-hf") for r in records]
+    records, collapsed = collapse_exact(records)
+    splits, quarantine = isolate(assign_groups(records))
+    return (
+        splits,
+        quarantine,
+        {**audit, **collapsed},
+        ["kurdish-pos-hf"],
+        list(SORANI_POS_TAGS),
+    )
+
+
+def kurmanji_pos(root: Path, lock: dict):
+    """UD test stays official. The 20 UD train sentences serve as in-domain dev."""
+    pinned = json.loads((root / "configs/pos/source-v2.lock.json").read_text("utf-8"))
+    ud = {}
+    for split in ("train", "test"):
+        path = root / pinned["files"][split]["path"]
+        if sha256(path) != pinned["files"][split]["sha256"]:
+            raise ValueError("Pinned UD Kurmanji source changed")
+        ud[split] = [
+            finalize(r, "ud-kmr-kurmanji")
+            for r in read_conllu(path, f"ud-kmr-{split}")
+        ]
+    base = root / lock["sources"]["ud-kmr-bezeyni"]["directory"]
+    bezeyni = {
+        s: [
+            finalize(r, "ud-kmr-bezeyni")
+            for r in read_conllu(base / f"kmr_bezeyni-ud-{s}.conllu", f"bezeyni-{s}")
+        ]
+        for s in SPLITS
+    }
+    splits, quarantine = isolate(
+        {
+            "train": bezeyni["train"],
+            "dev": ud["train"] + bezeyni["dev"],
+            "test": ud["test"] + bezeyni["test"],
+        }
+    )
+    notes = {
+        "dev_note": "UD official train (20 sentences) is dev here; the declared final refit may add it to train.",
+        "ud_release": pinned["release"],
+        "ud_test_sha256": pinned["files"]["test"]["sha256"],
+    }
+    return splits, quarantine, notes, ["ud-kmr-bezeyni"], list(UPOS)
+
+
+def ud_donors(root: Path, lock: dict):
+    """Other-language UD training data only; donor dev/test are never acquired."""
+    train = []
+    for source_id, name in (
+        ("ud-fa-seraji", "fa_seraji"),
+        ("ud-tr-boun", "tr_boun"),
+    ):
+        base = root / lock["sources"][source_id]["directory"]
+        train += [
+            finalize(r, source_id)
+            for r in read_conllu(base / f"{name}-ud-train.conllu", name)
+        ]
+    return (
+        {"train": train, "dev": [], "test": []},
+        [],
+        {},
+        ["ud-fa-seraji", "ud-tr-boun"],
+        list(UPOS),
+    )
+
+
+def _bio(types) -> list[str]:
+    return [f"{prefix}-{kind}" for kind in types for prefix in "BI"]
+
+
+BUILDERS = {
+    "kurmanji-ner-v1.0": kurmanji_ner,
+    "sorani-pos-v1.0": sorani_pos,
+    "kurmanji-pos-v2.1": kurmanji_pos,
+    "ud-donors-v1.0": ud_donors,
+}
+
+
+def release_dir(root: Path, name: str) -> Path:
+    return root / "data/corpora/releases" / name
+
+
+def build(root: Path, name: str, output: Path | None = None) -> dict:
+    output = output or release_dir(root, name)
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(f"{output} is immutable; publish a new version instead")
+    lock = load_lock(root)
+    splits, quarantine, notes, sources, labels = BUILDERS[name](root, lock)
+    for source_id in sources:
+        verify_source(root, source_id, lock)
+    known = set(labels)
+    for records in splits.values():
+        for record in records:
+            if any(x is not None and x not in known for x in record["labels"]):
+                raise ValueError(f"{record['id']}: label outside the inventory")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".build-", dir=output.parent) as temporary:
+        stage = Path(temporary) / "release"
+        stage.mkdir()
+        for file, records in {**splits, "quarantine": quarantine}.items():
+            (stage / f"{file}.jsonl").write_bytes(
+                b"".join(
+                    json.dumps(r, ensure_ascii=False, sort_keys=True).encode() + b"\n"
+                    for r in records
+                )
+            )
+        manifest = {
+            "format": 1,
+            "release": name,
+            "labels": labels,
+            "policy": POLICY,
+            "notes": notes,
+            "sources": {
+                s: {k: v for k, v in lock["sources"][s].items() if k != "files"}
+                | {"files": {n: f["sha256"] for n, f in lock["sources"][s]["files"].items()}}
+                for s in sources
+            },
+            "splits": {split: describe(records) for split, records in splits.items()},
+            "quarantined": dict(Counter(r["removed_from"] for r in quarantine)),
+            "files": {p.name: sha256(p) for p in sorted(stage.iterdir())},
+        }
+        manifest["content_sha256"] = hashlib.sha256(encoded(manifest)).hexdigest()
+        (stage / "manifest.json").write_bytes(encoded(manifest))
+        os.rename(stage, output)
+    return manifest
+
+
+def verify(root: Path, name: str, directory: Path | None = None) -> dict:
+    directory = directory or release_dir(root, name)
+    manifest = json.loads((directory / "manifest.json").read_text("utf-8"))
+    body = {k: v for k, v in manifest.items() if k != "content_sha256"}
+    if hashlib.sha256(encoded(body)).hexdigest() != manifest["content_sha256"]:
+        raise ValueError(f"{name}: manifest identity mismatch")
+    present = {p.name for p in directory.iterdir()} - {"manifest.json"}
+    if present != set(manifest["files"]) or any(
+        sha256(directory / file) != digest for file, digest in manifest["files"].items()
+    ):
+        raise ValueError(f"{name}: release files changed")
+    pinned = root / "configs/corpora/releases.lock.json"
+    if pinned.is_file():
+        expected = json.loads(pinned.read_text("utf-8")).get(name)
+        if expected and expected != manifest["content_sha256"]:
+            raise ValueError(f"{name}: differs from the tracked release lock")
+    return manifest
+
+
+def load(root: Path, name: str, split: str) -> list[dict]:
+    if split not in SPLITS:
+        raise ValueError("Unknown split")
+    verify(root, name)
+    lines = (release_dir(root, name) / f"{split}.jsonl").read_text("utf-8").split("\n")
+    return [json.loads(line) for line in lines if line]
