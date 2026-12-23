@@ -18,6 +18,7 @@ interface RunParams {
   language: string;
   model: string | null;
   policy: PolicyName;
+  taskModel: string;
 }
 
 const isTask = (value: unknown) => value === "language" || value === "entities" || value === "grammar";
@@ -34,6 +35,7 @@ export function StudioPage({ capabilities }: { capabilities: Capabilities }) {
   const [storedLanguage, setLanguage] = useStoredState("knlp.language", "auto");
   const [modelPreference, setModelPreference] = useStoredState("knlp.model", "");
   const [policy, setPolicy] = useStoredState<PolicyName>("knlp.policy", "tuned", { valid: isPolicy });
+  const [taskModelPreference, setTaskModelPreference] = useStoredState("knlp.taskModel", "");
   const [direction, setDirection] = useStoredState<Direction>("knlp.direction", "auto", { valid: isDirection });
   const [compareOn, setCompareOn] = useStoredState("knlp.compare", false);
 
@@ -47,6 +49,10 @@ export function StudioPage({ capabilities }: { capabilities: Capabilities }) {
   const model = readyModels.some((item) => item.id === modelPreference)
     ? modelPreference
     : (caps?.default_model ?? null);
+  const taskModels =
+    task === "language" ? [] : (caps?.models.filter((item) => item.task === task && item.status !== "unavailable") ?? []);
+  // An empty value lets the server choose by language.
+  const taskModel = taskModels.some((item) => item.id === taskModelPreference) ? taskModelPreference : "";
   const language =
     !caps || storedLanguage === "auto" || languages.some((item) => item.code === storedLanguage)
       ? storedLanguage
@@ -69,7 +75,7 @@ export function StudioPage({ capabilities }: { capabilities: Capabilities }) {
     [capabilities.status, caps, maxChars],
   );
 
-  const current: RunParams = { text, task, language, model, policy };
+  const current: RunParams = { text, task, language, model, policy, taskModel };
   const block = blockReason(current);
 
   const compareRef = useRef(compareOn);
@@ -102,6 +108,7 @@ export function StudioPage({ capabilities }: { capabilities: Capabilities }) {
               language: params.language,
               model: params.model ?? undefined,
               policy: params.policy,
+              ...(params.taskModel ? { task_model: params.taskModel } : {}),
             },
             signal,
           ),
@@ -112,17 +119,18 @@ export function StudioPage({ capabilities }: { capabilities: Capabilities }) {
           }
         });
     },
-    [text, task, language, model, policy, blockReason, analysis.run, comparison.reset, runCompare],
+    [text, task, language, model, policy, taskModel, blockReason, analysis.run, comparison.reset, runCompare],
   );
 
   // Switching model or policy re-runs the last analysis on the same text.
-  const previousSettings = useRef({ model, policy });
+  const previousSettings = useRef({ model, policy, taskModel });
   useEffect(() => {
     const previous = previousSettings.current;
-    previousSettings.current = { model, policy };
-    if (previous.model === model && previous.policy === policy) return;
-    if (lastRun && lastRun.text === text && analysis.status !== "idle") analyze();
-  }, [model, policy]);
+    previousSettings.current = { model, policy, taskModel };
+    if (previous.model === model && previous.policy === policy && previous.taskModel === taskModel) return;
+    // Changing the task also changes the analyzer; that alone must not start a run.
+    if (lastRun && lastRun.text === text && lastRun.task === task && analysis.status !== "idle") analyze();
+  }, [model, policy, taskModel]);
 
   // ⌘/Ctrl + Enter anywhere on the page.
   const analyzeRef = useRef(analyze);
@@ -219,6 +227,9 @@ export function StudioPage({ capabilities }: { capabilities: Capabilities }) {
           model={model}
           models={languageModels}
           onModelChange={setModelPreference}
+          taskModel={taskModel}
+          taskModels={taskModels}
+          onTaskModelChange={setTaskModelPreference}
           policy={policy}
           onPolicyChange={setPolicy}
           direction={direction}
@@ -237,6 +248,7 @@ export function StudioPage({ capabilities }: { capabilities: Capabilities }) {
             showSpinner={showSpinner}
             languages={languages}
             tasks={caps?.tasks}
+            models={caps?.models ?? []}
             onRetry={() => (capabilities.status === "error" ? capabilities.retry() : analyze(lastRun ?? undefined))}
             onRerun={() => analyze()}
             onUseLanguageTask={() => setTask("language")}

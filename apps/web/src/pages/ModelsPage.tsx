@@ -220,6 +220,16 @@ function TaskModelRow({ model, languages }: { model: ModelInfo; languages: Langu
           {TASK_LABELS[model.task]} · {languageNames(model.languages, languages)} · {model.framework}
           {installed ? " · Loads on first use" : ""}
         </p>
+        {model.evaluations?.map((item) => (
+          <p key={item.dataset} className="mt-1.5 text-[12px] text-ink-2">
+            <span className="tabular font-medium">{formatMetric(item.score)}</span> {item.metric}
+            <span className="text-ink-3">
+              {" "}
+              on the {item.dataset} test set
+              {item.records ? ` (${formatNumber(item.records)} records)` : ""}. {item.labels}.
+            </span>
+          </p>
+        ))}
       </div>
       {!ready && model.unavailable_reasons.length > 0 && (
         <ul className="shrink-0 space-y-0.5 text-[12px] text-ink-3 sm:max-w-[18rem] sm:text-right">

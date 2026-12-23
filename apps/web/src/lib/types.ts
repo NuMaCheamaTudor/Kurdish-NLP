@@ -79,6 +79,8 @@ export interface Entity {
   label: string;
   start: number;
   end: number;
+  /** Uncalibrated; the lowest word probability in the span. */
+  confidence?: number | null;
 }
 
 export interface EntitiesResult {
@@ -108,7 +110,8 @@ export interface Token {
   tag: string | null;
   morph: Record<string, string>;
   dep: string | null;
-  head: number;
+  head: number | null;
+  confidence?: number | null;
 }
 
 export interface GrammarResult {
@@ -142,6 +145,15 @@ export interface ExternalBenchmark {
   correct: number | null;
 }
 
+export interface Evaluation {
+  dataset: string;
+  metric: string;
+  score: number;
+  records: number | null;
+  /** How the reference labels were made. */
+  labels: string;
+}
+
 export interface ModelInfo {
   id: string;
   name: string;
@@ -162,6 +174,7 @@ export interface ModelInfo {
   artifact_sha256: string | null;
   internal_test: InternalTestMetrics | null;
   external_benchmarks: ExternalBenchmark[];
+  evaluations?: Evaluation[];
 }
 
 export interface TaskInfo {

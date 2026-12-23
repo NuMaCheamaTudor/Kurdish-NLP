@@ -28,6 +28,9 @@ interface ComposerProps {
   model: string | null;
   models: ModelInfo[];
   onModelChange: (model: string) => void;
+  taskModel: string;
+  taskModels: ModelInfo[];
+  onTaskModelChange: (model: string) => void;
   policy: PolicyName;
   onPolicyChange: (policy: PolicyName) => void;
   direction: Direction;
@@ -165,6 +168,17 @@ export function Composer(props: ComposerProps) {
           onChange={props.onModelChange}
           disabled={!modelOptions.some((option) => !option.disabled)}
         />
+        {props.taskModels.length > 0 && (
+          <SelectField
+            label="Analyzer"
+            value={props.taskModel}
+            options={[
+              { value: "", label: "Automatic" },
+              ...props.taskModels.map((item) => ({ value: item.id, label: item.name })),
+            ]}
+            onChange={props.onTaskModelChange}
+          />
+        )}
         <AdvancedMenu
           policy={props.policy}
           policies={selectedModel?.policies ?? []}

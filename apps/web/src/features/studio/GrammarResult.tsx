@@ -1,12 +1,33 @@
 import { useState } from "react";
 
 import { cx } from "../../lib/cx";
+import { formatPercent } from "../../lib/format";
+import { firstStrongDirection } from "../../lib/text";
 import type { GrammarResult as GrammarData } from "../../lib/types";
+
+// Colour groups related tags. The tag itself is always printed as well.
+const GROUPS: [string, string][] = [
+  ["NOUN PROPN", "bg-[#e6ebf3] text-[#2c4363] ring-[#c3cfe2]"],
+  ["VERB AUX", "bg-[#f1e4e6] text-[#5f2e36] ring-[#e0c0c6]"],
+  ["ADJ ADV", "bg-[#f3eadb] text-[#5c4113] ring-[#e3cfa8]"],
+  ["PRON DET NUM", "bg-[#e3efec] text-[#1f4d4a] ring-[#b9d6d0]"],
+  ["ADP PART CCONJ SCONJ INTJ", "bg-[#ebe8f1] text-[#433a5e] ring-[#cfc8e0]"],
+];
+
+function tone(pos: string | null): string {
+  const group = GROUPS.find(([tags]) => pos && tags.split(" ").includes(pos));
+  return group?.[1] ?? "bg-wash text-ink-2 ring-line";
+}
 
 export function GrammarResult({ result }: { result: GrammarData }) {
   const [selected, setSelected] = useState<number | null>(null);
   const tokens = result.tokens;
   const active = selected === null ? null : tokens.find((token) => token.index === selected);
+  // Only pipelines with a lemmatizer and a parser fill these columns.
+  const hasLemma = tokens.some((token) => token.lemma);
+  const hasDependency = tokens.some((token) => token.dep);
+  const hasConfidence = tokens.some((token) => typeof token.confidence === "number");
+  const direction = firstStrongDirection(tokens.map((token) => token.text).join(" ")) ?? "ltr";
 
   return (
     <div className="animate-[fade-in_160ms_var(--ease-out-soft)]">
@@ -14,16 +35,42 @@ export function GrammarResult({ result }: { result: GrammarData }) {
         Grammar · <span className="tabular">{tokens.length}</span> tokens
       </p>
 
-      <div className="mt-3 -mx-1 overflow-x-auto px-1">
-        <table className="w-full min-w-[22rem] text-left text-[12.5px]">
-          <caption className="sr-only">Tokens with lemma, part of speech and dependency</caption>
+      <ul aria-label="Tagged text" dir={direction} className="mt-3 flex flex-wrap gap-x-1.5 gap-y-2">
+        {tokens.map((token) => (
+          <li key={token.index}>
+            <button
+              type="button"
+              onClick={() => setSelected(token.index)}
+              aria-pressed={selected === token.index}
+              aria-label={`${token.text}, ${token.pos ?? "no tag"}`}
+              className="flex flex-col items-center gap-0.5 rounded-md px-0.5"
+            >
+              <span className="user-text [unicode-bidi:isolate]">{token.text}</span>
+              <span
+                className={cx(
+                  "rounded px-1 font-mono text-[10px] leading-[1.5] ring-1 ring-inset",
+                  tone(token.pos),
+                  selected === token.index && "ring-2",
+                )}
+              >
+                {token.pos ?? "—"}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-5 -mx-1 overflow-x-auto px-1">
+        <table className="w-full text-left text-[12.5px]">
+          <caption className="sr-only">Tokens with their analysis</caption>
           <thead>
             <tr className="text-[11.5px] text-ink-3">
               <th scope="col" className="py-2 pr-2 font-medium">#</th>
               <th scope="col" className="py-2 pr-2 font-medium">Token</th>
-              <th scope="col" className="py-2 pr-2 font-medium">Lemma</th>
+              {hasLemma && <th scope="col" className="py-2 pr-2 font-medium">Lemma</th>}
               <th scope="col" className="py-2 pr-2 font-medium">POS</th>
-              <th scope="col" className="py-2 font-medium">Dependency</th>
+              {hasDependency && <th scope="col" className="py-2 pr-2 font-medium">Dependency</th>}
+              {hasConfidence && <th scope="col" className="py-2 text-right font-medium">Confidence</th>}
             </tr>
           </thead>
           <tbody>
@@ -35,12 +82,23 @@ export function GrammarResult({ result }: { result: GrammarData }) {
               >
                 <td className="tabular py-1.5 pr-2 font-mono text-[11.5px] text-ink-3">{token.index + 1}</td>
                 <td dir="auto" className="py-1.5 pr-2 [unicode-bidi:plaintext]">{token.text}</td>
-                <td dir="auto" className="py-1.5 pr-2 text-ink-2 [unicode-bidi:plaintext]">{token.lemma ?? "—"}</td>
+                {hasLemma && (
+                  <td dir="auto" className="py-1.5 pr-2 text-ink-2 [unicode-bidi:plaintext]">{token.lemma ?? "—"}</td>
+                )}
                 <td className="py-1.5 pr-2 font-mono text-[11.5px]">{token.pos ?? "—"}</td>
-                <td className="py-1.5 font-mono text-[11.5px] text-ink-2">
-                  {token.dep ?? "—"}
-                  {token.dep && token.head !== token.index && <span className="text-ink-3"> → {token.head + 1}</span>}
-                </td>
+                {hasDependency && (
+                  <td className="py-1.5 pr-2 font-mono text-[11.5px] text-ink-2">
+                    {token.dep ?? "—"}
+                    {token.dep && token.head !== null && token.head !== token.index && (
+                      <span className="text-ink-3"> → {token.head + 1}</span>
+                    )}
+                  </td>
+                )}
+                {hasConfidence && (
+                  <td className="tabular py-1.5 text-right text-ink-2">
+                    {typeof token.confidence === "number" ? formatPercent(token.confidence) : "—"}
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
@@ -51,21 +109,30 @@ export function GrammarResult({ result }: { result: GrammarData }) {
         <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-lg bg-wash px-3 py-2.5 text-[12.5px]">
           <dt className="text-ink-3">Token</dt>
           <dd dir="auto" className="[unicode-bidi:plaintext]">{active.text}</dd>
-          <dt className="text-ink-3">Tag</dt>
-          <dd className="font-mono text-[12px]">{active.tag ?? "—"}</dd>
-          <dt className="text-ink-3">Morphology</dt>
-          <dd className="font-mono text-[12px]">
-            {Object.keys(active.morph).length
-              ? Object.entries(active.morph)
+          {active.tag && (
+            <>
+              <dt className="text-ink-3">Tag</dt>
+              <dd className="font-mono text-[12px]">{active.tag}</dd>
+            </>
+          )}
+          {Object.keys(active.morph).length > 0 && (
+            <>
+              <dt className="text-ink-3">Morphology</dt>
+              <dd className="font-mono text-[12px]">
+                {Object.entries(active.morph)
                   .map(([key, value]) => `${key}=${value}`)
-                  .join(" | ")
-              : "—"}
-          </dd>
+                  .join(" | ")}
+              </dd>
+            </>
+          )}
           <dt className="text-ink-3">Offsets</dt>
           <dd className="tabular font-mono text-[12px]">
             {active.start}–{active.end}
           </dd>
         </dl>
+      )}
+      {hasConfidence && (
+        <p className="mt-4 text-[12px] text-ink-3">Confidence is the model's own probability. It is not calibrated.</p>
       )}
       <p className="mt-4 text-[12px] text-ink-3">
         {result.model.name}
