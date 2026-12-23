@@ -19,6 +19,12 @@ Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated ga
   seen in training and 24.95 for unseen ones. Lexicon-made labels favour memorization, but
   three passes with frozen word embeddings may also underfit. The settings were not changed
   after seeing this.
+- **Tokenizer finding.** Sorani POS shows the same pattern (93.27 against 94.19 for the linear
+  model, seed 1729). An encoding error was ruled out: there are no unknown tokens and every
+  word has a representation. XLM-R splits Sorani into 3.52 (NER) and 3.23 (POS) subwords per word,
+  against 1.67 and 1.76 for Kurmanji. For 17% to 23% of Sorani words the first subword is a bare
+  word marker. Pooling over all subwords of a word is a promising follow-up. It was not
+  added to this study after seeing results. (Measured on up to 500 dev sentences per task.)
 
 ## 2026-12-23: Milestone 2, corpora, CI, inference and Studio
 
