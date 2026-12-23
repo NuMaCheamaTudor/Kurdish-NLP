@@ -1,0 +1,4 @@
+# Isolated future POS T4 environment. Do not upgrade the working Studio runtime.
+# The shared pinned encoder/numerical stack is the audited NER Linux CUDA stack.
+-r ../ner/requirements-colab-cu124.lock.txt
+accelerate==1.4.0

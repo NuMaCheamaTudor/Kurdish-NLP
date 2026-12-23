@@ -1,0 +1,10 @@
+{
+  "content_sha256": "c07019078daf284e17f8c7ec0b08ce3a011fa78599e4f0f6b78f0cb488aefae6",
+  "data_audit_sha256": "06c6bee2bb4e4ff231b34a28144a9eaa99d2dd2c54c77e125d9409398b3b0dac",
+  "dataset_id": "kurmanji-pos-v2.0",
+  "decision": "NO-GO",
+  "manifest_sha256": "7ccc8c2714dc9dfa2bde06c9aa6695246fae56fffc3cece7569d1563fd462eef",
+  "policy_sha256": "b41c96dae0475bcf2d0a74e679d6c498691b959bae90b87cb6508b41dec393ab",
+  "source_lock_sha256": "a476356ee4789b06348d66bd3727ed72dbba1601829df4e3b6bb9bf30da200fe",
+  "test_predictions_made": false
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "seed": 1729,
+  "dev_fraction": 0.2,
+  "grouping": "explicit newdoc id, otherwise conservative sent_id source-stream prefix",
+  "single_group_policy": "keep the official training pool as train; leave dev empty; NO-GO",
+  "official_test_policy": "never repartition; audit only; final evaluation requires a separate future release-selection procedure",
+  "deduplication": "fail closed on normalized syntactic-word or surface-text duplicates across official splits; preserve all source rows",
+  "labels": "fixed UD v2 UPOS inventory of 17 tags; never inferred from held-out label coverage",
+  "evaluation": "gold syntactic-word segmentation; integer IDs only; punctuation included; macro-F1 over all 17 fixed tags with zero division = 0",
+  "readiness": {
+    "min_train_sentences": 200,
+    "min_train_words": 4000,
+    "min_train_groups": 5,
+    "min_dev_sentences": 50
+  },
+  "full_finetuning_floor": {
+    "min_train_sentences": 1000,
+    "min_train_words": 20000
+  },
+  "threshold_note": "Predeclared conservative engineering review floors, not statistically proven sufficiency guarantees. Passing requires human scientific review; no automatic GO."
+}
