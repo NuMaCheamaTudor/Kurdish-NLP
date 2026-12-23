@@ -13,7 +13,7 @@
     "sampling": "proportional",
     "loss_balancing": "fixed",
     "loss_weights": {},
-    "encoder_lr": 2e-05,
+    "encoder_lr": 5e-05,
     "head_lr": 0.0005,
     "warmup_fraction": 0.1,
     "weight_decay": 0.01,
@@ -31,6 +31,9 @@
       "pilot": true,
       "train": {
         "kmr-ner": {}
+      },
+      "settings": {
+        "encoder_lr": 2e-05
       }
     },
     "pilot-lr5e5": {

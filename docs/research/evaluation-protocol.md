@@ -122,3 +122,5 @@ confirmatory significance. Negative and null results are reported the same way.
     also given under the same three-type mapping.
   - *Reading.* A drop mixes label noise, guideline differences and a change of source and
     genre. It bounds how far Adyan scores generalize; it does not isolate one cause.
+- **2026-12-23, learning rate selected.** Kurmanji NER dev F1 with seed 1729: 84.90 at
+  2e-5 and 85.85 at 5e-5. By the rule above, 5e-5 is used in every arm.
