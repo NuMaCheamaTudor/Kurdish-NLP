@@ -15,7 +15,7 @@ from typing import Any
 from app.errors import ApiError
 from app.schemas.analyze import EntitiesResult, Entity, GrammarResult, TaskModelRef, Token
 from app.schemas.models import Evaluation
-from app.services.spacy_models import TaskModelSpec
+from app.services.spacy_models import TaskModelSpec, missing_packages
 
 logger = logging.getLogger("kurdish_nlp.api.multitask")
 
@@ -87,6 +87,8 @@ class SharedBundle:
                 self.manifest = inspect(self.path, pinned=self._pinned())
             except (BundleError, OSError) as error:
                 self.reasons = [str(error)]
+                return
+            self.reasons = missing_packages("torch", "transformers", "safetensors")
 
     def load(self) -> None:
         from kurdish_nlp.multitask.inference import BundleError, Tagger

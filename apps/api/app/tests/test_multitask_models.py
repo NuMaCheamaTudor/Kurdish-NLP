@@ -11,6 +11,7 @@ from kurdish_nlp.multitask import inference
 
 from app.config import DEFAULT_MULTITASK_MODEL
 from app.main import build_service, create_app
+from app.services import multitask_models
 from app.services.multitask_models import SERVED
 from app.tests.helpers import make_settings
 
@@ -65,6 +66,7 @@ def loads(monkeypatch):
     monkeypatch.setattr(inference, "pinned_digest", lambda root, name: "0" * 64)
     monkeypatch.setattr(inference, "inspect", lambda path, pinned: MANIFEST)
     monkeypatch.setattr(inference.Tagger, "load", load)
+    monkeypatch.setattr(multitask_models, "missing_packages", lambda *names: [])
     return calls
 
 
@@ -148,6 +150,15 @@ def test_failed_verification_and_inference_errors_are_reported(tmp_path, loads, 
         assert response.status_code == 503
         assert "SHA-256" in response.json()["error"]["message"]
         assert listed(client)["multitask-kmr-ner"]["status"] == "unavailable"
+
+
+def test_missing_runtime_is_reported_before_first_use(tmp_path, loads, monkeypatch) -> None:
+    reason = ["Not installed in this Python environment: torch."]
+    monkeypatch.setattr(multitask_models, "missing_packages", lambda *names: reason)
+    with client_for(tmp_path) as client:
+        model = listed(client)["multitask-kmr-ner"]
+        assert model["status"] == "unavailable" and model["unavailable_reasons"] == reason
+        assert loads == []
 
 
 def test_validated_sorani_ner_stays_first_choice() -> None:

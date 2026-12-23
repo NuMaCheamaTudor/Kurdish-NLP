@@ -9,6 +9,7 @@ from kurdish_nlp.ner import deployment
 
 from app.config import DEFAULT_NER_V2_MODEL
 from app.main import build_service, create_app
+from app.services import spacy_models
 from app.services.spacy_models import SpacyTaskModel
 from app.tests.helpers import make_settings
 from app.tests.test_tasks import TEXT, FakeNlp, pipeline_dir, spec
@@ -69,6 +70,16 @@ def test_v2_missing_model_and_failed_load_are_graceful(tmp_path, monkeypatch):
         )
         assert response.status_code == 503
         assert "SHA-256" in response.json()["error"]["details"]["reasons"][0]
+
+
+def test_v2_without_its_runtime_is_not_listed_as_installed(tmp_path, monkeypatch):
+    settings = make_settings(artifacts_dir=tmp_path, ner_v2_model_path=tmp_path / "bundle")
+    monkeypatch.setattr(deployment, "inspect_installation", lambda *a, **kw: {})
+    monkeypatch.setattr(spacy_models, "missing_packages", lambda *names: ["No spaCy."])
+    with TestClient(create_app(settings)) as client:
+        models = client.get("/api/v1/models").json()["models"]
+        v2 = next(m for m in models if m["id"] == "sorani-ner-v2")
+        assert v2["status"] == "unavailable" and v2["unavailable_reasons"] == ["No spaCy."]
 
 
 def test_legacy_ner_and_kurmanji_grammar_remain_registered_and_selectable(tmp_path):

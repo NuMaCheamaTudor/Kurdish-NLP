@@ -56,6 +56,12 @@ def spacy_installed() -> bool:
     return importlib.util.find_spec("spacy") is not None
 
 
+def missing_packages(*names: str) -> list[str]:
+    """Runtime packages that are absent, found without importing them."""
+    absent = [name for name in names if importlib.util.find_spec(name) is None]
+    return [f"Not installed in this Python environment: {', '.join(absent)}."] if absent else []
+
+
 def missing_files(path: Path) -> list[str]:
     """Pre-load checks that explain the common ways a pipeline is incomplete."""
 
@@ -121,6 +127,9 @@ class SpacyTaskModel:
             inspect_installation(self.spec.path)
         except (DeploymentError, OSError) as error:
             self.reasons = [str(error)]
+            return
+        if self.loader is None:
+            self.reasons = missing_packages("spacy", "spacy_transformers", "torch")
 
     @property
     def ready(self) -> bool:
