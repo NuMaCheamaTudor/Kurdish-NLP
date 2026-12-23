@@ -8,6 +8,10 @@ from app.schemas.common import Language, LanguageSetting, PolicyName, StrictMode
 from app.schemas.detect import DetectResponse
 
 OFFSETS = "Unicode code point offsets into the submitted text (end exclusive)."
+CONFIDENCE = (
+    "Uncalibrated model probability of the predicted label; for entities, the lowest "
+    "word probability in the span. Null when the model does not report one."
+)
 
 
 class AnalyzeRequest(StrictModel):
@@ -33,6 +37,7 @@ class Entity(BaseModel):
     label: str
     start: int = Field(description=OFFSETS)
     end: int = Field(description=OFFSETS)
+    confidence: float | None = Field(default=None, description=CONFIDENCE)
 
 
 class EntitiesResult(BaseModel):
@@ -47,12 +52,13 @@ class Token(BaseModel):
     text: str
     start: int = Field(description=OFFSETS)
     end: int = Field(description=OFFSETS)
-    lemma: str | None
-    pos: str | None
-    tag: str | None
-    morph: dict[str, str]
-    dep: str | None
-    head: int
+    lemma: str | None = None
+    pos: str | None = None
+    tag: str | None = None
+    morph: dict[str, str] = Field(default_factory=dict)
+    dep: str | None = None
+    head: int | None = None
+    confidence: float | None = Field(default=None, description=CONFIDENCE)
 
 
 class Sentence(BaseModel):

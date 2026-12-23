@@ -27,6 +27,14 @@ class ExternalBenchmark(BaseModel):
     correct: int | None
 
 
+class Evaluation(BaseModel):
+    dataset: str
+    metric: str
+    score: float
+    records: int | None = None
+    labels: str = Field(description="How the reference labels were made.")
+
+
 class ModelInfo(BaseModel):
     id: str
     name: str
@@ -47,6 +55,7 @@ class ModelInfo(BaseModel):
     artifact_sha256: str | None = None
     internal_test: InternalTestMetrics | None = None
     external_benchmarks: list[ExternalBenchmark] = Field(default_factory=list)
+    evaluations: list[Evaluation] = Field(default_factory=list)
 
 
 class TaskInfo(BaseModel):

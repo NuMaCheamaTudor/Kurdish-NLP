@@ -29,5 +29,10 @@ requires_artifacts = pytest.mark.skipif(
 
 
 def make_settings(**overrides: object) -> Settings:
-    base = Settings(ner_model_path=None, ner_v2_model_path=None, grammar_model_path=None)
+    base = Settings(
+        ner_model_path=None,
+        ner_v2_model_path=None,
+        grammar_model_path=None,
+        multitask_model_path=None,
+    )
     return replace(base, **overrides)  # type: ignore[arg-type]

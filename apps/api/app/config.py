@@ -17,6 +17,7 @@ REPO_ROOT = API_DIR.parent.parent
 DEFAULT_ARTIFACTS_DIR = REPO_ROOT / "artifacts" / "langid" / "experiments" / "baseline-v1"
 DEFAULT_NER_MODEL = REPO_ROOT / "kurdish-ner-v1"
 DEFAULT_NER_V2_MODEL = REPO_ROOT / "models" / "ner" / "sorani-ner-v2"
+DEFAULT_MULTITASK_MODEL = REPO_ROOT / "models" / "multitask" / "kurdish-joint-v1"
 DEFAULT_GRAMMAR_MODEL = REPO_ROOT / "kurdish-pos-output (1)" / "model-best"
 DEFAULT_CORS_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")
 
@@ -61,6 +62,13 @@ def _bool(name: str, default: bool) -> bool:
     return value.strip().lower() in {"1", "true", "yes", "on"}
 
 
+def _device(name: str) -> str:
+    value = os.environ.get(name, "cpu").strip().lower()
+    if value not in {"cpu", "mps", "cuda"}:
+        raise ValueError(f"{name} must be cpu, mps or cuda")
+    return value
+
+
 def _origins(name: str) -> tuple[str, ...]:
     value = os.environ.get(name)
     if value is None:
@@ -79,6 +87,8 @@ class Settings:
     ner_v2_model_path: Path | None = DEFAULT_NER_V2_MODEL
     ner_device: str = "cpu"
     grammar_model_path: Path | None = DEFAULT_GRAMMAR_MODEL
+    multitask_model_path: Path | None = DEFAULT_MULTITASK_MODEL
+    multitask_device: str = "cpu"
     max_text_chars: int = 5000
     max_body_bytes: int = 64 * 1024
     inference_concurrency: int = 4
@@ -89,17 +99,16 @@ class Settings:
     def from_env(cls) -> Settings:
         load_env_file(API_DIR / ".env")
         max_text_chars = _int("KNLP_MAX_TEXT_CHARS", 5000, 1, 100_000)
-        ner_device = os.environ.get("KNLP_NER_DEVICE", "cpu").strip().lower()
-        if ner_device not in {"cpu", "mps", "cuda"}:
-            raise ValueError("KNLP_NER_DEVICE must be cpu, mps or cuda")
         return cls(
             artifacts_dir=_path("KNLP_ARTIFACTS_DIR", DEFAULT_ARTIFACTS_DIR)
             or DEFAULT_ARTIFACTS_DIR,
             default_model=os.environ.get("KNLP_DEFAULT_MODEL", "tfidf_lr").strip(),
             ner_model_path=_path("KNLP_NER_MODEL_PATH", DEFAULT_NER_MODEL),
             ner_v2_model_path=_path("KNLP_NER_V2_MODEL_PATH", DEFAULT_NER_V2_MODEL),
-            ner_device=ner_device,
+            ner_device=_device("KNLP_NER_DEVICE"),
             grammar_model_path=_path("KNLP_GRAMMAR_MODEL_PATH", DEFAULT_GRAMMAR_MODEL),
+            multitask_model_path=_path("KNLP_MULTITASK_MODEL_PATH", DEFAULT_MULTITASK_MODEL),
+            multitask_device=_device("KNLP_MULTITASK_DEVICE"),
             max_text_chars=max_text_chars,
             # Room for the JSON envelope and up to 4 UTF-8 bytes per character.
             max_body_bytes=_int(

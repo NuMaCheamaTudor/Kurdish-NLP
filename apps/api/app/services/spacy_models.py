@@ -30,6 +30,7 @@ from app.schemas.analyze import (
     TaskModelRef,
     Token,
 )
+from app.schemas.models import Evaluation
 
 logger = logging.getLogger("kurdish_nlp.api.spacy")
 
@@ -48,6 +49,7 @@ class TaskModelSpec:
     required_components: tuple[tuple[str, ...], ...]
     deployment: bool = False
     device: str = "cpu"
+    evaluations: tuple[Evaluation, ...] = ()
 
 
 def spacy_installed() -> bool:
@@ -84,6 +86,22 @@ class SpacyTaskModel:
     lock: threading.Lock = field(default_factory=threading.Lock)
     checked: bool = False
     attempted: bool = False
+
+    @property
+    def framework(self) -> str:
+        return "spaCy + XLM-RoBERTa" if self.spec.deployment else "spaCy"
+
+    @property
+    def artifact_sha256(self) -> str | None:
+        if not self.spec.deployment:
+            return None
+        from kurdish_nlp.ner.deployment import ARCHIVE_SHA256
+
+        return ARCHIVE_SHA256
+
+    @property
+    def evaluations(self) -> list[Evaluation]:
+        return list(self.spec.evaluations) if self.available else []
 
     @property
     def available(self) -> bool:
