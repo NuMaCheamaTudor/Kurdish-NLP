@@ -11,6 +11,14 @@ Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated ga
 - **MPS finding.** Batches with varying shapes trained at 0.09 updates per second and used
   17.7 GB. Fixed shapes, regular cache release, frozen word embeddings and fused AdamW
   together gave 2.84 updates per second and 2.3 GB.
+- **Reproducibility finding.** `single-kmr-ner` with seed 1729 repeats the 5e-5 pilot exactly in
+  configuration and code. It scored 85.56 instead of 85.85 on dev. Training on MPS is not
+  bit-reproducible, so differences of about 0.3 points between single runs mean nothing.
+- **Early dev observation.** With 6,223 training sentences, the neural Sorani NER model
+  (81.63, seed 1729) scores below the lexicon baseline (83.86). Its recall is 87.10 for mentions
+  seen in training and 24.95 for unseen ones. Lexicon-made labels favour memorization, but
+  three passes with frozen word embeddings may also underfit. The settings were not changed
+  after seeing this.
 
 ## 2026-12-23: Milestone 2, corpora, CI, inference and Studio
 
