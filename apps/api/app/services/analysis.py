@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
 
 from app.errors import ApiError
 from app.languages import language_info
 from app.schemas.analyze import AnalyzeRequest, AnalyzeResponse, LanguageResolution
 from app.schemas.detect import DetectRequest, DetectResponse
-from app.schemas.models import ModelInfo, TaskInfo
+from app.schemas.models import Evaluation, ModelInfo, TaskInfo
 from app.services.langid import LanguageIdService
+from app.services.multitask_models import MultitaskTaskModel
 from app.services.spacy_models import SpacyTaskModel, TaskModelSpec
 
 TASK_NAMES = {"language": "Language", "entities": "Named entities", "grammar": "Grammar"}
@@ -55,14 +57,23 @@ def sorani_v2_spec(path: Path | None, device: str = "cpu") -> TaskModelSpec:
         task="entities",
         name="Sorani NER v2",
         description=(
-            "Verified spaCy + XLM-RoBERTa model with 15 entity labels. "
-            "Development entity F1 0.878393; held-out test entity F1 0.869034."
+            "Verified spaCy + XLM-RoBERTa model with 15 entity labels, "
+            "trained on lexicon-generated labels."
         ),
         languages=("ckb",),
         path=path,
         required_components=(("transformer",), ("ner",)),
         deployment=True,
         device=device,
+        evaluations=(
+            Evaluation(
+                dataset="sorani-ner-v2.0",
+                metric="micro entity F1",
+                score=0.869034,
+                records=2145,
+                labels="Lexicon-generated labels",
+            ),
+        ),
     )
 
 
@@ -72,9 +83,14 @@ class AnalysisService:
         langid: LanguageIdService,
         task_specs: list[TaskModelSpec],
         max_text_chars: int,
+        extra_models: Sequence[MultitaskTaskModel] = (),
     ) -> None:
         self.langid = langid
-        self.task_models = [SpacyTaskModel(spec) for spec in task_specs]
+        # Order is preference: the first available model for a language is used.
+        self.task_models: list[SpacyTaskModel | MultitaskTaskModel] = [
+            *(SpacyTaskModel(spec) for spec in task_specs),
+            *extra_models,
+        ]
         self.max_text_chars = max_text_chars
 
     def load(self) -> None:
@@ -125,8 +141,9 @@ class AnalysisService:
                 default=False,
                 unavailable_reasons=list(model.reasons),
                 version=model.version,
-                framework="spaCy + XLM-RoBERTa" if model.spec.deployment else "spaCy",
-                artifact_sha256=_archive_sha256() if model.spec.deployment else None,
+                framework=model.framework,
+                artifact_sha256=model.artifact_sha256,
+                evaluations=model.evaluations,
             )
             for model in self.task_models
         ]
@@ -227,9 +244,3 @@ class AnalysisService:
 def _langid_languages(langid: LanguageIdService) -> list[str]:
     ready = [info for info in langid.describe() if info.status == "ready"]
     return ready[0].languages if ready else []
-
-
-def _archive_sha256() -> str:
-    from kurdish_nlp.ner.deployment import ARCHIVE_SHA256
-
-    return ARCHIVE_SHA256

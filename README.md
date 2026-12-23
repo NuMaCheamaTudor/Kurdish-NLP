@@ -1,194 +1,81 @@
-# Kurdish NLP Pipeline
+# Kurdish NLP
 
-A transformer-based NLP pipeline for Kurdish, built with spaCy and XLM-RoBERTa.
-This project covers both Sorani (Central Kurdish) and Kurmanji (Northern Kurdish) dialects.
+Named entity recognition, part-of-speech tagging and dialect identification for Sorani
+(Central Kurdish, Arabic script) and Kurmanji (Northern Kurdish, Latin script), with a
+local web app. This is a bachelor's thesis project: data, protocol and results are meant
+to be checkable.
 
----
+## Status
 
-## Results
+| Component | State | Evidence |
+| --- | --- | --- |
+| Language ID, 7 classes | Validated | Test macro F1 99.65 (TF-IDF) and 99.46 (fastText); [details](docs/language-identification.md) |
+| Sorani NER v2, 15 types | Validated on **lexicon-generated** labels | Test entity F1 86.90; [details](docs/sorani-ner-v2-deployment.md) |
+| Kurmanji NER, Sorani POS, Kurmanji POS | Experiments running | [Protocol](docs/research/evaluation-protocol.md) |
+| One joint model for all tasks | Experiments running | [Protocol](docs/research/evaluation-protocol.md) |
+| Dependency parsing, lemmatization | Not available | Historical v1 weights are missing |
 
-### NER — Named Entity Recognition (Sorani Kurdish)
+### How to read the Sorani NER score
 
-These historical NER scores are **not a trustworthy baseline**: the saved V1
-configuration uses `ner.spacy` for both training and development. They are kept
-here only as a historical record and must not be compared with V2 results.
-The [Sorani NER V2 foundation](docs/sorani-ner-v2.md) provides an independently
-audited corpus, frozen leakage-aware splits, and a validated real XLM-R smoke
-test. The verified continued V2 model is now available for local installation:
-development entity F1 **0.8783928845**, held-out test entity F1 **0.869034**.
-See [portable installation and Studio integration](docs/sorani-ner-v2-deployment.md).
+The Adyan corpus was labelled automatically by matching a 12,030-entry lexicon; its authors
+manually validated a random 30%. The 86.90 F1 therefore measures agreement with mostly
+automatic labels, not with human judgement. A counting baseline that only memorizes the
+training mentions already reaches 85.84 on development data, against 87.84 for the neural
+model. An evaluation on independent human labels is registered as RQ5 in the protocol.
 
-| Metric | Score |
-|--------|-------|
-| F1 | **88.17** |
-| Precision | 90.33 |
-| Recall | 86.10 |
+### Language ID scores
 
+The test set comes from the same sources as the training data. The scores do not measure
+accuracy on arbitrary real-world text.
 
-**Per-label scores:**
+### Historical v1 results
 
-| Label | F1 |
-|-------|----|
-| DAY | 95.61 |
-| COUNTRY | 94.83 |
-| CURRENCY | 93.99 |
-| LOC | 91.27 |
-| SPORT | 90.26 |
-| PER | 89.35 |
-| MISC | 86.32 |
-| ORG | 77.86 |
-| POSITION | 62.76 |
+Kept only as a record. They are **not** valid baselines and must not be compared with the
+results above.
 
----
+| Model | Reported | Problem |
+| --- | --- | --- |
+| Sorani NER v1 | F1 88.17 | Trained and evaluated on the same file |
+| Kurmanji POS v1 | accuracy 93.55, LAS 69.01 | Trained and evaluated on parts of the official UD *test* file; weights are missing. See the [audit](docs/kurmanji-pos-v2-data-audit.md) |
 
-### POS — POS Tagging + Morphology + Dependency Parsing (Kurmanji Kurdish)
+## Data
 
-The following V1 figures are historical notebook results, **not held-out UD
-test performance**. The notebook repartitioned the official test corpus and
-reported 93.55% UPOS accuracy on its derived development subset. The current
-[POS v2 audit](docs/kurmanji-pos-v2-data-audit.md) records the evidence and a
-NO-GO decision for XLM-R training with the available 20-sentence training pool.
-
-| Metric | Score |
-|--------|-------|
-| POS Accuracy | **93.55%** |
-| Morphology | **69.76%** |
-| Dependency LAS | **69.01%** |
-| Sentence Detection F1 | **93.88%** |
-
-**Per-feature morphology scores:**
-
-| Feature | F1 |
-|---------|----|
-| VerbForm | 97.28 |
-| Reflex | 97.96 |
-| AdpType | 95.95 |
-| Definite | 88.51 |
-| Number | 87.94 |
-| Person | 90.68 |
-| Case | 79.25 |
-
----
-
-## Models
-
-| Model | Dialect | Task | Download |
-|-------|---------|------|----------|
-| sorani-ner-v2 | Sorani | NER (15 labels) | Verified private export; local installation procedure above |
-| kurdish-ner-v1 | Sorani | NER (16 labels) | Coming soon |
-| kurdish-pos-v1 | Kurmanji | POS + Morphology + Dependencies | Coming soon |
-
----
-
-## Setup
+Sources are pinned by revision and SHA-256. Corpus text is not in Git. See the
+[dataset cards](docs/research/datasets.md) for licenses, label quality and limitations.
 
 ```bash
-git clone https://github.com/NuMaCheamaTudor/Kurdish-NLP.git
-cd Kurdish-NLP
-pip install -r requirements.txt
+pip install -e .
+python -m kurdish_nlp.corpora fetch     # download pinned sources
+python -m kurdish_nlp.corpora build     # build the frozen releases
+python -m kurdish_nlp.corpora verify    # check them against the tracked hashes
 ```
 
----
+The Sorani NER release and Dataset V1 have their own build steps, described in
+[Sorani NER v2](docs/sorani-ner-v2.md) and [Language ID](docs/language-identification.md).
 
-## Usage
-
-### NER
-
-```python
-import spacy
-
-nlp = spacy.load("kurdish-ner-v1")
-doc = nlp("ئاژانسی ناسا پلانی هەیە")
-
-for ent in doc.ents:
-    print(ent.text, ent.label_)
-```
-
-### POS + Morphology + Dependency Parsing
-
-```python
-import spacy
-
-nlp = spacy.load("kurdish-pos-v1")
-doc = nlp("Ev kitêb baş e")
-
-for token in doc:
-    print(token.text, token.pos_, token.lemma_, token.dep_)
-```
-
----
-
-## Project Structure
+## Repository layout
 
 ```
-Kurdish-NLP/
-├── notebooks/
-│   ├── kurdish_ner.ipynb           # NER training notebook
-│   ├── kurdish_pos.ipynb           # POS training notebook
-│   └── kurdish_lemmatizer.ipynb    # Lemmatizer notebook
-├── configs/
-│   ├── trf_ner.cfg                 # NER config
-│   └── trf.cfg                     # POS config
-├── scripts/
-│   ├── convert_ner.py              # BIO to spaCy conversion
-│   ├── convert_ud.py               # CoNLL-U to spaCy conversion
-│   ├── train.py                    # Training script
-│   └── evaluate.py                 # Evaluation script
-├── data/
-│   ├── raw/                        # Source datasets (not tracked)
-│   └── processed/                  # Converted .spacy files (not tracked)
-├── kmr_pipeline/                   # Pipeline package
-├── requirements.txt
-└── README.md
+src/kurdish_nlp/
+  corpora/     pinned acquisition, frozen releases, transliteration
+  langid/      language identification: data, models, calibration
+  ner/         Sorani NER v2: data, training, deployment
+  pos/         Kurmanji POS v2 data audit and preparation
+  multitask/   shared-encoder training, evaluation, inference bundles
+apps/api/      FastAPI service
+apps/web/      Kurdish NLP Studio (React)
+configs/       experiment definitions and hash locks
+docs/research/ protocol, dataset cards, literature review, results
+tests/         unit and integration tests
 ```
 
----
-
-## Data Sources
-
-| Dataset | Dialect | Used for |
-|---------|---------|----------|
-| Custom annotated corpus | Sorani | NER source: 22,800 BIO segments; original document identities unknown |
-| UD Northern Kurdish-Kurmanji | Kurmanji | POS/Morphology/Dependency (734 sentences) |
-
----
-
-
-## Tech Stack
-
-| Tool | Version | Purpose |
-|------|---------|---------|
-| spaCy | 3.8.x | NLP framework |
-| spacy-transformers | 1.4.0 | Transformer integration |
-| XLM-RoBERTa base | — | Multilingual encoder |
-| transformers | 4.46.3 | HuggingFace model loading |
-| PyTorch | — | Training backend |
-
----
-
-## Language identification foundation
-
-The repository now includes a backend-independent foundation for future detection
-of `ckb`, `kmr`, `sdh`, `ar`, `fa`, `tr`, and `en`, with `und` as a conservative
-runtime abstention result. It provides typed results, safe normalization, canonical
-JSONL validation/conversion tooling, and an optional fastText adapter.
-Offline-audited acquisition/import pipelines are available for PARME, Tatoeba,
-and six Wikimedia editions. A reproducible builder
-(`kurdish-langid-data build dataset-v1`) combines their verified exports into a
-deduplicated, group-aware train/dev/test release with UD v2.18 reserved for
-external evaluation; generated corpora stay git-ignored and only the
-configuration and output-hash lock are tracked.
-
-No production-quality detector or trained Language ID model is included yet. Real,
-balanced datasets, held-out evaluation, and confidence calibration are still
-required. See [the Language ID documentation](docs/language-identification.md).
-
----
+`kmr_pipeline/`, `scripts/train.py`, `scripts/evaluate.py` and `project.yml` belong to the
+historical v1 pipeline.
 
 ## Kurdish NLP Studio (local web app)
 
-A local workspace for language identification: a FastAPI service (`apps/api`)
-in front of the trained baseline-v1 classifiers, and a React app (`apps/web`).
+A FastAPI service (`apps/api`) in front of the trained models, and a React app
+(`apps/web`) for language identification, named entities and part-of-speech tags.
 Sorani named entities use the verified v2 model when installed, with lazy loading,
 original-text offsets and interactive highlighting. The legacy NER and Kurmanji
 grammar pipelines remain registered; unavailable models are reported honestly.
@@ -219,6 +106,9 @@ mismatched model is reported as unavailable; the app keeps running.
 ```bash
 # Backend (Python 3.11+), from the repository root
 python -m venv .venv && source .venv/bin/activate
+# The fastText 0.9.2 source package needs these build steps on current toolchains.
+pip install pybind11 setuptools wheel "numpy>=2,<3"
+CXXFLAGS="-include cstdint" pip install --no-build-isolation fasttext==0.9.2
 pip install -e '.[experiments]'
 pip install -r apps/api/requirements.txt
 uvicorn app.main:app --app-dir apps/api --port 8000
@@ -240,8 +130,6 @@ cd apps/web && npm test                # components and flows (Vitest)
 cd apps/web && npx playwright install chromium && npm run e2e   # end to end, starts both servers
 ```
 
----
-
 ## Citation
 
 If you use this work please cite:
@@ -256,15 +144,14 @@ If you use this work please cite:
 }
 ```
 
----
-
 ## License
 
 This project is licensed under the MIT License.
-The UD Northern Kurdish-Kurmanji dataset is licensed under CC BY-SA 4.0.
+Corpora keep their own licenses, listed in the [dataset cards](docs/research/datasets.md).
 
+## Sorani NER training on Colab
 
-The current [Colab notebook](notebooks/sorani_ner_v2_colab.ipynb) includes the T4
+The [Colab notebook](notebooks/sorani_ner_v2_colab.ipynb) includes the T4
 AMP accumulation/overflow correction and gradient checkpointing. Prepare its
 matching code zip with `scripts/prepare_ner_colab.py` (default output:
 `artifacts/ner/colab-stress-fix/sorani-ner-v2-code.zip`). Use a fresh run ID and

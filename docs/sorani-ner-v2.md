@@ -5,6 +5,11 @@ reproducibility are validated; full model training and held-out model evaluation
 remain outstanding. The real pretrained XLM-R smoke checkpoint is an engineering
 artifact, not a usable quality baseline. Studio routing is unchanged.
 
+> **Label quality (added 2026-12-23).** The Adyan authors report that labels were
+> assigned automatically from a 12,030-entry lexicon and that a random 30% was manually
+> validated ([paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12433466/)). All scores on
+> this release measure agreement with those mostly automatic labels.
+
 ## Verified source audit
 
 Source: `data/ner/raw/adyan.txt`, 9,860,817 bytes, SHA-256

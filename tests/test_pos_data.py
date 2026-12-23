@@ -176,8 +176,8 @@ def test_duplicate_detection_is_casefolded_and_preserves_source_records():
 
 
 @pytest.mark.skipif(
-    not (REPO / "data/raw/kmr_kurmanji-ud-train.conllu").is_file(),
-    reason="Private local UD files absent",
+    not (REPO / "data/langid/raw/ud/v2.18/kmr_kurmanji-r2.18.tar.gz").is_file(),
+    reason="Local UD release archive absent",
 )
 def test_actual_pinned_ud_counts_and_historical_claim_are_not_reclassified():
     lock = json.loads((REPO / "configs/pos/source-v2.lock.json").read_text())

@@ -4,10 +4,12 @@ import { Button } from "../../components/Button";
 import { Tag } from "../../components/StatusBadge";
 import type { ApiError } from "../../lib/api";
 import { Link } from "../../lib/router";
-import type { AnalyzeResponse, LanguageDetail, Task, TaskInfo } from "../../lib/types";
+import type { AnalyzeResponse, LanguageDetail, ModelInfo, Task, TaskInfo } from "../../lib/types";
+import { EntityComparison } from "./EntityComparison";
 import { EntityResult } from "./EntityResult";
 import { GrammarResult } from "./GrammarResult";
 import { LanguageResult, type CompareProps } from "./LanguageResult";
+import { ResultActions } from "./ResultActions";
 
 const TASK_TITLES: Record<Task, string> = {
   language: "Language",
@@ -18,7 +20,7 @@ const TASK_TITLES: Record<Task, string> = {
 const EMPTY_HINTS: Record<Task, string> = {
   language: "The detected language and per-language scores appear here.",
   entities: "Entities appear here, highlighted in your text.",
-  grammar: "Tokens, lemmas, tags and dependencies appear here.",
+  grammar: "Tokens and part-of-speech tags appear here.",
 };
 
 export type PanelView =
@@ -35,6 +37,7 @@ interface ResultPanelProps {
   showSpinner: boolean;
   languages: LanguageDetail[];
   tasks: TaskInfo[] | undefined;
+  models: ModelInfo[];
   onRetry: () => void;
   onRerun: () => void;
   onUseLanguageTask: () => void;
@@ -57,7 +60,7 @@ export function ResultPanel(props: ResultPanelProps) {
   );
 }
 
-function PanelBody({ view, task, showSpinner, languages, onRetry, onRerun, onUseLanguageTask, onChooseManually, compare }: ResultPanelProps) {
+function PanelBody({ view, task, showSpinner, languages, models, onRetry, onRerun, onUseLanguageTask, onChooseManually, compare }: ResultPanelProps) {
   switch (view.kind) {
     case "unavailable":
       return (
@@ -106,8 +109,23 @@ function PanelBody({ view, task, showSpinner, languages, onRetry, onRerun, onUse
 
     case "result": {
       const { response } = view;
-      if (response.entities) return <EntityResult text={view.text} result={response.entities} />;
-      if (response.grammar) return <GrammarResult result={response.grammar} />;
+      if (response.entities) {
+        return (
+          <>
+            <EntityResult text={view.text} result={response.entities} />
+            <ResultActions text={view.text} response={response} />
+            <EntityComparison text={view.text} response={response} models={models} />
+          </>
+        );
+      }
+      if (response.grammar) {
+        return (
+          <>
+            <GrammarResult result={response.grammar} />
+            <ResultActions text={view.text} response={response} />
+          </>
+        );
+      }
       if (response.detection) {
         return (
           <LanguageResult

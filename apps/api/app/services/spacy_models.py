@@ -30,6 +30,7 @@ from app.schemas.analyze import (
     TaskModelRef,
     Token,
 )
+from app.schemas.models import Evaluation
 
 logger = logging.getLogger("kurdish_nlp.api.spacy")
 
@@ -48,10 +49,17 @@ class TaskModelSpec:
     required_components: tuple[tuple[str, ...], ...]
     deployment: bool = False
     device: str = "cpu"
+    evaluations: tuple[Evaluation, ...] = ()
 
 
 def spacy_installed() -> bool:
     return importlib.util.find_spec("spacy") is not None
+
+
+def missing_packages(*names: str) -> list[str]:
+    """Runtime packages that are absent, found without importing them."""
+    absent = [name for name in names if importlib.util.find_spec(name) is None]
+    return [f"Not installed in this Python environment: {', '.join(absent)}."] if absent else []
 
 
 def missing_files(path: Path) -> list[str]:
@@ -86,6 +94,22 @@ class SpacyTaskModel:
     attempted: bool = False
 
     @property
+    def framework(self) -> str:
+        return "spaCy + XLM-RoBERTa" if self.spec.deployment else "spaCy"
+
+    @property
+    def artifact_sha256(self) -> str | None:
+        if not self.spec.deployment:
+            return None
+        from kurdish_nlp.ner.deployment import ARCHIVE_SHA256
+
+        return ARCHIVE_SHA256
+
+    @property
+    def evaluations(self) -> list[Evaluation]:
+        return list(self.spec.evaluations) if self.available else []
+
+    @property
     def available(self) -> bool:
         return self.ready or (self.spec.deployment and self.checked and not self.reasons)
 
@@ -103,6 +127,9 @@ class SpacyTaskModel:
             inspect_installation(self.spec.path)
         except (DeploymentError, OSError) as error:
             self.reasons = [str(error)]
+            return
+        if self.loader is None:
+            self.reasons = missing_packages("spacy", "spacy_transformers", "torch")
 
     @property
     def ready(self) -> bool:

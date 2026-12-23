@@ -1,0 +1,126 @@
+# Evaluation protocol: multitask-v1
+
+Written 2026-12-23, before any test-set prediction of any `multitask-v1` run or of
+the classical baselines in this study. Later changes are appended to the amendment
+log at the end; nothing above it is edited after the selection lock is committed.
+
+## Research questions
+
+- **RQ1.** Does one encoder trained jointly on Sorani and Kurmanji NER, POS and
+  language identification match or beat separate single-task models?
+- **RQ2.** Does Sorani POS supervision help Kurmanji POS tagging, where almost no
+  Kurmanji training data exists?
+- **RQ3.** Does starting from the validated Sorani NER v2 encoder help Kurmanji NER,
+  and does the benefit shrink as Kurmanji training data grows?
+- **RQ4.** Sorani is written in Arabic script and Kurmanji here in Latin script. Does
+  romanizing the Sorani training text improve transfer?
+
+## Data
+
+| Task | Release | Train | Dev | Test | Label quality |
+| --- | --- | ---: | ---: | ---: | --- |
+| Sorani NER | sorani-ner-v2.0 (Adyan) | 6,223 of 17,396 | 2,058 | 2,145 | **Silver**: lexicon-generated, partly verified |
+| Kurmanji NER | kurmanji-ner-v1.0 (KuNER) | 6,223 | 783 | 792 | Manual |
+| Sorani POS (8 tags) | sorani-pos-v1.0 | 4,023 | 511 | 501 | CRF pre-tagged, expert-corrected |
+| Kurmanji POS (17 UPOS) | kurmanji-pos-v2.1 | 119 | 46 | 759 | Manual UD |
+| Donor POS (17 UPOS) | ud-donors-v1.0 | 2,000 fa + 2,000 tr | - | - | Manual / converted UD |
+| Language ID (7 classes) | dataset-v1 | 400 per class | 12,468 | 12,467 | Source-derived |
+
+Sorani NER is capped at the size of the Kurmanji NER set so that dialect and data
+volume are not confounded. The released Sorani NER v2 model, trained on all 17,396
+records, stays the production model and is only quoted as a reference.
+
+The official UD Kurmanji test file (734 sentences) is used for final evaluation only.
+The 20 official UD *train* sentences serve as in-domain development data.
+Kurmanji POS results are always split into UD and Bezeyni parts.
+
+## Arms
+
+Defined in `configs/multitask/experiments-v1.json`: independent single-task models,
+task-shared models (`ner-shared`, `pos-*`), the joint model (`joint`), and transfer
+from the v2 encoder (`kmr-ner-from-v2`, with 100/500/2,000/all sentences).
+Every arm sees each task's data for the same number of passes, so a multi-task arm
+has more total updates but the same exposure per task. Each arm runs with seeds
+1729, 42 and 7. The last checkpoint is always used; there is no early stopping.
+
+## Selection
+
+Only development data may influence any choice. The single tuned value is the encoder
+learning rate (2e-5 or 5e-5), chosen once on Kurmanji NER development F1 with seed
+1729 and then shared by every arm. Linear baselines choose their regularization on
+development data.
+
+`python -m kurdish_nlp.multitask lock` records the weight hash of every run. The
+`test` command refuses any run that is absent from the committed lock and never
+replaces an existing test result.
+
+## Metrics
+
+- NER: micro F1 over exact (start, end, type) entities; also macro F1, per-type
+  scores, and recall split by whether the mention occurs in the training data.
+- POS: accuracy over gold words; also macro F1 over tags with gold support, per-tag
+  scores, a confusion matrix, and accuracy on unseen words.
+- Language ID: accuracy and macro F1.
+
+Masked labels (unusable source annotations) are excluded from scoring. Scores are the
+mean and standard deviation over seeds. Intervals are 95% percentile bootstrap
+intervals over test sentences (2,000 resamples).
+
+## Primary comparisons
+
+Differences use a paired bootstrap over test sentences with scores averaged over
+seeds (5,000 resamples). It measures test-sampling uncertainty; three seeds are too
+few to estimate the seed population, so per-seed scores are always shown as well.
+
+RQ1 is tested by four comparisons with Holm correction at 0.05:
+
+1. Sorani NER: `joint` - `single-ckb-ner`
+2. Kurmanji NER: `joint` - `single-kmr-ner`
+3. Sorani POS: `joint` - `single-ckb-pos`
+4. Kurmanji POS (UD part): `joint` - `pos-donors-kmr`
+
+RQ2 (`pos-shared` - `pos-donors-kmr`), RQ3 (`from-v2` - base at each size) and RQ4
+(`pos-shared-latin` - `pos-shared`) are secondary and reported without a claim of
+confirmatory significance. Negative and null results are reported the same way.
+
+## Known threats to validity
+
+- Adyan labels come from matching a 12,030-entry lexicon, so Sorani NER scores measure
+  agreement with largely automatic labels, not with human judgement.
+- Dialect and script are fully confounded in these corpora. High Sorani/Kurmanji
+  identification accuracy does not show that a model recognizes dialect.
+- The UD Kurmanji test set was used for training by the historical POS v1 notebook of
+  this project. It has not been used to train or select anything in this study, and
+  the pretrained XLM-R encoder saw raw web text of unknown overlap.
+- KuNER, Sorani POS and Adyan have no document identifiers, so documents may span splits;
+  near-duplicate screening reduces but does not remove this risk.
+- Bezeyni is a small spoken variety from an unreleased UD development branch.
+
+## Amendment log
+
+- **2026-12-23, before any run finished and before the selection lock.** The word
+  embedding table is frozen in every arm. It holds 192M of XLM-R's 278M parameters;
+  updating it halved training speed and pushed a 16 GB machine into swap. Encoder
+  layers, position embeddings and heads remain trainable. All arms are affected
+  equally, but absolute scores may differ from full fine-tuning.
+- **2026-12-23, before any model predicted on AgaCKNER and before the selection lock.**
+  Added a secondary question, **RQ5**: how well do models trained on Adyan's
+  lexicon-generated labels agree with *human* Sorani NER labels? AgaCKNER (Abdalla et
+  al. 2025, CC BY 4.0) was labelled by two linguists. It becomes the evaluation-only
+  release `sorani-ner-external-v1.0`: 2,533 sentences after removing 3 that overlap
+  Adyan train or dev. It is never used for training or for any choice.
+  - *Label mapping, fixed here.* Predictions: PER to PER; LOC and COUNTRY to LOC; ORG and
+    POLITICAL_PARTY to ORG; every other Adyan type to O. References: PER, LOC and ORG are
+    kept; DATE and MISC become O. The mapping was chosen from the two label inventories
+    and from a word-level co-occurrence table of Adyan train labels and AgaCKNER labels,
+    without any model output.
+  - *Metrics.* Micro F1 over exact typed entities, as elsewhere; also boundary-only F1
+    (types ignored), because the two guidelines treat countries acting as political
+    agents differently (LOC or ORG).
+  - *Systems.* The released Sorani NER v2 model, every locked run with a `ckb-ner` head,
+    and the lexicon and linear baselines. For contrast, each system's Adyan test score is
+    also given under the same three-type mapping.
+  - *Reading.* A drop mixes label noise, guideline differences and a change of source and
+    genre. It bounds how far Adyan scores generalize; it does not isolate one cause.
+- **2026-12-23, learning rate selected.** Kurmanji NER dev F1 with seed 1729: 84.90 at
+  2e-5 and 85.85 at 5e-5. By the rule above, 5e-5 is used in every arm.

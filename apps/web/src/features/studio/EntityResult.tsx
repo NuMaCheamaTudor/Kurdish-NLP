@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 
 import { Code } from "../../components/StatusBadge";
 import { cx } from "../../lib/cx";
+import { formatPercent } from "../../lib/format";
 import { segmentByCodePoints } from "../../lib/text";
 import type { EntitiesResult, Entity } from "../../lib/types";
 
@@ -80,6 +81,12 @@ export function EntityResult({ text, result }: { text: string; result: EntitiesR
           <dd dir="auto" className="[unicode-bidi:plaintext]">{active.text}</dd>
           <dt className="text-ink-3">Label</dt>
           <dd>{active.label}</dd>
+          {typeof active.confidence === "number" && (
+            <>
+              <dt className="text-ink-3">Confidence</dt>
+              <dd className="tabular">{formatPercent(active.confidence)} (not calibrated)</dd>
+            </>
+          )}
           <dt className="text-ink-3">Offsets</dt>
           <dd className="tabular font-mono text-[12px]">
             {active.start}–{active.end}
