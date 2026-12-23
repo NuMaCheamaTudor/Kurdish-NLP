@@ -23,7 +23,8 @@
     "mixed_precision": true,
     "gradient_checkpointing": false,
     "save_every": 600,
-    "log_every": 100
+    "log_every": 100,
+    "freeze_embeddings": true
   },
   "arms": {
     "pilot-lr2e5": {

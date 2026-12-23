@@ -13,8 +13,18 @@ from .tasks import HEADS, TASKS
 class MultitaskModel(nn.Module):
     """Each batch belongs to one task, so only that task's head receives gradient."""
 
-    def __init__(self, encoder: nn.Module, tasks: list[str], *, dropout: float = 0.1):
+    def __init__(
+        self,
+        encoder: nn.Module,
+        tasks: list[str],
+        *,
+        dropout: float = 0.1,
+        freeze_embeddings: bool = False,
+    ):
         super().__init__()
+        if freeze_embeddings:
+            # 192M of XLM-R's 278M parameters; layers and heads stay trainable.
+            encoder.embeddings.word_embeddings.weight.requires_grad_(False)
         self.encoder = encoder
         self.tasks = sorted(tasks)
         names = sorted({TASKS[t].head for t in tasks})

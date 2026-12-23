@@ -7,6 +7,7 @@ import random
 from .tasks import HEADS, TASKS
 
 IGNORE = -100
+BUCKET = 32
 
 
 def encode(tokenizer, rows: list[dict], task: str, max_subwords: int) -> list[dict]:
@@ -69,10 +70,15 @@ def encode(tokenizer, rows: list[dict], task: str, max_subwords: int) -> list[di
 
 
 def collate(items: list[dict], tokenizer, device):
+    """Pad to a multiple of BUCKET, with word and subword axes of equal length.
+
+    A handful of fixed shapes avoids recompiling the MPS graph for every batch,
+    which was measured to be about ten times slower on Apple hardware.
+    """
     import torch
 
-    width = max(len(i["ids"]) for i in items) + 2
-    words = max(len(i["starts"]) for i in items)
+    width = max(max(len(i["ids"]) + 2, len(i["starts"])) for i in items)
+    width = words = -(-width // BUCKET) * BUCKET
     bos, eos, pad = (
         tokenizer.bos_token_id,
         tokenizer.eos_token_id,

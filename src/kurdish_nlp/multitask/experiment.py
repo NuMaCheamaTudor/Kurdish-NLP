@@ -108,7 +108,12 @@ def build_model(root: Path, config: dict):
     encoder = load_encoder(base_encoder(root), state)
     if config.get("gradient_checkpointing"):
         encoder.gradient_checkpointing_enable({"use_reentrant": False})
-    return MultitaskModel(encoder, list(config["train"]), dropout=config["dropout"])
+    return MultitaskModel(
+        encoder,
+        list(config["train"]),
+        dropout=config["dropout"],
+        freeze_embeddings=config["freeze_embeddings"],
+    )
 
 
 def tokenizer_for(root: Path):

@@ -61,6 +61,8 @@ def predict(model, tokenizer, rows, task, *, device, max_subwords, batch_size=32
             values = logits.float().log_softmax(-1).cpu().numpy()
             for i, value in zip(chosen, values):
                 outputs[i] = value[: len(items[i]["starts"])]
+    if torch.device(device).type == "mps":
+        torch.mps.empty_cache()
     model.train(was_training)
     merged: list[list] = [[] for _ in rows]
     for item, value in zip(items, outputs):

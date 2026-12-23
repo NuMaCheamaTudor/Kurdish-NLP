@@ -173,7 +173,7 @@ def train(
                 "weight_decay": 0.0,
             }
         )
-    optimizer = torch.optim.AdamW(groups)
+    optimizer = torch.optim.AdamW(groups, fused=device.type != "cpu")
     scheduler = torch.optim.lr_scheduler.LambdaLR(
         optimizer, lambda s: lr_factor(s, updates, warmup)
     )
@@ -221,6 +221,8 @@ def train(
         optimizer.zero_grad(set_to_none=True)
         scheduler.step()
         done = update + 1
+        if device.type == "mps" and done % 25 == 0:
+            torch.mps.empty_cache()  # Unified memory: do not hoard it.
         if done % config["log_every"] == 0 or done == updates:
             losses = {t: float(sums[t]) / counts[t] for t in sorted(sums)}
             if not all(math.isfinite(v) for v in losses.values()):

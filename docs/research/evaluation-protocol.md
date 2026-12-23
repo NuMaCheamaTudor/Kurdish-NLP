@@ -98,4 +98,8 @@ confirmatory significance. Negative and null results are reported the same way.
 
 ## Amendment log
 
-None.
+- **2026-12-23, before any run finished and before the selection lock.** The word
+  embedding table is frozen in every arm. It holds 192M of XLM-R's 278M parameters;
+  updating it halved training speed and pushed a 16 GB machine into swap. Encoder
+  layers, position embeddings and heads remain trainable. All arms are affected
+  equally, but absolute scores may differ from full fine-tuning.

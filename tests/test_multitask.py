@@ -99,7 +99,8 @@ def test_encoding_windows_cover_every_word_without_truncation():
     assert items[0]["labels"][1] == IGNORE
     batch = collate(items, FakeTokenizer(), CPU)
     assert batch["input_ids"].shape == batch["attention_mask"].shape
-    assert batch["labels"][1].tolist()[1:] == [IGNORE, IGNORE]
+    assert batch["input_ids"].shape == batch["starts"].shape == (2, 32)
+    assert set(batch["labels"][1].tolist()[1:]) == {IGNORE}
 
 
 @pytest.mark.parametrize("sampling", ["proportional", "uniform", "sqrt"])
@@ -126,7 +127,7 @@ def test_only_the_active_head_receives_gradient():
     logits = model(
         "kmr-ner", batch["input_ids"], batch["attention_mask"], batch["starts"]
     )
-    assert logits.shape == (2, 4, len(HEADS["ner_kmr"]))
+    assert logits.shape == (2, 32, len(HEADS["ner_kmr"]))
     task_loss(logits, batch["labels"]).backward()
     assert model.heads["ner_kmr"].weight.grad.abs().sum() > 0
     assert model.heads["pos_ckb"].weight.grad is None
