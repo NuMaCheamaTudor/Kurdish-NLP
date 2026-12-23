@@ -124,3 +124,8 @@ confirmatory significance. Negative and null results are reported the same way.
     genre. It bounds how far Adyan scores generalize; it does not isolate one cause.
 - **2026-12-23, learning rate selected.** Kurmanji NER dev F1 with seed 1729: 84.90 at
   2e-5 and 85.85 at 5e-5. By the rule above, 5e-5 is used in every arm.
+- **2026-12-23, before any joint run finished.** Three exploratory ablations of `joint` are
+  registered in `configs/multitask/ablations-v1.json`: learned uncertainty weighting, equal
+  numbers of batches per task, and no language-ID task. Each uses seed 1729 and
+  development data only. They describe sensitivity; none can replace `joint` in the
+  primary comparisons, and none is evaluated on test data.
