@@ -95,6 +95,14 @@ class RecordingOptimizer:
         self.original.step_schedules()
 
 
+@pytest.fixture(autouse=True)
+def restore_microbatch_guard(monkeypatch):
+    """The guard patches spaCy globally; never leak it into other test modules."""
+    from spacy.training import loop
+
+    monkeypatch.setattr(loop, "subdivide_batch", loop.subdivide_batch)
+
+
 @pytest.fixture
 def pipeline(tmp_path):
     spacy.require_cpu()

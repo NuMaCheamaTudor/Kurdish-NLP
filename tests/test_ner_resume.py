@@ -31,6 +31,8 @@ from kurdish_nlp.ner.training_state import (
     weight_fingerprints,
 )
 
+SOURCE_F1 = 0.8733385457
+
 
 @pytest.fixture(autouse=True)
 def restore_microbatch_patch(monkeypatch):
@@ -182,7 +184,7 @@ def interrupted_equivalence(model, tmp_path, *, cuda=False):
         random.random()
         np.random.random()
         torch.rand(1)
-        return {"ents_f": 87.34 if m._ner_v2_update_index >= 4 else 80.0}
+        return {"ents_f": 0.8734 if m._ner_v2_update_index >= 4 else 0.8}
 
     def save(m, opt, p, improved):
         m.to_disk(tmp_path / "saved-model")
@@ -208,6 +210,7 @@ def interrupted_equivalence(model, tmp_path, *, cuda=False):
         device=device,
     )
     whole_weights = weight_fingerprints(whole)
+    assert p_whole["best_f1"] == 0.8734 and p_whole["best_update"] == 4
     expected_rng = (random.random(), np.random.random(), torch.rand(1).item())
     part, opt_part, p_part = start()
     fit(
@@ -299,6 +302,78 @@ def interrupted_equivalence(model, tmp_path, *, cuda=False):
 
 def test_interrupted_vs_uninterrupted_exact_cpu(model, tmp_path):
     interrupted_equivalence(model, tmp_path)
+
+
+@pytest.mark.parametrize("score", [0.8733, SOURCE_F1, SOURCE_F1 + 0.000001])
+def test_fractional_dev_f1_requires_strict_unrounded_improvement(model, score):
+    cfg, policy = settings(model)
+    cfg["training"]["eval_frequency"] = 1
+    rows = records()
+    progress = {
+        "updates": 0,
+        "epoch": 0,
+        "cursor": 0,
+        "words": 0,
+        "plan": batch_plan(model, rows, cfg, 0),
+        "finished": False,
+        "best_f1": max(0.8733, SOURCE_F1),
+        "best_update": 0,
+        "last_scores": None,
+    }
+    selected = []
+    fit(
+        model,
+        fresh_optimizer(model, policy["schedule"]),
+        rows,
+        [],
+        cfg,
+        policy,
+        progress,
+        evaluate=lambda *a: {"ents_f": score},
+        checkpoint=lambda m, o, p, improved: selected.append(improved),
+        device="cpu",
+        stop_after=1,
+    )
+    improved = score > SOURCE_F1
+    assert selected == [improved]
+    assert progress["best_f1"] == max(SOURCE_F1, score)
+    assert progress["best_update"] == (1 if improved else 0)
+
+
+def test_compare_dev_reports_fractional_f1(model, tmp_path, monkeypatch, capsys):
+    from kurdish_nlp.ner import colab, training_state
+    from kurdish_nlp.ner.build import write_jsonl
+
+    cfg, _ = settings(model)
+    state = {
+        "run_id": "sorani-ner-v2-compare-fixture",
+        "dataset_lock_sha256": "fixture",
+        "config_sha256": "fixture",
+        "runtime_policy_sha256": "fixture",
+        "corpora_sha256": {},
+        "working_tree_content_sha256": "fixture",
+        "baseline_f1": 0.8733,
+        "baseline_exact_f1": SOURCE_F1,
+    }
+    run, data = tmp_path / "run", tmp_path / "data"
+    (run / "checkpoints").mkdir(parents=True)
+    model.to_disk(run / "checkpoints/model-best")
+    data.mkdir()
+    write_jsonl(data / "dev.jsonl", records())
+    before = hashes(run)
+    monkeypatch.setattr(colab, "load_run", lambda a: (state, cfg, {}))
+    monkeypatch.setattr(colab, "runtime_model", lambda *a: None)
+    monkeypatch.setattr(training_state, "validate_generation", lambda *a: None)
+    monkeypatch.setattr(
+        spacy.language.Language, "evaluate", lambda *a, **kw: {"ents_f": SOURCE_F1}
+    )
+    colab.compare_dev(SimpleNamespace(run=run, data=data))
+    result = json.loads(capsys.readouterr().out)
+    assert result["selected_dev_f1"] == SOURCE_F1
+    assert result["delta_f1"] == pytest.approx(SOURCE_F1 - 0.8733)
+    assert result["delta_f1_unrounded"] == 0
+    assert result["test_predictions_made"] is False
+    assert hashes(run) == before
 
 
 def test_cuda_interrupted_vs_uninterrupted(tmp_path):
@@ -524,8 +599,9 @@ def test_partial_accumulation_cannot_be_saved(model, tmp_path):
         save_state(tmp_path / "blocked", model, opt, {"updates": 0}, cuda=False)
 
 
+@pytest.mark.parametrize("baseline_f1", [0.8733, 0.8732, SOURCE_F1 / 100])
 def test_prepare_continued_provenance_config_and_immutable_source(
-    model, tmp_path, monkeypatch
+    model, tmp_path, monkeypatch, baseline_f1
 ):
     import hashlib
     import shutil
@@ -554,7 +630,7 @@ def test_prepare_continued_provenance_config_and_immutable_source(
         write_jsonl(data / f"{split}.jsonl", records())
     source = tmp_path / "step-00006000-578fdaf6"
     (source / "checkpoints").mkdir(parents=True)
-    model.meta["performance"] = {"ents_f": 87.334}
+    model.meta["performance"] = {"ents_f": SOURCE_F1}
     for role in ("model-best", "model-last"):
         model.to_disk(source / "checkpoints" / role)
     atomic_json(
@@ -578,6 +654,8 @@ def test_prepare_continued_provenance_config_and_immutable_source(
     ).hexdigest()
     atomic_json(repo / "code-manifest.json", code)
     before = hashes(source)
+    frozen_data = hashes(data)
+    frozen_lock = lock.read_bytes()
     monkeypatch.setattr(
         colab.subprocess,
         "check_output",
@@ -608,8 +686,16 @@ def test_prepare_continued_provenance_config_and_immutable_source(
         patience=4,
         eval_frequency=2,
         checkpoint_frequency=2,
-        baseline_f1=0.8733,
+        baseline_f1=baseline_f1,
     )
+    if baseline_f1 != 0.8733:
+        with pytest.raises(ValueError, match="does not match declared baseline F1"):
+            colab.prepare(args)
+        assert not (args.run / "run.json").exists()
+        assert not args.drive.exists()
+        assert hashes(source) == before
+        assert hashes(data) == frozen_data and lock.read_bytes() == frozen_lock
+        return
     colab.prepare(args)
     state = json.loads((args.run / "run.json").read_text())
     assert state["warm_start"]["original_run"] == "original"
@@ -619,15 +705,21 @@ def test_prepare_continued_provenance_config_and_immutable_source(
     assert state["warm_start"]["initial_weights"] == weight_fingerprints(model)
     assert state["warm_start"]["optimizer_restored"] is False
     assert state["baseline_f1"] == 0.8733 and state["exact_resume_supported"] is True
-    assert state["baseline_exact_f1"] == pytest.approx(0.87334)
+    assert state["baseline_exact_f1"] == SOURCE_F1
+    baseline = json.loads((args.run / "baseline.json").read_text())
+    assert baseline["dev_entity_f1"] == 0.8733
+    assert baseline["dev_entity_f1_unrounded"] == SOURCE_F1
     assert not (args.run / "checkpoints").exists()
     cfg = load_config(args.run / "config.cfg")
     assert cfg["training"]["optimizer"]["learn_rate"] == pytest.approx(2.5e-6)
     changes = json.loads((args.run / "effective-changes.json").read_text())
     assert changes["training.patience"]["effective"] == 4
     assert hashes(source) == before
+    assert hashes(data) == frozen_data and lock.read_bytes() == frozen_lock
+    prepared = hashes(args.run)
     with pytest.raises(FileExistsError, match="immutable"):
         colab.prepare(args)
+    assert hashes(args.run) == prepared
 
     # Stock notebook preparation remains weights-only unless explicitly opted in.
     args.snapshot = None

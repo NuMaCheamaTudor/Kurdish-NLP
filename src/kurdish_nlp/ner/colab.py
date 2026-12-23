@@ -370,8 +370,9 @@ def prepare(args):
             raise ValueError("Incomplete warm-start checkpoint copy")
         best_meta = json.loads((warm / "checkpoints/model-best/meta.json").read_text())
         observed = best_meta.get("performance", {}).get("ents_f")
+        # spaCy stores entity F1 as a fraction, including in checkpoint metadata.
         if observed is None or not math.isclose(
-            float(observed) / 100, args.baseline_f1, abs_tol=0.00005
+            float(observed), args.baseline_f1, abs_tol=0.00005
         ):
             raise ValueError(
                 "Source model-best metadata does not match declared baseline F1"
@@ -394,7 +395,7 @@ def prepare(args):
             "baseline_model_files": hashes(warm / "checkpoints/model-best"),
         }
         state["baseline_f1"] = args.baseline_f1
-        state["baseline_exact_f1"] = float(observed) / 100
+        state["baseline_exact_f1"] = float(observed)
         dump(
             args.run / "baseline.json",
             {
@@ -894,7 +895,7 @@ def compare_dev(args):
         "run_id": state["run_id"],
         "baseline_f1": state.get("baseline_f1"),
         "baseline_exact_f1": state.get("baseline_exact_f1"),
-        "selected_dev_f1": scores["ents_f"] / 100,
+        "selected_dev_f1": scores["ents_f"],
         "test_predictions_made": False,
         "model_files": hashes(generation / "checkpoints/model-best"),
     }
