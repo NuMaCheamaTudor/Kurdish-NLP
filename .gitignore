@@ -38,6 +38,8 @@ __pycache__/
 venv/
 env/
 build/
+# Source package, not build output.
+!/src/kurdish_nlp/langid/build/
 dist/
 .pytest_cache/
 .ruff_cache/
