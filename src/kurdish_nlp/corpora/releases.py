@@ -20,8 +20,10 @@ from kurdish_nlp.pos.conllu import UPOS
 
 from .acquire import load_lock, verify_source
 from .readers import (
+    AGACKNER_TYPES,
     KUNER_TYPES,
     SORANI_POS_TAGS,
+    read_agackner,
     read_conll_ner,
     read_conllu,
     read_sorani_pos,
@@ -258,6 +260,31 @@ def ud_donors(root: Path, lock: dict):
     )
 
 
+def sorani_ner_external(root: Path, lock: dict):
+    """Human-labelled evaluation data for models trained on Adyan. Never trained on."""
+    from kurdish_nlp.ner.build import read_jsonl
+    from kurdish_nlp.ner.build import verify as verify_ner
+
+    path = root / lock["sources"]["agackner"]["directory"] / "AgaCorpus.txt"
+    records, audit = read_agackner(path)
+    adyan = root / "data/ner/builds/sorani-ner-v2.0"
+    verify_ner(adyan, root / "configs/ner/ner-v2.lock.json")
+    trained = [r for s in ("train", "dev") for r in read_jsonl(adyan / f"{s}.jsonl")]
+    test, overlapping = screen([finalize(r, "agackner") for r in records], trained)
+    notes = {
+        **audit,
+        "distinct_token_sequences": len({tuple(r["tokens"]) for r in test}),
+        "screened_against": "sorani-ner-v2.0 train and dev",
+    }
+    return (
+        {"train": [], "dev": [], "test": test},
+        [{**r, "removed_from": "test"} for r in overlapping],
+        notes,
+        ["agackner"],
+        ["O"] + _bio(AGACKNER_TYPES),
+    )
+
+
 def _bio(types) -> list[str]:
     return [f"{prefix}-{kind}" for kind in types for prefix in "BI"]
 
@@ -267,6 +294,7 @@ BUILDERS = {
     "sorani-pos-v1.0": sorani_pos,
     "kurmanji-pos-v2.1": kurmanji_pos,
     "ud-donors-v1.0": ud_donors,
+    "sorani-ner-external-v1.0": sorani_ner_external,
 }
 
 

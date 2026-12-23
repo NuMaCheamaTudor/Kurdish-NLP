@@ -103,3 +103,22 @@ confirmatory significance. Negative and null results are reported the same way.
   updating it halved training speed and pushed a 16 GB machine into swap. Encoder
   layers, position embeddings and heads remain trainable. All arms are affected
   equally, but absolute scores may differ from full fine-tuning.
+- **2026-12-23, before any model predicted on AgaCKNER and before the selection lock.**
+  Added a secondary question, **RQ5**: how well do models trained on Adyan's
+  lexicon-generated labels agree with *human* Sorani NER labels? AgaCKNER (Abdalla et
+  al. 2025, CC BY 4.0) was labelled by two linguists. It becomes the evaluation-only
+  release `sorani-ner-external-v1.0`: 2,533 sentences after removing 3 that overlap
+  Adyan train or dev. It is never used for training or for any choice.
+  - *Label mapping, fixed here.* Predictions: PER to PER; LOC and COUNTRY to LOC; ORG and
+    POLITICAL_PARTY to ORG; every other Adyan type to O. References: PER, LOC and ORG are
+    kept; DATE and MISC become O. The mapping was chosen from the two label inventories
+    and from a word-level co-occurrence table of Adyan train labels and AgaCKNER labels,
+    without any model output.
+  - *Metrics.* Micro F1 over exact typed entities, as elsewhere; also boundary-only F1
+    (types ignored), because the two guidelines treat countries acting as political
+    agents differently (LOC or ORG).
+  - *Systems.* The released Sorani NER v2 model, every locked run with a `ckb-ner` head,
+    and the lexicon and linear baselines. For contrast, each system's Adyan test score is
+    also given under the same three-type mapping.
+  - *Reading.* A drop mixes label noise, guideline differences and a change of source and
+    genre. It bounds how far Adyan scores generalize; it does not isolate one cause.

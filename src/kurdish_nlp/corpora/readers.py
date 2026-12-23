@@ -25,6 +25,7 @@ SORANI_POS = {
 }
 SORANI_POS_TAGS = tuple(sorted(SORANI_POS.values()))
 KUNER_TYPES = ("LOC", "MISC", "ORG", "PER")
+AGACKNER_TYPES = ("DATE", "LOC", "MISC", "ORG", "PER")
 KUNER_TAG = re.compile(r"O|[BI]-(?:LOC|MISC|ORG|PER)")
 
 
@@ -60,6 +61,28 @@ def read_conll_ner(path: Path, prefix: str) -> list[dict]:
         tags.append(fields[3])
     flush()
     return records
+
+
+def read_agackner(path: Path) -> tuple[list[dict], dict]:
+    """``token tag`` lines. An I- tag that continues nothing starts an entity."""
+    known = {"O", *(f"{p}-{kind}" for kind in AGACKNER_TYPES for p in "BI")}
+    records, audit = [], Counter()
+    for block in re.split(r"\n\s*\n", path.read_text("utf-8").strip()):
+        tokens, labels = [], []
+        for line in block.split("\n"):
+            fields = line.split()
+            if len(fields) != 2 or fields[1] not in known:
+                raise ValueError(f"{path.name}: malformed row {line!r}")
+            label, previous = fields[1], labels[-1] if labels else "O"
+            if label.startswith("I-") and previous[2:] != label[2:]:
+                label = "B" + label[1:]
+                audit["orphan_inside_tags_read_as_begin"] += 1
+            tokens.append(fields[0])
+            labels.append(label)
+        records.append(
+            {"id": f"aga-{len(records) + 1:05d}", "tokens": tokens, "labels": labels}
+        )
+    return records, dict(audit)
 
 
 def read_conllu(path: Path, prefix: str) -> list[dict]:

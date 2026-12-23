@@ -185,6 +185,28 @@
           "sha256": "ae54aef82e69cb7ccc54703a07e2ebcde66c2e4453a5debfac1eb78dfed60e9f"
         }
       }
+    },
+    "agackner": {
+      "directory": "data/ner/raw/agackner",
+      "language": "ckb",
+      "script": "Arab",
+      "task": "ner",
+      "license": "CC-BY-4.0",
+      "license_evidence": "DataCite record of 10.17632/b3wvj6jgx8.2; the GitHub repository itself states no license",
+      "revision": "0d8e82a0dc72ecb03b1faddbd491945022a90e77",
+      "annotation": "manual, two expert linguists, reported Cohen's kappa 0.92 (per the authors)",
+      "citation": "https://arxiv.org/abs/2511.22315",
+      "dataset_doi": "10.17632/b3wvj6jgx8.2",
+      "files": {
+        "AgaCorpus.txt": {
+          "url": "https://raw.githubusercontent.com/BakhtawarAbdalla/AgaCKNER/0d8e82a0dc72ecb03b1faddbd491945022a90e77/AGA-CKNER-AnnotationTool_V1.0/AGA-CKNER-AnnotationTool_V1.0-main/DatasetSplit_TVT/AgaCorpus.txt",
+          "sha256": "eb6bae0c7e59453425c2509a4ff29f8691a1849746bf08ef1b7c052a1f029d05"
+        },
+        "Readme.txt": {
+          "url": "https://raw.githubusercontent.com/BakhtawarAbdalla/AgaCKNER/0d8e82a0dc72ecb03b1faddbd491945022a90e77/AGA-CKNER-AnnotationTool_V1.0/AGA-CKNER-AnnotationTool_V1.0-main/DatasetSplit_TVT/Readme.txt",
+          "sha256": "abd309e838ee9486800d065ab53916ccdd1d7e59708774defd57976ef7a22c30"
+        }
+      }
     }
   }
 }

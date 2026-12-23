@@ -9,7 +9,12 @@ from pathlib import Path
 import pytest
 
 from kurdish_nlp.corpora import acquire, releases
-from kurdish_nlp.corpora.readers import read_conll_ner, read_morad_gold, read_sorani_pos
+from kurdish_nlp.corpora.readers import (
+    read_agackner,
+    read_conll_ner,
+    read_morad_gold,
+    read_sorani_pos,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,6 +68,20 @@ def test_conll_reader_rejects_malformed_rows(tmp_path):
     path.write_text("A B-PER\n", "utf-8")
     with pytest.raises(ValueError, match="four columns"):
         read_conll_ner(path, "p")
+
+
+def test_agackner_reader_repairs_only_orphan_inside_tags(tmp_path):
+    path = tmp_path / "a.txt"
+    path.write_text("a B-PER\nb I-PER \nc I-LOC\n. O\n\nd I-ORG\n. O\n", "utf-8")
+    records, audit = read_agackner(path)
+    assert [r["labels"] for r in records] == [
+        ["B-PER", "I-PER", "B-LOC", "O"],
+        ["B-ORG", "O"],
+    ]
+    assert audit == {"orphan_inside_tags_read_as_begin": 2}
+    path.write_text("a B-NOPE\n", "utf-8")
+    with pytest.raises(ValueError, match="malformed"):
+        read_agackner(path)
 
 
 def test_morad_reader_keeps_raw_text(tmp_path):
@@ -167,6 +186,8 @@ def test_real_release_integrity_when_present(name):
         assert not any("ud-kmr-test" in r["id"] for r in parts["train"] + parts["dev"])
     if name == "kurmanji-ner-v1.0":
         assert len(parts["test"]) == 792
+    if name == "sorani-ner-external-v1.0":
+        assert not parts["train"] and not parts["dev"]
 
 
 def test_build_is_deterministic_and_immutable(tmp_path):
