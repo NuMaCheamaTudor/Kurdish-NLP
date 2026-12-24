@@ -111,3 +111,27 @@ def test_ablations_are_never_part_of_a_test_audit(tmp_path, monkeypatch):
     )
     assert audit.runs_audit(tmp_path, "test")["passed"]
     assert audit.runs_audit(tmp_path, "test")["runs_checked"] == 0
+
+
+def test_reload_counts_labels_that_changed(tmp_path, monkeypatch):
+    pytest.importorskip("torch")
+    from kurdish_nlp.multitask import evaluation
+
+    rows = [{"id": "a", "tokens": ["x", "y"], "labels": ["O", "O"]}]
+    device = type("Device", (), {"type": "cpu"})()
+    config = {"evaluate": ["kmr-ner", "lid"], "max_subwords": 32}
+    (tmp_path / "predictions-dev-kmr-ner.jsonl").write_text(
+        '{"id": "a", "labels": ["O", "B-PER"]}'
+    )
+    monkeypatch.setattr(experiment, "tokenizer_for", lambda root: None)
+    monkeypatch.setattr(
+        experiment, "load_run", lambda *a: (None, config, device, tmp_path)
+    )
+    monkeypatch.setattr(audit, "records", lambda *a: rows)
+    monkeypatch.setattr(evaluation, "predict", lambda *a, **k: [{"labels": ["O", "O"]}])
+    assert audit.reload_audit(tmp_path, ["joint-s7"]) == {
+        "joint-s7": {
+            "device": "cpu",
+            "tasks": {"kmr-ner": {"labels": 2, "different": 1}},
+        }
+    }

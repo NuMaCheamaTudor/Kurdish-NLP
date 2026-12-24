@@ -2,6 +2,7 @@
 
     python -m kurdish_nlp.multitask.audit data
     python -m kurdish_nlp.multitask.audit runs [--weights] [--split test]
+    python -m kurdish_nlp.multitask.audit reload joint-s1729 single-kmr-ner-s42
 
 Text normalization, leakage search, entity extraction and metrics are written
 again here on purpose. Importing the audited functions would hide their errors.
@@ -310,15 +311,56 @@ def runs_audit(root: Path, split: str = "dev", weights: bool = False) -> dict:
     }
 
 
+def reload_audit(root: Path, names: list[str], device: str = "auto") -> dict:
+    """Load saved weights again and repeat the development predictions.
+
+    A hash shows that a file is unchanged. This shows that it still gives the
+    recorded output, so the test evaluation will measure the model that was
+    selected. A few labels may differ, because GPU kernels are not bit-exact.
+    """
+    from .evaluation import predict
+
+    result = {}
+    tokenizer = experiment.tokenizer_for(root)
+    for name in names:
+        arm, _, seed = name.rpartition("-s")
+        model, config, target, directory = experiment.load_run(
+            root, arm, int(seed), device
+        )
+        tasks = {}
+        for task in config["evaluate"]:
+            if TASKS[task].kind == "lid":
+                continue  # Same encoder; its 12,468 texts would dominate the time.
+            path = directory / f"predictions-dev-{task}.jsonl"
+            saved = [
+                json.loads(x)["labels"] for x in path.read_text("utf-8").splitlines()
+            ]
+            again = predict(
+                model, tokenizer, records(root, task, "dev"), task,
+                device=target, max_subwords=config["max_subwords"],
+            )  # fmt: skip
+            same = [a == b for x, y in zip(saved, again, strict=True)
+                    for a, b in zip(x, y["labels"], strict=True)]  # fmt: skip
+            tasks[task] = {"labels": len(same), "different": same.count(False)}
+        result[name] = {"device": target.type, "tasks": tasks}
+        del model
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("part", choices=("data", "runs"))
+    parser.add_argument("part", choices=("data", "runs", "reload"))
+    parser.add_argument("names", nargs="*", help="runs for the reload check")
+    parser.add_argument("--device", default="auto")
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--weights", action="store_true", help="hash every weight file")
     parser.add_argument("--root", type=Path, default=Path.cwd())
     args = parser.parse_args()
     if args.part == "data":
         result, name = data_audit(args.root), "audit-data.json"
+    elif args.part == "reload":
+        result = reload_audit(args.root, args.names, args.device)
+        name = "audit-reload.json"
     else:
         result = runs_audit(args.root, args.split, args.weights)
         name = f"audit-runs-{args.split}.json"
