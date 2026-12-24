@@ -1,0 +1,304 @@
+{
+  "adyan_against_agackner": {
+    "by_type": {
+      "COUNTRY": {
+        "judged": 8677,
+        "share": 0.00011524720525527257
+      },
+      "CURRENCY": {
+        "judged": 1181,
+        "share": 0.0
+      },
+      "DAY": {
+        "judged": 664,
+        "share": 0.0
+      },
+      "EQUIPMENT": {
+        "judged": 24,
+        "share": 0.0
+      },
+      "EVENT": {
+        "judged": 114,
+        "share": 0.10526315789473684
+      },
+      "LOC": {
+        "judged": 6304,
+        "share": 0.00015862944162436547
+      },
+      "MISC": {
+        "judged": 2389,
+        "share": 0.20552532440351612
+      },
+      "MONTH": {
+        "judged": 460,
+        "share": 0.0
+      },
+      "ORG": {
+        "judged": 4365,
+        "share": 0.03069873997709049
+      },
+      "PER": {
+        "judged": 18781,
+        "share": 0.3968372291145306
+      },
+      "POLITICAL_PARTY": {
+        "judged": 607,
+        "share": 0.0
+      },
+      "POSITION": {
+        "judged": 1735,
+        "share": 0.32103746397694527
+      },
+      "RELIGION": {
+        "judged": 6,
+        "share": 0.0
+      },
+      "SPORT": {
+        "judged": 3975,
+        "share": 0.0
+      }
+    },
+    "human_entity_tokens_on_words_silver_leaves_unlabelled": {
+      "LOC": {
+        "judged": 2624,
+        "share": 0.22865853658536586
+      },
+      "ORG": {
+        "judged": 2992,
+        "share": 0.6447192513368984
+      },
+      "PER": {
+        "judged": 1034,
+        "share": 0.027079303675048357
+      }
+    },
+    "most_frequent": [
+      {
+        "human": {
+          "O": 101
+        },
+        "silver": {
+          "O": 21,
+          "PER": 1034
+        },
+        "word": "زیاتر"
+      },
+      {
+        "human": {
+          "O": 121,
+          "PER": 1
+        },
+        "silver": {
+          "O": 65,
+          "PER": 827
+        },
+        "word": "گوتی"
+      },
+      {
+        "human": {
+          "O": 70
+        },
+        "silver": {
+          "O": 25,
+          "PER": 810
+        },
+        "word": "تەنیا"
+      },
+      {
+        "human": {
+          "O": 75,
+          "ORG": 4
+        },
+        "silver": {
+          "O": 20,
+          "PER": 408,
+          "POSITION": 139
+        },
+        "word": "وەزیری"
+      },
+      {
+        "human": {
+          "O": 6
+        },
+        "silver": {
+          "O": 3,
+          "PER": 410
+        },
+        "word": "یاری"
+      },
+      {
+        "human": {
+          "O": 22,
+          "PER": 1
+        },
+        "silver": {
+          "O": 9,
+          "PER": 304
+        },
+        "word": "بن"
+      },
+      {
+        "human": {
+          "O": 18,
+          "PER": 2
+        },
+        "silver": {
+          "O": 6,
+          "PER": 289
+        },
+        "word": "گەورە"
+      },
+      {
+        "human": {
+          "O": 30,
+          "PER": 2
+        },
+        "silver": {
+          "O": 9,
+          "POSITION": 240
+        },
+        "word": "سەرۆک"
+      },
+      {
+        "human": {
+          "O": 29
+        },
+        "silver": {
+          "O": 4,
+          "PER": 230
+        },
+        "word": "تەواو"
+      },
+      {
+        "human": {
+          "O": 23
+        },
+        "silver": {
+          "O": 6,
+          "PER": 229
+        },
+        "word": "باس"
+      },
+      {
+        "human": {
+          "O": 7
+        },
+        "silver": {
+          "O": 5,
+          "PER": 221
+        },
+        "word": "دەتوانێت"
+      },
+      {
+        "human": {
+          "O": 9
+        },
+        "silver": {
+          "O": 5,
+          "PER": 219
+        },
+        "word": "واتە"
+      },
+      {
+        "human": {
+          "O": 32
+        },
+        "silver": {
+          "O": 9,
+          "PER": 177
+        },
+        "word": "دەستی"
+      },
+      {
+        "human": {
+          "LOC": 2,
+          "O": 15
+        },
+        "silver": {
+          "COUNTRY": 1,
+          "O": 6,
+          "PER": 154
+        },
+        "word": "وڵات"
+      },
+      {
+        "human": {
+          "O": 9,
+          "ORG": 1
+        },
+        "silver": {
+          "O": 2,
+          "PER": 152
+        },
+        "word": "بەڕێز"
+      }
+    ],
+    "on_words_people_leave_unlabelled": 0.1755001826224585,
+    "person_tokens": {
+      "all": 33655,
+      "judged": 18781,
+      "on_words_people_give_another_type": 5398,
+      "on_words_people_leave_unlabelled": 7453
+    },
+    "person_tokens_on_words_people_give_another_type": {
+      "most_frequent": {
+        "جیهان": 294,
+        "سلێمانی": 354,
+        "پارتی": 257,
+        "کوردستان": 2469,
+        "گەلی": 310
+      },
+      "share": 0.2874181353495554
+    },
+    "shared_frequent_words": 1710,
+    "silver_entity_tokens_judged": 49282
+  },
+  "corpora": {
+    "adyan": {
+      "entity_tokens": 70271,
+      "entity_tokens_on_usually_plain_words": 0.13405245407066926,
+      "entity_words_with_mixed_status": 0.619161105815062,
+      "frequent_words": 11130,
+      "records": 19454,
+      "tokens_against_usual_status": 0.025140961202342278,
+      "tokens_of_frequent_words": 506345
+    },
+    "adyan, same size as agackner": {
+      "entity_tokens": 7746,
+      "entity_tokens_on_usually_plain_words": 0.12406403304931578,
+      "entity_words_with_mixed_status": 0.5861456483126111,
+      "frequent_words": 2305,
+      "records": 2533,
+      "tokens_against_usual_status": 0.02416535983524477,
+      "tokens_of_frequent_words": 52927
+    },
+    "adyan, same size as kuner": {
+      "entity_tokens": 25007,
+      "entity_tokens_on_usually_plain_words": 0.1477586275842764,
+      "entity_words_with_mixed_status": 0.6265457543281121,
+      "frequent_words": 5419,
+      "records": 7006,
+      "tokens_against_usual_status": 0.02857175833751724,
+      "tokens_of_frequent_words": 173283
+    },
+    "agackner": {
+      "entity_tokens": 10783,
+      "entity_tokens_on_usually_plain_words": 0.07910600018547714,
+      "entity_words_with_mixed_status": 0.5885167464114832,
+      "frequent_words": 1906,
+      "records": 2533,
+      "tokens_against_usual_status": 0.034521225888891144,
+      "tokens_of_frequent_words": 49303
+    },
+    "kuner": {
+      "entity_tokens": 24230,
+      "entity_tokens_on_usually_plain_words": 0.1699958728848535,
+      "entity_words_with_mixed_status": 0.6414674819344081,
+      "frequent_words": 4256,
+      "records": 7006,
+      "tokens_against_usual_status": 0.039754685619304175,
+      "tokens_of_frequent_words": 174470
+    }
+  },
+  "minimum_occurrences": 5
+}

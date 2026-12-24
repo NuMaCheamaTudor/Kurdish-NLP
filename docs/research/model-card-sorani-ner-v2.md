@@ -39,6 +39,10 @@ Its accuracy on human labels has not been measured yet. That evaluation is RQ5 i
 
 ## Limitations
 
+- **Wrong person labels in the training data.** The corpus labels common words such as گوتی
+  ("said") and زیاتر ("more") as PER almost every time, and کوردستان ("Kurdistan") as PER more often
+  than as a place. At least 22% of its PER tokens are on words that linguists leave unlabelled
+  ([details](datasets.md#sorani-ner-v20-adyan)). Expect false persons in ordinary text.
 - One training run. Variation between seeds is unknown.
 - The corpus has no article identifiers, so parts of one article may be in both training and test.
 - Recall is lower than precision: the model misses more entities than it invents.

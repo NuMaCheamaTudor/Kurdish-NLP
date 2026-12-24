@@ -40,6 +40,35 @@ files do not say which records were validated. These are silver labels. A model 
 well by relearning the lexicon: the counting baseline in this project reaches 85.84 dev F1
 against 87.84 for XLM-R v2.
 
+**Systematic errors in the person labels.** We compared Adyan (train and dev) with the human
+labels of AgaCKNER on the 1,710 words that occur at least five times in both. These words
+cover 18,781 of Adyan's 33,655 PER tokens.
+
+| PER tokens on words that the linguists usually | Tokens | Of the judged | Of all PER |
+| --- | ---: | ---: | ---: |
+| leave unlabelled | 7,453 | 39.7% | 22.1% |
+| give another type | 5,398 | 28.7% | 16.0% |
+
+The last column is the cautious figure: it counts every PER token that could not be judged
+as correct. Names are often rare, so the judged words over-represent ordinary words.
+
+- **Ordinary words.** زیاتر ("more") is PER in 1,034 of 1,055 occurrences, گوتی ("said") in 827 of
+  892, تەنیا ("only") in 810 of 835. The human corpus has one PER label on these three words.
+- **Places.** کوردستان ("Kurdistan") is PER 2,469 times and LOC 237 times. The linguists label it as
+  LOC, ORG or MISC. Some other cases are real ambiguity: سلێمانی is a city and a surname.
+- LOC, COUNTRY, DAY, MONTH, CURRENCY and SPORT have almost no labels on words that people leave
+  unlabelled (at most one token each); ORG has 3.1%. POSITION has 32.1%, but AgaCKNER has no
+  such type, so that is a difference in guidelines.
+- In the other direction, 64.5% of the human ORG tokens fall on words that Adyan usually
+  leaves unlabelled, against 22.9% for LOC and 2.7% for PER.
+- The errors are consistent, not random: only 2.5% of Adyan's tokens differ from their word's
+  usual status, against 4.0% in KuNER and 3.5% in AgaCKNER. A model learns them easily, and
+  Adyan's own test set rewards it for that.
+
+This is a word-level estimate, not a corrected annotation. Guidelines and topics differ
+between the corpora, and a native speaker should confirm the examples. Reproduce it with
+`python -m kurdish_nlp.multitask.consistency`.
+
 ## sorani-ner-external-v1.0 (AgaCKNER)
 
 CC BY 4.0 according to the DataCite record of 10.17632/b3wvj6jgx8.2. The GitHub
