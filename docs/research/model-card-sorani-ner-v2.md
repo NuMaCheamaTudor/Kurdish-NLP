@@ -39,11 +39,16 @@ Its accuracy on human labels has not been measured yet. That evaluation is RQ5 i
 
 ## Limitations
 
+- **Wrong person labels in the training data.** The corpus labels common words such as گوتی
+  ("said") and زیاتر ("more") as PER almost every time, and کوردستان ("Kurdistan") as PER more often
+  than as a place. At least 22% of its PER tokens are on words that linguists leave unlabelled
+  ([details](datasets.md#sorani-ner-v20-adyan)). Expect false persons in ordinary text.
 - One training run. Variation between seeds is unknown.
 - The corpus has no article identifiers, so parts of one article may be in both training and test.
 - Recall is lower than precision: the model misses more entities than it invents.
 - It is meant for Sorani only. Kurmanji input has not been evaluated.
-- The corpus source has no confirmed license. Check this before redistributing the weights.
+- The corpus is CC BY 4.0 (DOI 10.17632/6gffcrcj75.2). The local file is byte-identical to the
+  published one. Redistributed weights should credit its authors.
 
 ## Intended use
 

@@ -33,10 +33,10 @@ RESULT = {
 }
 
 
-def get(tmp_path):
+def get(tmp_path, name="benchmarks"):
     settings = make_settings(artifacts_dir=tmp_path / "none", results_dir=tmp_path)
     with TestClient(create_app(settings)) as client:
-        return client.get("/api/v1/benchmarks")
+        return client.get(f"/api/v1/{name}")
 
 
 def test_no_published_result_is_a_404(tmp_path) -> None:
@@ -52,6 +52,26 @@ def test_test_results_replace_development_results(tmp_path) -> None:
     assert body["scores"]["kmr-ner"]["joint"]["mean"] == 0.5
     (tmp_path / "test.json").write_text(json.dumps(RESULT | {"split": "test"}))
     assert get(tmp_path).json()["split"] == "test"
+
+
+def test_ablations_stay_visible_next_to_test_results(tmp_path) -> None:
+    row = {
+        "variant": "joint-uniform", "seed": 1, "task": "kmr-ner", "headline": 0.4,
+        "joint": 0.5, "difference": -0.1, "low": -0.2, "high": 0.0,
+    }  # fmt: skip
+    (tmp_path / "dev.json").write_text(json.dumps(RESULT | {"ablations": [row]}))
+    (tmp_path / "test.json").write_text(json.dumps(RESULT | {"split": "test"}))
+    body = get(tmp_path).json()
+    assert body["split"] == "test" and body["ablations"] == [row]
+
+
+def test_datasets_are_served_with_their_label_provenance(tmp_path) -> None:
+    assert get(tmp_path, "datasets").json()["error"]["code"] == "no_datasets"
+    body = get(Settings().results_dir, "datasets").json()["datasets"]
+    by_name = {d["release"]: d for d in body}
+    assert by_name["sorani-ner-v2.0"]["label_quality"] == "silver"
+    assert by_name["sorani-ner-external-v1.0"]["records"]["train"] == 0
+    assert by_name["kurmanji-pos-v2.1"]["records"] == {"train": 119, "dev": 46, "test": 759}
 
 
 def test_tracked_results_match_the_schema() -> None:

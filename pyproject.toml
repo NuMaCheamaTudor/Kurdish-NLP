@@ -22,6 +22,7 @@ experiments = [
     "joblib>=1.4",
     "threadpoolctl>=3",
     "matplotlib>=3.9",
+    "python-crfsuite>=0.9.11,<0.10",
 ]
 wikimedia = ["mwparserfromhell>=0.7,<1"]
 dev = ["pytest>=8,<10", "mwparserfromhell>=0.7,<1"]

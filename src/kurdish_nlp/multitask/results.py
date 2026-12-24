@@ -17,11 +17,19 @@ import numpy as np
 from kurdish_nlp.corpora.releases import encoded
 
 from . import experiment
-from .evaluation import headline, interval, paired_difference
+from .evaluation import (
+    headline,
+    interval,
+    paired_difference,
+    resample,
+    sentence_counts,
+)
 from .tasks import TASKS, records
 
 CONFIG = Path("configs/multitask/experiments-v1.json")
+ABLATIONS = Path("configs/multitask/ablations-v1.json")
 OUTPUT = Path("docs/research/results")
+LANGID = Path("artifacts/langid/experiments/baseline-v1")
 # (question, task, left arm, right arm); positive differences favour ``left``.
 PRIMARY = (
     ("RQ1", "ckb-ner", "joint", "single-ckb-ner"),
@@ -37,6 +45,14 @@ SECONDARY = (
     ("RQ3", "kmr-ner", "kmr-ner-from-v2", "single-kmr-ner"),
     ("RQ4", "kmr-pos@ud", "pos-shared-latin", "pos-shared"),
 )
+# Does the neural single-task model beat systems without a neural network that
+# saw the same training records?
+AGAINST_BASELINES = (
+    ("ckb-ner", "single-ckb-ner"),
+    ("kmr-ner", "single-kmr-ner"),
+    ("ckb-pos", "single-ckb-pos"),
+    ("kmr-pos@ud", "single-kmr-pos"),
+)
 NAMES = {
     "ckb-ner": "Sorani NER",
     "kmr-ner": "Kurmanji NER",
@@ -51,10 +67,49 @@ PREFIX = {"ud": "ud-kmr-", "bezeyni": "bezeyni-"}
 def counts(root: Path, arm: str, seed: int, task: str, split: str) -> np.ndarray:
     base, _, part = task.partition("@")
     values = experiment.counts_for(root, arm, seed, base, split)
-    if not part:
-        return values
-    keep = [r["id"].startswith(PREFIX[part]) for r in records(root, base, split)]
-    return values[np.array(keep)]
+    return values[selected(root, base, part, split)] if part else values
+
+
+def selected(root: Path, base: str, part: str, split: str) -> np.ndarray:
+    return np.array(
+        [r["id"].startswith(PREFIX[part]) for r in records(root, base, split)]
+    )
+
+
+def baseline_files(root: Path, split: str) -> dict[str, dict[str, Path]]:
+    """pool -> system -> metrics file, for every system without a neural network."""
+    found: dict[str, dict[str, Path]] = {}
+    for folder, systems in (("classical", ("lexicon", "linear")), ("crf", ("crf",))):
+        directory = root / "artifacts/multitask" / folder
+        for path in sorted(directory.glob(f"*-{split}.json")):
+            pool = found.setdefault(path.stem.removesuffix(f"-{split}"), {})
+            pool.update(dict.fromkeys(systems, path))
+    return found
+
+
+def baseline_counts(root: Path, path: Path, system: str, task: str, split: str):
+    base, _, part = task.partition("@")
+    stored = json.loads(path.with_suffix(".predictions.json").read_text("utf-8"))
+    guesses = [{"labels": x} for x in stored[system]]
+    values = sentence_counts(TASKS[base].kind, records(root, base, split), guesses)
+    return values[selected(root, base, part, split)] if part else values
+
+
+def seed_aware_interval(kind: str, left: list, right: list, samples=5000) -> dict:
+    """Resample training seeds as well as sentences.
+
+    With three seeds this still understates seed variation. It is a sensitivity
+    check on the registered interval, not a replacement for it.
+    """
+    draws, rng = resample(len(left[0]), samples, 1729), np.random.default_rng(1729)
+
+    def score(runs):
+        by_seed = np.stack([headline(kind, draws @ c) for c in runs])
+        chosen = rng.integers(len(runs), size=(len(runs), samples))
+        return by_seed[chosen, np.arange(samples)].mean(0)
+
+    low, high = np.percentile(score(left) - score(right), [2.5, 97.5])
+    return {"low": float(low), "high": float(high)}
 
 
 def holm(p_values: list[float]) -> list[float]:
@@ -109,8 +164,6 @@ def summarize(root: Path, found: dict, split: str) -> dict:
 
 def pooled_interval(task: str, runs: list[np.ndarray]) -> dict:
     """Bootstrap over sentences of the seed-averaged score."""
-    from .evaluation import resample
-
     kind = TASKS[task.partition("@")[0]].kind
     if len(runs) == 1:
         return interval(kind, runs[0])
@@ -127,11 +180,11 @@ def compare(root: Path, found: dict, plan, split: str) -> list[dict]:
         if not seeds:
             continue
         kind = TASKS[task.partition("@")[0]].kind
-        value = paired_difference(
-            kind,
-            [counts(root, left, s, task, split) for s in seeds],
-            [counts(root, right, s, task, split) for s in seeds],
-        )
+        runs = [
+            [counts(root, arm, s, task, split) for s in seeds] for arm in (left, right)
+        ]
+        value = paired_difference(kind, *runs)
+        value["interval_with_seeds"] = seed_aware_interval(kind, *runs)
         per_seed = [
             found[left][s][task]["headline"] - found[right][s][task]["headline"]
             for s in seeds
@@ -144,21 +197,115 @@ def compare(root: Path, found: dict, plan, split: str) -> list[dict]:
     return rows
 
 
+def compare_baselines(root: Path, found: dict, files: dict, split: str) -> list[dict]:
+    rows = []
+    for task, arm in AGAINST_BASELINES:
+        base = task.partition("@")[0]
+        kind = TASKS[base].kind
+        for system in ("linear", "crf"):
+            path = files.get(base, {}).get(system)
+            if arm not in found or path is None:
+                continue
+            seeds = sorted(found[arm])
+            left = [counts(root, arm, s, task, split) for s in seeds]
+            right = [baseline_counts(root, path, system, task, split)]
+            other = float(headline(kind, right[0].sum(0)))
+            value = paired_difference(kind, left, right)
+            value["interval_with_seeds"] = seed_aware_interval(kind, left, right)
+            rows.append(
+                {"question": "Baseline", "task": task, "left": arm, "right": system}
+                | value
+                | {
+                    "seeds": seeds,
+                    "difference_by_seed": [
+                        found[arm][s][task]["headline"] - other for s in seeds
+                    ],
+                }
+            )
+    return rows
+
+
+def ablations(root: Path) -> list[dict]:
+    """Variants of the joint model on development data, one seed each."""
+    config, rows = experiment.load_config(root, ABLATIONS), []
+    for arm in config["arms"]:
+        for seed in config["seeds"]:
+            paths = [
+                experiment.run_directory(root, a, seed) / "run.json"
+                for a in (arm, "joint")
+            ]
+            if not all(p.is_file() for p in paths):
+                continue
+            variant, joint = (
+                json.loads(p.read_text("utf-8"))["development"] for p in paths
+            )
+            for task in (t for t in variant if t in NAMES):
+                kind = TASKS[task.partition("@")[0]].kind
+                value = paired_difference(
+                    kind,
+                    [counts(root, arm, seed, task, "dev")],
+                    [counts(root, "joint", seed, task, "dev")],
+                )
+                rows.append(
+                    {
+                        "variant": arm,
+                        "seed": seed,
+                        "task": task,
+                        "headline": variant[task]["headline"],
+                        "joint": joint[task]["headline"],
+                    }
+                    | {k: value[k] for k in ("difference", "low", "high")}
+                )
+    return rows
+
+
+def language_id_baselines(root: Path, split: str) -> dict:
+    """The frozen baseline-v1 classifiers on the same file, all training data."""
+    rows, result = records(root, "lid", split), {}
+    names = ("test",) if split == "test" else ("dev_tune", "dev_calib")
+    for folder, name in (("tfidf_lr", "TF-IDF"), ("fasttext", "fastText")):
+        directory = root / LANGID / folder
+        if not (directory / "inference.json").is_file():
+            continue
+        labels = json.loads((directory / "inference.json").read_text("utf-8"))["labels"]
+        guess = {}
+        for part in names:
+            path = directory / "predictions" / f"{part}.jsonl"
+            for line in path.read_text("utf-8").splitlines():
+                value = json.loads(line)
+                guess[value["id"]] = labels[int(np.argmax(value["proba"]))]
+        values = sentence_counts(
+            "lid", rows, [{"labels": [guess[r["id"]]]} for r in rows]
+        )
+        result[name] = {
+            "headline": float(headline("lid", values.sum(0))),
+            "interval": interval("lid", values),
+        }
+    return result
+
+
 def build(root: Path, split: str) -> dict:
     found, missing = load_results(root, split)
     primary = compare(root, found, PRIMARY, split)
     for row, p in zip(primary, holm([r["p_two_sided"] for r in primary])):
         row["p_holm"] = p
-    classical = {}
-    for path in sorted(
-        (root / "artifacts/multitask/classical").glob(f"*-{split}.json")
-    ):
-        value = json.loads(path.read_text("utf-8"))
-        classical[path.stem.removesuffix(f"-{split}")] = {
-            k: {"headline": v["headline"], "interval": v["confidence_interval_95"]}
-            for k, v in value.items()
-            if isinstance(v, dict)
-        }
+    files, classical = baseline_files(root, split), {}
+    for pool, systems in files.items():
+        for path in sorted(set(systems.values())):
+            value = json.loads(path.read_text("utf-8"))
+            classical.setdefault(pool, {}).update(
+                {
+                    k: {
+                        "headline": v["headline"],
+                        "interval": v["confidence_interval_95"],
+                    }
+                    for k, v in value.items()
+                    if isinstance(v, dict)
+                }
+            )
+    language_id = language_id_baselines(root, split)
+    if language_id:
+        classical["lid"] = language_id
     external = {}
     if split == "test":
         for path in sorted((root / "artifacts/multitask/external").glob("*.json")):
@@ -178,6 +325,8 @@ def build(root: Path, split: str) -> dict:
         "scores": summarize(root, found, split),
         "primary": primary,
         "secondary": compare(root, found, SECONDARY, split),
+        "against_baselines": compare_baselines(root, found, files, split),
+        "ablations": ablations(root) if split == "dev" else [],
         "classical": classical,
         "external": external,
     }
@@ -185,6 +334,10 @@ def build(root: Path, split: str) -> dict:
 
 def pct(value: float | None, digits: int = 2) -> str:
     return "-" if value is None else f"{100 * value:.{digits}f}"
+
+
+def signed(value: float) -> str:
+    return f"{100 * value:+.2f}"
 
 
 def markdown(result: dict) -> str:
@@ -216,11 +369,12 @@ def markdown(result: dict) -> str:
         for name, systems in result["classical"].items():
             if name.removesuffix("-full") != base:
                 continue
-            for system in ("lexicon", "linear"):
+            for system in ("lexicon", "linear", "crf", "TF-IDF", "fastText"):
                 value = systems.get(f"{system}@{part}" if part else system)
                 if value:
                     low, high = value["interval"]["low"], value["interval"]["high"]
-                    label = f"{system}, all training data" if "full" in name else system
+                    everything = "full" in name or name == "lid"
+                    label = f"{system}, all training data" if everything else system
                     lines.append(
                         f"| {label} (no neural network) | {pct(value['headline'])} | - | - "
                         f"| {pct(low)} to {pct(high)} | - |"
@@ -229,23 +383,44 @@ def markdown(result: dict) -> str:
     for title, key in (
         ("Primary comparisons", "primary"),
         ("Secondary comparisons", "secondary"),
+        (
+            "Neural models against baselines without a neural network",
+            "against_baselines",
+        ),
     ):
-        if not result[key]:
+        if not result.get(key):
             continue
         last = "Holm p" if key == "primary" else "p (uncorrected)"
         lines += [
             f"## {title}",
             "",
-            f"| Question | Task | Comparison | Difference (points) | 95% interval | Per seed | {last} |",
-            "| --- | --- | --- | ---: | --- | --- | ---: |",
+            f"| Question | Task | Comparison | Difference (points) | 95% interval | Interval with seeds | Per seed | {last} |",
+            "| --- | --- | --- | ---: | --- | --- | --- | ---: |",
         ]
         for r in result[key]:
             p = r.get("p_holm", r["p_two_sided"])
-            seeds = ", ".join(f"{100 * d:+.2f}" for d in r["difference_by_seed"])
+            seeds = ", ".join(signed(d) for d in r["difference_by_seed"])
+            wide = r["interval_with_seeds"]
             lines.append(
                 f"| {r['question']} | {NAMES[r['task']]} | `{r['left']}` - `{r['right']}` | "
-                f"{100 * r['difference']:+.2f} | {100 * r['low']:+.2f} to {100 * r['high']:+.2f} | "
-                f"{seeds} | {p:.4f} |"
+                f"{signed(r['difference'])} | {signed(r['low'])} to {signed(r['high'])} | "
+                f"{signed(wide['low'])} to {signed(wide['high'])} | {seeds} | {p:.4f} |"
+            )
+        lines.append("")
+    if result.get("ablations"):
+        lines += [
+            "## Ablations of the joint model",
+            "",
+            "Development data and one seed only. Differences are variant minus `joint`.",
+            "",
+            "| Variant | Task | Variant score | `joint` | Difference (points) | 95% interval |",
+            "| --- | --- | ---: | ---: | ---: | --- |",
+        ]
+        for r in result["ablations"]:
+            lines.append(
+                f"| `{r['variant']}` | {NAMES[r['task']]} | {pct(r['headline'])} | "
+                f"{pct(r['joint'])} | {signed(r['difference'])} | "
+                f"{signed(r['low'])} to {signed(r['high'])} |"
             )
         lines.append("")
     if result["external"]:

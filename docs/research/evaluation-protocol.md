@@ -135,3 +135,32 @@ confirmatory significance. Negative and null results are reported the same way.
   differs between the first ten runs and all later ones. The ten runs were kept: none
   uses language ID, and the 1,690 NER and POS batches compared (one ordered pass over every
   training pool) were identical before and after the change.
+- **2026-12-25, after 28 of 54 runs had development scores, before the selection lock and
+  before any test prediction.** An internal audit led to five changes. They affect baselines
+  and reporting only. No neural run, setting or data split changes.
+  1. *Linear baseline, wider grid.* The smallest penalty of the first grid (1e-6) won on four
+     of five pools, so the baseline was probably under-tuned. The grid is now 1e-8 to 1e-4,
+     still chosen on development data. This can only make the baseline stronger. The first
+     outputs are kept in `artifacts/multitask/classical-superseded-grid3/`.
+  2. *CRF baseline added.* The linear baseline labels each word on its own. A linear-chain CRF
+     over the same features is the usual non-neural reference. Its L2 penalty (0.001 to 10) is
+     chosen on development data.
+  3. *Neural against non-neural.* Each `single-*` arm is compared with the linear and CRF
+     baselines trained on the same records, using the same paired bootstrap. These comparisons
+     are secondary.
+  4. *Seeds.* Every comparison also reports an interval that resamples training seeds together
+     with sentences. With three seeds it still understates seed variation. It is a sensitivity
+     check. The registered interval and the Holm-corrected test stay the primary analysis.
+  5. *Overlapping text.* NER scores are also computed without held-out records that share at
+     least half of their five-word sequences with the full training pool.
+  Language ID is shown next to the frozen `baseline-v1` classifiers on the same file. Those
+  were trained on 99,819 texts and `joint` on 2,800, so this is context, not a fair contest.
+- **2026-12-25, correction of a statement above.** "Every arm sees each task's data for the same
+  number of passes" is not exact. The 119 Kurmanji POS sentences are seen 20 times by
+  `single-kmr-pos` and 15 times (5 repeats, 3 epochs) by every shared arm. The small
+  Kurmanji NER subsets use more epochs than the full set, but both arms of each RQ3 pair use
+  the same number. No primary comparison is affected. The runs were not changed.
+- **2026-12-25, before the selection lock: AgaCKNER labels were read for a corpus audit.** The
+  label-quality analysis in the [dataset cards](datasets.md) counts how Adyan and AgaCKNER label the
+  same words. No model predicted on AgaCKNER. No arm, setting, baseline or label mapping was
+  changed because of it, and the RQ5 evaluation stays as registered above.

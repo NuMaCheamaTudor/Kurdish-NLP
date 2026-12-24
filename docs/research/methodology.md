@@ -8,7 +8,7 @@ The evaluation rules are in the [protocol](evaluation-protocol.md), the corpora 
 ```mermaid
 flowchart LR
   A[Pinned sources<br/>revision + SHA-256] --> B[Frozen releases<br/>leakage screening]
-  B --> C[Training<br/>17 arms x 3 seeds]
+  B --> C[Training<br/>18 arms x 3 seeds]
   C --> D[Development scores]
   D --> E[Selection lock<br/>weight hashes in Git]
   E --> F[One test evaluation<br/>per locked run]
@@ -69,6 +69,8 @@ uninterrupted one. GPU kernels are not guaranteed to be bit-reproducible.
   mentions. It shows what memorization alone achieves.
 - **Linear.** Logistic regression over the word, its affixes and shape, and two neighbours on
   each side, with the same BIO decoding.
+- **CRF.** A linear-chain conditional random field over the same features. It also learns which
+  labels follow each other.
 - **TF-IDF with logistic regression, and fastText,** for language identification, from the frozen
   `baseline-v1` experiment.
 

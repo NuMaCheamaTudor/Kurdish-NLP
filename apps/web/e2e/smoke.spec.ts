@@ -106,9 +106,29 @@ test("fits a phone screen @mobile", async ({ page }) => {
   await runExample(page, "Sorani");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
-  await page.goto("/models");
-  await expect(page.getByRole("heading", { name: "Models", level: 1 })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  for (const name of ["Models", "Benchmarks"]) {
+    await page.getByRole("link", { name, exact: true }).click();
+    await expect(page.getByRole("heading", { name, level: 1 })).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
+test("benchmarks page compares published systems and exports them", async ({ page, request }) => {
+  const reply = await request.get("/api/v1/benchmarks");
+  await page.goto("/benchmarks");
+  await expect(page.getByRole("region", { name: "Data" }).getByText("Mostly automatic labels", { exact: true })).toBeVisible();
+  test.skip(reply.status() === 404, "No tracked results yet.");
+  const published = await reply.json();
+  await page.getByLabel("Task").selectOption("kmr-ner");
+  const systems = page.getByRole("list", { name: "Systems, best first" });
+  const joint = systems.getByRole("button", { name: /^Joint, all tasks/ });
+  await expect(joint).toContainText((100 * published.scores["kmr-ner"].joint.mean).toFixed(2));
+  await joint.click();
+  await expect(joint).toHaveAttribute("aria-pressed", "true");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export CSV" }).click();
+  expect((await download).suggestedFilename()).toBe(`multitask-v1-${published.split}-kmr-ner.csv`);
 });
 
 test("models page shows real metadata", async ({ page, request }) => {

@@ -4,6 +4,35 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-25: Milestone 4, internal research audit
+
+Done before the selection lock and before any test prediction.
+
+- **Predictions and metrics.** An independent implementation recomputed every reported dev score
+  of the 28 runs finished by then from their saved predictions, with no difference. All weight
+  files match their recorded hashes. The official KuNER and UD test files are unchanged,
+  token for token.
+- **Leakage.** No held-out sentence of five or more words occurs verbatim in the training data of
+  its own task. 5.3% of the Adyan test records share half of their five-word sequences with the
+  training pool. Removing such records from dev moves NER scores by at most 0.3 points, and
+  about equally for every system.
+- **Defect in the baselines.** The best linear penalty lay on the edge of its grid on four of five
+  pools. The grid was widened and a CRF was added.
+- **Defect in the statistics.** Intervals covered only sentence sampling. A second interval now
+  resamples seeds too.
+- **Main finding: many of Adyan's person labels are wrong.** At least 22% of its PER tokens are on
+  words that linguists usually leave unlabelled, such as "said" and "more". Another 16% are on
+  words that they give another type, such as "Kurdistan". The first idea, that the labels are
+  inconsistent, was wrong: they repeat the same errors consistently ([details](datasets.md)).
+- **Correction: tokenization is at most a small part of the Sorani deficit.** The entry below
+  suggests that XLM-R's long splits explain it. On dev, with two seeds, the gap between the
+  neural model and the CRF is about the same for words of one or two subwords and for longer
+  ones: 12.0 and 11.8 points for Kurmanji NER, +0.1 and -0.4 for Sorani POS.
+- **Documentation errors fixed.** The study has 18 arms, not 17. Adyan does have a confirmed
+  license, CC BY 4.0. "The same number of passes" was not exact for Kurmanji POS.
+- Verdict: **PASS** for data handling and metrics. **CONDITIONAL PASS** for every Sorani NER score,
+  which measures agreement with a corpus that has systematic label errors.
+
 ## 2026-12-23: Milestone 3, multitask experiments (running)
 
 - Protocol registered before any test prediction, with amendments logged.

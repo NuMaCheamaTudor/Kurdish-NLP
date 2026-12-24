@@ -1,0 +1,543 @@
+{
+  "held_out_text_in_training_pools": {
+    "agackner/test": {
+      "ckb-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2533
+      },
+      "ckb-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2533
+      },
+      "fa-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2533
+      },
+      "kmr-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2533
+      },
+      "kmr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2533
+      },
+      "lid": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2533
+      },
+      "tr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2533
+      }
+    },
+    "ckb-ner/dev": {
+      "ckb-ner": {
+        "covered": 107,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2058
+      },
+      "ckb-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2058
+      },
+      "fa-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2058
+      },
+      "kmr-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2058
+      },
+      "kmr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2058
+      },
+      "lid": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2058
+      },
+      "tr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2058
+      }
+    },
+    "ckb-ner/test": {
+      "ckb-ner": {
+        "covered": 114,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2145
+      },
+      "ckb-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2145
+      },
+      "fa-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2145
+      },
+      "kmr-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2145
+      },
+      "kmr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2145
+      },
+      "lid": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2145
+      },
+      "tr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 2145
+      }
+    },
+    "ckb-pos/dev": {
+      "ckb-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 511
+      },
+      "ckb-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 511
+      },
+      "fa-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 511
+      },
+      "kmr-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 511
+      },
+      "kmr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 511
+      },
+      "lid": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 511
+      },
+      "tr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 1,
+        "records": 511
+      }
+    },
+    "ckb-pos/test": {
+      "ckb-ner": {
+        "covered": 1,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 501
+      },
+      "ckb-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 501
+      },
+      "fa-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 501
+      },
+      "kmr-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 501
+      },
+      "kmr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 501
+      },
+      "lid": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 501
+      },
+      "tr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 501
+      }
+    },
+    "kmr-ner/dev": {
+      "ckb-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 783
+      },
+      "ckb-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 783
+      },
+      "fa-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 783
+      },
+      "kmr-ner": {
+        "covered": 9,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 783
+      },
+      "kmr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 783
+      },
+      "lid": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 783
+      },
+      "tr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 783
+      }
+    },
+    "kmr-ner/test": {
+      "ckb-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 792
+      },
+      "ckb-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 792
+      },
+      "fa-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 792
+      },
+      "kmr-ner": {
+        "covered": 17,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 792
+      },
+      "kmr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 792
+      },
+      "lid": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 792
+      },
+      "tr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 792
+      }
+    },
+    "kmr-pos/dev": {
+      "ckb-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 46
+      },
+      "ckb-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 46
+      },
+      "fa-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 46
+      },
+      "kmr-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 46
+      },
+      "kmr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 46
+      },
+      "lid": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 46
+      },
+      "tr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 46
+      }
+    },
+    "kmr-pos/test": {
+      "ckb-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 759
+      },
+      "ckb-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 759
+      },
+      "fa-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 759
+      },
+      "kmr-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 759
+      },
+      "kmr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 759
+      },
+      "lid": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 759
+      },
+      "tr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 759
+      }
+    },
+    "lid/dev": {
+      "ckb-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12468
+      },
+      "ckb-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12468
+      },
+      "fa-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12468
+      },
+      "kmr-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12468
+      },
+      "kmr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12468
+      },
+      "lid": {
+        "covered": 24,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12468
+      },
+      "tr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12468
+      }
+    },
+    "lid/test": {
+      "ckb-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12467
+      },
+      "ckb-pos": {
+        "covered": 1,
+        "identical": 1,
+        "identical_short": 0,
+        "records": 12467
+      },
+      "fa-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12467
+      },
+      "kmr-ner": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12467
+      },
+      "kmr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12467
+      },
+      "lid": {
+        "covered": 20,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12467
+      },
+      "tr-pos": {
+        "covered": 0,
+        "identical": 0,
+        "identical_short": 0,
+        "records": 12467
+      }
+    }
+  },
+  "official_files_unchanged": {
+    "kurmanji-ner-v1.0": {
+      "identical": true,
+      "tokens": 23199
+    },
+    "kurmanji-pos-v2.1 (UD)": {
+      "identical": true,
+      "tokens": 10017
+    }
+  },
+  "rule": {
+    "covered_share": 0.5,
+    "words": 5
+  },
+  "test_text_in_development_data": {
+    "ckb-ner": {
+      "covered": 10,
+      "identical": 0,
+      "identical_short": 0,
+      "records": 2145
+    },
+    "ckb-pos": {
+      "covered": 0,
+      "identical": 0,
+      "identical_short": 0,
+      "records": 501
+    },
+    "kmr-ner": {
+      "covered": 0,
+      "identical": 0,
+      "identical_short": 0,
+      "records": 792
+    },
+    "kmr-pos": {
+      "covered": 0,
+      "identical": 0,
+      "identical_short": 0,
+      "records": 759
+    },
+    "lid": {
+      "covered": 66,
+      "identical": 0,
+      "identical_short": 0,
+      "records": 12467
+    }
+  },
+  "training_records": {
+    "ckb-ner": 17396,
+    "ckb-pos": 4023,
+    "fa-pos": 4798,
+    "kmr-ner": 6223,
+    "kmr-pos": 119,
+    "lid": 2800,
+    "tr-pos": 7803
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "datasets": [
+    {
+      "caution": "Scores measure agreement with mostly automatic labels.",
+      "label_quality": "silver",
+      "labels_made_by": "Matched against a 12,030-entry lexicon; a random 30% was validated by people",
+      "language": "Sorani",
+      "license": "CC BY 4.0",
+      "records": {
+        "dev": 2058,
+        "test": 2145,
+        "train": 17396
+      },
+      "reference": "https://doi.org/10.17632/6gffcrcj75.2",
+      "release": "sorani-ner-v2.0",
+      "script": "Arabic",
+      "task": "Named entities",
+      "title": "Adyan"
+    },
+    {
+      "caution": "Evaluation only. News from one outlet.",
+      "label_quality": "human",
+      "labels_made_by": "Two linguists",
+      "language": "Sorani",
+      "license": "CC BY 4.0",
+      "records": {
+        "dev": 0,
+        "test": 2533,
+        "train": 0
+      },
+      "reference": "https://doi.org/10.17632/b3wvj6jgx8.2",
+      "release": "sorani-ner-external-v1.0",
+      "script": "Arabic",
+      "task": "Named entities",
+      "title": "AgaCKNER"
+    },
+    {
+      "caution": "News text only.",
+      "label_quality": "human",
+      "labels_made_by": "Native speakers",
+      "language": "Kurmanji",
+      "license": "CC BY 4.0",
+      "records": {
+        "dev": 783,
+        "test": 792,
+        "train": 6223
+      },
+      "reference": "https://aclanthology.org/2025.winlp-main.8/",
+      "release": "kurmanji-ner-v1.0",
+      "script": "Latin",
+      "task": "Named entities",
+      "title": "KuNER"
+    },
+    {
+      "caution": "The splits are made by this project. Eight coarse tags, not UPOS.",
+      "label_quality": "corrected",
+      "labels_made_by": "Tagged by a CRF, then corrected by two experts",
+      "language": "Sorani",
+      "license": "CC BY 4.0",
+      "records": {
+        "dev": 511,
+        "test": 501,
+        "train": 4023
+      },
+      "reference": "https://doi.org/10.57967/hf/9940",
+      "release": "sorani-pos-v1.0",
+      "script": "Arabic",
+      "task": "Part of speech",
+      "title": "Kurdish_POS"
+    },
+    {
+      "caution": "Very little training data. Development scores are noisy.",
+      "label_quality": "human",
+      "labels_made_by": "Universal Dependencies annotators",
+      "language": "Kurmanji",
+      "license": "CC BY-SA 4.0",
+      "records": {
+        "dev": 46,
+        "test": 759,
+        "train": 119
+      },
+      "reference": "https://universaldependencies.org/treebanks/kmr_kurmanji/",
+      "release": "kurmanji-pos-v2.1",
+      "script": "Latin",
+      "task": "Part of speech",
+      "title": "UD Kurmanji and Bezeyni"
+    },
+    {
+      "caution": "Training data only.",
+      "label_quality": "human",
+      "labels_made_by": "Universal Dependencies annotators; Persian was converted from manual labels",
+      "language": "Persian, Turkish",
+      "license": "CC BY-SA 4.0",
+      "records": {
+        "dev": 0,
+        "test": 0,
+        "train": 12601
+      },
+      "reference": "https://universaldependencies.org/",
+      "release": "ud-donors-v1.0",
+      "script": "Arabic, Latin",
+      "task": "Part of speech",
+      "title": "UD Persian Seraji and Turkish BOUN"
+    },
+    {
+      "caution": "Test data comes from the same sources as the training data.",
+      "label_quality": "source",
+      "labels_made_by": "The language each source declares",
+      "language": "Sorani, Kurmanji, Southern Kurdish and four others",
+      "license": "Several; see the documentation",
+      "records": {
+        "dev": 12468,
+        "test": 12467,
+        "train": 99819
+      },
+      "reference": "https://github.com/NuMaCheamaTudor/Kurdish-NLP/blob/main/docs/language-identification.md",
+      "release": "dataset-v1",
+      "script": "Arabic, Latin",
+      "task": "Language identification",
+      "title": "Language ID Dataset V1"
+    }
+  ]
+}

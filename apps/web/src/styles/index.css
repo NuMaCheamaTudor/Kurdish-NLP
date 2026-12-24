@@ -21,6 +21,9 @@
   --color-accent-strong: #2b6461;
   --color-accent-soft: #e6f0ee;
   --color-compare: #8fa3a6;
+  /* Chart series. A colour-blind-safe pair, shared with the thesis figures. */
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
   --color-warn: #8a5a12;
   --color-warn-soft: #fbf4e6;
   --color-warn-line: #efdcb5;

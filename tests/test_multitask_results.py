@@ -26,6 +26,7 @@ def synthetic():
         "question": "RQ1", "task": "kmr-ner", "left": "joint", "right": "single-kmr-ner",
         "difference": 0.01, "low": -0.01, "high": 0.03, "p_two_sided": 0.2, "p_holm": 0.8,
         "seeds": [1, 2], "difference_by_seed": [0.0, 0.02],
+        "interval_with_seeds": {"low": -0.02, "high": 0.04},
     }  # fmt: skip
     side = {"headline": 0.6, "boundary_only_f1": 0.7,
             "confidence_interval_95": {"low": 0.5, "high": 0.7}}  # fmt: skip
@@ -52,7 +53,7 @@ def test_tables_show_missing_runs_baselines_and_corrected_values():
     assert "**Missing runs:** joint-s7" in text
     assert "| lexicon (no neural network) | 40.00 |" in text
     assert "| linear (no neural network) | 30.00 |" in text
-    assert "| +1.00 | -1.00 to +3.00 | +0.00, +2.00 | 0.8000 |" in text
+    assert "| +1.00 | -1.00 to +3.00 | -2.00 to +4.00 | +0.00, +2.00 | 0.8000 |" in text
     assert "| `released-v2` | 90.00 | 60.00 |" in text
 
 
@@ -83,3 +84,48 @@ def test_each_entity_error_gets_exactly_one_category():
         [{"labels": ["X", "X", "X"]}],
     )
     assert totals == {"correct": 1, "Y read as X": 1}
+
+
+def test_seed_aware_interval_widens_when_seeds_disagree():
+    import numpy as np
+
+    rng = np.random.default_rng(0)
+
+    def run(rate):
+        return np.stack(
+            [rng.random(400) < rate, np.ones(400), np.zeros(400)], 1
+        ).astype(float)
+
+    stable, varied = [run(0.8) for _ in range(3)], [run(r) for r in (0.6, 0.8, 0.95)]
+    other = [run(0.8) for _ in range(3)]
+
+    def width(left):
+        value = results.seed_aware_interval("pos", left, other, samples=1000)
+        return value["high"] - value["low"]
+
+    plain = results.paired_difference("pos", varied, other, samples=1000)
+    assert width(varied) > 1.5 * (plain["high"] - plain["low"])
+    assert width(varied) > 1.5 * width(stable)
+    # A deterministic baseline is a single run and must not break the resampling.
+    assert (
+        results.seed_aware_interval("pos", stable, [run(0.5)], samples=200)["low"] > 0
+    )
+
+
+def test_baseline_predictions_are_scored_like_the_neural_ones(tmp_path, monkeypatch):
+    rows = [
+        {"id": "ud-kmr-1", "tokens": ["a", "b"], "labels": ["NOUN", None]},
+        {"id": "bezeyni-1", "tokens": ["c"], "labels": ["VERB"]},
+    ]
+    monkeypatch.setattr(results, "records", lambda *a, **k: rows)
+    path = tmp_path / "artifacts/multitask/crf/kmr-pos-dev.json"
+    path.parent.mkdir(parents=True)
+    path.write_text("{}")
+    path.with_suffix(".predictions.json").write_text(
+        '{"crf": [["NOUN", "ADJ"], ["ADV"]]}'
+    )
+    assert results.baseline_files(tmp_path, "dev") == {"kmr-pos": {"crf": path}}
+    everything = results.baseline_counts(tmp_path, path, "crf", "kmr-pos", "dev")
+    assert everything.tolist() == [[1, 1, 0], [0, 1, 0]]
+    only_ud = results.baseline_counts(tmp_path, path, "crf", "kmr-pos@ud", "dev")
+    assert only_ud.tolist() == [[1, 1, 0]]

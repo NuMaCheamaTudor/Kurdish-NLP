@@ -2,6 +2,7 @@ import type {
   AnalyzeRequest,
   AnalyzeResponse,
   BenchmarksResponse,
+  DatasetsResponse,
   DetectRequest,
   DetectResponse,
   ModelsResponse,
@@ -70,6 +71,9 @@ export const api = {
   },
   benchmarks(signal?: AbortSignal): Promise<BenchmarksResponse> {
     return request("/api/v1/benchmarks", { signal });
+  },
+  datasets(signal?: AbortSignal): Promise<DatasetsResponse> {
+    return request("/api/v1/datasets", { signal });
   },
   detect(body: DetectRequest, signal?: AbortSignal): Promise<DetectResponse> {
     return request("/api/v1/detect", { method: "POST", body: JSON.stringify(body), signal });
