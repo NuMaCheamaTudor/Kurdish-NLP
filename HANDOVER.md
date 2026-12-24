@@ -39,6 +39,7 @@ git add configs/multitask/selection-v1.lock.json && git commit -m "exp(multitask
 .venv/bin/python -m kurdish_nlp.multitask.classical test
 .venv/bin/python -m kurdish_nlp.multitask.crf test
 .venv-ner/bin/python -m kurdish_nlp.multitask.external
+.venv/bin/python -m kurdish_nlp.multitask.propagation
 .venv/bin/python -m kurdish_nlp.multitask.results test
 .venv/bin/python -m kurdish_nlp.multitask.audit runs --split test
 # On an otherwise idle machine:

@@ -20,7 +20,14 @@ pytest.importorskip("sklearn")
 
 from test_multitask import FakeTokenizer, synthetic_records, tiny
 
-from kurdish_nlp.multitask import audit, classical, experiment, external, results
+from kurdish_nlp.multitask import (
+    audit,
+    classical,
+    experiment,
+    external,
+    propagation,
+    results,
+)
 from kurdish_nlp.ner.dataset import sha256
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,7 +65,15 @@ def project(tmp_path, monkeypatch):
         (tmp_path / CONFIGS / name).write_text(json.dumps(config))
     encoder = tmp_path / "encoder"
     tiny(["kmr-ner"]).encoder.config.save_pretrained(encoder)
-    for name in ("experiment", "audit", "classical", "crf", "external", "results"):
+    for name in (
+        "experiment",
+        "audit",
+        "classical",
+        "crf",
+        "external",
+        "propagation",
+        "results",
+    ):
         module = importlib.import_module(f"kurdish_nlp.multitask.{name}")
         monkeypatch.setattr(module, "records", synthetic_records)
     monkeypatch.setattr(experiment, "tokenizer_for", lambda root: FakeTokenizer())
@@ -67,6 +82,7 @@ def project(tmp_path, monkeypatch):
         experiment, "build_model", lambda root, c: tiny(list(c["train"]))
     )
     monkeypatch.setattr(external, "load", human_labels)
+    monkeypatch.setattr(propagation, "load", human_labels)
     monkeypatch.setattr(
         external, "released_v2",
         lambda root, device: lambda rows: [["O"] * len(r["tokens"]) for r in rows],
@@ -118,6 +134,9 @@ def test_documented_commands_run_from_training_to_test_tables(project, capsys):
     assert len(result["against_baselines"]) == 4 * systems
     # Lexicon and linear on two pools, the released model, and four neural runs.
     assert len(result["external"]) == 4 + 1 + 4
+    command("propagation")
+    traced = json.loads((root / propagation.RESULT).read_text("utf-8"))
+    assert len(traced) == len(result["external"])
     text = results.markdown(result)
     assert "test data" in text and "Missing runs" not in text
 

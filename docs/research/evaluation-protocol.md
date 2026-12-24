@@ -164,3 +164,11 @@ confirmatory significance. Negative and null results are reported the same way.
   label-quality analysis in the [dataset cards](datasets.md) counts how Adyan and AgaCKNER label the
   same words. No model predicted on AgaCKNER. No arm, setting, baseline or label mapping was
   changed because of it, and the RQ5 evaluation stays as registered above.
+- **2026-12-25, before the selection lock and before any model predicted on AgaCKNER: how RQ5
+  errors are explained.** Descriptive only, one count per word. A word counts as falsely labelled
+  if a system gives it PER, LOC or ORG and the human label, after the registered mapping, is
+  different. Each such word is looked up in the system's own Adyan training pool:
+  1. *taught by the training labels*: more than half of its training labels have the same type;
+  2. *training labels differ*: it occurs in training, but without that majority;
+  3. *not in training*.
+  A large first group means that the error comes from the labels, not from the model.
