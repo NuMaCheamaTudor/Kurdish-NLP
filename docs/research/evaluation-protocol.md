@@ -143,7 +143,7 @@ confirmatory significance. Negative and null results are reported the same way.
      still chosen on development data. This can only make the baseline stronger. The first
      outputs are kept in `artifacts/multitask/classical-superseded-grid3/`.
   2. *CRF baseline added.* The linear baseline labels each word on its own. A linear-chain CRF
-     over the same features is the usual non-neural reference. Its L2 penalty (0.01 to 10) is
+     over the same features is the usual non-neural reference. Its L2 penalty (0.001 to 10) is
      chosen on development data.
   3. *Neural against non-neural.* Each `single-*` arm is compared with the linear and CRF
      baselines trained on the same records, using the same paired bootstrap. These comparisons

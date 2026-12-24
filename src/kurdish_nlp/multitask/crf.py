@@ -22,7 +22,7 @@ from .experiment import LOCK
 from .tasks import TASKS, records
 
 OUTPUT = Path("artifacts/multitask/crf")
-PENALTIES = (0.01, 0.1, 1.0, 10.0)  # L2 strength; chosen on development data.
+PENALTIES = (0.001, 0.01, 0.1, 1.0, 10.0)  # L2 strength; chosen on development data.
 ITERATIONS = 100
 
 
