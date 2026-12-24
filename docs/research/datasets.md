@@ -31,7 +31,8 @@ Rules shared by all releases:
 ## sorani-ner-v2.0 (Adyan)
 
 Frozen before this study; full card in [`docs/sorani-ner-v2.md`](../sorani-ner-v2.md).
-CC BY 4.0, DOI 10.17632/6gffcrcj75.2.
+CC BY 4.0, DOI 10.17632/6gffcrcj75.2. The local source file has the same SHA-256 as the
+published `Adyan_Kurdish.txt` (checked 2026-12-25).
 
 **Label quality.** The authors matched each token, after optional affix stripping,
 against a lexicon of 12,030 entities, then manually validated a random 30%. The released

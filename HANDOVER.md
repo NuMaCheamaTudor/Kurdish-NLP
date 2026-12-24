@@ -21,7 +21,7 @@ Every step skips finished work, and an interrupted run resumes from its last sav
 
 ```bash
 export PYTHONPATH=src HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-# 1. Finish all arms (17 arms x 3 seeds), then the ablations
+# 1. Finish all arms (18 arms x 3 seeds), then the ablations
 .venv-ner/bin/python -m kurdish_nlp.multitask run
 .venv-ner/bin/python -m kurdish_nlp.multitask run --config configs/multitask/ablations-v1.json
 # 2. Development tables; review them before going on

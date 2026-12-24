@@ -9,6 +9,10 @@ artifact, not a usable quality baseline. Studio routing is unchanged.
 > assigned automatically from a 12,030-entry lexicon and that a random 30% was manually
 > validated ([paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12433466/)). All scores on
 > this release measure agreement with those mostly automatic labels.
+>
+> **License (added 2026-12-25).** The source is CC BY 4.0, DOI 10.17632/6gffcrcj75.2, and the
+> file below is byte-identical to the published one. This replaces the statement further
+> down that no license was confirmed.
 
 ## Verified source audit
 

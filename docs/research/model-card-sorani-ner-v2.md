@@ -43,7 +43,8 @@ Its accuracy on human labels has not been measured yet. That evaluation is RQ5 i
 - The corpus has no article identifiers, so parts of one article may be in both training and test.
 - Recall is lower than precision: the model misses more entities than it invents.
 - It is meant for Sorani only. Kurmanji input has not been evaluated.
-- The corpus source has no confirmed license. Check this before redistributing the weights.
+- The corpus is CC BY 4.0 (DOI 10.17632/6gffcrcj75.2). The local file is byte-identical to the
+  published one. Redistributed weights should credit its authors.
 
 ## Intended use
 
