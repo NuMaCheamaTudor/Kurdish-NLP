@@ -16,8 +16,10 @@ Done before the selection lock and before any test prediction.
   its own task. 5.3% of the Adyan test records share half of their five-word sequences with the
   training pool. Removing such records from dev moves NER scores by at most 0.3 points, and
   about equally for every system.
-- **Defect in the baselines.** The best linear penalty lay on the edge of its grid on four of five
-  pools. The grid was widened and a CRF was added.
+- **Baselines checked.** The best linear penalty lay on the edge of its grid on four of five pools.
+  The grid was widened; the same penalties won, so the earlier scores stand. A CRF was added. It
+  is the stronger baseline for Kurmanji NER (78.35 against 76.37), the linear model for
+  Sorani NER (85.10 against 83.64) and Sorani POS (94.19 against 93.56).
 - **Defect in the statistics.** Intervals covered only sentence sampling. A second interval now
   resamples seeds too.
 - **Main finding: many of Adyan's person labels are wrong.** At least 22% of its PER tokens are on

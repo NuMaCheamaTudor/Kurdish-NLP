@@ -174,3 +174,9 @@ confirmatory significance. Negative and null results are reported the same way.
   2. *training labels differ*: it occurs in training, but without that majority;
   3. *not in training*.
   A large first group means that the error comes from the labels, not from the model.
+- **2026-12-25, outcome of the wider linear grid.** The same penalties won again on all five pools
+  (1e-5 for Sorani POS, 1e-6 elsewhere), so no linear development score changed. The chosen
+  models for Sorani NER, Kurmanji NER and Sorani POS stop on their own after 15 to 24 of at most
+  30 passes. Weaker penalties can reach that limit. With up to 100 passes, a penalty of 1e-7
+  still scores lower than the chosen one on Kurmanji NER (74.85 against 76.37) and Sorani POS
+  (93.62 against 94.19). The limit was not changed.
