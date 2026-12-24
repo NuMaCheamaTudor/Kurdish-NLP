@@ -1,6 +1,6 @@
 # Handover
 
-State of the project for whoever continues it. Updated 2026-12-23. Details are in the
+State of the project for whoever continues it. Updated 2026-12-25. Details are in the
 [research journal](docs/research/journal.md).
 
 ## Where things are
@@ -24,16 +24,25 @@ export PYTHONPATH=src HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 # 1. Finish all arms (18 arms x 3 seeds), then the ablations
 .venv-ner/bin/python -m kurdish_nlp.multitask run
 .venv-ner/bin/python -m kurdish_nlp.multitask run --config configs/multitask/ablations-v1.json
-# 2. Development tables; review them before going on
+# 2. Baselines, development tables and audits; review them before going on
+.venv/bin/python -m kurdish_nlp.multitask.classical dev
+.venv/bin/python -m kurdish_nlp.multitask.crf dev
 .venv/bin/python -m kurdish_nlp.multitask.results dev
+.venv-ner/bin/python -m kurdish_nlp.multitask.fragmentation
+.venv/bin/python -m kurdish_nlp.multitask.audit runs --weights
+.venv-ner/bin/python -m kurdish_nlp.multitask.audit reload joint-s1729
 # 3. Freeze the selection and commit the lock BEFORE any test evaluation
 .venv-ner/bin/python -m kurdish_nlp.multitask lock
 git add configs/multitask/selection-v1.lock.json && git commit -m "exp(multitask): lock the selection"
 # 4. One test evaluation per locked run, baselines and external labels
 .venv-ner/bin/python -m kurdish_nlp.multitask test
 .venv/bin/python -m kurdish_nlp.multitask.classical test
+.venv/bin/python -m kurdish_nlp.multitask.crf test
 .venv-ner/bin/python -m kurdish_nlp.multitask.external
 .venv/bin/python -m kurdish_nlp.multitask.results test
+.venv/bin/python -m kurdish_nlp.multitask.audit runs --split test
+# On an otherwise idle machine:
+.venv-ner/bin/python -m kurdish_nlp.multitask.latency joint single-kmr-ner --device cpu
 # 5. Package the joint model for the Studio and pin the printed digest in
 #    configs/multitask/deployment-v1.lock.json
 .venv-ner/bin/python -m kurdish_nlp.multitask.inference export joint 1729 models/multitask/kurdish-joint-v1
@@ -52,6 +61,8 @@ git add configs/multitask/selection-v1.lock.json && git commit -m "exp(multitask
 
 ## Known gaps
 
+- Adyan, the Sorani NER training corpus, has systematic errors in its person labels
+  (see the dataset cards). Sorani NER scores measure agreement with those labels.
 - The CUDA mixed-precision path has never run on a real GPU. Use the preflight cell in
   `notebooks/multitask_colab.ipynb` first.
 - Kurmanji POS has almost no Kurmanji training data. Treat it as experimental.

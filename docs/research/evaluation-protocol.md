@@ -160,3 +160,7 @@ confirmatory significance. Negative and null results are reported the same way.
   `single-kmr-pos` and 15 times (5 repeats, 3 epochs) by every shared arm. The small
   Kurmanji NER subsets use more epochs than the full set, but both arms of each RQ3 pair use
   the same number. No primary comparison is affected. The runs were not changed.
+- **2026-12-25, before the selection lock: AgaCKNER labels were read for a corpus audit.** The
+  label-quality analysis in the [dataset cards](datasets.md) counts how Adyan and AgaCKNER label the
+  same words. No model predicted on AgaCKNER. No arm, setting, baseline or label mapping was
+  changed because of it, and the RQ5 evaluation stays as registered above.
