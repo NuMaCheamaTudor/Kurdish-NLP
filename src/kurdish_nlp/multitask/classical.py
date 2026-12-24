@@ -31,7 +31,8 @@ SYSTEMS = {
     "ckb-pos": {},
     "kmr-pos": {},
 }
-ALPHAS = (1e-6, 1e-5, 1e-4)
+# Widened before the selection lock: 1e-6 was the edge of the first grid and won.
+ALPHAS = (1e-8, 1e-7, 1e-6, 1e-5, 1e-4)
 
 
 def key(token: str) -> str:
@@ -156,7 +157,8 @@ def wrap(labels):
     return [{"labels": x} for x in labels]
 
 
-def run(root: Path, name: str, split: str) -> dict:
+def run(root: Path, name: str, split: str) -> tuple[dict, dict[str, list]]:
+    """Metrics, and the predicted labels of both systems."""
     if split == "test" and not (root / LOCK).is_file():
         raise ValueError("Test evaluation requires the committed selection lock")
     options = SYSTEMS[name]
@@ -168,18 +170,21 @@ def run(root: Path, name: str, split: str) -> dict:
     seen = entity_vocabulary(train) if is_ner else vocabulary(train)
     result = {"task": task, "split": split, "train_records": len(train)}
     lookup = lexicon_ner if is_ner else lexicon_pos
-    result["lexicon"] = report(task, rows, wrap(lookup(train, rows)), seen=seen)
-    fitted, tuning = {}, {}
+    matched = wrap(lookup(train, rows))
+    result["lexicon"] = report(task, rows, matched, seen=seen)
+    best, tuning = None, {}
     probe = Linear(task, 1.0)
     train_matrix, dev_matrix = probe.matrix(train), probe.matrix(dev)
-    for alpha in ALPHAS:
-        fitted[alpha] = Linear(task, alpha).fit(train, train_matrix)
-        guess = wrap(fitted[alpha].predict(dev, dev_matrix))
+    for alpha in ALPHAS:  # Ascending, so a tie keeps the stronger penalty.
+        model = Linear(task, alpha).fit(train, train_matrix)
+        guess = wrap(model.predict(dev, dev_matrix))
         tuning[alpha] = report(task, dev, guess)["headline"]
-    alpha = max(ALPHAS, key=lambda a: (tuning[a], a))
+        if best is None or tuning[alpha] >= tuning[best[0]]:
+            best = (alpha, model)  # Only one model stays in memory.
+    alpha, model = best
     matrix = dev_matrix if split == "dev" else probe.matrix(rows)
     begin = time.perf_counter()
-    guess = wrap(fitted[alpha].predict(rows, matrix))
+    guess = wrap(model.predict(rows, matrix))
     result["linear"] = report(task, rows, guess, seen=seen) | {
         "alpha": alpha,
         "dev_by_alpha": {str(a): v for a, v in tuning.items()},
@@ -188,13 +193,14 @@ def run(root: Path, name: str, split: str) -> dict:
     if name == "kmr-pos":
         ud = [i for i, r in enumerate(rows) if r["id"].startswith("ud-kmr-")]
         for system, labels in (
-            ("lexicon", wrap(lookup(train, rows))),
+            ("lexicon", matched),
             ("linear", guess),
         ):
             result[f"{system}@ud"] = report(
                 task, [rows[i] for i in ud], [labels[i] for i in ud], seen=seen
             )
-    return result
+    labels = {"lexicon": matched, "linear": guess}
+    return result, {k: [p["labels"] for p in v] for k, v in labels.items()}
 
 
 def main() -> None:
@@ -208,8 +214,9 @@ def main() -> None:
         if output.exists():
             print(f"SKIP {output.name}")
             continue
-        result = run(args.root, name, args.split)
+        result, predictions = run(args.root, name, args.split)
         output.parent.mkdir(parents=True, exist_ok=True)
+        output.with_suffix(".predictions.json").write_text(json.dumps(predictions))
         output.write_bytes(encoded(result))
         scores = {
             k: round(100 * v["headline"], 2)
