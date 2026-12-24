@@ -155,3 +155,8 @@ confirmatory significance. Negative and null results are reported the same way.
      least half of their five-word sequences with the full training pool.
   Language ID is shown next to the frozen `baseline-v1` classifiers on the same file. Those
   were trained on 99,819 texts and `joint` on 2,800, so this is context, not a fair contest.
+- **2026-12-25, correction of a statement above.** "Every arm sees each task's data for the same
+  number of passes" is not exact. The 119 Kurmanji POS sentences are seen 20 times by
+  `single-kmr-pos` and 15 times (5 repeats, 3 epochs) by every shared arm. The small
+  Kurmanji NER subsets use more epochs than the full set, but both arms of each RQ3 pair use
+  the same number. No primary comparison is affected. The runs were not changed.
