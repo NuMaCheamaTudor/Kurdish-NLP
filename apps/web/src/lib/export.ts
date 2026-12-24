@@ -2,7 +2,7 @@ import type { AnalyzeResponse } from "./types";
 
 type Cell = string | number | null | undefined;
 
-function csvLine(cells: Cell[]): string {
+export function csvLine(cells: Cell[]): string {
   return cells
     .map((cell) => {
       const value = cell === null || cell === undefined ? "" : String(cell);

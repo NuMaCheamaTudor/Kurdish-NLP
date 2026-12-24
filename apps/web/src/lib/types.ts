@@ -233,7 +233,37 @@ export interface Comparison {
   high: number;
   p_two_sided: number;
   p_holm: number | null;
+  interval_with_seeds: Interval | null;
   difference_by_seed: number[];
+}
+
+export interface Ablation {
+  variant: string;
+  seed: number;
+  task: string;
+  headline: number;
+  joint: number;
+  difference: number;
+  low: number;
+  high: number;
+}
+
+export interface Dataset {
+  release: string;
+  title: string;
+  task: string;
+  language: string;
+  script: string;
+  license: string;
+  reference: string;
+  label_quality: "human" | "corrected" | "silver" | "source";
+  labels_made_by: string;
+  caution: string;
+  records: { train: number; dev: number; test: number };
+}
+
+export interface DatasetsResponse {
+  datasets: Dataset[];
 }
 
 export interface BenchmarksResponse {
@@ -243,6 +273,8 @@ export interface BenchmarksResponse {
   classical: Record<string, Record<string, { headline: number; interval: Interval }>>;
   primary: Comparison[];
   secondary: Comparison[];
+  against_baselines: Comparison[];
+  ablations: Ablation[];
   external: Record<
     string,
     Record<"agackner" | "adyan_test_three_types", { headline: number; boundary_only_f1: number; confidence_interval_95: Interval }>

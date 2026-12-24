@@ -33,7 +33,19 @@ class Comparison(BaseModel):
     high: float
     p_two_sided: float
     p_holm: float | None = None
+    interval_with_seeds: Interval | None = None
     difference_by_seed: list[float]
+
+
+class Ablation(BaseModel):
+    variant: str
+    seed: int
+    task: str
+    headline: float
+    joint: float
+    difference: float
+    low: float
+    high: float
 
 
 class ExternalScore(BaseModel):
@@ -51,4 +63,26 @@ class BenchmarksResponse(BaseModel):
     classical: dict[str, dict[str, BaselineScore]]
     primary: list[Comparison]
     secondary: list[Comparison]
+    against_baselines: list[Comparison] = []
+    ablations: list[Ablation] = Field(
+        default=[], description="Variants of the joint model on development data."
+    )
     external: dict[str, dict[str, ExternalScore]]
+
+
+class Dataset(BaseModel):
+    release: str
+    title: str
+    task: str
+    language: str
+    script: str
+    license: str
+    reference: str
+    label_quality: Literal["human", "corrected", "silver", "source"]
+    labels_made_by: str
+    caution: str
+    records: dict[Literal["train", "dev", "test"], int]
+
+
+class DatasetsResponse(BaseModel):
+    datasets: list[Dataset]

@@ -15,10 +15,10 @@ const NAV: { route: Route; label: string }[] = [
 export function Header({ route }: { route: Route }) {
   return (
     <header className="sticky top-0 z-20 border-b border-line/80 bg-canvas/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1160px] items-center gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-[1160px] items-center gap-6 px-4 max-sm:gap-4 sm:px-6 lg:px-8">
         <Link to="studio" className="flex items-center gap-2.5 rounded-md" aria-label="Kurdish NLP, Studio">
           <LogoMark className="size-[22px]" />
-          <span className="text-[15px] font-semibold tracking-[-0.01em] whitespace-nowrap">Kurdish NLP</span>
+          <span className="text-[15px] font-semibold tracking-[-0.01em] whitespace-nowrap max-sm:sr-only">Kurdish NLP</span>
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1 max-sm:-ml-2">
           {NAV.map((item) => {
@@ -44,7 +44,7 @@ export function Header({ route }: { route: Route }) {
           rel="noreferrer"
           className="ml-auto inline-flex items-center gap-1 rounded-md text-[13.5px] text-ink-3 transition-colors duration-150 hover:text-ink"
         >
-          GitHub
+          <span className="max-sm:sr-only">GitHub</span>
           <ArrowUpRight aria-hidden className="size-3.5" />
         </a>
       </div>
