@@ -28,6 +28,10 @@ Done before the selection lock and before any test prediction.
   suggests that XLM-R's long splits explain it. On dev, with two seeds, the gap between the
   neural model and the CRF is about the same for words of one or two subwords and for longer
   ones: 12.0 and 11.8 points for Kurmanji NER, +0.1 and -0.4 for Sorani POS.
+- **Evaluation path rehearsed.** The documented commands, from training to the test tables, now
+  run in an automated test on synthetic data. Changed weights never reach the test set.
+- **Significance test checked.** With two equally good simulated systems, the paired bootstrap
+  rejects in 4.0% to 6.4% of cases at the 5% level.
 - **Documentation errors fixed.** The study has 18 arms, not 17. Adyan does have a confirmed
   license, CC BY 4.0. "The same number of passes" was not exact for Kurmanji POS.
 - Verdict: **PASS** for data handling and metrics. **CONDITIONAL PASS** for every Sorani NER score,

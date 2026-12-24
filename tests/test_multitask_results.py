@@ -1,8 +1,10 @@
 """Aggregation rules and rendering on synthetic numbers."""
 
+import numpy as np
 import pytest
 
 from kurdish_nlp.multitask import results
+from kurdish_nlp.multitask.evaluation import paired_difference
 
 
 def test_holm_is_monotone_and_keeps_the_original_order():
@@ -87,7 +89,6 @@ def test_each_entity_error_gets_exactly_one_category():
 
 
 def test_seed_aware_interval_widens_when_seeds_disagree():
-    import numpy as np
 
     rng = np.random.default_rng(0)
 
@@ -129,3 +130,23 @@ def test_baseline_predictions_are_scored_like_the_neural_ones(tmp_path, monkeypa
     assert everything.tolist() == [[1, 1, 0], [0, 1, 0]]
     only_ud = results.baseline_counts(tmp_path, path, "crf", "kmr-pos@ud", "dev")
     assert only_ud.tolist() == [[1, 1, 0]]
+
+
+@pytest.mark.parametrize("kind", ["pos", "ner"])
+def test_paired_bootstrap_rarely_rejects_equally_good_systems(kind):
+    """Nominal rate 5%. 200 simulated studies with 100 sentences and three seeds."""
+    rng, rejected = np.random.default_rng(7), 0
+
+    def system(size, chance):
+        hits = rng.binomial(size, chance)
+        if kind == "pos":
+            return np.stack([hits, size, 0 * size], 1).astype(float)
+        return np.stack([hits, rng.binomial(size, 0.15), size - hits], 1).astype(float)
+
+    for _ in range(200):
+        size = rng.integers(3, 25, 100)
+        chance = 0.55 + 0.5 * rng.beta(2, 2, 100).clip(0, 0.9)  # Some are harder.
+        left, right = ([system(size, chance) for _ in range(3)] for _ in range(2))
+        value = paired_difference(kind, left, right, samples=1000)
+        rejected += value["p_two_sided"] < 0.05
+    assert rejected / 200 < 0.1
