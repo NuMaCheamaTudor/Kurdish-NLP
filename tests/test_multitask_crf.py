@@ -1,5 +1,8 @@
 """CRF baseline: tag repair, masked labels, and the test gate."""
 
+import json
+import sys
+
 import pytest
 
 pytest.importorskip("pycrfsuite")
@@ -30,3 +33,39 @@ def test_crf_learns_a_context_rule_and_never_sees_masked_labels(tmp_path):
 def test_test_split_needs_the_selection_lock(tmp_path):
     with pytest.raises(ValueError, match="selection lock"):
         crf.run(tmp_path, "kmr-ner", "test")
+
+
+def test_locked_test_evaluation_chooses_its_penalty_on_dev_only(tmp_path, monkeypatch):
+    """The scored labels are swapped on test, so tuning on them would be visible."""
+    asked = []
+
+    def rows(root, task, split, **options):
+        asked.append(split)
+        flip = {"NOUN": "VERB", "VERB": "NOUN"} if split == "test" else {}
+        return [
+            {
+                "id": f"ud-kmr-{split}-{i}",
+                "tokens": ["ez", "diçim"],
+                "labels": [flip.get(x, x) for x in ("NOUN", "VERB")],
+            }
+            for i in range(8)
+        ]
+
+    monkeypatch.setattr(crf, "records", rows)
+    lock = tmp_path / crf.LOCK
+    lock.parent.mkdir(parents=True)
+    lock.write_text("{}")
+    for split in ("dev", "test"):
+        monkeypatch.setattr(
+            sys, "argv", ["crf", split, "kmr-pos", "--root", str(tmp_path)]
+        )
+        crf.main()
+    dev, test = (
+        json.loads((tmp_path / crf.OUTPUT / f"kmr-pos-{s}.json").read_text("utf-8"))
+        for s in ("dev", "test")
+    )
+    assert asked == ["train", "dev", "train", "dev", "test"]
+    assert test["crf"]["l2"] == dev["crf"]["l2"]
+    assert test["crf"]["dev_by_l2"] == dev["crf"]["dev_by_l2"]
+    assert dev["crf"]["headline"] == 1.0 and test["crf"]["headline"] == 0.0
+    assert set(test) >= {"crf", "crf@ud"}
