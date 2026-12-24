@@ -139,3 +139,34 @@ test("models page shows real metadata", async ({ page, request }) => {
   const missing = capabilities.models.filter((model: { task: string; status: string }) => model.task !== "language" && model.status === "unavailable");
   await expect(page.getByText("Not installed", { exact: true })).toHaveCount(missing.length);
 });
+
+// The Studio must show exactly what the API returns for the shared model.
+for (const [language, name, text] of [
+  ["kmr", "Kurmanji", "Ehmed û Leyla li Amedê dijîn û li zanîngehê dixebitin."],
+  ["ckb", "Sorani", "ئەمڕۆ لە هەولێر کۆبوونەوەیەکی گەورە بەڕێوەچوو."],
+] as const) {
+  test(`shared model tags every ${name} word`, async ({ page, request }) => {
+    const id = `multitask-${language}-pos`;
+    const capabilities = await (await request.get("/api/v1/models")).json();
+    const model = capabilities.models.find((item: { id: string }) => item.id === id);
+    test.skip(!model || model.status === "unavailable", "The shared multitask model is not installed.");
+    test.setTimeout(90_000); // First use verifies and loads the 1.1 GB model.
+    const reply = await request.post("/api/v1/analyze", {
+      data: { text, task: "grammar", language, task_model: id },
+      timeout: 60_000,
+    });
+    expect(reply.status()).toBe(200);
+    const tokens: { text: string; pos: string }[] = (await reply.json()).grammar.tokens;
+    expect(tokens.map((token) => token.text).join("")).toBe(text.replace(/\s/g, ""));
+    await page.goto("/");
+    await editor(page).fill(text);
+    await page.getByRole("radio", { name: "Grammar" }).click();
+    await page.getByRole("combobox", { name: "Language" }).selectOption(language);
+    await page.getByRole("button", { name: /Analyze/ }).click();
+    const tagged = results(page).getByRole("list", { name: "Tagged text" });
+    await expect(tagged).toHaveAttribute("dir", language === "ckb" ? "rtl" : "ltr");
+    for (const token of tokens) {
+      await expect(tagged.getByLabel(`${token.text}, ${token.pos}`, { exact: true }).first()).toBeVisible();
+    }
+  });
+}

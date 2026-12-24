@@ -68,7 +68,7 @@ src/kurdish_nlp/
 apps/api/      FastAPI service
 apps/web/      Kurdish NLP Studio (React)
 configs/       experiment definitions and hash locks
-docs/research/ protocol, dataset cards, literature review, results
+docs/research/ protocol, dataset cards, literature review, results, demonstration guide
 tests/         unit and integration tests
 ```
 
