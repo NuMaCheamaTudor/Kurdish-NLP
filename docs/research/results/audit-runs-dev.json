@@ -1,0 +1,71 @@
+{
+  "code_versions": {
+    "encoding.py": [
+      10,
+      44
+    ]
+  },
+  "headline_without_overlapping_text": {
+    "ckb-ner": {
+      "records_kept": 1951,
+      "runs": {
+        "joint-s1729": 0.8138256087981147,
+        "joint-s42": 0.8138609225005854,
+        "joint-s7": 0.8137115839243498,
+        "ner-shared-s1729": 0.8175654367707348,
+        "ner-shared-s42": 0.8150949342157094,
+        "ner-shared-s7": 0.808156862745098,
+        "single-ckb-ner-s1729": 0.8159351368207687,
+        "single-ckb-ner-s42": 0.8207096420458996,
+        "single-ckb-ner-s7": 0.8118429189857761
+      }
+    },
+    "kmr-ner": {
+      "records_kept": 774,
+      "runs": {
+        "joint-s1729": 0.8453870625662778,
+        "joint-s42": 0.84412265758092,
+        "joint-s7": 0.8522072936660269,
+        "kmr-ner-100-from-v2-s1729": 0.6632102861883036,
+        "kmr-ner-100-from-v2-s42": 0.6594278555021925,
+        "kmr-ner-100-from-v2-s7": 0.6602510460251046,
+        "kmr-ner-100-s1729": 0.7340932642487047,
+        "kmr-ner-100-s42": 0.7270066889632107,
+        "kmr-ner-100-s7": 0.7337977622968124,
+        "kmr-ner-2000-from-v2-s1729": 0.8244725738396624,
+        "kmr-ner-2000-from-v2-s42": 0.8344314558979808,
+        "kmr-ner-2000-from-v2-s7": 0.8258685642528254,
+        "kmr-ner-2000-s1729": 0.8341494571002768,
+        "kmr-ner-2000-s42": 0.8434764040145206,
+        "kmr-ner-2000-s7": 0.8327688399661304,
+        "kmr-ner-500-from-v2-s1729": 0.773747116795974,
+        "kmr-ner-500-from-v2-s42": 0.7824613429358187,
+        "kmr-ner-500-from-v2-s7": 0.7840909090909091,
+        "kmr-ner-500-s1729": 0.7929069031032299,
+        "kmr-ner-500-s42": 0.7953141640042598,
+        "kmr-ner-500-s7": 0.8035676364408579,
+        "kmr-ner-from-v2-s1729": 0.8457774941501808,
+        "kmr-ner-from-v2-s42": 0.840084388185654,
+        "kmr-ner-from-v2-s7": 0.8432661717921527,
+        "ner-shared-s1729": 0.8540955631399317,
+        "ner-shared-s42": 0.8494077834179357,
+        "ner-shared-s7": 0.8510547624121031,
+        "single-kmr-ner-s1729": 0.8539898132427843,
+        "single-kmr-ner-s42": 0.8462354188759279,
+        "single-kmr-ner-s7": 0.8551959114139693
+      }
+    }
+  },
+  "passed": true,
+  "problems": {},
+  "runs_checked": 54,
+  "runs_missing": [
+    "joint-uncertainty-s1729",
+    "joint-uniform-s1729",
+    "joint-no-lid-s1729"
+  ],
+  "scores_recomputed": 234,
+  "split": "dev",
+  "unexplained_code_changes": [],
+  "weights_hashed": false
+}

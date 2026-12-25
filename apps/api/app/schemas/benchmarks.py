@@ -42,7 +42,8 @@ class Ablation(BaseModel):
     seed: int
     task: str
     headline: float
-    joint: float
+    reference: str
+    reference_headline: float
     difference: float
     low: float
     high: float

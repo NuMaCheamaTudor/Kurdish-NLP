@@ -37,6 +37,8 @@ const ARMS: Record<string, string> = {
   "joint-uncertainty": "Learned loss weights",
   "joint-uniform": "Equal batches per task",
   "joint-no-lid": "Without language ID",
+  "single-ckb-ner-10-passes": "Single task, 10 passes",
+  "single-ckb-pos-10-passes": "Single task, 10 passes",
   linear: "Linear",
   crf: "CRF",
   lexicon: "Lexicon",

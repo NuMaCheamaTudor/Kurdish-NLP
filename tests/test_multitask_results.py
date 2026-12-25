@@ -150,3 +150,78 @@ def test_paired_bootstrap_rarely_rejects_equally_good_systems(kind):
         value = paired_difference(kind, left, right, samples=1000)
         rejected += value["p_two_sided"] < 0.05
     assert rejected / 200 < 0.1
+
+
+@pytest.mark.parametrize("v2_is_better", [True, False])
+def test_learning_curve_labels_stand_beside_their_own_line(v2_is_better):
+    pytest.importorskip("matplotlib")
+    from kurdish_nlp.multitask.figures import learning_curve
+
+    high, low = score(0.8), score(0.7)
+    figure = learning_curve(
+        {
+            "split": "test",
+            "scores": {
+                "kmr-ner": {
+                    "kmr-ner-100": low if v2_is_better else high,
+                    "kmr-ner-100-from-v2": high if v2_is_better else low,
+                }
+            },
+        }
+    )
+    offsets = {t.get_text(): t.xyann[1] for t in figure.axes[0].texts}
+    assert offsets["80.0"] > 0 > offsets["70.0"]
+
+
+def test_systems_have_readable_names():
+    from kurdish_nlp.multitask.figures import system_name
+
+    assert system_name("linear:ckb-ner-full") == "Linear, all data"
+    assert system_name("lexicon:ckb-ner") == "Lexicon"
+    assert system_name("single-ckb-ner-s42") == "Single task, seed 42"
+    assert system_name("released-v2") == "Sorani NER v2, all data"
+
+
+def test_variants_are_compared_with_their_registered_references(tmp_path, monkeypatch):
+    import json
+
+    from kurdish_nlp.multitask import experiment
+
+    config = {
+        "seeds": [1],
+        "arms": {
+            "long": {
+                "train": {"kmr-ner": {}},
+                "references": ["short", "linear", "crf"],
+            },
+            "unfinished": {"train": {"kmr-ner": {}}},
+        },
+    }
+    for path in results.EXPLORATORY:
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_text(json.dumps({"seeds": [], "arms": {}}))
+    (tmp_path / results.EXPLORATORY[1]).write_text(json.dumps(config))
+    for arm, value in (("long", 0.8), ("short", 0.5)):
+        directory = experiment.run_directory(tmp_path, arm, 1)
+        directory.mkdir(parents=True)
+        report = {"development": {"kmr-ner": {"headline": value}}}
+        (directory / "run.json").write_text(json.dumps(report))
+    table = {"long": [[4, 1, 1]], "short": [[2, 2, 2]], "linear": [[3, 1, 2]]}
+    monkeypatch.setattr(
+        results, "counts", lambda root, arm, *rest: np.array(table[arm], float)
+    )
+    monkeypatch.setattr(
+        results,
+        "baseline_counts",
+        lambda root, path, name, *rest: np.array(table[name], float),
+    )
+    monkeypatch.setattr(
+        results, "baseline_files", lambda *a: {"kmr-ner": {"linear": tmp_path}}
+    )
+    rows = results.ablations(tmp_path)
+    # The CRF has no result yet and is left out, not filled in.
+    assert [(r["variant"], r["reference"]) for r in rows] == [
+        ("long", "short"), ("long", "linear"),
+    ]  # fmt: skip
+    assert rows[0]["reference_headline"] == 0.5
+    assert rows[0]["difference"] == pytest.approx(0.3)

@@ -1,0 +1,299 @@
+{
+  "ckb-ner": {
+    "arm": "single-ckb-ner",
+    "by_subwords": [
+      {
+        "crf": 0.8352272727272727,
+        "gap": 0.05492424242424243,
+        "in_training_vocabulary": true,
+        "neural": 0.8901515151515151,
+        "subwords": 1,
+        "words": 352
+      },
+      {
+        "crf": 0.8345029239766082,
+        "gap": 0.04346978557504877,
+        "in_training_vocabulary": true,
+        "neural": 0.877972709551657,
+        "subwords": 2,
+        "words": 1710
+      },
+      {
+        "crf": 0.8420862006519377,
+        "gap": 0.02957865507666302,
+        "in_training_vocabulary": true,
+        "neural": 0.8716648557286008,
+        "subwords": 3,
+        "words": 2761
+      },
+      {
+        "crf": 0.7819935691318328,
+        "gap": 0.013076098606645159,
+        "in_training_vocabulary": true,
+        "neural": 0.795069667738478,
+        "subwords": 4,
+        "words": 1555
+      },
+      {
+        "crf": 0.7565674255691769,
+        "gap": 0.044074722708698166,
+        "in_training_vocabulary": true,
+        "neural": 0.800642148277875,
+        "subwords": 5,
+        "words": 1142
+      },
+      {
+        "crf": 0.14285714285714285,
+        "gap": 0.7142857142857142,
+        "in_training_vocabulary": false,
+        "neural": 0.8571428571428571,
+        "subwords": 1,
+        "words": 7
+      },
+      {
+        "crf": 0.17647058823529413,
+        "gap": 0.0718954248366013,
+        "in_training_vocabulary": false,
+        "neural": 0.24836601307189543,
+        "subwords": 2,
+        "words": 51
+      },
+      {
+        "crf": 0.24193548387096775,
+        "gap": -0.02688172043010753,
+        "in_training_vocabulary": false,
+        "neural": 0.21505376344086022,
+        "subwords": 3,
+        "words": 62
+      },
+      {
+        "crf": 0.1724137931034483,
+        "gap": -0.011494252873563232,
+        "in_training_vocabulary": false,
+        "neural": 0.16091954022988506,
+        "subwords": 4,
+        "words": 58
+      },
+      {
+        "crf": 0.0847457627118644,
+        "gap": 0.0847457627118644,
+        "in_training_vocabulary": false,
+        "neural": 0.1694915254237288,
+        "subwords": 5,
+        "words": 59
+      }
+    ],
+    "first_subword_is_bare_marker": 0.1713515789473684,
+    "scored": "words inside gold entities",
+    "scored_words": 7757,
+    "seeds": [
+      1729,
+      42,
+      7
+    ],
+    "standardized_gap": {
+      "one_or_two": 0.04860267474143027,
+      "three_or_more": 0.027512529152554456
+    },
+    "subwords_per_word": 3.5398736842105265,
+    "words": 59375
+  },
+  "ckb-pos": {
+    "arm": "single-ckb-pos",
+    "by_subwords": [
+      {
+        "crf": 0.9743888242142026,
+        "gap": 0.0034924330616996624,
+        "in_training_vocabulary": true,
+        "neural": 0.9778812572759022,
+        "subwords": 1,
+        "words": 859
+      },
+      {
+        "crf": 0.957221350078493,
+        "gap": -0.00013082155939303508,
+        "in_training_vocabulary": true,
+        "neural": 0.9570905285190999,
+        "subwords": 2,
+        "words": 2548
+      },
+      {
+        "crf": 0.9359801488833747,
+        "gap": -0.009098428453267138,
+        "in_training_vocabulary": true,
+        "neural": 0.9268817204301075,
+        "subwords": 3,
+        "words": 2015
+      },
+      {
+        "crf": 0.9456090651558073,
+        "gap": -0.006610009442870601,
+        "in_training_vocabulary": true,
+        "neural": 0.9389990557129367,
+        "subwords": 4,
+        "words": 1765
+      },
+      {
+        "crf": 0.923262839879154,
+        "gap": -0.007452165156092594,
+        "in_training_vocabulary": true,
+        "neural": 0.9158106747230614,
+        "subwords": 5,
+        "words": 1655
+      },
+      {
+        "crf": 0.9918367346938776,
+        "gap": 0.0054421768707483276,
+        "in_training_vocabulary": false,
+        "neural": 0.9972789115646259,
+        "subwords": 1,
+        "words": 490
+      },
+      {
+        "crf": 0.9762470308788599,
+        "gap": 0.0007917656373712667,
+        "in_training_vocabulary": false,
+        "neural": 0.9770387965162312,
+        "subwords": 2,
+        "words": 842
+      },
+      {
+        "crf": 0.726027397260274,
+        "gap": 0.0091324200913242,
+        "in_training_vocabulary": false,
+        "neural": 0.7351598173515982,
+        "subwords": 3,
+        "words": 146
+      },
+      {
+        "crf": 0.8163265306122449,
+        "gap": -0.03231292517006801,
+        "in_training_vocabulary": false,
+        "neural": 0.7840136054421769,
+        "subwords": 4,
+        "words": 196
+      },
+      {
+        "crf": 0.7584269662921348,
+        "gap": 0.028089887640449507,
+        "in_training_vocabulary": false,
+        "neural": 0.7865168539325843,
+        "subwords": 5,
+        "words": 534
+      }
+    ],
+    "first_subword_is_bare_marker": 0.22648335745296672,
+    "scored": "all words",
+    "scored_words": 11050,
+    "seeds": [
+      1729,
+      42,
+      7
+    ],
+    "standardized_gap": {
+      "one_or_two": 0.001126351048138339,
+      "three_or_more": -0.003951588331226936
+    },
+    "subwords_per_word": 3.215448625180897,
+    "words": 11056
+  },
+  "kmr-ner": {
+    "arm": "single-kmr-ner",
+    "by_subwords": [
+      {
+        "crf": 0.8075880758807588,
+        "gap": 0.0861186389641675,
+        "in_training_vocabulary": true,
+        "neural": 0.8937067148449263,
+        "subwords": 1,
+        "words": 1107
+      },
+      {
+        "crf": 0.816504854368932,
+        "gap": 0.08349514563106797,
+        "in_training_vocabulary": true,
+        "neural": 0.9,
+        "subwords": 2,
+        "words": 1030
+      },
+      {
+        "crf": 0.7996632996632996,
+        "gap": 0.09259259259259267,
+        "in_training_vocabulary": true,
+        "neural": 0.8922558922558923,
+        "subwords": 3,
+        "words": 594
+      },
+      {
+        "crf": 0.8193832599118943,
+        "gap": 0.09691629955947134,
+        "in_training_vocabulary": true,
+        "neural": 0.9162995594713657,
+        "subwords": 4,
+        "words": 227
+      },
+      {
+        "crf": 0.4594594594594595,
+        "gap": 0.054054054054054,
+        "in_training_vocabulary": true,
+        "neural": 0.5135135135135135,
+        "subwords": 5,
+        "words": 37
+      },
+      {
+        "crf": 0.4084507042253521,
+        "gap": 0.39906103286384975,
+        "in_training_vocabulary": false,
+        "neural": 0.8075117370892019,
+        "subwords": 1,
+        "words": 71
+      },
+      {
+        "crf": 0.5170940170940171,
+        "gap": 0.2678062678062677,
+        "in_training_vocabulary": false,
+        "neural": 0.7849002849002849,
+        "subwords": 2,
+        "words": 234
+      },
+      {
+        "crf": 0.5573770491803278,
+        "gap": 0.25318761384335164,
+        "in_training_vocabulary": false,
+        "neural": 0.8105646630236795,
+        "subwords": 3,
+        "words": 183
+      },
+      {
+        "crf": 0.47540983606557374,
+        "gap": 0.2513661202185793,
+        "in_training_vocabulary": false,
+        "neural": 0.726775956284153,
+        "subwords": 4,
+        "words": 61
+      },
+      {
+        "crf": 0.4722222222222222,
+        "gap": 0.20370370370370372,
+        "in_training_vocabulary": false,
+        "neural": 0.6759259259259259,
+        "subwords": 5,
+        "words": 36
+      }
+    ],
+    "first_subword_is_bare_marker": 0.09605108232949915,
+    "scored": "words inside gold entities",
+    "scored_words": 3580,
+    "seeds": [
+      1729,
+      42,
+      7
+    ],
+    "standardized_gap": {
+      "one_or_two": 0.11974278870820142,
+      "three_or_more": 0.1172972395388597
+    },
+    "subwords_per_word": 1.6800561543338466,
+    "words": 22082
+  }
+}

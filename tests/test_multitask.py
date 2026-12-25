@@ -278,6 +278,7 @@ ARMS = [
     for path in (
         ROOT / "configs/multitask/experiments-v1.json",
         ROOT / "configs/multitask/ablations-v1.json",
+        ROOT / "configs/multitask/budget-v1.json",
     )
     for arm in json.loads(path.read_text("utf-8"))["arms"]
 ]
@@ -290,7 +291,9 @@ def test_every_registered_arm_trains_and_evaluates(tmp_path, monkeypatch, config
     shutil.copyfile(ROOT / "configs/multitask" / config, target / config)
     monkeypatch.setattr(experiment, "records", synthetic_records)
     monkeypatch.setattr(experiment, "tokenizer_for", lambda root: FakeTokenizer())
-    monkeypatch.setattr(experiment, "build_model", lambda root, c: tiny(list(c["train"])))
+    monkeypatch.setattr(
+        experiment, "build_model", lambda root, c: tiny(list(c["train"]))
+    )
     result = experiment.run(
         tmp_path, Path("configs/multitask") / config, arm, 1, device="cpu"
     )

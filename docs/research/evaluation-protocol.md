@@ -180,3 +180,11 @@ confirmatory significance. Negative and null results are reported the same way.
   30 passes. Weaker penalties can reach that limit. With up to 100 passes, a penalty of 1e-7
   still scores lower than the chosen one on Kurmanji NER (74.85 against 76.37) and Sorani POS
   (93.62 against 94.19). The limit was not changed.
+- **2026-12-25, after all 54 runs, before the selection lock: training-budget check registered.** On
+  development data the neural models score below the linear model on Sorani NER (81.63 against
+  85.10) and Sorani POS (93.32 against 94.19). Three passes may simply be too few. Two
+  exploratory runs in `configs/multitask/budget-v1.json` repeat the Sorani single-task arms with
+  ten passes and nothing else changed (seed 1729, development data only). If they reach the
+  linear model, the deficit is a matter of training budget; if not, longer training does not
+  explain it. Ten passes were fixed before the runs started. Whatever the outcome, these
+  runs do not enter the lock, replace no registered arm and are never evaluated on test data.

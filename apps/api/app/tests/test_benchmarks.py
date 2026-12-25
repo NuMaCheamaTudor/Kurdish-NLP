@@ -57,7 +57,7 @@ def test_test_results_replace_development_results(tmp_path) -> None:
 def test_ablations_stay_visible_next_to_test_results(tmp_path) -> None:
     row = {
         "variant": "joint-uniform", "seed": 1, "task": "kmr-ner", "headline": 0.4,
-        "joint": 0.5, "difference": -0.1, "low": -0.2, "high": 0.0,
+        "reference": "joint", "reference_headline": 0.5, "difference": -0.1, "low": -0.2, "high": 0.0,
     }  # fmt: skip
     (tmp_path / "dev.json").write_text(json.dumps(RESULT | {"ablations": [row]}))
     (tmp_path / "test.json").write_text(json.dumps(RESULT | {"split": "test"}))

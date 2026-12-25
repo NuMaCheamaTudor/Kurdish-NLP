@@ -27,7 +27,10 @@ from .evaluation import (
 from .tasks import TASKS, records
 
 CONFIG = Path("configs/multitask/experiments-v1.json")
-ABLATIONS = Path("configs/multitask/ablations-v1.json")
+EXPLORATORY = (
+    Path("configs/multitask/ablations-v1.json"),
+    Path("configs/multitask/budget-v1.json"),
+)
 OUTPUT = Path("docs/research/results")
 LANGID = Path("artifacts/langid/experiments/baseline-v1")
 # (question, task, left arm, right arm); positive differences favour ``left``.
@@ -226,36 +229,48 @@ def compare_baselines(root: Path, found: dict, files: dict, split: str) -> list[
 
 
 def ablations(root: Path) -> list[dict]:
-    """Variants of the joint model on development data, one seed each."""
-    config, rows = experiment.load_config(root, ABLATIONS), []
-    for arm in config["arms"]:
-        for seed in config["seeds"]:
-            paths = [
-                experiment.run_directory(root, a, seed) / "run.json"
-                for a in (arm, "joint")
-            ]
-            if not all(p.is_file() for p in paths):
-                continue
-            variant, joint = (
-                json.loads(p.read_text("utf-8"))["development"] for p in paths
-            )
-            for task in (t for t in variant if t in NAMES):
-                kind = TASKS[task.partition("@")[0]].kind
-                value = paired_difference(
-                    kind,
-                    [counts(root, arm, seed, task, "dev")],
-                    [counts(root, "joint", seed, task, "dev")],
-                )
-                rows.append(
-                    {
-                        "variant": arm,
-                        "seed": seed,
-                        "task": task,
-                        "headline": variant[task]["headline"],
-                        "joint": joint[task]["headline"],
-                    }
-                    | {k: value[k] for k in ("difference", "low", "high")}
-                )
+    """Exploratory variants on development data, one seed each.
+
+    A variant is compared with every system in its ``references``: another arm
+    with the same seed, or a baseline without a neural network.
+    """
+    files, rows = baseline_files(root, "dev"), []
+
+    def reference_counts(name: str, seed: int, task: str):
+        if name in ("lexicon", "linear", "crf"):
+            path = files.get(task.partition("@")[0], {}).get(name)
+            return path and baseline_counts(root, path, name, task, "dev")
+        path = experiment.run_directory(root, name, seed) / "run.json"
+        return counts(root, name, seed, task, "dev") if path.is_file() else None
+
+    for config in (experiment.load_config(root, path) for path in EXPLORATORY):
+        for arm, spec in config["arms"].items():
+            for seed in config["seeds"]:
+                path = experiment.run_directory(root, arm, seed) / "run.json"
+                if not path.is_file():
+                    continue
+                variant = json.loads(path.read_text("utf-8"))["development"]
+                for task in (t for t in variant if t in NAMES):
+                    kind = TASKS[task.partition("@")[0]].kind
+                    mine = counts(root, arm, seed, task, "dev")
+                    for name in spec.get("references", ["joint"]):
+                        other = reference_counts(name, seed, task)
+                        if other is None:
+                            continue
+                        value = paired_difference(kind, [mine], [other])
+                        rows.append(
+                            {
+                                "variant": arm,
+                                "seed": seed,
+                                "task": task,
+                                "headline": variant[task]["headline"],
+                                "reference": name,
+                                "reference_headline": float(
+                                    headline(kind, other.sum(0))
+                                ),
+                            }
+                            | {k: value[k] for k in ("difference", "low", "high")}
+                        )
     return rows
 
 
@@ -409,18 +424,18 @@ def markdown(result: dict) -> str:
         lines.append("")
     if result.get("ablations"):
         lines += [
-            "## Ablations of the joint model",
+            "## Exploratory variants",
             "",
-            "Development data and one seed only. Differences are variant minus `joint`.",
+            "Development data and one seed only. Differences are variant minus reference.",
             "",
-            "| Variant | Task | Variant score | `joint` | Difference (points) | 95% interval |",
-            "| --- | --- | ---: | ---: | ---: | --- |",
+            "| Variant | Task | Variant score | Reference | Reference score | Difference (points) | 95% interval |",
+            "| --- | --- | ---: | --- | ---: | ---: | --- |",
         ]
         for r in result["ablations"]:
             lines.append(
                 f"| `{r['variant']}` | {NAMES[r['task']]} | {pct(r['headline'])} | "
-                f"{pct(r['joint'])} | {signed(r['difference'])} | "
-                f"{signed(r['low'])} to {signed(r['high'])} |"
+                f"`{r['reference']}` | {pct(r['reference_headline'])} | "
+                f"{signed(r['difference'])} | {signed(r['low'])} to {signed(r['high'])} |"
             )
         lines.append("")
     if result["external"]:

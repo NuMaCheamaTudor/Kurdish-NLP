@@ -26,10 +26,12 @@ Done before the selection lock and before any test prediction.
   words that linguists usually leave unlabelled, such as "said" and "more". Another 16% are on
   words that they give another type, such as "Kurdistan". The first idea, that the labels are
   inconsistent, was wrong: they repeat the same errors consistently ([details](datasets.md)).
-- **Correction: tokenization is at most a small part of the Sorani deficit.** The entry below
-  suggests that XLM-R's long splits explain it. On dev, with two seeds, the gap between the
-  neural model and the CRF is about the same for words of one or two subwords and for longer
-  ones: 12.0 and 11.8 points for Kurmanji NER, +0.1 and -0.4 for Sorani POS.
+- **Correction: long subword splits explain little of the Sorani deficit.** The entry below suggests
+  that they are the cause. We compared the neural model with the CRF on words of one or two
+  subwords and on longer ones, at equal shares of known words (dev, three seeds). The
+  neural model's relative loss on longer words is 0.2 points on Kurmanji NER, 0.5 on Sorani POS
+  and 2.1 on Sorani NER (accuracy per word; for NER, on entity words only). The Sorani NER value may be a
+  real cost, but it is smaller than the gap to the linear model in F1 (3.5).
 - **Evaluation path rehearsed.** The documented commands, from training to the test tables, now
   run in an automated test on synthetic data. Changed weights never reach the test set.
 - **Significance test checked.** With two equally good simulated systems, the paired bootstrap

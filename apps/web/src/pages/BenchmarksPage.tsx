@@ -9,7 +9,7 @@ import { useLatestRequest } from "../hooks/useLatestRequest";
 import { api } from "../lib/api";
 import { cx } from "../lib/cx";
 import { csvLine, download } from "../lib/export";
-import type { BenchmarksResponse, Comparison, DatasetsResponse } from "../lib/types";
+import type { Ablation, BenchmarksResponse, Comparison, DatasetsResponse } from "../lib/types";
 
 export function BenchmarksPage() {
   const { status, data, error, run } = useLatestRequest<BenchmarksResponse>();
@@ -192,16 +192,30 @@ const QUESTIONS: { id: string; label: string; note: string; rows: (data: Benchma
   },
 ];
 
+const EXPLORATORY: { id: string; label: string; rows: (data: BenchmarksResponse) => Ablation[] }[] = [
+  {
+    id: "ablations",
+    label: "What matters inside the joint model?",
+    rows: (d) => d.ablations.filter((r) => r.reference === "joint"),
+  },
+  {
+    id: "budget",
+    label: "Does longer training help on Sorani?",
+    rows: (d) => d.ablations.filter((r) => r.reference !== "joint"),
+  },
+];
+
 function Comparisons({ data }: { data: BenchmarksResponse }) {
   const available = QUESTIONS.filter((q) => q.rows(data).length > 0);
   const options = [
     ...available.map((q) => ({ value: q.id, label: q.label })),
-    ...(data.ablations.length ? [{ value: "ablations", label: "What matters inside the joint model?" }] : []),
+    ...EXPLORATORY.filter((q) => q.rows(data).length > 0).map((q) => ({ value: q.id, label: q.label })),
   ];
   const [selected, setSelected] = useState("RQ1");
   if (!options.length) return null;
   const current = options.some((o) => o.value === selected) ? selected : options[0]!.value;
   const question = available.find((q) => q.id === current);
+  const exploratory = EXPLORATORY.find((q) => q.id === current);
 
   return (
     <Section
@@ -234,13 +248,18 @@ function Comparisons({ data }: { data: BenchmarksResponse }) {
           })}
         </Table>
       ) : (
-        <Table caption="Ablations of the joint model" head={["Variant", "Task", "Variant", "Joint", "Difference", "95% interval"]}>
-          {data.ablations.map((row) => (
-            <tr key={`${row.variant}-${row.task}`} className="border-t border-line/70">
-              <Name>{systemName(row.variant)}</Name>
-              <td className="py-1.5 pl-4 text-[12.5px] whitespace-nowrap text-ink-2">{TASKS[row.task]?.name ?? row.task}</td>
+        <Table
+          caption={exploratory?.label ?? ""}
+          head={["Task", "Comparison", "Variant", "Reference", "Difference", "95% interval"]}
+        >
+          {exploratory?.rows(data).map((row) => (
+            <tr key={`${row.variant}-${row.task}-${row.reference}`} className="border-t border-line/70">
+              <Name>{TASKS[row.task]?.name ?? row.task}</Name>
+              <td className="py-1.5 pl-4 text-[12.5px] whitespace-nowrap text-ink-2">
+                {systemName(row.variant)} <span className="text-ink-3">minus</span> {systemName(row.reference)}
+              </td>
               <Value>{points(row.headline)}</Value>
-              <Value>{points(row.joint)}</Value>
+              <Value>{points(row.reference_headline)}</Value>
               <Value strong>{signed(row.difference)}</Value>
               <Value>
                 {signed(row.low)} to {signed(row.high)}

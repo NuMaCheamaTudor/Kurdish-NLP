@@ -242,7 +242,8 @@ export interface Ablation {
   seed: number;
   task: string;
   headline: number;
-  joint: number;
+  reference: string;
+  reference_headline: number;
   difference: number;
   low: number;
   high: number;
