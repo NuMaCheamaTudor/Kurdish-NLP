@@ -142,7 +142,7 @@ def controlled(report: dict):
         for y, name in enumerate(names):
             seeds = [read(r) for r in arms[f"sys-{name}"]["seeds"].values()]
             shown += seeds
-            _dots(one, y, seeds)
+            _dots(one, y, seeds, target)
         _room(one, shown, 0.14)
         one.set_title(title, loc="left", fontsize=9.5, fontweight="bold")
         one.set_yticks(range(len(names)), [METHODS[n] for n in names])

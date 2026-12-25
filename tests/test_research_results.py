@@ -8,7 +8,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "docs/research"
-PAGES = ("results-and-discussion.md", "model-card-kurdish-joint-v1.md", "inventory.md")
+PAGES = (
+    "results-and-discussion.md",
+    "model-card-kurdish-joint-v1.md",
+    "model-card-distillation-teachers.md",
+    "inventory.md",
+)
 NUMBER = re.compile(r"(?<![\d.,/])[+-]?\d+\.\d{2}(?![\d.])")
 
 
@@ -22,7 +27,7 @@ def leaves(value):
 
 def published() -> set[str]:
     values = []
-    for path in (RESEARCH / "results").glob("*.json"):
+    for path in (RESEARCH / "results").rglob("*.json"):
         values += leaves(json.loads(path.read_text("utf-8")))
     return {f"{abs(100 * v):.2f}" for v in values}
 
