@@ -2,13 +2,14 @@
   "code_versions": {
     "encoding.py": [
       10,
-      49
+      52
     ]
   },
   "headline_without_overlapping_text": {
     "ckb-ner": {
       "records_kept": 1951,
       "runs": {
+        "joint-10-passes-s1729": 0.8506703652334721,
         "joint-no-lid-s1729": 0.8187401574803149,
         "joint-s1729": 0.8138256087981147,
         "joint-s42": 0.8138609225005854,
@@ -27,6 +28,7 @@
     "kmr-ner": {
       "records_kept": 774,
       "runs": {
+        "joint-10-passes-s1729": 0.847623089983022,
         "joint-no-lid-s1729": 0.8521739130434782,
         "joint-s1729": 0.8453870625662778,
         "joint-s42": 0.84412265758092,
@@ -57,6 +59,7 @@
         "ner-shared-s1729": 0.8540955631399317,
         "ner-shared-s42": 0.8494077834179357,
         "ner-shared-s7": 0.8510547624121031,
+        "single-kmr-ner-10-passes-s1729": 0.8555673382820784,
         "single-kmr-ner-s1729": 0.8539898132427843,
         "single-kmr-ner-s42": 0.8462354188759279,
         "single-kmr-ner-s7": 0.8551959114139693
@@ -65,13 +68,9 @@
   },
   "passed": true,
   "problems": {},
-  "runs_checked": 59,
-  "runs_missing": [
-    "single-kmr-ner-10-passes-s1729",
-    "pos-donors-kmr-10-passes-s1729",
-    "joint-10-passes-s1729"
-  ],
-  "scores_recomputed": 278,
+  "runs_checked": 62,
+  "runs_missing": [],
+  "scores_recomputed": 300,
   "split": "dev",
   "unexplained_code_changes": [],
   "weights_hashed": true

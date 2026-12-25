@@ -1,0 +1,53 @@
+{
+  "measurements": [
+    {
+      "arm": "joint",
+      "batched_ms_per_sentence": 19.4,
+      "device": "cpu",
+      "mean_tokens": 29.3,
+      "parameters_millions": 277.5,
+      "sentences": 100,
+      "single_ms_median": 33.2,
+      "single_ms_p95": 62.8,
+      "task_measured": "ckb-ner",
+      "weights_mb": 1110.1
+    },
+    {
+      "arm": "single-kmr-ner",
+      "batched_ms_per_sentence": 11.4,
+      "device": "cpu",
+      "mean_tokens": 30,
+      "parameters_millions": 277.5,
+      "sentences": 100,
+      "single_ms_median": 24.2,
+      "single_ms_p95": 39.1,
+      "task_measured": "kmr-ner",
+      "weights_mb": 1109.9
+    },
+    {
+      "arm": "single-ckb-ner",
+      "batched_ms_per_sentence": 19.5,
+      "device": "cpu",
+      "mean_tokens": 29.3,
+      "parameters_millions": 277.5,
+      "sentences": 100,
+      "single_ms_median": 32.9,
+      "single_ms_p95": 63.1,
+      "task_measured": "ckb-ner",
+      "weights_mb": 1109.9
+    },
+    {
+      "arm": "joint",
+      "batched_ms_per_sentence": 19.7,
+      "device": "cpu",
+      "mean_tokens": 29.3,
+      "parameters_millions": 277.5,
+      "sentences": 100,
+      "single_ms_median": 31.5,
+      "single_ms_p95": 60.3,
+      "task_measured": "ckb-ner",
+      "weights_mb": 1110.1
+    }
+  ],
+  "note": "Apple M1 Pro, CPU, otherwise idle, 2026-12-25. python -m kurdish_nlp.multitask.latency <arm> --device cpu"
+}

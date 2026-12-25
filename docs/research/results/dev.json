@@ -230,6 +230,94 @@
       "seed": 1729,
       "task": "ckb-pos",
       "variant": "single-ckb-pos-10-passes"
+    },
+    {
+      "difference": 0.0015586218414544994,
+      "headline": 0.8572027678758649,
+      "high": 0.012437426914834106,
+      "low": -0.009971511397636107,
+      "reference": "single-kmr-ner",
+      "reference_headline": 0.8556441460344104,
+      "seed": 1729,
+      "task": "kmr-ner",
+      "variant": "single-kmr-ner-10-passes"
+    },
+    {
+      "difference": -0.03401360544217691,
+      "headline": 0.7551020408163265,
+      "high": 0.016006504065040568,
+      "low": -0.08511050634999165,
+      "reference": "pos-donors-kmr",
+      "reference_headline": 0.7891156462585034,
+      "seed": 1729,
+      "task": "kmr-pos@bezeyni",
+      "variant": "pos-donors-kmr-10-passes"
+    },
+    {
+      "difference": 0.012396694214876103,
+      "headline": 0.8264462809917356,
+      "high": 0.04911099137931033,
+      "low": -0.02678871716848165,
+      "reference": "pos-donors-kmr",
+      "reference_headline": 0.8140495867768595,
+      "seed": 1729,
+      "task": "kmr-pos@ud",
+      "variant": "pos-donors-kmr-10-passes"
+    },
+    {
+      "difference": -0.005528251889651559,
+      "headline": 0.8514273198510622,
+      "high": 0.00029675761262352236,
+      "low": -0.011595194439659774,
+      "reference": "single-ckb-ner-10-passes",
+      "reference_headline": 0.8569555717407138,
+      "seed": 1729,
+      "task": "ckb-ner",
+      "variant": "joint-10-passes"
+    },
+    {
+      "difference": 0.0010859728506786848,
+      "headline": 0.9447963800904977,
+      "high": 0.0045096485946868525,
+      "low": -0.002177050659870902,
+      "reference": "single-ckb-pos-10-passes",
+      "reference_headline": 0.943710407239819,
+      "seed": 1729,
+      "task": "ckb-pos",
+      "variant": "joint-10-passes"
+    },
+    {
+      "difference": -0.00785320849693083,
+      "headline": 0.8493495593789341,
+      "high": 0.0034711940125424245,
+      "low": -0.01883339658692874,
+      "reference": "single-kmr-ner-10-passes",
+      "reference_headline": 0.8572027678758649,
+      "seed": 1729,
+      "task": "kmr-ner",
+      "variant": "joint-10-passes"
+    },
+    {
+      "difference": 0.0,
+      "headline": 0.7551020408163265,
+      "high": 0.04878048780487809,
+      "low": -0.051727330779054906,
+      "reference": "pos-donors-kmr-10-passes",
+      "reference_headline": 0.7551020408163265,
+      "seed": 1729,
+      "task": "kmr-pos@bezeyni",
+      "variant": "joint-10-passes"
+    },
+    {
+      "difference": -0.14049586776859502,
+      "headline": 0.6859504132231405,
+      "high": -0.07108270771295565,
+      "low": -0.20000000000000007,
+      "reference": "pos-donors-kmr-10-passes",
+      "reference_headline": 0.8264462809917356,
+      "seed": 1729,
+      "task": "kmr-pos@ud",
+      "variant": "joint-10-passes"
     }
   ],
   "against_baselines": [

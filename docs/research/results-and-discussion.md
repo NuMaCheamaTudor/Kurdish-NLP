@@ -13,7 +13,7 @@ micro F1 over exact entities, POS and language ID scores are accuracy.
 
 | Question | Answer |
 | --- | --- |
-| RQ1. Can one model replace separate ones? | Yes for both NER tasks and Sorani POS: no measurable loss. On Kurmanji POS it loses 1.31 points |
+| RQ1. Can one model replace separate ones? | Yes for both NER tasks and Sorani POS: no measurable loss. On Kurmanji POS it loses 1.31 points, and longer training seems to make this worse |
 | RQ2. Does Sorani POS data help Kurmanji POS? | Little. Persian and Turkish data help far more, and adding Sorani to them does not help |
 | RQ3. Does the Sorani NER encoder help Kurmanji NER? | No. It hurts, most of all with little Kurmanji data (-7.98 points with 100 sentences) |
 | RQ4. Does romanizing Sorani help transfer? | No effect found (-0.41, interval -0.87 to +0.05) |
@@ -121,7 +121,62 @@ better:
 Low recall on new Sorani names is partly a property of the labels: a name that is missing from the
 dictionary is also missing from the corpus labels.
 
-**Three passes over the data were too few for Sorani.** See the next section.
+**Three passes over the data were too few for Sorani,** as the next section shows.
+
+## How much training is enough
+
+*Development data, seed 1729, exploratory.* After the development scores were known, we repeated five
+models with ten passes over the data instead of three. The runs were registered before they started, are
+not used on test data, and change none of the results above.
+
+| Task | Separate, 3 | Separate, 10 | Joint, 3 | Joint, 10 | Joint minus separate at 10 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sorani NER | 81.63 | 85.70 | 81.46 | 85.14 | -0.55 (-1.16 to +0.03) |
+| Kurmanji NER | 85.56 | 85.72 | 84.71 | 84.93 | -0.79 (-1.88 to +0.35) |
+| Sorani POS | 93.27 | 94.37 | 93.14 | 94.48 | +0.11 (-0.22 to +0.45) |
+| Kurmanji POS (UD) | 81.40 | 82.64 | 75.62 | 68.60 | -14.05 (-20.00 to -7.11) |
+
+- **Sorani was undertrained, Kurmanji NER was not.** With ten passes the Sorani models gain 4.06 (NER)
+  and 1.10 points (POS). They then match the linear baseline but do not beat it: +0.60 (interval -0.19 to
+  +1.36) and +0.18 (interval -0.22 to +0.59). So the budget explains most of their deficit in the
+  registered comparison, and the main point stands: on these labels a neural network has no clear advantage.
+- **The answer to RQ1 holds for three tasks.** With ten passes, all three intervals still include zero.
+- **Kurmanji POS gets worse in the joint model.** It drops while the separate model does not. The loss on
+  the 119 Kurmanji training sentences falls to almost zero, which suggests memorization. Treat the size
+  of the drop with caution: it rests on one seed and on 20 sentences with 242 words. With three passes, this
+  development set also showed a larger gap than the test set did.
+
+A longer budget should be chosen on development data in a new study, not adopted here after the fact.
+
+## What matters inside the joint model
+
+*Development data, one seed, exploratory.* Each variant changes one thing in the joint model. These
+runs were made before the test evaluation and influenced no choice.
+
+| Change | Sorani NER | Kurmanji NER | Sorani POS | Kurmanji POS (UD) |
+| --- | ---: | ---: | ---: | ---: |
+| Learned task weights | +0.12 | -0.40 | -0.07 | -1.24 |
+| Equal number of batches per task | -5.46 | -0.84 | -0.44 | -0.83 |
+| No language identification | +0.45 | +0.67 | +0.09 | -2.48 |
+
+Only one of these differences is clearly larger than the noise on NER: equal batches take training time
+away from Sorani NER, which then loses 5.46 points (interval -6.23 to -4.69). The amount of training per
+task matters more than how the losses are weighted.
+
+## Cost
+
+| | Joint model | Four separate models |
+| --- | --- | --- |
+| Weights | 1.1 GB | 4.4 GB |
+| Training updates | 4,806, including language ID | 4,281 |
+| Training time, seed 1729 | 29 minutes | 26 minutes |
+| Time per Sorani sentence, CPU | about 32 ms | about 33 ms |
+
+The joint model saves storage and memory, not time. Training still needs every task's own examples, and
+one sentence passes through the same encoder either way. Times are medians over 100 development
+sentences of 29 words on average, one at a time, on the laptop described in the
+[methodology](methodology.md#hardware-and-software). Kurmanji sentences of the same length take about
+24 ms, because they split into fewer subwords ([measurements](results/latency-cpu.json)).
 
 ## Sorani NER judged by people (RQ5)
 
@@ -190,7 +245,8 @@ We make no claim to be first; the [literature review](literature-review.md) was 
   label set and label quality at once. No difference between them can be put down to dialect alone.
 - **Few seeds, small sets.** Three seeds describe the variation between runs but cannot measure it well.
   The Kurmanji POS development set has 389 tokens, and the Bezeyni test set 25 sentences.
-- **One encoder, one learning rate, frozen word embeddings.** Larger or Kurdish-specific encoders were
+- **One encoder, one learning rate, a short training budget, frozen word embeddings.** The learning rate was chosen
+  on Kurmanji NER only. Larger or Kurdish-specific encoders were
   not tried.
 - **Possible overlap.** The NER and Sorani POS corpora do not say which article a sentence is from. Near
   duplicates were removed, but parts of one article may be in both training and test data.
