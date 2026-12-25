@@ -1,0 +1,143 @@
+{
+  "config_sha256": "cacf85359046923e3dc9f9b9429779dd6c3b42e2b3b00720fa7b226110ab772d",
+  "encoder_config_sha256": "d66ed8cd4f2a93b358c245e50736fa389ed4f35c0bae7aad0b32abb20c62b579",
+  "format": 1,
+  "teachers": {
+    "ckb-ner": {
+      "development_headline": 0.856956,
+      "head": "ner_ckb",
+      "labels": [
+        "O",
+        "B-COUNTRY",
+        "I-COUNTRY",
+        "B-CURRENCY",
+        "I-CURRENCY",
+        "B-DAY",
+        "I-DAY",
+        "B-EQUIPMENT",
+        "I-EQUIPMENT",
+        "B-EVENT",
+        "I-EVENT",
+        "B-LOC",
+        "I-LOC",
+        "B-MISC",
+        "I-MISC",
+        "B-MONTH",
+        "I-MONTH",
+        "B-ORG",
+        "I-ORG",
+        "B-PER",
+        "I-PER",
+        "B-POLITICAL_PARTY",
+        "I-POLITICAL_PARTY",
+        "B-POSITION",
+        "I-POSITION",
+        "B-RELIGION",
+        "I-RELIGION",
+        "B-SEASON",
+        "I-SEASON",
+        "B-SPORT",
+        "I-SPORT"
+      ],
+      "labels_sha256": "fb7db37481814fd86a285a249c5e2dc43a5acec66085d0c217f419267a9738b2",
+      "max_subwords": 160,
+      "model_sha256": "4fae04a3eb16b679e949d9917157337a2836a484c6fdf5419709bbc1a9f24a1f",
+      "passes": 10,
+      "run": "single-ckb-ner-10-passes-s1729",
+      "temperature": 1.55,
+      "training_pools": {
+        "ckb-ner": {
+          "limit": 6223
+        }
+      }
+    },
+    "ckb-pos": {
+      "development_headline": 0.94371,
+      "head": "pos_ckb",
+      "labels": [
+        "ADJ",
+        "ADV",
+        "NOUN",
+        "NUM",
+        "PART",
+        "PRON",
+        "PUNCT",
+        "VERB"
+      ],
+      "labels_sha256": "9286718fabe34ccf50215e6bbb6a87caee8b9efd8b4ecd1dc7614606790521c3",
+      "max_subwords": 160,
+      "model_sha256": "12272a28d725347009b11100af6dc8a48fc5dd9c41f2d2fe6b284726afef4f17",
+      "passes": 10,
+      "run": "single-ckb-pos-10-passes-s1729",
+      "temperature": 1.65,
+      "training_pools": {
+        "ckb-pos": {}
+      }
+    },
+    "kmr-ner": {
+      "development_headline": 0.856842,
+      "head": "ner_kmr",
+      "labels": [
+        "O",
+        "B-LOC",
+        "I-LOC",
+        "B-MISC",
+        "I-MISC",
+        "B-ORG",
+        "I-ORG",
+        "B-PER",
+        "I-PER"
+      ],
+      "labels_sha256": "7a72c208d5886981a69db53c82b1063d02a0d2a4a01e84fee0c22b0dddaa257f",
+      "max_subwords": 160,
+      "model_sha256": "30fac337eba89253725582da8cb040bf0af9262156a88e10be964946724beec9",
+      "passes": 3,
+      "run": "single-kmr-ner-s7",
+      "temperature": 1.25,
+      "training_pools": {
+        "kmr-ner": {}
+      }
+    },
+    "kmr-pos": {
+      "development_headline": 0.804627,
+      "head": "upos",
+      "labels": [
+        "ADJ",
+        "ADP",
+        "ADV",
+        "AUX",
+        "CCONJ",
+        "DET",
+        "INTJ",
+        "NOUN",
+        "NUM",
+        "PART",
+        "PRON",
+        "PROPN",
+        "PUNCT",
+        "SCONJ",
+        "SYM",
+        "VERB",
+        "X"
+      ],
+      "labels_sha256": "3138e685dae4602c67582f3dc49ad628f2b581a99d8f44923e25c42841d4388a",
+      "max_subwords": 160,
+      "model_sha256": "f1a3675fe254cd58429624e6030d39be7278f00bff2a4a082a86ac273c1e9ceb",
+      "passes": 3,
+      "run": "pos-donors-kmr-s1729",
+      "temperature": 1.65,
+      "training_pools": {
+        "fa-pos": {
+          "limit": 2000
+        },
+        "kmr-pos": {
+          "repeat": 5
+        },
+        "tr-pos": {
+          "limit": 2000
+        }
+      }
+    }
+  },
+  "tokenizer_sha256": "a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c"
+}

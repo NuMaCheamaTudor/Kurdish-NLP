@@ -1,0 +1,28 @@
+{
+  "karim2026": "not available",
+  "morad2024": {
+    "scored_words": 2051,
+    "sentences": 127,
+    "sentences_in_file": 136,
+    "sentences_overlapping_training_or_development_text": 0,
+    "sentences_whose_text_differs_from_tokens": 9,
+    "tags": {
+      "ADJ": 128,
+      "ADP": 244,
+      "ADV": 110,
+      "AUX": 38,
+      "CCONJ": 83,
+      "DET": 4,
+      "NOUN": 579,
+      "NUM": 28,
+      "PART": 26,
+      "PRON": 126,
+      "PROPN": 197,
+      "PUNCT": 226,
+      "SCONJ": 32,
+      "VERB": 230,
+      "masked": 21
+    },
+    "words": 2072
+  }
+}

@@ -175,4 +175,5 @@ tmp/
 # Frozen corpus releases and multitask experiment state (rebuilt from pinned sources).
 /data/corpora/
 /artifacts/multitask/
+/artifacts/distillation/
 /models/multitask/

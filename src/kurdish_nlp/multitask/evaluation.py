@@ -40,12 +40,12 @@ def decode_bio(log_probs: np.ndarray, labels: tuple[str, ...]) -> list[str]:
     return [labels[i] for i in reversed(path)]
 
 
-def predict(model, tokenizer, rows, task, *, device, max_subwords, batch_size=32):
-    """Labels and probabilities of the chosen labels, in original word order."""
+def word_log_probs(
+    model, tokenizer, rows, task, *, device, max_subwords, batch_size=32
+) -> list[np.ndarray]:
+    """Log-probabilities of shape (words, labels) per record, in word order."""
     import torch
 
-    spec = TASKS[task]
-    labels = HEADS[spec.head]
     items = encode(tokenizer, rows, task, max_subwords)
     order = sorted(range(len(items)), key=lambda i: len(items[i]["ids"]))
     outputs: list = [None] * len(items)
@@ -67,9 +67,18 @@ def predict(model, tokenizer, rows, task, *, device, max_subwords, batch_size=32
     merged: list[list] = [[] for _ in rows]
     for item, value in zip(items, outputs):
         merged[item["record"]].append(value)
+    return [np.concatenate(parts) for parts in merged]
+
+
+def predict(model, tokenizer, rows, task, *, device, max_subwords, batch_size=32):
+    """Labels and probabilities of the chosen labels, in original word order."""
+    spec = TASKS[task]
+    labels = HEADS[spec.head]
     predictions = []
-    for parts in merged:
-        scores = np.concatenate(parts)
+    for scores in word_log_probs(
+        model, tokenizer, rows, task,
+        device=device, max_subwords=max_subwords, batch_size=batch_size,
+    ):  # fmt: skip
         chosen = (
             decode_bio(scores, labels)
             if spec.kind == "ner"

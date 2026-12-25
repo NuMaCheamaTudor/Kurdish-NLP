@@ -1,0 +1,644 @@
+{
+  "ckb-ner": {
+    "best": "single-ckb-ner-10-passes-s1729",
+    "candidates": {
+      "single-ckb-ner-10-passes-s1729": {
+        "development": {
+          "accuracy": 0.968421052631579,
+          "calibration_error": 0.019719712387589596,
+          "entropy": 0.03393027208912473,
+          "loss": 0.13999752936994403,
+          "mean_confidence": 0.9880653818914382,
+          "words": 59375,
+          "words_below_90_percent": 0.035873684210526315
+        },
+        "development_calibrated": {
+          "accuracy": 0.968421052631579,
+          "calibration_error": 0.00598935990759803,
+          "entropy": 0.10774667869098108,
+          "loss": 0.11254731511502829,
+          "mean_confidence": 0.9736170934714622,
+          "words": 59375,
+          "words_below_90_percent": 0.06864842105263158
+        },
+        "difference_to_best": null,
+        "headline": 0.8569555717407138,
+        "model_sha256": "4fae04a3eb16b679e949d9917157337a2836a484c6fdf5419709bbc1a9f24a1f",
+        "temperature": 1.55,
+        "training": {
+          "accuracy": 0.9949894729970132,
+          "calibration_error": 0.0016349922047371158,
+          "entropy": 0.020969664901164704,
+          "loss": 0.015780607616294674,
+          "mean_confidence": 0.993366251186593,
+          "words": 183813,
+          "words_below_90_percent": 0.018834358832073902
+        }
+      },
+      "single-ckb-ner-s1729": {
+        "development": {
+          "accuracy": 0.9594947368421053,
+          "calibration_error": 0.00870423039750495,
+          "entropy": 0.11118069639555025,
+          "loss": 0.1413330761508852,
+          "mean_confidence": 0.9672387435981284,
+          "words": 59375,
+          "words_below_90_percent": 0.0923621052631579
+        },
+        "development_calibrated": {
+          "accuracy": 0.9594947368421053,
+          "calibration_error": 0.0040155143721930416,
+          "entropy": 0.1437059287075445,
+          "loss": 0.14000692057393693,
+          "mean_confidence": 0.960690471881676,
+          "words": 59375,
+          "words_below_90_percent": 0.1071157894736842
+        },
+        "difference_to_best": {
+          "difference": -0.040647129462849874,
+          "high": -0.03357320560060502,
+          "low": -0.047577985846257,
+          "p_two_sided": 0.0004,
+          "samples": 5000
+        },
+        "headline": 0.8163084422778639,
+        "model_sha256": "aa3268e6d72dc604b4bb2b19c288bc6b66327d91c103e41a4e115104e0f338a7",
+        "temperature": 1.1,
+        "training": {
+          "accuracy": 0.971400281808142,
+          "calibration_error": 0.0017627266843512463,
+          "entropy": 0.1052794023330121,
+          "loss": 0.09308077289067399,
+          "mean_confidence": 0.9696489519735102,
+          "words": 183813,
+          "words_below_90_percent": 0.08527688465995333
+        }
+      },
+      "single-ckb-ner-s42": {
+        "development": {
+          "accuracy": 0.9605221052631578,
+          "calibration_error": 0.008754459842172256,
+          "entropy": 0.10484208538405586,
+          "loss": 0.13856004991503407,
+          "mean_confidence": 0.9681110508365058,
+          "words": 59375,
+          "words_below_90_percent": 0.09005473684210526
+        },
+        "development_calibrated": {
+          "accuracy": 0.9605221052631578,
+          "calibration_error": 0.004431566475907273,
+          "entropy": 0.1346578430549359,
+          "loss": 0.13679070568980953,
+          "mean_confidence": 0.9620458980589208,
+          "words": 59375,
+          "words_below_90_percent": 0.10450526315789474
+        },
+        "difference_to_best": {
+          "difference": -0.036438944662329,
+          "high": -0.029736707649157725,
+          "low": -0.043088831165855046,
+          "p_two_sided": 0.0004,
+          "samples": 5000
+        },
+        "headline": 0.8205166270783848,
+        "model_sha256": "9d498b57f3c61679f77d6f07ae402942366c53eb9cc8ed89927e25c51ea5dbd7",
+        "temperature": 1.1,
+        "training": {
+          "accuracy": 0.9734295180427935,
+          "calibration_error": 0.0029447529220034815,
+          "entropy": 0.09973908444080397,
+          "loss": 0.08818821219304822,
+          "mean_confidence": 0.9704939816867999,
+          "words": 183813,
+          "words_below_90_percent": 0.0831497228161229
+        }
+      },
+      "single-ckb-ner-s7": {
+        "development": {
+          "accuracy": 0.958298947368421,
+          "calibration_error": 0.009224745071761752,
+          "entropy": 0.11111647574739007,
+          "loss": 0.1423717327105504,
+          "mean_confidence": 0.9663310761743391,
+          "words": 59375,
+          "words_below_90_percent": 0.09475368421052631
+        },
+        "development_calibrated": {
+          "accuracy": 0.958298947368421,
+          "calibration_error": 0.0050149980273189254,
+          "entropy": 0.1424788134491932,
+          "loss": 0.14089485733037735,
+          "mean_confidence": 0.9599248815308115,
+          "words": 59375,
+          "words_below_90_percent": 0.10997894736842105
+        },
+        "difference_to_best": {
+          "difference": -0.04485389420793229,
+          "high": -0.03797754801437173,
+          "low": -0.05178864171719587,
+          "p_two_sided": 0.0004,
+          "samples": 5000
+        },
+        "headline": 0.8121016775327815,
+        "model_sha256": "a1a9b0e9d38995d0ef8365bd7658619fc5935133db854c33af3908d292c06743",
+        "temperature": 1.1,
+        "training": {
+          "accuracy": 0.9716722973891945,
+          "calibration_error": 0.002927620851141253,
+          "entropy": 0.10550613290808648,
+          "loss": 0.09143321819514266,
+          "mean_confidence": 0.9687446765380533,
+          "words": 183813,
+          "words_below_90_percent": 0.08769238301969937
+        }
+      }
+    },
+    "chosen": "single-ckb-ner-10-passes-s1729",
+    "tied": [
+      "single-ckb-ner-10-passes-s1729"
+    ]
+  },
+  "ckb-pos": {
+    "best": "single-ckb-pos-10-passes-s1729",
+    "candidates": {
+      "single-ckb-pos-10-passes-s1729": {
+        "development": {
+          "accuracy": 0.943710407239819,
+          "calibration_error": 0.034959516567501035,
+          "entropy": 0.06037742851023037,
+          "loss": 0.2314259455773738,
+          "mean_confidence": 0.9786699238073201,
+          "words": 11050,
+          "words_below_90_percent": 0.05828054298642534
+        },
+        "development_calibrated": {
+          "accuracy": 0.943710407239819,
+          "calibration_error": 0.005793576659972766,
+          "entropy": 0.18082965722605643,
+          "loss": 0.18407767561825605,
+          "mean_confidence": 0.9494351026336066,
+          "words": 11050,
+          "words_below_90_percent": 0.13203619909502262
+        },
+        "difference_to_best": null,
+        "headline": 0.943710407239819,
+        "model_sha256": "12272a28d725347009b11100af6dc8a48fc5dd9c41f2d2fe6b284726afef4f17",
+        "temperature": 1.65,
+        "training": {
+          "accuracy": 0.9872360255506808,
+          "calibration_error": 0.0011169807073276785,
+          "entropy": 0.03862003160904169,
+          "loss": 0.03994763709379778,
+          "mean_confidence": 0.9880803176315539,
+          "words": 87982,
+          "words_below_90_percent": 0.03164283603464345
+        }
+      },
+      "single-ckb-pos-s1729": {
+        "development": {
+          "accuracy": 0.9326696832579185,
+          "calibration_error": 0.01873698545371594,
+          "entropy": 0.15432776651259342,
+          "loss": 0.22032680650049402,
+          "mean_confidence": 0.9510941035440313,
+          "words": 11050,
+          "words_below_90_percent": 0.13773755656108597
+        },
+        "development_calibrated": {
+          "accuracy": 0.9326696832579185,
+          "calibration_error": 0.0035436325844504356,
+          "entropy": 0.21994792441567784,
+          "loss": 0.21460025016850814,
+          "mean_confidence": 0.933361326325069,
+          "words": 11050,
+          "words_below_90_percent": 0.19294117647058823
+        },
+        "difference_to_best": {
+          "difference": -0.01104072398190048,
+          "high": -0.007382937879860586,
+          "low": -0.014807480939035963,
+          "p_two_sided": 0.0004,
+          "samples": 5000
+        },
+        "headline": 0.9326696832579185,
+        "model_sha256": "03700badbda280f0e0ccc10e8a28924d4f608f9b58040d99ba9de3651bf62eff",
+        "temperature": 1.2,
+        "training": {
+          "accuracy": 0.9480802891500534,
+          "calibration_error": 0.007667777734421141,
+          "entropy": 0.14379976921918491,
+          "loss": 0.16268337234078284,
+          "mean_confidence": 0.9553097474154013,
+          "words": 87982,
+          "words_below_90_percent": 0.12189993407742493
+        }
+      },
+      "single-ckb-pos-s42": {
+        "development": {
+          "accuracy": 0.9333936651583711,
+          "calibration_error": 0.020439507676275965,
+          "entropy": 0.14457416222737346,
+          "loss": 0.22255075900276908,
+          "mean_confidence": 0.9535128085533227,
+          "words": 11050,
+          "words_below_90_percent": 0.12805429864253393
+        },
+        "development_calibrated": {
+          "accuracy": 0.9333936651583711,
+          "calibration_error": 0.006690914966505099,
+          "entropy": 0.2076054942411483,
+          "loss": 0.2145967890645542,
+          "mean_confidence": 0.9368170433293431,
+          "words": 11050,
+          "words_below_90_percent": 0.17375565610859728
+        },
+        "difference_to_best": {
+          "difference": -0.01031674208144795,
+          "high": -0.006701704851901649,
+          "low": -0.013979221153147611,
+          "p_two_sided": 0.0004,
+          "samples": 5000
+        },
+        "headline": 0.9333936651583711,
+        "model_sha256": "351d18bb65d725bba1783fc152f7115f884325816111e29cefb559fecf7bbd70",
+        "temperature": 1.2,
+        "training": {
+          "accuracy": 0.9490577618149166,
+          "calibration_error": 0.009441741783578294,
+          "entropy": 0.13383406642830944,
+          "loss": 0.16418412348077424,
+          "mean_confidence": 0.9580322184878888,
+          "words": 87982,
+          "words_below_90_percent": 0.1146484508194858
+        }
+      },
+      "single-ckb-pos-s7": {
+        "development": {
+          "accuracy": 0.9334841628959276,
+          "calibration_error": 0.018841662909873356,
+          "entropy": 0.1491233826045728,
+          "loss": 0.21363866009198737,
+          "mean_confidence": 0.9521474805565238,
+          "words": 11050,
+          "words_below_90_percent": 0.12895927601809956
+        },
+        "development_calibrated": {
+          "accuracy": 0.9334841628959276,
+          "calibration_error": 0.0030990862922585646,
+          "entropy": 0.21338360815698393,
+          "loss": 0.208033458448209,
+          "mean_confidence": 0.9351658102010316,
+          "words": 11050,
+          "words_below_90_percent": 0.17520361990950226
+        },
+        "difference_to_best": {
+          "difference": -0.01022624434389141,
+          "high": -0.006662865190316551,
+          "low": -0.01405464367938743,
+          "p_two_sided": 0.0004,
+          "samples": 5000
+        },
+        "headline": 0.9334841628959276,
+        "model_sha256": "1d9c2bf9ce11198f1e75178840747134b5079088dd8cb4ed9840a7dd9b30985b",
+        "temperature": 1.2,
+        "training": {
+          "accuracy": 0.9490804937373554,
+          "calibration_error": 0.008397836948700808,
+          "entropy": 0.13768611548186407,
+          "loss": 0.16061813754027318,
+          "mean_confidence": 0.9568065715539774,
+          "words": 87982,
+          "words_below_90_percent": 0.11673978768384442
+        }
+      }
+    },
+    "chosen": "single-ckb-pos-10-passes-s1729",
+    "tied": [
+      "single-ckb-pos-10-passes-s1729"
+    ]
+  },
+  "kmr-ner": {
+    "best": "single-kmr-ner-10-passes-s1729",
+    "candidates": {
+      "single-kmr-ner-10-passes-s1729": {
+        "development": {
+          "accuracy": 0.968209401322344,
+          "calibration_error": 0.02367991739353078,
+          "entropy": 0.021590722828893395,
+          "loss": 0.167281662926751,
+          "mean_confidence": 0.9917317620149114,
+          "words": 22082,
+          "words_below_90_percent": 0.025133592971651117
+        },
+        "development_calibrated": {
+          "accuracy": 0.968209401322344,
+          "calibration_error": 0.006439785214187045,
+          "entropy": 0.10837725211183324,
+          "loss": 0.10952814682774069,
+          "mean_confidence": 0.974249483414889,
+          "words": 22082,
+          "words_below_90_percent": 0.05642604836518431
+        },
+        "difference_to_best": null,
+        "headline": 0.8572027678758649,
+        "model_sha256": "1d6fc82fb200bef53ba601cb10363c1a9884292729fd7f6ba3c4a3e0077811db",
+        "temperature": 2.0,
+        "training": {
+          "accuracy": 0.9990108268514565,
+          "calibration_error": 0.0005325270236114412,
+          "entropy": 0.004611670474915513,
+          "loss": 0.0032124110385654673,
+          "mean_confidence": 0.9986015008312887,
+          "words": 185003,
+          "words_below_90_percent": 0.00386480219239688
+        }
+      },
+      "single-kmr-ner-s1729": {
+        "development": {
+          "accuracy": 0.9677565437913233,
+          "calibration_error": 0.013212816971268481,
+          "entropy": 0.05983399680125255,
+          "loss": 0.11145517337518883,
+          "mean_confidence": 0.9804847262016838,
+          "words": 22082,
+          "words_below_90_percent": 0.05629019110587809
+        },
+        "development_calibrated": {
+          "accuracy": 0.9677565437913233,
+          "calibration_error": 0.0029099345632249327,
+          "entropy": 0.10666631600409422,
+          "loss": 0.10444961682767488,
+          "mean_confidence": 0.969727239356233,
+          "words": 22082,
+          "words_below_90_percent": 0.08219364188026447
+        },
+        "difference_to_best": {
+          "difference": -0.0015586218414544994,
+          "high": 0.009971511397636102,
+          "low": -0.012437426914834118,
+          "p_two_sided": 0.7956,
+          "samples": 5000
+        },
+        "headline": 0.8556441460344104,
+        "model_sha256": "75aa9a6f4339ed9011213323fec3f032ca33ff577a9aa6ee74dfa0d0beabd8a0",
+        "temperature": 1.3,
+        "training": {
+          "accuracy": 0.9851083495943309,
+          "calibration_error": 0.0006671552544601104,
+          "entropy": 0.04648354038107403,
+          "loss": 0.045728037525234785,
+          "mean_confidence": 0.9857123454952377,
+          "words": 185003,
+          "words_below_90_percent": 0.0411993319027259
+        }
+      },
+      "single-kmr-ner-s42": {
+        "development": {
+          "accuracy": 0.9659903994203424,
+          "calibration_error": 0.0137843349682685,
+          "entropy": 0.06400090363049354,
+          "loss": 0.11051363645697394,
+          "mean_confidence": 0.9795386440839324,
+          "words": 22082,
+          "words_below_90_percent": 0.05773933520514446
+        },
+        "development_calibrated": {
+          "accuracy": 0.9659903994203424,
+          "calibration_error": 0.005937532456598475,
+          "entropy": 0.10549469684760387,
+          "loss": 0.105034759932705,
+          "mean_confidence": 0.9701004504579734,
+          "words": 22082,
+          "words_below_90_percent": 0.08088035504030432
+        },
+        "difference_to_best": {
+          "difference": -0.009226252883204,
+          "high": 0.003578015131026406,
+          "low": -0.02234278354798666,
+          "p_two_sided": 0.1636,
+          "samples": 5000
+        },
+        "headline": 0.8479765149926609,
+        "model_sha256": "c988f7bc7429c43874ef52612abf8040129a085c1eb0dd4b5e8b26594478e701",
+        "temperature": 1.25,
+        "training": {
+          "accuracy": 0.9841948508943098,
+          "calibration_error": 0.0011562518985525699,
+          "entropy": 0.051175351046734756,
+          "loss": 0.047944404213395325,
+          "mean_confidence": 0.9846238301065687,
+          "words": 185003,
+          "words_below_90_percent": 0.04306957184478089
+        }
+      },
+      "single-kmr-ner-s7": {
+        "development": {
+          "accuracy": 0.9673036862603025,
+          "calibration_error": 0.013446657483562684,
+          "entropy": 0.061606969936965655,
+          "loss": 0.11032533705371855,
+          "mean_confidence": 0.9801817750615149,
+          "words": 22082,
+          "words_below_90_percent": 0.05606376234036772
+        },
+        "development_calibrated": {
+          "accuracy": 0.9673036862603025,
+          "calibration_error": 0.005011775198203857,
+          "entropy": 0.10050153099070672,
+          "loss": 0.10417952744321553,
+          "mean_confidence": 0.9711603922219513,
+          "words": 22082,
+          "words_below_90_percent": 0.07929535368173173
+        },
+        "difference_to_best": {
+          "difference": -0.00036066261270706335,
+          "high": 0.011889349163828942,
+          "low": -0.012403126103155911,
+          "p_two_sided": 0.9544,
+          "samples": 5000
+        },
+        "headline": 0.8568421052631578,
+        "model_sha256": "30fac337eba89253725582da8cb040bf0af9262156a88e10be964946724beec9",
+        "temperature": 1.25,
+        "training": {
+          "accuracy": 0.9856705026404977,
+          "calibration_error": 0.0004408863358411455,
+          "entropy": 0.04700516885609204,
+          "loss": 0.04454337903259527,
+          "mean_confidence": 0.9856719748255098,
+          "words": 185003,
+          "words_below_90_percent": 0.04026421193169841
+        }
+      }
+    },
+    "chosen": "single-kmr-ner-s7",
+    "tied": [
+      "single-kmr-ner-s1729",
+      "single-kmr-ner-s42",
+      "single-kmr-ner-s7",
+      "single-kmr-ner-10-passes-s1729"
+    ]
+  },
+  "kmr-pos": {
+    "best": "pos-donors-kmr-s1729",
+    "candidates": {
+      "pos-donors-kmr-10-passes-s1729": {
+        "development": {
+          "accuracy": 0.7994858611825193,
+          "calibration_error": 0.17315027599725866,
+          "entropy": 0.08905653449140341,
+          "loss": 1.5210344813443506,
+          "mean_confidence": 0.9679551359270901,
+          "words": 389,
+          "words_below_90_percent": 0.08740359897172237
+        },
+        "development_calibrated": {
+          "accuracy": 0.7994858611825193,
+          "calibration_error": 0.06132276309598059,
+          "entropy": 0.7778864207868151,
+          "loss": 0.7898126640339838,
+          "mean_confidence": 0.8211718919303761,
+          "words": 389,
+          "words_below_90_percent": 0.4961439588688946
+        },
+        "difference_to_best": {
+          "difference": -0.005141388174807138,
+          "high": 0.025406808219823662,
+          "low": -0.038560588356101266,
+          "p_two_sided": 0.8368,
+          "samples": 5000
+        },
+        "headline": 0.7994858611825193,
+        "model_sha256": "052f48231eff85d40bdcf4d0c02d6c54023a90e7ed509e5bc24c3a5588c7185e",
+        "temperature": 2.65,
+        "training": {
+          "accuracy": 0.9983388704318937,
+          "calibration_error": 0.0006713840722643806,
+          "entropy": 0.002725361483350604,
+          "loss": 0.0026086326578990226,
+          "mean_confidence": 0.9988768343096243,
+          "words": 602,
+          "words_below_90_percent": 0.0033222591362126247
+        }
+      },
+      "pos-donors-kmr-s1729": {
+        "development": {
+          "accuracy": 0.8046272493573264,
+          "calibration_error": 0.11990852200965887,
+          "entropy": 0.25335365110295704,
+          "loss": 0.8253864445419369,
+          "mean_confidence": 0.9148098830232151,
+          "words": 389,
+          "words_below_90_percent": 0.2365038560411311
+        },
+        "development_calibrated": {
+          "accuracy": 0.8046272493573264,
+          "calibration_error": 0.041208260123104634,
+          "entropy": 0.68250940806449,
+          "loss": 0.6759397357197976,
+          "mean_confidence": 0.8159076421885911,
+          "words": 389,
+          "words_below_90_percent": 0.5295629820051414
+        },
+        "difference_to_best": null,
+        "headline": 0.8046272493573264,
+        "model_sha256": "f1a3675fe254cd58429624e6030d39be7278f00bff2a4a082a86ac273c1e9ceb",
+        "temperature": 1.65,
+        "training": {
+          "accuracy": 0.9867109634551495,
+          "calibration_error": 0.01564730219099548,
+          "entropy": 0.10530911040889566,
+          "loss": 0.06247075068900674,
+          "mean_confidence": 0.9721100761285423,
+          "words": 602,
+          "words_below_90_percent": 0.05813953488372093
+        }
+      },
+      "pos-donors-kmr-s42": {
+        "development": {
+          "accuracy": 0.7892030848329049,
+          "calibration_error": 0.13664797283163405,
+          "entropy": 0.27237293773488425,
+          "loss": 0.8572274384077854,
+          "mean_confidence": 0.9136918503397066,
+          "words": 389,
+          "words_below_90_percent": 0.2442159383033419
+        },
+        "development_calibrated": {
+          "accuracy": 0.7892030848329049,
+          "calibration_error": 0.04963139539505889,
+          "entropy": 0.6884624711558402,
+          "loss": 0.7090172852206968,
+          "mean_confidence": 0.815403350193928,
+          "words": 389,
+          "words_below_90_percent": 0.506426735218509
+        },
+        "difference_to_best": {
+          "difference": -0.015424164524421524,
+          "high": 0.012596052673532542,
+          "low": -0.044620562318047674,
+          "p_two_sided": 0.332,
+          "samples": 5000
+        },
+        "headline": 0.7892030848329049,
+        "model_sha256": "4cdca9d8a7fb7323178a080b3b7042895280c5e9e9350887fca3aac8debdbe6c",
+        "temperature": 1.6,
+        "training": {
+          "accuracy": 0.9867109634551495,
+          "calibration_error": 0.016284920504525693,
+          "entropy": 0.09830480450776587,
+          "loss": 0.05276494649268689,
+          "mean_confidence": 0.9750837486410411,
+          "words": 602,
+          "words_below_90_percent": 0.0664451827242525
+        }
+      },
+      "pos-donors-kmr-s7": {
+        "development": {
+          "accuracy": 0.7892030848329049,
+          "calibration_error": 0.13600617839411255,
+          "entropy": 0.22809796068626176,
+          "loss": 0.9021161223396555,
+          "mean_confidence": 0.9241505050112541,
+          "words": 389,
+          "words_below_90_percent": 0.20565552699228792
+        },
+        "development_calibrated": {
+          "accuracy": 0.7892030848329049,
+          "calibration_error": 0.05952315680149865,
+          "entropy": 0.7132698519584009,
+          "loss": 0.7049882569076947,
+          "mean_confidence": 0.8133804369616524,
+          "words": 389,
+          "words_below_90_percent": 0.532133676092545
+        },
+        "difference_to_best": {
+          "difference": -0.015424164524421524,
+          "high": 0.008595988538681931,
+          "low": -0.04156733903830483,
+          "p_two_sided": 0.2552,
+          "samples": 5000
+        },
+        "headline": 0.7892030848329049,
+        "model_sha256": "9729312c3625fb8d77b9fc4db37d8e3924f62d90fb15d37c7a2c256b40d75385",
+        "temperature": 1.75,
+        "training": {
+          "accuracy": 0.9850498338870431,
+          "calibration_error": 0.014298052166289172,
+          "entropy": 0.06859469386813152,
+          "loss": 0.04266436887227491,
+          "mean_confidence": 0.9823424945298845,
+          "words": 602,
+          "words_below_90_percent": 0.05149501661129568
+        }
+      }
+    },
+    "chosen": "pos-donors-kmr-s1729",
+    "tied": [
+      "pos-donors-kmr-s1729",
+      "pos-donors-kmr-s42",
+      "pos-donors-kmr-s7",
+      "pos-donors-kmr-10-passes-s1729"
+    ]
+  }
+}

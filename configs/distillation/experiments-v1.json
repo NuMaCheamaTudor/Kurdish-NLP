@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "distillation-v1",
+  "seeds": [1729, 42, 7],
+  "distill_defaults": {
+    "temperature": 2.0,
+    "weight": 0.5,
+    "confidence": false,
+    "cross_weight": 0.0,
+    "noise": null,
+    "robust": {},
+    "teachers": {}
+  },
+  "arms": {
+    "kd": { "base": "joint", "distill": {} },
+    "kd-confidence": { "base": "joint", "distill": { "confidence": true } },
+    "kd-noise-aware": {
+      "base": "joint",
+      "distill": {
+        "confidence": true,
+        "noise": {
+          "task": "ckb-ner",
+          "referee": "kmr-ner",
+          "readings": ["original", "latin-capitals"],
+          "pos_teacher": "ckb-pos",
+          "nominal_tags": ["NOUN"],
+          "referee_weight": 1.0
+        }
+      }
+    },
+    "kd-cross-task": { "base": "joint", "distill": { "cross_weight": 0.5 } }
+  }
+}
