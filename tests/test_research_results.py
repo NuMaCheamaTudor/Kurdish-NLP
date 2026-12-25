@@ -29,7 +29,9 @@ def published() -> set[str]:
     values = []
     for path in (RESEARCH / "results").rglob("*.json"):
         values += leaves(json.loads(path.read_text("utf-8")))
-    return {f"{abs(100 * v):.2f}" for v in values}
+    lock = json.loads((ROOT / "configs/distillation/teachers-v1.lock.json").read_text())
+    temperatures = {f"{t['temperature']:.2f}" for t in lock["teachers"].values()}
+    return {f"{abs(100 * v):.2f}" for v in values} | temperatures
 
 
 @pytest.mark.parametrize("page", PAGES)
