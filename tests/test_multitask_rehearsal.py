@@ -57,7 +57,7 @@ def project(tmp_path, monkeypatch):
     (tmp_path / "docs/research").mkdir(parents=True)
     protocol = "docs/research/evaluation-protocol.md"
     shutil.copyfile(ROOT / protocol, tmp_path / protocol)
-    for name in ("experiments-v1.json", "ablations-v1.json", "budget-v1.json"):
+    for name in audit.CONFIGS:
         config = json.loads((ROOT / CONFIGS / name).read_text("utf-8"))
         if name.startswith("experiments"):
             config["seeds"] = [1729, 42]

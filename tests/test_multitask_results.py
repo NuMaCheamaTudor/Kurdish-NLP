@@ -192,7 +192,7 @@ def test_variants_are_compared_with_their_registered_references(tmp_path, monkey
         "arms": {
             "long": {
                 "train": {"kmr-ner": {}},
-                "references": ["short", "linear", "crf"],
+                "references": ["short", "other", "linear", "crf"],
             },
             "unfinished": {"train": {"kmr-ner": {}}},
         },
@@ -201,11 +201,13 @@ def test_variants_are_compared_with_their_registered_references(tmp_path, monkey
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / path).write_text(json.dumps({"seeds": [], "arms": {}}))
     (tmp_path / results.EXPLORATORY[1]).write_text(json.dumps(config))
-    for arm, value in (("long", 0.8), ("short", 0.5)):
+    for arm, value in (("long", 0.8), ("short", 0.5), ("other", 0.9)):
         directory = experiment.run_directory(tmp_path, arm, 1)
         directory.mkdir(parents=True)
         report = {"development": {"kmr-ner": {"headline": value}}}
         (directory / "run.json").write_text(json.dumps(report))
+        if arm != "other":
+            (directory / "predictions-dev-kmr-ner.jsonl").write_text("")
     table = {"long": [[4, 1, 1]], "short": [[2, 2, 2]], "linear": [[3, 1, 2]]}
     monkeypatch.setattr(
         results, "counts", lambda root, arm, *rest: np.array(table[arm], float)
@@ -219,7 +221,8 @@ def test_variants_are_compared_with_their_registered_references(tmp_path, monkey
         results, "baseline_files", lambda *a: {"kmr-ner": {"linear": tmp_path}}
     )
     rows = results.ablations(tmp_path)
-    # The CRF has no result yet and is left out, not filled in.
+    # "other" was not evaluated on this task and the CRF has no result yet.
+    # Both are left out, not filled in.
     assert [(r["variant"], r["reference"]) for r in rows] == [
         ("long", "short"), ("long", "linear"),
     ]  # fmt: skip

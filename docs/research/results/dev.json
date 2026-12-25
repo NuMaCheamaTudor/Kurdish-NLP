@@ -1,5 +1,237 @@
 {
-  "ablations": [],
+  "ablations": [
+    {
+      "difference": 0.0011514632606494102,
+      "headline": 0.8157678210786147,
+      "high": 0.0061000096395469935,
+      "low": -0.0036936559597680633,
+      "reference": "joint",
+      "reference_headline": 0.8146163578179653,
+      "seed": 1729,
+      "task": "ckb-ner",
+      "variant": "joint-uncertainty"
+    },
+    {
+      "difference": -0.0007239819004524195,
+      "headline": 0.9306787330316743,
+      "high": 0.0019461506354678732,
+      "low": -0.0033709393955192457,
+      "reference": "joint",
+      "reference_headline": 0.9314027149321267,
+      "seed": 1729,
+      "task": "ckb-pos",
+      "variant": "joint-uncertainty"
+    },
+    {
+      "difference": -0.0040375756946346986,
+      "headline": 0.8431001890359168,
+      "high": 0.006415902796646978,
+      "low": -0.014059703637424694,
+      "reference": "joint",
+      "reference_headline": 0.8471377647305515,
+      "seed": 1729,
+      "task": "kmr-ner",
+      "variant": "joint-uncertainty"
+    },
+    {
+      "difference": -0.020408163265306145,
+      "headline": 0.7619047619047619,
+      "high": 0.022058823529411797,
+      "low": -0.06557676199593152,
+      "reference": "joint",
+      "reference_headline": 0.782312925170068,
+      "seed": 1729,
+      "task": "kmr-pos@bezeyni",
+      "variant": "joint-uncertainty"
+    },
+    {
+      "difference": -0.012396694214876103,
+      "headline": 0.743801652892562,
+      "high": 0.020080825815826136,
+      "low": -0.04669351612785925,
+      "reference": "joint",
+      "reference_headline": 0.756198347107438,
+      "seed": 1729,
+      "task": "kmr-pos@ud",
+      "variant": "joint-uncertainty"
+    },
+    {
+      "difference": 0.0003208213025344131,
+      "headline": 0.9901347449470644,
+      "high": 0.0016041065126725096,
+      "low": -0.0009624639076034613,
+      "reference": "joint",
+      "reference_headline": 0.98981392364453,
+      "seed": 1729,
+      "task": "lid",
+      "variant": "joint-uncertainty"
+    },
+    {
+      "difference": -0.054616357817965255,
+      "headline": 0.76,
+      "high": -0.04692940546066517,
+      "low": -0.062254346432838455,
+      "reference": "joint",
+      "reference_headline": 0.8146163578179653,
+      "seed": 1729,
+      "task": "ckb-ner",
+      "variant": "joint-uniform"
+    },
+    {
+      "difference": -0.0044343891402715,
+      "headline": 0.9269683257918552,
+      "high": -0.0013020635654333677,
+      "low": -0.007495136598855539,
+      "reference": "joint",
+      "reference_headline": 0.9314027149321267,
+      "seed": 1729,
+      "task": "ckb-pos",
+      "variant": "joint-uniform"
+    },
+    {
+      "difference": -0.00838802347615275,
+      "headline": 0.8387497412543987,
+      "high": 0.002293758252556646,
+      "low": -0.018772580049684875,
+      "reference": "joint",
+      "reference_headline": 0.8471377647305515,
+      "seed": 1729,
+      "task": "kmr-ner",
+      "variant": "joint-uniform"
+    },
+    {
+      "difference": -0.020408163265306145,
+      "headline": 0.7619047619047619,
+      "high": 0.0273972602739726,
+      "low": -0.07603120396410869,
+      "reference": "joint",
+      "reference_headline": 0.782312925170068,
+      "seed": 1729,
+      "task": "kmr-pos@bezeyni",
+      "variant": "joint-uniform"
+    },
+    {
+      "difference": -0.008264462809917439,
+      "headline": 0.7479338842975206,
+      "high": 0.031416560539597176,
+      "low": -0.05140650496958903,
+      "reference": "joint",
+      "reference_headline": 0.756198347107438,
+      "seed": 1729,
+      "task": "kmr-pos@ud",
+      "variant": "joint-uniform"
+    },
+    {
+      "difference": 0.0012832852101378744,
+      "headline": 0.9910972088546679,
+      "high": 0.0029675970484439596,
+      "low": -0.00040102662816809964,
+      "reference": "joint",
+      "reference_headline": 0.98981392364453,
+      "seed": 1729,
+      "task": "lid",
+      "variant": "joint-uniform"
+    },
+    {
+      "difference": 0.004515115096525135,
+      "headline": 0.8191314729144904,
+      "high": 0.010103642132939917,
+      "low": -0.0012128159768880597,
+      "reference": "joint",
+      "reference_headline": 0.8146163578179653,
+      "seed": 1729,
+      "task": "ckb-ner",
+      "variant": "joint-no-lid"
+    },
+    {
+      "difference": 0.0009049773755656076,
+      "headline": 0.9323076923076923,
+      "high": 0.003956918788353904,
+      "low": -0.0021211063482575567,
+      "reference": "joint",
+      "reference_headline": 0.9314027149321267,
+      "seed": 1729,
+      "task": "ckb-pos",
+      "variant": "joint-no-lid"
+    },
+    {
+      "difference": 0.006710002096875667,
+      "headline": 0.8538477668274271,
+      "high": 0.017639283224421345,
+      "low": -0.004614502458039343,
+      "reference": "joint",
+      "reference_headline": 0.8471377647305515,
+      "seed": 1729,
+      "task": "kmr-ner",
+      "variant": "joint-no-lid"
+    },
+    {
+      "difference": -0.04761904761904756,
+      "headline": 0.7346938775510204,
+      "high": -0.006409235668789801,
+      "low": -0.09333333333333327,
+      "reference": "joint",
+      "reference_headline": 0.782312925170068,
+      "seed": 1729,
+      "task": "kmr-pos@bezeyni",
+      "variant": "joint-no-lid"
+    },
+    {
+      "difference": -0.024793388429752095,
+      "headline": 0.731404958677686,
+      "high": 0.004785264078027251,
+      "low": -0.05445592711022069,
+      "reference": "joint",
+      "reference_headline": 0.756198347107438,
+      "seed": 1729,
+      "task": "kmr-pos@ud",
+      "variant": "joint-no-lid"
+    },
+    {
+      "difference": 0.040647129462849874,
+      "headline": 0.8569555717407138,
+      "high": 0.04757798584625699,
+      "low": 0.03357320560060501,
+      "reference": "single-ckb-ner",
+      "reference_headline": 0.8163084422778639,
+      "seed": 1729,
+      "task": "ckb-ner",
+      "variant": "single-ckb-ner-10-passes"
+    },
+    {
+      "difference": 0.0059970064964343095,
+      "headline": 0.8569555717407138,
+      "high": 0.013630613136712263,
+      "low": -0.001906332960184881,
+      "reference": "linear",
+      "reference_headline": 0.8509585652442795,
+      "seed": 1729,
+      "task": "ckb-ner",
+      "variant": "single-ckb-ner-10-passes"
+    },
+    {
+      "difference": 0.01104072398190048,
+      "headline": 0.943710407239819,
+      "high": 0.01480748093903596,
+      "low": 0.007382937879860579,
+      "reference": "single-ckb-pos",
+      "reference_headline": 0.9326696832579185,
+      "seed": 1729,
+      "task": "ckb-pos",
+      "variant": "single-ckb-pos-10-passes"
+    },
+    {
+      "difference": 0.0018099547511312153,
+      "headline": 0.943710407239819,
+      "high": 0.0058965794525850925,
+      "low": -0.002170034813376251,
+      "reference": "linear",
+      "reference_headline": 0.9419004524886878,
+      "seed": 1729,
+      "task": "ckb-pos",
+      "variant": "single-ckb-pos-10-passes"
+    }
+  ],
   "against_baselines": [
     {
       "difference": -0.03464964961460271,

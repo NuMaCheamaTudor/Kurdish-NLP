@@ -30,6 +30,7 @@ CONFIG = Path("configs/multitask/experiments-v1.json")
 EXPLORATORY = (
     Path("configs/multitask/ablations-v1.json"),
     Path("configs/multitask/budget-v1.json"),
+    Path("configs/multitask/robustness-v1.json"),
 )
 OUTPUT = Path("docs/research/results")
 LANGID = Path("artifacts/langid/experiments/baseline-v1")
@@ -240,7 +241,9 @@ def ablations(root: Path) -> list[dict]:
         if name in ("lexicon", "linear", "crf"):
             path = files.get(task.partition("@")[0], {}).get(name)
             return path and baseline_counts(root, path, name, task, "dev")
-        path = experiment.run_directory(root, name, seed) / "run.json"
+        # A reference may cover only some of the variant's tasks.
+        file = f"predictions-dev-{task.partition('@')[0]}.jsonl"
+        path = experiment.run_directory(root, name, seed) / file
         return counts(root, name, seed, task, "dev") if path.is_file() else None
 
     for config in (experiment.load_config(root, path) for path in EXPLORATORY):

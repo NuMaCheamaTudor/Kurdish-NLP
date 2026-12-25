@@ -115,3 +115,31 @@ NER scores are micro entity F1, others are accuracy, in percent. Intervals are
 | Baseline | Sorani POS | `single-ckb-pos` - `crf` | -0.24 | -0.57 to +0.07 | -0.59 to +0.09 | -0.21, -0.22, -0.29 | 0.1392 |
 | Baseline | Kurmanji POS (UD) | `single-kmr-pos` - `linear` | +6.06 | -0.27 to +13.11 | -0.87 to +14.17 | +8.68, +2.89, +6.61 | 0.0600 |
 | Baseline | Kurmanji POS (UD) | `single-kmr-pos` - `crf` | +13.91 | +7.45 to +21.57 | +6.67 to +22.17 | +16.53, +10.74, +14.46 | 0.0004 |
+
+## Exploratory variants
+
+Development data and one seed only. Differences are variant minus reference.
+
+| Variant | Task | Variant score | Reference | Reference score | Difference (points) | 95% interval |
+| --- | --- | ---: | --- | ---: | ---: | --- |
+| `joint-uncertainty` | Sorani NER | 81.58 | `joint` | 81.46 | +0.12 | -0.37 to +0.61 |
+| `joint-uncertainty` | Sorani POS | 93.07 | `joint` | 93.14 | -0.07 | -0.34 to +0.19 |
+| `joint-uncertainty` | Kurmanji NER | 84.31 | `joint` | 84.71 | -0.40 | -1.41 to +0.64 |
+| `joint-uncertainty` | Kurmanji POS (Bezeyni) | 76.19 | `joint` | 78.23 | -2.04 | -6.56 to +2.21 |
+| `joint-uncertainty` | Kurmanji POS (UD) | 74.38 | `joint` | 75.62 | -1.24 | -4.67 to +2.01 |
+| `joint-uncertainty` | Language ID | 99.01 | `joint` | 98.98 | +0.03 | -0.10 to +0.16 |
+| `joint-uniform` | Sorani NER | 76.00 | `joint` | 81.46 | -5.46 | -6.23 to -4.69 |
+| `joint-uniform` | Sorani POS | 92.70 | `joint` | 93.14 | -0.44 | -0.75 to -0.13 |
+| `joint-uniform` | Kurmanji NER | 83.87 | `joint` | 84.71 | -0.84 | -1.88 to +0.23 |
+| `joint-uniform` | Kurmanji POS (Bezeyni) | 76.19 | `joint` | 78.23 | -2.04 | -7.60 to +2.74 |
+| `joint-uniform` | Kurmanji POS (UD) | 74.79 | `joint` | 75.62 | -0.83 | -5.14 to +3.14 |
+| `joint-uniform` | Language ID | 99.11 | `joint` | 98.98 | +0.13 | -0.04 to +0.30 |
+| `joint-no-lid` | Sorani NER | 81.91 | `joint` | 81.46 | +0.45 | -0.12 to +1.01 |
+| `joint-no-lid` | Sorani POS | 93.23 | `joint` | 93.14 | +0.09 | -0.21 to +0.40 |
+| `joint-no-lid` | Kurmanji NER | 85.38 | `joint` | 84.71 | +0.67 | -0.46 to +1.76 |
+| `joint-no-lid` | Kurmanji POS (Bezeyni) | 73.47 | `joint` | 78.23 | -4.76 | -9.33 to -0.64 |
+| `joint-no-lid` | Kurmanji POS (UD) | 73.14 | `joint` | 75.62 | -2.48 | -5.45 to +0.48 |
+| `single-ckb-ner-10-passes` | Sorani NER | 85.70 | `single-ckb-ner` | 81.63 | +4.06 | +3.36 to +4.76 |
+| `single-ckb-ner-10-passes` | Sorani NER | 85.70 | `linear` | 85.10 | +0.60 | -0.19 to +1.36 |
+| `single-ckb-pos-10-passes` | Sorani POS | 94.37 | `single-ckb-pos` | 93.27 | +1.10 | +0.74 to +1.48 |
+| `single-ckb-pos-10-passes` | Sorani POS | 94.37 | `linear` | 94.19 | +0.18 | -0.22 to +0.59 |

@@ -24,7 +24,12 @@ from . import experiment
 from .tasks import TASKS, records
 
 OUTPUT = Path("docs/research/results")
-CONFIGS = ("experiments-v1.json", "ablations-v1.json", "budget-v1.json")
+CONFIGS = (
+    "experiments-v1.json",
+    "ablations-v1.json",
+    "budget-v1.json",
+    "robustness-v1.json",
+)
 WIDTH, COVERED = 5, 0.5
 TOLERANCE = 1e-9
 # The batching fix described in the protocol's amendment log.

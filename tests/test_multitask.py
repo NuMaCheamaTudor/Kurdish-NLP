@@ -279,6 +279,7 @@ ARMS = [
         ROOT / "configs/multitask/experiments-v1.json",
         ROOT / "configs/multitask/ablations-v1.json",
         ROOT / "configs/multitask/budget-v1.json",
+        ROOT / "configs/multitask/robustness-v1.json",
     )
     for arm in json.loads(path.read_text("utf-8"))["arms"]
 ]

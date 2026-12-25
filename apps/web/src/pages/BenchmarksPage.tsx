@@ -200,7 +200,7 @@ const EXPLORATORY: { id: string; label: string; rows: (data: BenchmarksResponse)
   },
   {
     id: "budget",
-    label: "Does longer training help on Sorani?",
+    label: "Does longer training change the picture?",
     rows: (d) => d.ablations.filter((r) => r.reference !== "joint"),
   },
 ];

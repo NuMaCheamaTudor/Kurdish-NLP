@@ -188,3 +188,16 @@ confirmatory significance. Negative and null results are reported the same way.
   linear model, the deficit is a matter of training budget; if not, longer training does not
   explain it. Ten passes were fixed before the runs started. Whatever the outcome, these
   runs do not enter the lock, replace no registered arm and are never evaluated on test data.
+- **2026-12-25, before the selection lock: outcome of the budget check, and a robustness check.** With
+  ten passes instead of three, the Sorani single-task models rise from 81.63 to 85.70 (NER) and from
+  93.27 to 94.37 (POS) with seed 1729 on development data. They reach the linear model (85.10 and
+  94.19). The three-pass budget of the registered arms is therefore too small for the best
+  Sorani scores, and the deficit against the linear model is mainly a matter of training budget.
+  - *What stays.* All registered arms share the same budget, so the comparisons between them stay
+    valid for that budget. They are locked and tested as registered. Raising the budget now, after
+    seeing scores, would replace the registered study by another one.
+  - *What is added.* Three more exploratory runs in `configs/multitask/robustness-v1.json` ask
+    whether the answer to RQ1 depends on the budget: `joint`, `single-kmr-ner` and
+    `pos-donors-kmr` with ten passes, seed 1729, development data only. `joint` with ten passes is
+    compared with the four separate models with ten passes. The runs start after the test
+    evaluation because both need the GPU. Their design is fixed here, and they never see test data.

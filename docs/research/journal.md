@@ -4,6 +4,32 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-25: Milestone 5, development results complete
+
+All 54 registered runs, three ablations and two budget runs are finished
+([tables](results/dev.md), [errors](results/errors-dev.md)). No test data has been used.
+
+- **One joint model costs little on three tasks.** Against separate models it scores 0.23 points
+  lower on Sorani NER, 0.45 on Kurmanji NER and 0.09 on Sorani POS. All three intervals include
+  zero. On Kurmanji POS (UD) it scores 4.27 lower (interval -8.10 to -0.56, Holm p = 0.09); that
+  dev set has only 20 sentences.
+- **The Sorani NER encoder hurts Kurmanji NER** at every training size: 7.0 points with 100
+  sentences, 0.9 with all 6,223. With 100 sentences it adds spurious entities (276 against 213) and
+  wrong types (277 against 175).
+- **Persian and Turkish help Kurmanji POS, Sorani hardly does.** Without any Kurmanji training data,
+  the two donor languages reach 79.20 on UD; Sorani with Kurmanji reaches 57.71. The Sorani
+  corpus has its own eight-tag label set, so this does not separate language from tag set.
+- **Finding that changes the reading: three passes are too few on Sorani.** With ten passes, Sorani
+  NER rises from 81.63 to 85.70 and Sorani POS from 93.27 to 94.37 (one seed). The neural
+  models then match the linear baseline, which they trail by 3.5 and 0.9 points in the
+  registered runs. Earlier entries looked for the cause in the labels and in the tokenizer;
+  the training budget explains most of it.
+- **Weighting.** Learned loss weights change nothing measurable. Equal batches per task cost 5.5
+  points on Sorani NER.
+- **Checks before the lock.** All 59 weight files match their hashes, 278 scores recompute exactly,
+  and four reloaded models repeat every saved label on MPS.
+- Verdict: **PASS** for the development phase.
+
 ## 2026-12-25: Milestone 4, internal research audit
 
 Done before the selection lock and before any test prediction.

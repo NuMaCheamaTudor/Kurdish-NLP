@@ -25,6 +25,7 @@ export PYTHONPATH=src HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 .venv-ner/bin/python -m kurdish_nlp.multitask run
 .venv-ner/bin/python -m kurdish_nlp.multitask run --config configs/multitask/ablations-v1.json
 .venv-ner/bin/python -m kurdish_nlp.multitask run --config configs/multitask/budget-v1.json
+.venv-ner/bin/python -m kurdish_nlp.multitask run --config configs/multitask/robustness-v1.json
 # 2. Baselines, development tables and audits; review them before going on
 .venv/bin/python -m kurdish_nlp.multitask.classical dev
 .venv/bin/python -m kurdish_nlp.multitask.crf dev

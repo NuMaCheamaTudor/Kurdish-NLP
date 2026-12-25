@@ -1,0 +1,50 @@
+{
+  "joint-s1729": {
+    "device": "mps",
+    "tasks": {
+      "ckb-ner": {
+        "different": 0,
+        "labels": 59375
+      },
+      "ckb-pos": {
+        "different": 0,
+        "labels": 11056
+      },
+      "kmr-ner": {
+        "different": 0,
+        "labels": 22082
+      },
+      "kmr-pos": {
+        "different": 0,
+        "labels": 389
+      }
+    }
+  },
+  "pos-donors-kmr-s7": {
+    "device": "mps",
+    "tasks": {
+      "kmr-pos": {
+        "different": 0,
+        "labels": 389
+      }
+    }
+  },
+  "single-ckb-ner-s7": {
+    "device": "mps",
+    "tasks": {
+      "ckb-ner": {
+        "different": 0,
+        "labels": 59375
+      }
+    }
+  },
+  "single-kmr-ner-s42": {
+    "device": "mps",
+    "tasks": {
+      "kmr-ner": {
+        "different": 0,
+        "labels": 22082
+      }
+    }
+  }
+}

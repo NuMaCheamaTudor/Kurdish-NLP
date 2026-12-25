@@ -2,19 +2,23 @@
   "code_versions": {
     "encoding.py": [
       10,
-      44
+      49
     ]
   },
   "headline_without_overlapping_text": {
     "ckb-ner": {
       "records_kept": 1951,
       "runs": {
+        "joint-no-lid-s1729": 0.8187401574803149,
         "joint-s1729": 0.8138256087981147,
         "joint-s42": 0.8138609225005854,
         "joint-s7": 0.8137115839243498,
+        "joint-uncertainty-s1729": 0.8152886361841586,
+        "joint-uniform-s1729": 0.7598412698412699,
         "ner-shared-s1729": 0.8175654367707348,
         "ner-shared-s42": 0.8150949342157094,
         "ner-shared-s7": 0.808156862745098,
+        "single-ckb-ner-10-passes-s1729": 0.8558032282859339,
         "single-ckb-ner-s1729": 0.8159351368207687,
         "single-ckb-ner-s42": 0.8207096420458996,
         "single-ckb-ner-s7": 0.8118429189857761
@@ -23,9 +27,12 @@
     "kmr-ner": {
       "records_kept": 774,
       "runs": {
+        "joint-no-lid-s1729": 0.8521739130434782,
         "joint-s1729": 0.8453870625662778,
         "joint-s42": 0.84412265758092,
         "joint-s7": 0.8522072936660269,
+        "joint-uncertainty-s1729": 0.8413001912045889,
+        "joint-uniform-s1729": 0.8369269415951434,
         "kmr-ner-100-from-v2-s1729": 0.6632102861883036,
         "kmr-ner-100-from-v2-s42": 0.6594278555021925,
         "kmr-ner-100-from-v2-s7": 0.6602510460251046,
@@ -58,14 +65,14 @@
   },
   "passed": true,
   "problems": {},
-  "runs_checked": 54,
+  "runs_checked": 59,
   "runs_missing": [
-    "joint-uncertainty-s1729",
-    "joint-uniform-s1729",
-    "joint-no-lid-s1729"
+    "single-kmr-ner-10-passes-s1729",
+    "pos-donors-kmr-10-passes-s1729",
+    "joint-10-passes-s1729"
   ],
-  "scores_recomputed": 234,
+  "scores_recomputed": 278,
   "split": "dev",
   "unexplained_code_changes": [],
-  "weights_hashed": false
+  "weights_hashed": true
 }
