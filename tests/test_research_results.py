@@ -1,0 +1,44 @@
+"""Scores in the written results must exist in the generated result files."""
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+RESEARCH = ROOT / "docs/research"
+PAGES = ("results-and-discussion.md", "model-card-kurdish-joint-v1.md", "inventory.md")
+NUMBER = re.compile(r"(?<![\d.,/])[+-]?\d+\.\d{2}(?![\d.])")
+
+
+def leaves(value):
+    if isinstance(value, dict):
+        value = value.values()
+    elif not isinstance(value, list):
+        return [value] if isinstance(value, float) else []
+    return [x for item in value for x in leaves(item)]
+
+
+def published() -> set[str]:
+    values = []
+    for path in (RESEARCH / "results").glob("*.json"):
+        values += leaves(json.loads(path.read_text("utf-8")))
+    return {f"{abs(100 * v):.2f}" for v in values}
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_every_score_is_in_a_generated_result_file(page):
+    text = (RESEARCH / page).read_text("utf-8")
+    found = [n.lstrip("+-") for n in NUMBER.findall(text)]
+    assert found
+    known = published()
+    assert [n for n in found if n not in known] == []
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_every_local_link_and_figure_exists(page):
+    text = (RESEARCH / page).read_text("utf-8")
+    links = re.findall(r"\]\(([^)#]+)", text)
+    local = [link for link in links if "://" not in link]
+    assert local and [x for x in local if not (RESEARCH / x).exists()] == []

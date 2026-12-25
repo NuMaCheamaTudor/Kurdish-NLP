@@ -34,15 +34,25 @@ The corpus was labelled automatically from a lexicon, and its authors validated 
 The F1 measures agreement with those labels. On development data, memorizing the training
 mentions alone reaches 85.84. The model adds 2.00 points to that.
 
-Its accuracy on human labels has not been measured yet. That evaluation is RQ5 in the
-[protocol](evaluation-protocol.md).
+On human labels it is much worse. AgaCKNER was labelled by two linguists; scores are for the three
+types that both corpora share.
+
+| Test data | F1 | PER | LOC | ORG |
+| --- | ---: | ---: | ---: | ---: |
+| Adyan test | 87.41 | | | |
+| AgaCKNER | 33.99 | 21.43 | 55.76 | 10.97 |
+
+Of the words that it wrongly gave a type on AgaCKNER, 87.6% carry the same type in its training labels.
+Part of the gap comes from different guidelines and texts. See the
+[discussion](results-and-discussion.md#sorani-ner-judged-by-people-rq5).
 
 ## Limitations
 
 - **Wrong person labels in the training data.** The corpus labels common words such as گوتی
   ("said") and زیاتر ("more") as PER almost every time, and کوردستان ("Kurdistan") as PER more often
   than as a place. At least 22% of its PER tokens are on words that linguists leave unlabelled
-  ([details](datasets.md#sorani-ner-v20-adyan)). Expect false persons in ordinary text.
+  ([details](datasets.md#sorani-ner-v20-adyan)). Expect false persons in ordinary text: on
+  human labels, 84 of 100 persons that it reports are wrong.
 - One training run. Variation between seeds is unknown.
 - The corpus has no article identifiers, so parts of one article may be in both training and test.
 - Recall is lower than precision: the model misses more entities than it invents.

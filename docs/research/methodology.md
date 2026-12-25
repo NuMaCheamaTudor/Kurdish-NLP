@@ -105,6 +105,7 @@ python -m kurdish_nlp.multitask.classical test
 python -m kurdish_nlp.multitask.crf test
 python -m kurdish_nlp.multitask.external
 python -m kurdish_nlp.multitask.propagation
+python -m kurdish_nlp.multitask.punctuation          # added after the results
 python -m kurdish_nlp.multitask.results test
 ```
 

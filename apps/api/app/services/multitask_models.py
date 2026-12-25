@@ -33,8 +33,10 @@ SERVED = {
         "entities",
         "ckb",
         "Sorani NER (multitask)",
-        "Sorani entities from the shared model, trained on the same labels as "
-        "Sorani NER v2 and with the same false persons.",
+        (
+            "Sorani entities from the shared model, trained on the same labels as "
+            "Sorani NER v2 and with the same false persons."
+        ),
         "Lexicon-generated labels",
     ),
     "ckb-pos": (

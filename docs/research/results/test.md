@@ -6,11 +6,11 @@ NER scores are micro entity F1, others are accuracy, in percent. Intervals are
 
 ## Sorani NER
 
-| System | Mean | SD | Per seed | 95% interval | Macro F1 |
+| System | Mean | SD | Seeds 7, 42, 1729 | 95% interval | Macro F1 |
 | --- | ---: | ---: | --- | --- | ---: |
-| `joint` | 80.64 | 0.15 | 80.62, 80.51, 80.80 | 79.01 to 82.07 | 59.47 |
-| `ner-shared` | 80.64 | 0.33 | 80.62, 80.98, 80.33 | 79.16 to 82.02 | 60.19 |
-| `single-ckb-ner` | 80.62 | 0.30 | 80.45, 80.96, 80.44 | 79.09 to 82.04 | 59.56 |
+| `joint` | 80.64 | 0.15 | 80.80, 80.51, 80.62 | 79.01 to 82.07 | 59.47 |
+| `ner-shared` | 80.64 | 0.33 | 80.33, 80.98, 80.62 | 79.16 to 82.02 | 60.19 |
+| `single-ckb-ner` | 80.62 | 0.30 | 80.44, 80.96, 80.45 | 79.09 to 82.04 | 59.56 |
 | lexicon, all training data (no neural network) | 84.71 | - | - | 83.28 to 86.03 | - |
 | linear, all training data (no neural network) | 86.32 | - | - | 84.63 to 87.76 | - |
 | crf, all training data (no neural network) | 83.27 | - | - | 81.56 to 84.77 | - |
@@ -20,72 +20,72 @@ NER scores are micro entity F1, others are accuracy, in percent. Intervals are
 
 ## Kurmanji NER
 
-| System | Mean | SD | Per seed | 95% interval | Macro F1 |
+| System | Mean | SD | Seeds 7, 42, 1729 | 95% interval | Macro F1 |
 | --- | ---: | ---: | --- | --- | ---: |
-| `single-kmr-ner` | 84.86 | 0.70 | 85.57, 84.17, 84.84 | 83.14 to 86.57 | 82.22 |
-| `ner-shared` | 84.75 | 1.00 | 85.55, 83.63, 85.06 | 83.07 to 86.50 | 82.09 |
-| `kmr-ner-from-v2` | 84.51 | 0.44 | 84.97, 84.09, 84.49 | 82.82 to 86.29 | 81.76 |
-| `joint` | 84.49 | 0.53 | 84.23, 85.10, 84.14 | 82.73 to 86.36 | 81.68 |
-| `kmr-ner-2000` | 82.85 | 0.43 | 83.20, 82.99, 82.37 | 81.14 to 84.60 | 79.68 |
-| `kmr-ner-2000-from-v2` | 82.05 | 0.34 | 81.97, 82.42, 81.75 | 80.30 to 83.80 | 78.86 |
-| `kmr-ner-500` | 78.98 | 0.64 | 78.66, 78.56, 79.71 | 77.05 to 80.88 | 75.00 |
-| `kmr-ner-500-from-v2` | 76.58 | 0.21 | 76.37, 76.58, 76.79 | 74.44 to 78.73 | 72.63 |
-| `kmr-ner-100` | 72.14 | 0.64 | 71.65, 71.91, 72.87 | 69.77 to 74.48 | 67.79 |
-| `kmr-ner-100-from-v2` | 64.16 | 0.09 | 64.25, 64.14, 64.08 | 61.66 to 66.72 | 60.37 |
+| `single-kmr-ner` | 84.86 | 0.70 | 84.84, 84.17, 85.57 | 83.14 to 86.57 | 82.22 |
+| `ner-shared` | 84.75 | 1.00 | 85.06, 83.63, 85.55 | 83.07 to 86.50 | 82.09 |
+| `kmr-ner-from-v2` | 84.51 | 0.44 | 84.49, 84.09, 84.97 | 82.82 to 86.29 | 81.76 |
+| `joint` | 84.49 | 0.53 | 84.14, 85.10, 84.23 | 82.73 to 86.36 | 81.68 |
+| `kmr-ner-2000` | 82.85 | 0.43 | 82.37, 82.99, 83.20 | 81.14 to 84.60 | 79.68 |
+| `kmr-ner-2000-from-v2` | 82.05 | 0.34 | 81.75, 82.42, 81.97 | 80.30 to 83.80 | 78.86 |
+| `kmr-ner-500` | 78.98 | 0.64 | 79.71, 78.56, 78.66 | 77.05 to 80.88 | 75.00 |
+| `kmr-ner-500-from-v2` | 76.58 | 0.21 | 76.79, 76.58, 76.37 | 74.44 to 78.73 | 72.63 |
+| `kmr-ner-100` | 72.14 | 0.64 | 72.87, 71.91, 71.65 | 69.77 to 74.48 | 67.79 |
+| `kmr-ner-100-from-v2` | 64.16 | 0.09 | 64.08, 64.14, 64.25 | 61.66 to 66.72 | 60.37 |
 | lexicon (no neural network) | 69.22 | - | - | 66.16 to 72.15 | - |
 | linear (no neural network) | 74.82 | - | - | 71.40 to 77.90 | - |
 | crf (no neural network) | 76.83 | - | - | 74.51 to 79.09 | - |
 
 ## Sorani POS
 
-| System | Mean | SD | Per seed | 95% interval | Macro F1 |
+| System | Mean | SD | Seeds 7, 42, 1729 | 95% interval | Macro F1 |
 | --- | ---: | ---: | --- | --- | ---: |
-| `single-ckb-pos` | 93.86 | 0.14 | 94.00, 93.85, 93.73 | 93.16 to 94.50 | 93.37 |
-| `joint` | 93.81 | 0.12 | 93.93, 93.79, 93.69 | 93.12 to 94.43 | 93.87 |
-| `pos-ckb-kmr` | 93.76 | 0.21 | 93.63, 93.64, 94.00 | 93.06 to 94.40 | 93.85 |
-| `pos-shared` | 93.67 | 0.14 | 93.51, 93.78, 93.72 | 92.99 to 94.34 | 93.80 |
+| `single-ckb-pos` | 93.86 | 0.14 | 93.73, 93.85, 94.00 | 93.16 to 94.50 | 93.37 |
+| `joint` | 93.81 | 0.12 | 93.69, 93.79, 93.93 | 93.12 to 94.43 | 93.87 |
+| `pos-ckb-kmr` | 93.76 | 0.21 | 94.00, 93.64, 93.63 | 93.06 to 94.40 | 93.85 |
+| `pos-shared` | 93.67 | 0.14 | 93.72, 93.78, 93.51 | 92.99 to 94.34 | 93.80 |
 | lexicon (no neural network) | 93.39 | - | - | 92.59 to 94.11 | - |
 | linear (no neural network) | 94.87 | - | - | 94.19 to 95.49 | - |
 | crf (no neural network) | 94.16 | - | - | 93.42 to 94.83 | - |
 
 ## Kurmanji POS (Bezeyni)
 
-| System | Mean | SD | Per seed | 95% interval | Macro F1 |
+| System | Mean | SD | Seeds 7, 42, 1729 | 95% interval | Macro F1 |
 | --- | ---: | ---: | --- | --- | ---: |
-| `single-kmr-pos` | 81.43 | 1.89 | 83.57, 80.00, 80.71 | 75.57 to 86.87 | 66.75 |
-| `pos-ckb-kmr` | 81.43 | 0.71 | 81.43, 82.14, 80.71 | 75.76 to 86.52 | 68.68 |
-| `joint` | 81.19 | 1.49 | 80.00, 82.86, 80.71 | 75.90 to 85.90 | 63.62 |
-| `pos-shared-latin` | 80.24 | 0.82 | 79.29, 80.71, 80.71 | 73.33 to 86.17 | 64.31 |
-| `pos-donors-kmr` | 79.76 | 0.41 | 79.29, 80.00, 80.00 | 72.93 to 85.96 | 63.61 |
-| `pos-shared` | 79.29 | 0.71 | 79.29, 78.57, 80.00 | 71.93 to 85.58 | 63.45 |
-| `pos-donors` | 48.57 | 2.58 | 51.43, 47.86, 46.43 | 41.90 to 56.13 | 26.99 |
+| `single-kmr-pos` | 81.43 | 1.89 | 80.71, 80.00, 83.57 | 75.57 to 86.87 | 66.75 |
+| `pos-ckb-kmr` | 81.43 | 0.71 | 80.71, 82.14, 81.43 | 75.76 to 86.52 | 68.68 |
+| `joint` | 81.19 | 1.49 | 80.71, 82.86, 80.00 | 75.90 to 85.90 | 63.62 |
+| `pos-shared-latin` | 80.24 | 0.82 | 80.71, 80.71, 79.29 | 73.33 to 86.17 | 64.31 |
+| `pos-donors-kmr` | 79.76 | 0.41 | 80.00, 80.00, 79.29 | 72.93 to 85.96 | 63.61 |
+| `pos-shared` | 79.29 | 0.71 | 80.00, 78.57, 79.29 | 71.93 to 85.58 | 63.45 |
+| `pos-donors` | 48.57 | 2.58 | 46.43, 47.86, 51.43 | 41.90 to 56.13 | 26.99 |
 
 ## Kurmanji POS (UD)
 
-| System | Mean | SD | Per seed | 95% interval | Macro F1 |
+| System | Mean | SD | Seeds 7, 42, 1729 | 95% interval | Macro F1 |
 | --- | ---: | ---: | --- | --- | ---: |
-| `pos-donors-kmr` | 80.73 | 0.64 | 79.99, 81.16, 81.03 | 79.94 to 81.54 | 60.69 |
-| `pos-shared` | 80.00 | 0.93 | 79.12, 79.90, 80.97 | 79.25 to 80.79 | 59.75 |
-| `pos-shared-latin` | 79.59 | 0.47 | 79.44, 79.21, 80.11 | 78.86 to 80.34 | 59.64 |
-| `joint` | 79.42 | 1.22 | 79.00, 78.47, 80.79 | 78.65 to 80.18 | 54.86 |
-| `pos-donors` | 78.71 | 0.38 | 78.86, 78.28, 79.01 | 77.81 to 79.63 | 59.91 |
-| `pos-ckb-kmr` | 58.62 | 2.40 | 58.87, 60.89, 56.11 | 57.77 to 59.50 | 26.07 |
-| `single-kmr-pos` | 55.43 | 0.81 | 56.33, 55.21, 54.76 | 54.63 to 56.32 | 25.90 |
+| `pos-donors-kmr` | 80.73 | 0.64 | 81.03, 81.16, 79.99 | 79.94 to 81.54 | 60.69 |
+| `pos-shared` | 80.00 | 0.93 | 80.97, 79.90, 79.12 | 79.25 to 80.79 | 59.75 |
+| `pos-shared-latin` | 79.59 | 0.47 | 80.11, 79.21, 79.44 | 78.86 to 80.34 | 59.64 |
+| `joint` | 79.42 | 1.22 | 80.79, 78.47, 79.00 | 78.65 to 80.18 | 54.86 |
+| `pos-donors` | 78.71 | 0.38 | 79.01, 78.28, 78.86 | 77.81 to 79.63 | 59.91 |
+| `pos-ckb-kmr` | 58.62 | 2.40 | 56.11, 60.89, 58.87 | 57.77 to 59.50 | 26.07 |
+| `single-kmr-pos` | 55.43 | 0.81 | 54.76, 55.21, 56.33 | 54.63 to 56.32 | 25.90 |
 | lexicon (no neural network) | 41.47 | - | - | 40.65 to 42.33 | - |
 | linear (no neural network) | 43.97 | - | - | 43.07 to 44.93 | - |
 | crf (no neural network) | 40.64 | - | - | 39.70 to 41.64 | - |
 
 ## Language ID
 
-| System | Mean | SD | Per seed | 95% interval | Macro F1 |
+| System | Mean | SD | Seeds 7, 42, 1729 | 95% interval | Macro F1 |
 | --- | ---: | ---: | --- | --- | ---: |
-| `joint` | 98.99 | 0.03 | 99.02, 98.98, 98.97 | 98.83 to 99.13 | 98.78 |
+| `joint` | 98.99 | 0.03 | 98.97, 98.98, 99.02 | 98.83 to 99.13 | 98.78 |
 | TF-IDF, all training data (no neural network) | 99.70 | - | - | 99.60 to 99.79 | - |
 | fastText, all training data (no neural network) | 99.53 | - | - | 99.41 to 99.64 | - |
 
 ## Primary comparisons
 
-| Question | Task | Comparison | Difference (points) | 95% interval | Interval with seeds | Per seed | Holm p |
+| Question | Task | Comparison | Difference (points) | 95% interval | Interval with seeds | Seeds 7, 42, 1729 | Holm p |
 | --- | --- | --- | ---: | --- | --- | --- | ---: |
 | RQ1 | Sorani NER | `joint` - `single-ckb-ner` | +0.03 | -0.36 to +0.42 | -0.51 to +0.59 | +0.37, -0.45, +0.17 | 1.0000 |
 | RQ1 | Kurmanji NER | `joint` - `single-kmr-ner` | -0.37 | -1.02 to +0.33 | -1.59 to +0.80 | -0.70, +0.93, -1.34 | 0.8592 |
@@ -94,7 +94,7 @@ NER scores are micro entity F1, others are accuracy, in percent. Intervals are
 
 ## Secondary comparisons
 
-| Question | Task | Comparison | Difference (points) | 95% interval | Interval with seeds | Per seed | p (uncorrected) |
+| Question | Task | Comparison | Difference (points) | 95% interval | Interval with seeds | Seeds 7, 42, 1729 | p (uncorrected) |
 | --- | --- | --- | ---: | --- | --- | --- | ---: |
 | RQ2 | Kurmanji POS (UD) | `pos-shared` - `pos-donors-kmr` | -0.73 | -1.10 to -0.38 | -1.82 to +0.46 | -0.06, -1.26, -0.88 | 0.0004 |
 | RQ3 | Kurmanji NER | `kmr-ner-100-from-v2` - `kmr-ner-100` | -7.98 | -9.42 to -6.55 | -9.71 to -6.27 | -8.79, -7.77, -7.40 | 0.0004 |
@@ -105,7 +105,7 @@ NER scores are micro entity F1, others are accuracy, in percent. Intervals are
 
 ## Neural models against baselines without a neural network
 
-| Question | Task | Comparison | Difference (points) | 95% interval | Interval with seeds | Per seed | p (uncorrected) |
+| Question | Task | Comparison | Difference (points) | 95% interval | Interval with seeds | Seeds 7, 42, 1729 | p (uncorrected) |
 | --- | --- | --- | ---: | --- | --- | --- | ---: |
 | Baseline | Sorani NER | `single-ckb-ner` - `linear` | -2.86 | -3.65 to -2.07 | -3.72 to -2.01 | -3.04, -2.52, -3.02 | 0.0004 |
 | Baseline | Sorani NER | `single-ckb-ner` - `crf` | -1.12 | -1.87 to -0.36 | -1.93 to -0.29 | -1.30, -0.78, -1.29 | 0.0040 |
@@ -115,6 +115,43 @@ NER scores are micro entity F1, others are accuracy, in percent. Intervals are
 | Baseline | Sorani POS | `single-ckb-pos` - `crf` | -0.30 | -0.61 to +0.03 | -0.64 to +0.06 | -0.43, -0.31, -0.15 | 0.0772 |
 | Baseline | Kurmanji POS (UD) | `single-kmr-pos` - `linear` | +11.47 | +10.54 to +12.43 | +10.26 to +12.75 | +10.79, +11.24, +12.37 | 0.0004 |
 | Baseline | Kurmanji POS (UD) | `single-kmr-pos` - `crf` | +14.79 | +13.81 to +15.76 | +13.59 to +16.09 | +14.12, +14.57, +15.69 | 0.0004 |
+
+## Known and new words
+
+Recall on entities for NER, accuracy on words for POS. *Known* means that the entity
+or word occurs in the training data for that task.
+
+| Task | System | Known | New | Number of known, new |
+| --- | --- | ---: | ---: | ---: |
+| Sorani NER | `single-ckb-ner` | 86.03 | 20.69 | 6402, 622 |
+| Sorani NER | crf (no neural network) | 82.36 | 19.77 | 6402, 622 |
+| Sorani NER | crf, all training data (no neural network) | 80.90 | 18.38 | 6654, 370 |
+| Sorani NER | `ner-shared` | 85.24 | 17.74 | 6402, 622 |
+| Sorani NER | `joint` | 85.45 | 16.93 | 6402, 622 |
+| Sorani NER | linear, all training data (no neural network) | 87.26 | 12.43 | 6654, 370 |
+| Sorani NER | linear (no neural network) | 86.14 | 10.93 | 6402, 622 |
+| Sorani NER | lexicon (no neural network) | 83.97 | 0.00 | 6402, 622 |
+| Sorani NER | lexicon, all training data (no neural network) | 83.90 | 0.00 | 6654, 370 |
+| Kurmanji NER | `ner-shared` | 90.24 | 73.16 | 1691, 703 |
+| Kurmanji NER | `single-kmr-ner` | 90.40 | 72.83 | 1691, 703 |
+| Kurmanji NER | `joint` | 89.93 | 72.21 | 1691, 703 |
+| Kurmanji NER | `kmr-ner-from-v2` | 90.46 | 71.98 | 1691, 703 |
+| Kurmanji NER | `kmr-ner-2000` | 90.93 | 71.18 | 1434, 960 |
+| Kurmanji NER | `kmr-ner-500` | 90.99 | 70.30 | 1062, 1332 |
+| Kurmanji NER | `kmr-ner-2000-from-v2` | 91.00 | 70.24 | 1434, 960 |
+| Kurmanji NER | `kmr-ner-100` | 90.43 | 68.56 | 599, 1795 |
+| Kurmanji NER | `kmr-ner-500-from-v2` | 91.59 | 66.52 | 1062, 1332 |
+| Kurmanji NER | `kmr-ner-100-from-v2` | 85.70 | 58.79 | 599, 1795 |
+| Kurmanji NER | crf (no neural network) | 85.27 | 45.38 | 1691, 703 |
+| Kurmanji NER | linear (no neural network) | 87.88 | 33.57 | 1691, 703 |
+| Kurmanji NER | lexicon (no neural network) | 82.73 | 0.00 | 1691, 703 |
+| Sorani POS | `joint` | 95.13 | 78.56 | 10157, 880 |
+| Sorani POS | linear (no neural network) | 96.30 | 78.41 | 10157, 880 |
+| Sorani POS | `pos-shared` | 95.05 | 77.73 | 10157, 880 |
+| Sorani POS | `single-ckb-pos` | 95.26 | 77.69 | 10157, 880 |
+| Sorani POS | `pos-ckb-kmr` | 95.19 | 77.27 | 10157, 880 |
+| Sorani POS | crf (no neural network) | 95.63 | 77.16 | 10157, 880 |
+| Sorani POS | lexicon (no neural network) | 96.76 | 54.55 | 10157, 880 |
 
 ## RQ5: Sorani NER against human labels
 
@@ -136,3 +173,22 @@ Micro F1 on PER, LOC and ORG after the registered mapping.
 | `single-ckb-ner-s1729` | 80.72 | 32.89 | 31.58 to 34.29 | 36.09 |
 | `single-ckb-ner-s42` | 81.04 | 33.17 | 31.88 to 34.50 | 36.20 |
 | `single-ckb-ner-s7` | 80.78 | 33.03 | 31.70 to 34.47 | 36.36 |
+
+Precision, recall and F1 by type on AgaCKNER:
+
+| System | PER | LOC | ORG |
+| --- | --- | --- | --- |
+| `joint-s1729` | 16.49 / 40.33 / 23.41 | 56.66 / 50.86 / 53.61 | 26.78 / 7.33 / 11.51 |
+| `joint-s42` | 15.92 / 39.01 / 22.61 | 28.57 / 46.89 / 35.50 | 23.42 / 8.35 / 12.32 |
+| `joint-s7` | 18.11 / 42.70 / 25.43 | 51.02 / 48.03 / 49.48 | 15.70 / 5.84 / 8.52 |
+| `lexicon:ckb-ner-full` | 13.89 / 26.77 / 18.29 | 59.75 / 51.90 / 55.54 | 57.14 / 7.18 / 12.75 |
+| `lexicon:ckb-ner` | 11.20 / 20.24 / 14.42 | 59.25 / 49.76 / 54.09 | 57.03 / 7.28 / 12.91 |
+| `linear:ckb-ner-full` | 14.13 / 32.41 / 19.67 | 59.24 / 51.34 / 55.01 | 30.09 / 6.51 / 10.70 |
+| `linear:ckb-ner` | 11.26 / 24.76 / 15.48 | 59.74 / 48.77 / 53.70 | 40.26 / 6.36 / 10.98 |
+| `ner-shared-s1729` | 17.18 / 40.75 / 24.17 | 56.84 / 51.67 / 54.14 | 24.74 / 7.28 / 11.25 |
+| `ner-shared-s42` | 16.46 / 39.71 / 23.27 | 58.29 / 51.64 / 54.76 | 28.47 / 8.00 / 12.48 |
+| `ner-shared-s7` | 17.52 / 41.52 / 24.64 | 58.29 / 52.01 / 54.97 | 22.62 / 7.43 / 11.19 |
+| `released-v2` | 15.56 / 34.42 / 21.43 | 59.47 / 52.48 / 55.76 | 34.79 / 6.51 / 10.97 |
+| `single-ckb-ner-s1729` | 15.54 / 37.55 / 21.98 | 57.76 / 51.38 / 54.38 | 22.50 / 7.02 / 10.70 |
+| `single-ckb-ner-s42` | 15.66 / 37.83 / 22.15 | 56.72 / 52.01 / 54.26 | 25.49 / 6.61 / 10.50 |
+| `single-ckb-ner-s7` | 14.58 / 36.86 / 20.90 | 57.50 / 52.78 / 55.04 | 26.34 / 7.79 / 12.03 |

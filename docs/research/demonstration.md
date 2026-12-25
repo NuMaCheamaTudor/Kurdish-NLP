@@ -33,14 +33,19 @@ after installation.
 | 4 | Studio, Entities | *Compare with* another model, if one is installed | Where the models disagree |
 | 5 | Studio, Grammar | A Sorani and a Kurmanji sentence | Kurmanji POS is experimental: 119 training sentences |
 | 6 | Studio | *Export JSON* or *Export CSV* | The file holds the analyzer's own output, unchanged |
-| 7 | Benchmarks | Choose a task, then select a baseline | Compare with simple systems first, not only with other neural models |
-| 8 | Benchmarks, Data | The label-quality tags | Sorani NER labels are mostly automatic |
+| 7 | Benchmarks | Choose a task, then select a baseline | Compare with simple systems first. On Sorani a linear model wins; on Kurmanji the neural model wins clearly |
+| 8 | Benchmarks, Data | The label-quality tags | Sorani NER labels are mostly automatic. On human labels all systems fall to about 27 to 34 F1 |
 
 ## Questions to expect
 
 - **Why is a common word marked as a person?** The Sorani NER corpus labels words such as گوتی
   ("said") as persons. See [the analysis](datasets.md#sorani-ner-v20-adyan).
-- **Is 86.90 F1 good?** It measures agreement with those labels, not correctness.
+- **Is 86.90 F1 good?** It measures agreement with those labels, not correctness. On human labels the
+  same model reaches 33.99. See [RQ5](results-and-discussion.md#sorani-ner-judged-by-people-rq5).
+- **Is the joint model better?** No. It is as good on three tasks and worse on Kurmanji POS. Its
+  advantage is one file of weights instead of four.
+- **Why keep a weak Sorani NER model in the app?** It shows the problem that the thesis describes.
+  The app says so next to the model.
 - **Can the numbers be checked?** Yes. The tables are generated from saved predictions, and an
   independent script recomputes them:
   `python -m kurdish_nlp.multitask.audit runs`.
@@ -51,4 +56,4 @@ after installation.
   does not match. The other tasks keep working.
 - *The web app cannot reach the server*: check that port 8000 answers at `/health`. To use another
   port, start the web app with `KNLP_API_URL=http://127.0.0.1:<port> npm run dev`.
-- *Benchmarks are empty*: `docs/research/results/` has no `test.json` or `dev.json` yet.
+- *Benchmarks are empty*: `docs/research/results/` has no `test.json` or `dev.json`.

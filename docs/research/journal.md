@@ -4,6 +4,35 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-25: Milestone 6, test evaluation
+
+Each of the 54 locked runs was evaluated once on test data, after the lock was in Git. Details are in the
+[results and discussion](results-and-discussion.md).
+
+- **RQ1.** The joint model matches separate models on both NER tasks and Sorani POS (differences +0.03,
+  -0.37 and -0.05, all intervals include zero). On Kurmanji POS it loses 1.31 points (Holm p = 0.0016;
+  the interval that also resamples seeds includes zero).
+- **RQ2 to RQ4.** Sorani data does not improve Kurmanji POS beyond Persian and Turkish. The Sorani NER
+  encoder hurts Kurmanji NER, by 7.98 points at 100 sentences. Romanization has no measurable effect.
+- **RQ5, the main result.** On human labels every Sorani NER system falls to between 27.03 and 34.26 F1.
+  Between 43% and 99.5% of the wrongly labelled words repeat the training labels; for Sorani NER v2 it is 87.6%.
+- **Defect in the evaluation code.** The RQ5 script stopped at the first neural model from the shared code,
+  because AgaCKNER has types that no model knows. The human labels were passed along although prediction
+  does not need them. They are now removed first. The five results already written were kept, and no
+  score was seen for the systems that had not run.
+- **Defect in the exported model.** The bundle could not be loaded outside the training folder. The earlier
+  test had replaced the tokenizer loader and hid this. The test now loads a real tokenizer.
+- **Finding: punctuation.** Adyan has none, and the joint model labels it as entities (2,380 to 5,312 marks per
+  run). An analysis added after the results shows that this explains the weakest run: 27.03 becomes 34.05. The
+  registered scores are unchanged; the app now removes such labels.
+- **Defect in the tables.** Score and comparison tables listed the seeds in different orders without saying so.
+  They now share one order and name it. No value changed. Two registered metrics that were missing, recall on
+  new names and accuracy on new words, were added.
+- **Checks.** An independent recomputation of 234 test scores from saved predictions found no difference. Removing
+  records that overlap the training pool does not change the comparison between joint and separate models.
+- Verdict: **PASS** for the evaluation and for Kurmanji NER and Sorani POS. **CONDITIONAL PASS** for Kurmanji
+  POS (experimental). **NO-GO** for claiming that any Sorani NER model here is accurate on real text.
+
 ## 2026-12-25: Milestone 5, development results complete
 
 All 54 registered runs, three ablations and two budget runs are finished

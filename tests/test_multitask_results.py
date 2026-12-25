@@ -31,6 +31,7 @@ def synthetic():
         "interval_with_seeds": {"low": -0.02, "high": 0.04},
     }  # fmt: skip
     side = {"headline": 0.6, "boundary_only_f1": 0.7,
+            "per_label": {"PER": {"precision": 0.2, "recall": 0.3, "f1": 0.24}},
             "confidence_interval_95": {"low": 0.5, "high": 0.7}}  # fmt: skip
     return {
         "split": "test",
@@ -57,6 +58,40 @@ def test_tables_show_missing_runs_baselines_and_corrected_values():
     assert "| linear (no neural network) | 30.00 |" in text
     assert "| +1.00 | -1.00 to +3.00 | -2.00 to +4.00 | +0.00, +2.00 | 0.8000 |" in text
     assert "| `released-v2` | 90.00 | 60.00 |" in text
+    assert "| `released-v2` | 20.00 / 30.00 / 24.00 | - | - |" in text
+
+
+def test_every_table_lists_the_seeds_in_the_same_named_order():
+    """The two tables once used different orders without saying so."""
+    value = synthetic()
+    arm = value["scores"]["kmr-pos@ud"]["joint"]
+    arm["seeds"] = {"2": 0.72, "1": 0.68}
+    value["primary"][0] |= {"seeds": [2, 1], "difference_by_seed": [0.02, 0.0]}
+    text = results.markdown(value)
+    assert text.count("| Seeds 1, 2 |") == 3
+    assert "| 68.00, 72.00 |" in text
+    assert "| +0.00, +2.00 |" in text
+    del arm["seeds"]["1"]
+    assert "| -, 72.00 |" in results.markdown(value)
+
+
+def test_known_and_new_words_are_reported_apart():
+    def recall(seen, unseen):
+        parts = {"seen": (seen, 30), "unseen": (unseen, 10)}
+        return {"recall_by_training_mention": {
+            k: {"recall": r, "support": n} for k, (r, n) in parts.items()}}  # fmt: skip
+
+    found = results.familiarity([recall(0.9, 0.2), recall(0.8, 0.4)])
+    assert found == pytest.approx(
+        {"seen": 0.85, "unseen": 0.3, "seen_items": 30, "unseen_items": 10}
+    )
+    assert results.familiarity([{"headline": 0.5}]) is None
+    assert results.familiarity([recall(0.9, None)]) is None
+    value = synthetic()
+    assert "Known and new words" not in results.markdown(value)
+    value["scores"]["kmr-ner"]["single-kmr-ner"]["familiarity"] = found
+    text = results.markdown(value)
+    assert "| Kurmanji NER | `single-kmr-ner` | 85.00 | 30.00 | 30, 10 |" in text
 
 
 def test_every_figure_renders(tmp_path):

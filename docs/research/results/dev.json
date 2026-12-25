@@ -437,6 +437,12 @@
   "classical": {
     "ckb-ner": {
       "crf": {
+        "familiarity": {
+          "seen": 0.8453208340067885,
+          "seen_items": 6187,
+          "unseen": 0.2167577413479053,
+          "unseen_items": 549
+        },
         "headline": 0.8363693221796575,
         "interval": {
           "high": 0.8475511813424974,
@@ -445,6 +451,12 @@
         }
       },
       "lexicon": {
+        "familiarity": {
+          "seen": 0.8548569581380313,
+          "seen_items": 6187,
+          "unseen": 0.0,
+          "unseen_items": 549
+        },
         "headline": 0.8385920405898208,
         "interval": {
           "high": 0.849649846399588,
@@ -453,6 +465,12 @@
         }
       },
       "linear": {
+        "familiarity": {
+          "seen": 0.8766769031840956,
+          "seen_items": 6187,
+          "unseen": 0.14571948998178508,
+          "unseen_items": 549
+        },
         "headline": 0.8509585652442795,
         "interval": {
           "high": 0.8614115416950873,
@@ -463,6 +481,12 @@
     },
     "ckb-ner-full": {
       "crf": {
+        "familiarity": {
+          "seen": 0.8263035019455253,
+          "seen_items": 6425,
+          "unseen": 0.21221864951768488,
+          "unseen_items": 311
+        },
         "headline": 0.8467233774417139,
         "interval": {
           "high": 0.8575786870424439,
@@ -471,6 +495,12 @@
         }
       },
       "lexicon": {
+        "familiarity": {
+          "seen": 0.8485603112840467,
+          "seen_items": 6425,
+          "unseen": 0.0,
+          "unseen_items": 311
+        },
         "headline": 0.8583799102574196,
         "interval": {
           "high": 0.8686466206523635,
@@ -479,6 +509,12 @@
         }
       },
       "linear": {
+        "familiarity": {
+          "seen": 0.883579766536965,
+          "seen_items": 6425,
+          "unseen": 0.1639871382636656,
+          "unseen_items": 311
+        },
         "headline": 0.8729046022554099,
         "interval": {
           "high": 0.8827747191813334,
@@ -489,6 +525,12 @@
     },
     "ckb-pos": {
       "crf": {
+        "familiarity": {
+          "seen": 0.952126077906631,
+          "seen_items": 10089,
+          "unseen": 0.7617065556711758,
+          "unseen_items": 961
+        },
         "headline": 0.9355656108597286,
         "interval": {
           "high": 0.9425353479264553,
@@ -497,6 +539,12 @@
         }
       },
       "lexicon": {
+        "familiarity": {
+          "seen": 0.9637228664882546,
+          "seen_items": 10089,
+          "unseen": 0.554630593132154,
+          "unseen_items": 961
+        },
         "headline": 0.9281447963800905,
         "interval": {
           "high": 0.935892102435863,
@@ -505,6 +553,12 @@
         }
       },
       "linear": {
+        "familiarity": {
+          "seen": 0.9579740311230053,
+          "seen_items": 10089,
+          "unseen": 0.7731529656607701,
+          "unseen_items": 961
+        },
         "headline": 0.9419004524886878,
         "interval": {
           "high": 0.9489988005289248,
@@ -515,6 +569,12 @@
     },
     "kmr-ner": {
       "crf": {
+        "familiarity": {
+          "seen": 0.8637189582071472,
+          "seen_items": 1651,
+          "unseen": 0.5028248587570622,
+          "unseen_items": 708
+        },
         "headline": 0.7834688942624752,
         "interval": {
           "high": 0.8047418741890434,
@@ -523,6 +583,12 @@
         }
       },
       "lexicon": {
+        "familiarity": {
+          "seen": 0.837068443367656,
+          "seen_items": 1651,
+          "unseen": 0.0,
+          "unseen_items": 708
+        },
         "headline": 0.6949962283127986,
         "interval": {
           "high": 0.7195187252661609,
@@ -531,6 +597,12 @@
         }
       },
       "linear": {
+        "familiarity": {
+          "seen": 0.887946698970321,
+          "seen_items": 1651,
+          "unseen": 0.4081920903954802,
+          "unseen_items": 708
+        },
         "headline": 0.7637075718015666,
         "interval": {
           "high": 0.7858324546254395,
@@ -541,6 +613,12 @@
     },
     "kmr-pos": {
       "crf": {
+        "familiarity": {
+          "seen": 0.7714285714285715,
+          "seen_items": 140,
+          "unseen": 0.39357429718875503,
+          "unseen_items": 249
+        },
         "headline": 0.5295629820051414,
         "interval": {
           "high": 0.5962084647231697,
@@ -549,6 +627,12 @@
         }
       },
       "crf@ud": {
+        "familiarity": {
+          "seen": 0.6730769230769231,
+          "seen_items": 52,
+          "unseen": 0.3263157894736842,
+          "unseen_items": 190
+        },
         "headline": 0.40082644628099173,
         "interval": {
           "high": 0.44882484029118996,
@@ -557,6 +641,12 @@
         }
       },
       "lexicon": {
+        "familiarity": {
+          "seen": 0.7642857142857142,
+          "seen_items": 140,
+          "unseen": 0.43373493975903615,
+          "unseen_items": 249
+        },
         "headline": 0.5526992287917738,
         "interval": {
           "high": 0.602452888668485,
@@ -565,6 +655,12 @@
         }
       },
       "lexicon@ud": {
+        "familiarity": {
+          "seen": 0.75,
+          "seen_items": 52,
+          "unseen": 0.42105263157894735,
+          "unseen_items": 190
+        },
         "headline": 0.49173553719008267,
         "interval": {
           "high": 0.5447246101559375,
@@ -573,6 +669,12 @@
         }
       },
       "linear": {
+        "familiarity": {
+          "seen": 0.7785714285714286,
+          "seen_items": 140,
+          "unseen": 0.46184738955823296,
+          "unseen_items": 249
+        },
         "headline": 0.5758354755784062,
         "interval": {
           "high": 0.630727679421283,
@@ -581,6 +683,12 @@
         }
       },
       "linear@ud": {
+        "familiarity": {
+          "seen": 0.75,
+          "seen_items": 52,
+          "unseen": 0.4052631578947368,
+          "unseen_items": 190
+        },
         "headline": 0.4793388429752066,
         "interval": {
           "high": 0.5296839701994712,
@@ -719,6 +827,12 @@
   "scores": {
     "ckb-ner": {
       "joint": {
+        "familiarity": {
+          "seen": 0.8662787565325144,
+          "seen_items": 6187,
+          "unseen": 0.21068609593199758,
+          "unseen_items": 549
+        },
         "macro_f1_mean": 0.5863345531495263,
         "mean": 0.8139945522614184,
         "seeds": {
@@ -734,6 +848,12 @@
         }
       },
       "ner-shared": {
+        "familiarity": {
+          "seen": 0.8626151608210764,
+          "seen_items": 6187,
+          "unseen": 0.21615057680631447,
+          "unseen_items": 549
+        },
         "macro_f1_mean": 0.5828794679293529,
         "mean": 0.8137802497712688,
         "seeds": {
@@ -749,6 +869,12 @@
         }
       },
       "single-ckb-ner": {
+        "familiarity": {
+          "seen": 0.8722590377673617,
+          "seen_items": 6187,
+          "unseen": 0.24650880388585308,
+          "unseen_items": 549
+        },
         "macro_f1_mean": 0.582693930897704,
         "mean": 0.8163089156296768,
         "seeds": {
@@ -766,6 +892,12 @@
     },
     "ckb-pos": {
       "joint": {
+        "familiarity": {
+          "seen": 0.9466745960947566,
+          "seen_items": 10089,
+          "unseen": 0.7807839056538328,
+          "unseen_items": 961
+        },
         "macro_f1_mean": 0.9117229604706535,
         "mean": 0.9322473604826547,
         "seeds": {
@@ -781,6 +913,12 @@
         }
       },
       "pos-ckb-kmr": {
+        "familiarity": {
+          "seen": 0.9481944031453398,
+          "seen_items": 10089,
+          "unseen": 0.7787027402011794,
+          "unseen_items": 961
+        },
         "macro_f1_mean": 0.9160838381525419,
         "mean": 0.9334539969834088,
         "seeds": {
@@ -796,6 +934,12 @@
         }
       },
       "pos-shared": {
+        "familiarity": {
+          "seen": 0.9482274424290482,
+          "seen_items": 10089,
+          "unseen": 0.7773152965660769,
+          "unseen_items": 961
+        },
         "macro_f1_mean": 0.9158786379482534,
         "mean": 0.9333634992458522,
         "seeds": {
@@ -811,6 +955,12 @@
         }
       },
       "single-ckb-pos": {
+        "familiarity": {
+          "seen": 0.9481944031453398,
+          "seen_items": 10089,
+          "unseen": 0.7755809920221991,
+          "unseen_items": 961
+        },
         "macro_f1_mean": 0.9121362483035447,
         "mean": 0.933182503770739,
         "seeds": {
@@ -828,6 +978,12 @@
     },
     "kmr-ner": {
       "joint": {
+        "familiarity": {
+          "seen": 0.9125782354128811,
+          "seen_items": 1651,
+          "unseen": 0.7222222222222223,
+          "unseen_items": 708
+        },
         "macro_f1_mean": 0.7989995896738034,
         "mean": 0.8489741482155536,
         "seeds": {
@@ -843,6 +999,12 @@
         }
       },
       "kmr-ner-100": {
+        "familiarity": {
+          "seen": 0.8884934756820878,
+          "seen_items": 562,
+          "unseen": 0.7098868484511223,
+          "unseen_items": 1797
+        },
         "macro_f1_mean": 0.6740954224521708,
         "mean": 0.7339760794165819,
         "seeds": {
@@ -858,6 +1020,12 @@
         }
       },
       "kmr-ner-100-from-v2": {
+        "familiarity": {
+          "seen": 0.8588374851720048,
+          "seen_items": 562,
+          "unseen": 0.6277128547579299,
+          "unseen_items": 1797
+        },
         "macro_f1_mean": 0.6121210437978263,
         "mean": 0.6638669838106549,
         "seeds": {
@@ -873,6 +1041,12 @@
         }
       },
       "kmr-ner-2000": {
+        "familiarity": {
+          "seen": 0.9140089770848099,
+          "seen_items": 1411,
+          "unseen": 0.7429676511954993,
+          "unseen_items": 948
+        },
         "macro_f1_mean": 0.7886838873047339,
         "mean": 0.8386513618856645,
         "seeds": {
@@ -888,6 +1062,12 @@
         }
       },
       "kmr-ner-2000-from-v2": {
+        "familiarity": {
+          "seen": 0.9128277817150957,
+          "seen_items": 1411,
+          "unseen": 0.740857946554149,
+          "unseen_items": 948
+        },
         "macro_f1_mean": 0.7790759547070012,
         "mean": 0.8301914825183773,
         "seeds": {
@@ -903,6 +1083,12 @@
         }
       },
       "kmr-ner-500": {
+        "familiarity": {
+          "seen": 0.9142204827136333,
+          "seen_items": 1022,
+          "unseen": 0.7267514335577162,
+          "unseen_items": 1337
+        },
         "macro_f1_mean": 0.7418817859565198,
         "mean": 0.7995591176685627,
         "seeds": {
@@ -918,6 +1104,12 @@
         }
       },
       "kmr-ner-500-from-v2": {
+        "familiarity": {
+          "seen": 0.9125896934116112,
+          "seen_items": 1022,
+          "unseen": 0.7073049114933933,
+          "unseen_items": 1337
+        },
         "macro_f1_mean": 0.7277409884367447,
         "mean": 0.7823810430626899,
         "seeds": {
@@ -933,6 +1125,12 @@
         }
       },
       "kmr-ner-from-v2": {
+        "familiarity": {
+          "seen": 0.9085402786190188,
+          "seen_items": 1651,
+          "unseen": 0.7288135593220338,
+          "unseen_items": 708
+        },
         "macro_f1_mean": 0.7970057974245822,
         "mean": 0.8448184988170723,
         "seeds": {
@@ -948,6 +1146,12 @@
         }
       },
       "ner-shared": {
+        "familiarity": {
+          "seen": 0.9121744397334948,
+          "seen_items": 1651,
+          "unseen": 0.7391713747645952,
+          "unseen_items": 708
+        },
         "macro_f1_mean": 0.8071719763492466,
         "mean": 0.8532048307016318,
         "seeds": {
@@ -963,6 +1167,12 @@
         }
       },
       "single-kmr-ner": {
+        "familiarity": {
+          "seen": 0.9135877246113466,
+          "seen_items": 1651,
+          "unseen": 0.7396421845574389,
+          "unseen_items": 708
+        },
         "macro_f1_mean": 0.8046571559926731,
         "mean": 0.8534875887634096,
         "seeds": {
@@ -980,6 +1190,7 @@
     },
     "kmr-pos@bezeyni": {
       "joint": {
+        "familiarity": null,
         "macro_f1_mean": 0.6120837226148884,
         "mean": 0.764172335600907,
         "seeds": {
@@ -995,6 +1206,7 @@
         }
       },
       "pos-ckb-kmr": {
+        "familiarity": null,
         "macro_f1_mean": 0.5741426537450086,
         "mean": 0.7414965986394558,
         "seeds": {
@@ -1010,6 +1222,7 @@
         }
       },
       "pos-donors": {
+        "familiarity": null,
         "macro_f1_mean": 0.40726006851860186,
         "mean": 0.562358276643991,
         "seeds": {
@@ -1025,6 +1238,7 @@
         }
       },
       "pos-donors-kmr": {
+        "familiarity": null,
         "macro_f1_mean": 0.6397199564144553,
         "mean": 0.7709750566893424,
         "seeds": {
@@ -1040,6 +1254,7 @@
         }
       },
       "pos-shared": {
+        "familiarity": null,
         "macro_f1_mean": 0.6108126512431538,
         "mean": 0.7573696145124716,
         "seeds": {
@@ -1055,6 +1270,7 @@
         }
       },
       "pos-shared-latin": {
+        "familiarity": null,
         "macro_f1_mean": 0.6360384526311406,
         "mean": 0.7709750566893424,
         "seeds": {
@@ -1070,6 +1286,7 @@
         }
       },
       "single-kmr-pos": {
+        "familiarity": null,
         "macro_f1_mean": 0.619683932798739,
         "mean": 0.7687074829931971,
         "seeds": {
@@ -1087,6 +1304,7 @@
     },
     "kmr-pos@ud": {
       "joint": {
+        "familiarity": null,
         "macro_f1_mean": 0.602914904586712,
         "mean": 0.7658402203856749,
         "seeds": {
@@ -1102,6 +1320,7 @@
         }
       },
       "pos-ckb-kmr": {
+        "familiarity": null,
         "macro_f1_mean": 0.2790530297450779,
         "mean": 0.5771349862258953,
         "seeds": {
@@ -1117,6 +1336,7 @@
         }
       },
       "pos-donors": {
+        "familiarity": null,
         "macro_f1_mean": 0.6538460522325286,
         "mean": 0.7920110192837465,
         "seeds": {
@@ -1132,6 +1352,7 @@
         }
       },
       "pos-donors-kmr": {
+        "familiarity": null,
         "macro_f1_mean": 0.6723656171309824,
         "mean": 0.8085399449035813,
         "seeds": {
@@ -1147,6 +1368,7 @@
         }
       },
       "pos-shared": {
+        "familiarity": null,
         "macro_f1_mean": 0.6504045249690612,
         "mean": 0.7988980716253443,
         "seeds": {
@@ -1162,6 +1384,7 @@
         }
       },
       "pos-shared-latin": {
+        "familiarity": null,
         "macro_f1_mean": 0.6291828510579488,
         "mean": 0.7823691460055097,
         "seeds": {
@@ -1177,6 +1400,7 @@
         }
       },
       "single-kmr-pos": {
+        "familiarity": null,
         "macro_f1_mean": 0.2681360289268172,
         "mean": 0.5399449035812672,
         "seeds": {
@@ -1194,6 +1418,7 @@
     },
     "lid": {
       "joint": {
+        "familiarity": null,
         "macro_f1_mean": 0.9879964495627505,
         "mean": 0.9901614800556091,
         "seeds": {
