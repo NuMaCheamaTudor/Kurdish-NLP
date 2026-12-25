@@ -185,7 +185,7 @@ function Controlled({ data }: { data: DistillationResponse }) {
   return (
     <Section
       title="Training on labels damaged on purpose"
-      note="Kurmanji NER. The training labels were damaged in a known way, modelled on the Sorani corpus. Scores are on clean human development labels. Error rates count words of the damaged forms only, so lower is better."
+      note="Kurmanji NER. The training labels were damaged in a known way, modelled on the Sorani corpus. Scores are on clean human development labels. Error rates count the words that were damaged, or all words where the damage was random. Lower is better."
     >
       <Table caption="Training on damaged labels" head={["Method", "Damage", "F1", "False persons", "Wrong type", "Missed", "Seeds"]}>
         {rows.map(([id, value]) => {

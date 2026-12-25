@@ -188,3 +188,8 @@ Every score is computed a second time by the independent audit code.
   scored once on the test set of their task, the Sorani NER teacher also on AgaCKNER. Nothing is chosen from these
   scores. D2 is measured as the share of the teacher's wrong words on AgaCKNER to which a system gives
   the same wrong type.
+- **2026-12-25, after the first controlled run (`sys-ce`, no teacher).** Definition of a damaged word made exact. The
+  damage leaves about 5% of a word's uses intact, and some of these were then relabelled as persons. So
+  *Hewlêrê* counted as a word of the wrong type, although training shows it as unlabelled in 95% of its uses. A word now belongs to
+  the damage that hit more than half of its uses. The training data and the rule for choosing arm E
+  are unchanged. Random damage has no typical words, so its arms are judged on all words.

@@ -86,17 +86,18 @@ def distillation(request: Request) -> DistillationResponse:
     controlled = folder / "controlled-noise.json"
     if controlled.is_file():
         value["controlled"] = {
-            arm: damaged_label_result(entry)
+            # Damage at random positions has no typical words, so all words count.
+            arm: damaged_label_result(entry, "all" if arm.startswith("rand-") else "damaged")
             for arm, entry in json.loads(controlled.read_bytes())["arms"].items()
         }
     value["propagation"] = value.get("propagation") or None
     return DistillationResponse.model_validate(value)
 
 
-def damaged_label_result(entry: dict) -> ControlledArm:
+def damaged_label_result(entry: dict, words: str) -> ControlledArm:
     runs = list(entry["seeds"].values())
     rates = {
-        kind: sum(r["errors"][f"{kind}/damaged"]["rate"] for r in runs) / len(runs)
+        kind: sum(r["errors"][f"{kind}/{words}"]["rate"] for r in runs) / len(runs)
         for kind in ("false_person", "wrong_type", "missing")
     }
     return ControlledArm(f1=entry["mean_f1"], seeds=len(runs), **rates)

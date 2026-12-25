@@ -125,6 +125,15 @@ def test_errors_are_counted_by_kind_and_word_form():
     assert found["wrong_type/damaged"]["errors"] == 1
     assert found["missing/damaged"] == {"errors": 1, "cases": 1, "rate": 1.0}
     assert found["missing/other"] == {"errors": 0, "cases": 1, "rate": 0.0}
+    assert found["missing/all"] == {"errors": 1, "cases": 2, "rate": 0.5}
+
+
+def test_a_word_belongs_to_the_damage_that_hit_most_of_its_uses():
+    clean = [{"tokens": ["Wan", "roj"], "labels": ["B-LOC", "O"]}] * 5
+    damaged = [{"labels": x} for x in (["O", "O"], ["O", "O"], ["O", "B-PER"], ["B-PER", "B-PER"],
+                                       ["B-LOC", "B-PER"])]  # fmt: skip
+    found = controlled.mostly_damaged(clean, damaged)
+    assert found == {"missing": {"wan"}, "wrong_type": set(), "false_person": {"roj"}}
 
 
 def test_the_simplest_method_within_the_margin_is_chosen():
