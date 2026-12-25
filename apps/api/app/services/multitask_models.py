@@ -1,7 +1,8 @@
-"""Task models served from one shared multitask bundle.
+"""Task models served from shared multitask bundles.
 
-All tasks share one encoder, so the weights are verified and loaded once, on
-first use. Each task is registered as its own model, which lets the routing in
+There are two bundles: the joint model, and the same architecture trained with
+teachers. All tasks of a bundle share one encoder, so its weights are verified and
+loaded once, on first use. Each task is registered as its own model, which lets the routing in
 ``analysis`` treat it exactly like a spaCy pipeline.
 """
 
@@ -55,8 +56,24 @@ SERVED = {
     ),
 }
 
+# The student has the same heads and data. Only its training targets differ.
+DISTILLED = {
+    task: (
+        kind,
+        language,
+        f"{name.partition(' (')[0]} (distilled)",
+        "Same architecture as the joint model, trained with four teacher models. Experimental.",
+        labels,
+    )
+    for task, (kind, language, name, _, labels) in SERVED.items()
+}
 
 PARTS = {"ud": "UD", "bezeyni": "Bezeyni"}
+# Independent human labels, if the bundle was scored on them.
+INDEPENDENT = {
+    "ckb-ner": ("agackner", "sorani-ner-external-v1.0 (AgaCKNER)"),
+    "kmr-pos": ("morad2024", "Morad et al. (2024)"),
+}
 
 
 class SharedBundle:
@@ -120,11 +137,13 @@ class MultitaskTaskModel:
 
     framework = "PyTorch + XLM-RoBERTa"
 
-    def __init__(self, bundle: SharedBundle, task: str) -> None:
-        kind, language, name, description, self.label_source = SERVED[task]
+    def __init__(
+        self, bundle: SharedBundle, task: str, family: str = "multitask", served: dict = SERVED
+    ) -> None:
+        kind, language, name, description, self.label_source = served[task]
         self.bundle, self.task = bundle, task
         self.spec = TaskModelSpec(
-            id=f"multitask-{task}",
+            id=f"{family}-{task}",
             task=kind,  # type: ignore[arg-type]
             name=name,
             description=description,
@@ -166,7 +185,7 @@ class MultitaskTaskModel:
         results = self.bundle.manifest["test"]
         # The two Kurmanji POS varieties are never merged into one number.
         names = [n for n in results if n.startswith(f"{self.task}@")] or [self.task]
-        return [
+        found = [
             Evaluation(
                 dataset=self.bundle.manifest["training_releases"][self.task]
                 + (f" ({PARTS[name.split('@')[1]]})" if "@" in name else ""),
@@ -177,6 +196,18 @@ class MultitaskTaskModel:
             )
             for name in names
         ]
+        key, dataset = INDEPENDENT.get(self.task, ("", ""))
+        if key in results:
+            found.append(
+                Evaluation(
+                    dataset=dataset,
+                    metric=results[key]["headline_metric"],
+                    score=results[key]["headline"],
+                    records=results[key]["records"],
+                    labels="Manual labels",
+                )
+            )
+        return found
 
     def prepare(self) -> None:
         self.bundle.prepare()
@@ -222,3 +253,8 @@ class MultitaskTaskModel:
 def multitask_models(path: Path | None, device: str = "cpu") -> list[MultitaskTaskModel]:
     bundle = SharedBundle(path, device)
     return [MultitaskTaskModel(bundle, task) for task in SERVED]
+
+
+def distilled_models(path: Path | None, device: str = "cpu") -> list[MultitaskTaskModel]:
+    bundle = SharedBundle(path, device)
+    return [MultitaskTaskModel(bundle, task, "distilled", DISTILLED) for task in DISTILLED]

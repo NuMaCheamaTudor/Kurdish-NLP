@@ -25,7 +25,11 @@ from .punctuation import UNSEEN, trim
 from .tasks import HEADS, TASKS
 from .tokenizer import segment
 
-BUNDLES = Path("configs/multitask/deployment-v1.lock.json")
+# One registry per study. A released registry is never edited.
+BUNDLES = (
+    Path("configs/multitask/deployment-v1.lock.json"),
+    Path("configs/distillation/deployment-v1.lock.json"),
+)
 TOKENIZER_FILES = ("tokenizer.json", "tokenizer_config.json", "sentencepiece.bpe.model")
 
 
@@ -38,14 +42,24 @@ def manifest_digest(manifest: dict) -> str:
 
 
 def export(root: Path, arm: str, seed: int, destination: Path) -> dict:
-    """Package one locked and tested run. An existing bundle is never replaced."""
+    """Package one locked and tested run of the completed study."""
+    frozen = json.loads((root / experiment.LOCK).read_text("utf-8"))["runs"]
+    source = experiment.run_directory(root, arm, seed)
+    digest = frozen[source.name]["model_sha256"]
+    return package(root, source, arm, seed, digest, destination)
+
+
+def package(
+    root: Path, source: Path, arm: str, seed: int, digest: str, destination: Path
+) -> dict:
+    """Bundle a run whose locked weight hash is ``digest``.
+
+    An existing bundle is never replaced.
+    """
     if destination.exists():
         raise FileExistsError(f"{destination} already exists")
-    frozen = json.loads((root / experiment.LOCK).read_text("utf-8"))["runs"]
-    entry = frozen[f"{arm}-s{seed}"]
-    source = experiment.run_directory(root, arm, seed)
     weights = source / "model.safetensors"
-    if sha256(weights) != entry["model_sha256"]:
+    if sha256(weights) != digest:
         raise BundleError("Weights differ from the selection lock")
     run = json.loads((source / "run.json").read_text("utf-8"))
     test = json.loads((source / "test.json").read_text("utf-8"))
@@ -190,10 +204,12 @@ class Tagger:
 
 
 def pinned_digest(root: Path, bundle_id: str) -> str | None:
-    path = root / BUNDLES
-    if not path.is_file():
-        return None
-    return json.loads(path.read_text("utf-8")).get(bundle_id)
+    for path in BUNDLES:
+        if (root / path).is_file():
+            digest = json.loads((root / path).read_text("utf-8")).get(bundle_id)
+            if digest is not None:
+                return digest
+    return None
 
 
 def main() -> None:

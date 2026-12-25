@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import time
 
@@ -9,7 +10,12 @@ from app.errors import ApiError
 from app.languages import LANGUAGES
 from app.routes.deps import Service, run_inference
 from app.schemas.analyze import AnalyzeRequest, AnalyzeResponse
-from app.schemas.benchmarks import BenchmarksResponse, DatasetsResponse
+from app.schemas.benchmarks import (
+    BenchmarksResponse,
+    ControlledArm,
+    DatasetsResponse,
+    DistillationResponse,
+)
 from app.schemas.common import ErrorResponse, LanguageDetail
 from app.schemas.detect import DetectRequest, DetectResponse
 from app.schemas.models import Limits, ModelsResponse
@@ -67,6 +73,33 @@ def benchmarks(request: Request) -> BenchmarksResponse:
                 result.ablations = other.ablations
             return result
     raise ApiError(404, "no_benchmarks", "No benchmark results have been published yet.")
+
+
+@router.get("/benchmarks/distillation", response_model=DistillationResponse, tags=["models"])
+def distillation(request: Request) -> DistillationResponse:
+    """Held-out results of the distillation study, otherwise development results."""
+    folder = request.app.state.settings.results_dir / "distillation"
+    path = next((p for s in ("test", "dev") if (p := folder / f"{s}.json").is_file()), None)
+    if path is None:
+        raise ApiError(404, "no_benchmarks", "No distillation results have been published yet.")
+    value = json.loads(path.read_bytes())
+    controlled = folder / "controlled-noise.json"
+    if controlled.is_file():
+        value["controlled"] = {
+            arm: damaged_label_result(entry)
+            for arm, entry in json.loads(controlled.read_bytes())["arms"].items()
+        }
+    value["propagation"] = value.get("propagation") or None
+    return DistillationResponse.model_validate(value)
+
+
+def damaged_label_result(entry: dict) -> ControlledArm:
+    runs = list(entry["seeds"].values())
+    rates = {
+        kind: sum(r["errors"][f"{kind}/damaged"]["rate"] for r in runs) / len(runs)
+        for kind in ("false_person", "wrong_type", "missing")
+    }
+    return ControlledArm(f1=entry["mean_f1"], seeds=len(runs), **rates)
 
 
 @router.get("/datasets", response_model=DatasetsResponse, tags=["models"])

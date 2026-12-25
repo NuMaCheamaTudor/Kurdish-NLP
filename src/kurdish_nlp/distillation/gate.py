@@ -14,6 +14,7 @@ from kurdish_nlp.corpora.releases import encoded, load
 from kurdish_nlp.multitask import experiment as study
 from kurdish_nlp.multitask import external
 from kurdish_nlp.multitask.evaluation import predict, report
+from kurdish_nlp.multitask.inference import package
 from kurdish_nlp.ner.dataset import sha256
 
 from . import experiment, gold
@@ -120,6 +121,15 @@ def test(root: Path, arm: str, seed: int, *, device="auto") -> dict:
     result["agackner"] = external.score(rows, [p["labels"] for p in predictions])
     (directory / "test.json").write_bytes(encoded(result))
     return result
+
+
+def export(root: Path, arm: str, seed: int, destination: Path) -> dict:
+    """Package one locked and tested student for the Studio."""
+    source = experiment.run_directory(root, arm, seed)
+    entry = json.loads((root / LOCK).read_text("utf-8"))["runs"].get(source.name)
+    if entry is None or not entry["registered"]:
+        raise ValueError("Only a registered, locked student can be exported")
+    return package(root, source, arm, seed, entry["model_sha256"], destination)
 
 
 def references(root: Path, *, device="auto") -> dict:
