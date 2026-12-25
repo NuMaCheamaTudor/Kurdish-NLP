@@ -180,3 +180,11 @@ Development data and one seed only. Differences are variant minus reference.
 | `single-ckb-ner-10-passes` | Sorani NER | 85.70 | `linear` | 85.10 | +0.60 | -0.19 to +1.36 |
 | `single-ckb-pos-10-passes` | Sorani POS | 94.37 | `single-ckb-pos` | 93.27 | +1.10 | +0.74 to +1.48 |
 | `single-ckb-pos-10-passes` | Sorani POS | 94.37 | `linear` | 94.19 | +0.18 | -0.22 to +0.59 |
+| `single-kmr-ner-10-passes` | Kurmanji NER | 85.72 | `single-kmr-ner` | 85.56 | +0.16 | -1.00 to +1.24 |
+| `pos-donors-kmr-10-passes` | Kurmanji POS (Bezeyni) | 75.51 | `pos-donors-kmr` | 78.91 | -3.40 | -8.51 to +1.60 |
+| `pos-donors-kmr-10-passes` | Kurmanji POS (UD) | 82.64 | `pos-donors-kmr` | 81.40 | +1.24 | -2.68 to +4.91 |
+| `joint-10-passes` | Sorani NER | 85.14 | `single-ckb-ner-10-passes` | 85.70 | -0.55 | -1.16 to +0.03 |
+| `joint-10-passes` | Sorani POS | 94.48 | `single-ckb-pos-10-passes` | 94.37 | +0.11 | -0.22 to +0.45 |
+| `joint-10-passes` | Kurmanji NER | 84.93 | `single-kmr-ner-10-passes` | 85.72 | -0.79 | -1.88 to +0.35 |
+| `joint-10-passes` | Kurmanji POS (Bezeyni) | 75.51 | `pos-donors-kmr-10-passes` | 75.51 | +0.00 | -5.17 to +4.88 |
+| `joint-10-passes` | Kurmanji POS (UD) | 68.60 | `pos-donors-kmr-10-passes` | 82.64 | -14.05 | -20.00 to -7.11 |

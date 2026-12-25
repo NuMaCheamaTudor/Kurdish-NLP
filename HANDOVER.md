@@ -23,8 +23,17 @@ State of the project for whoever continues it. Updated 2026-12-25. Details are i
 | --- | --- |
 | 54 registered runs, selection lock, test evaluation, baselines, RQ5 | Finished. Never repeat the test evaluation |
 | Three ablations, two budget runs (exploratory) | Finished |
-| Three robustness runs with ten passes (exploratory, development data only) | Started 2026-12-25; see `artifacts/multitask/robustness.log` |
+| Three robustness runs with ten passes (exploratory, development data only) | Finished |
 | Joint model exported and pinned | Finished |
+
+| Commit | Content |
+| --- | --- |
+| `9b66888` | Selection lock: weight hashes of all 54 runs, before any test evaluation |
+| `6786d7f` | Test results |
+| `25eaacb` | First merge of the test results into `main` |
+
+No process is running. Possible next steps are listed at the end of the
+[results and discussion](docs/research/results-and-discussion.md#what-we-would-do-next).
 
 ## Commands
 

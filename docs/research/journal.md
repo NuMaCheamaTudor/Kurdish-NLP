@@ -4,6 +4,21 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-25: Milestone 7, training budget and cost
+
+Exploratory, development data, one seed. Registered before the runs started; no test data was used.
+
+- **Ten passes instead of three.** The joint model still matches separate models on both NER tasks and Sorani
+  POS. On Kurmanji POS (UD) it falls to 68.60, against 82.64 for the separate model. We checked for an error in
+  the code and found none: correct words go from 183 to 166 of 242, mostly nouns read as adverbs.
+- **Cost.** The joint model needs a quarter of the storage of four separate models, slightly more training time,
+  and the same time per sentence (about 32 ms on CPU).
+- **Audit repeated on all 62 runs.** 300 development scores recompute exactly and every weight file still matches
+  its recorded hash, after the test evaluation too.
+- **Defect in the web app.** The panel listed all seven languages as supported for entities and grammar. It now
+  lists the ones that have a model.
+- Verdict: **PASS** as a robustness check. The ten-pass models are not validated for use.
+
 ## 2026-12-25: Milestone 6, test evaluation
 
 Each of the 54 locked runs was evaluated once on test data, after the lock was in Git. Details are in the
