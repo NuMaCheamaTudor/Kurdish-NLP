@@ -1,4 +1,8 @@
-"""Commands: run (train and development scores), lock, test (locked runs only)."""
+"""Commands: run (train and development scores), lock, test and references.
+
+``test`` accepts locked runs only. ``references`` scores the models of the completed
+study that the registered comparisons need.
+"""
 
 import argparse
 import json
@@ -12,7 +16,7 @@ CONFIG = Path("configs/distillation/experiments-v1.json")
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("run", "lock", "test"))
+    parser.add_argument("command", choices=("run", "lock", "test", "references"))
     parser.add_argument("arms", nargs="*")
     parser.add_argument("--seeds", type=int, nargs="+")
     parser.add_argument("--config", type=Path, default=CONFIG)
@@ -21,6 +25,9 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "lock":
         print(json.dumps(gate.lock(args.root), indent=2))
+        return
+    if args.command == "references":
+        print(json.dumps(gate.references(args.root, device=args.device), indent=2))
         return
     config = experiment.load_config(args.root, args.config)
     for seed in args.seeds or config["seeds"]:

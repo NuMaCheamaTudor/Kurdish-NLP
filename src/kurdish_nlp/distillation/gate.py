@@ -123,10 +123,21 @@ def test(root: Path, arm: str, seed: int, *, device="auto") -> dict:
 
 
 def references(root: Path, *, device="auto") -> dict:
-    """Score finished runs of the completed study on the independent set, once."""
+    """Held-out scores of finished models that the comparisons need, each once.
+
+    The joint model and the Kurmanji POS specialists label the independent set.
+    Teachers without a test result label the test set of their own task, and the
+    Sorani NER teacher also AgaCKNER, because D2 asks who repeats its errors.
+    """
     if not (root / LOCK).is_file():
         raise ValueError("The selection lock is missing; test access refused")
     result, tokenizer = {}, study.tokenizer_for(root)
+
+    def save(name: str, part: str, value: dict) -> None:
+        path = root / REFERENCE / name / f"{part}.json"
+        path.write_bytes(encoded(value))
+        result[f"{name}/{part}"] = value["headline"]
+
     for arm in REFERENCES:
         for seed in study.load_config(root, experiment.STUDY)["seeds"]:
             output = root / REFERENCE / f"{arm}-s{seed}"
@@ -134,8 +145,35 @@ def references(root: Path, *, device="auto") -> dict:
                 continue
             model, config, target, _ = study.load_run(root, arm, seed, device)
             output.mkdir(parents=True, exist_ok=True)
-            value = independent(root, model, tokenizer, config, target, output)
-            (output / "morad2024.json").write_bytes(encoded(value))
-            result[output.name] = value["headline"]
+            save(
+                output.name,
+                "morad2024",
+                independent(root, model, tokenizer, config, target, output),
+            )
             del model
+    frozen = json.loads((root / experiment.TEACHERS).read_text("utf-8"))["teachers"]
+    for task, entry in frozen.items():
+        source, output = (
+            root / study.RUNS / entry["run"],
+            root / REFERENCE / entry["run"],
+        )
+        if (source / "test.json").is_file() or (output / "test.json").is_file():
+            continue
+        if sha256(source / "model.safetensors") != entry["model_sha256"]:
+            raise ValueError(f"{task}: the teacher differs from its lock")
+        model, config, target, _ = study.restore(root, source, device)
+        output.mkdir(parents=True, exist_ok=True)
+        if task == "ckb-ner":
+            rows = load(root, external.RELEASE, "test")
+            predictions = label(model, tokenizer, rows, task, config, target)
+            write(output / "predictions-test-agackner.jsonl", rows, predictions)
+            save(
+                output.name,
+                "agackner",
+                external.score(rows, [p["labels"] for p in predictions]),
+            )
+        value = study.evaluate(root, model, tokenizer, config, "test", target, output)
+        (output / "test.json").write_bytes(encoded(value))
+        result[f"{output.name}/{task}"] = value[task]["headline"]
+        del model
     return result

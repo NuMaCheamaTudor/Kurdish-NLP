@@ -18,9 +18,10 @@ pytest.importorskip("transformers")
 from test_multitask import FakeTokenizer, tiny
 
 from kurdish_nlp.distillation import __main__ as cli
-from kurdish_nlp.distillation import experiment, gate, gold, teachers
+from kurdish_nlp.distillation import audit, experiment, gate, gold, results, teachers
 from kurdish_nlp.multitask import experiment as study
 from kurdish_nlp.multitask import external
+from kurdish_nlp.multitask import results as study_results
 from kurdish_nlp.multitask.tasks import HEADS, TASKS
 from kurdish_nlp.ner.dataset import sha256
 
@@ -68,6 +69,13 @@ def project(tmp_path, monkeypatch):
         for i in range(4)
     ]
     monkeypatch.setattr(gate, "load", lambda *_: human)
+    monkeypatch.setattr(results, "load", lambda *_: human)
+    monkeypatch.setattr(audit, "load", lambda *_: human)
+    monkeypatch.setattr(results, "records", synthetic_records)
+    monkeypatch.setattr(study_results, "records", synthetic_records)
+    monkeypatch.setattr(audit, "records", synthetic_records)
+    results.rows_of.cache_clear()
+    results.counts.cache_clear()
     own = [{"id": "morad-1", "tokens": ["roj", "Wan"], "labels": ["NOUN", None]}]
     monkeypatch.setattr(gold, "morad", lambda root: (own, {}))
 
@@ -124,8 +132,32 @@ def test_registered_runs_from_teachers_to_the_single_test_evaluation(project):
         gate.test(root, "kd", 42, device="cpu")
     with pytest.raises(ValueError, match="test access refused"):
         gate.test(root, "sys-kd", 1729, device="cpu")
-    assert len(gate.references(root, device="cpu")) == 6
+    for split in (
+        "dev",
+        "test",
+    ):  # Results before the references are incomplete, not wrong.
+        assert results.build(root, split)["missing_runs"] == []
+    results.counts.cache_clear()
+    # Two arms with three seeds, the untested teachers and AgaCKNER for one of them.
+    assert len(gate.references(root, device="cpu")) == 6 + 4 + 1
     assert gate.references(root, device="cpu") == {}
+    command(results, "test")
+    table = json.loads((root / results.OUTPUT / "test.json").read_text())
+    assert {r["question"] for r in table["comparisons"]} == {"D1", "D3", "D4", "D5"}
+    assert {"kd", "kd-noise-aware"} <= set(table["propagation"]["systems"])
+    assert set(table["scores"]["morad2024"]) == {
+        "joint",
+        "pos-donors-kmr",
+        *results.STUDENTS,
+    }
+    command(audit)
+    checked = json.loads((root / audit.OUTPUT).read_text())
+    assert checked["passed"] and checked["scores_recomputed"] > 200
+    report = root / experiment.RUNS / "kd-s7/test.json"
+    value = json.loads(report.read_text())
+    value["agackner"]["headline"] += 0.001
+    report.write_text(json.dumps(value))
+    assert list(audit.audit(root)["problems"]) == ["kd-s7"]
     # The completed study is read, never written.
     assert frozen == {
         p: sha256(p) for p in (root / study.RUNS).rglob("*") if p.is_file()

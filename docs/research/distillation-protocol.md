@@ -182,3 +182,9 @@ Every score is computed a second time by the independent audit code.
   score can show that Sorani NER improved.
 
 ## Amendment log
+
+- **2026-12-25, before any student was trained to the end.** D2 needs the errors of the Sorani NER teacher
+  itself, but the two ten-pass teachers have no held-out results. After the selection lock they are
+  scored once on the test set of their task, the Sorani NER teacher also on AgaCKNER. Nothing is chosen from these
+  scores. D2 is measured as the share of the teacher's wrong words on AgaCKNER to which a system gives
+  the same wrong type.
