@@ -11,8 +11,10 @@ to be checkable.
 | --- | --- | --- |
 | Language ID, 7 classes | Validated | Test macro F1 99.65 (TF-IDF) and 99.46 (fastText); [details](docs/language-identification.md) |
 | Sorani NER v2, 15 types | Validated on **lexicon-generated** labels | Test entity F1 86.90; [details](docs/sorani-ner-v2-deployment.md) |
-| Kurmanji NER, Sorani POS, Kurmanji POS | Experiments running | [Protocol](docs/research/evaluation-protocol.md) |
-| One joint model for all tasks | Experiments running | [Protocol](docs/research/evaluation-protocol.md) |
+| Kurmanji NER, 4 types | Validated on manual labels | Test entity F1 84.86; [results](docs/research/results-and-discussion.md) |
+| Sorani POS, 8 tags | Validated | Test accuracy 93.86; a linear baseline reaches 94.87 |
+| Kurmanji POS, 17 tags | Experimental: 119 Kurmanji training sentences | Test accuracy on UD 80.73 |
+| One joint model for all tasks | Validated; used in the web app | No measurable loss on three tasks, -1.31 on Kurmanji POS; [model card](docs/research/model-card-kurdish-joint-v1.md) |
 | Dependency parsing, lemmatization | Not available | Historical v1 weights are missing |
 
 See the [capability inventory](docs/research/inventory.md) for the full list and the
@@ -24,7 +26,12 @@ The Adyan corpus was labelled automatically by matching a 12,030-entry lexicon; 
 manually validated a random 30%. The 86.90 F1 therefore measures agreement with mostly
 automatic labels, not with human judgement. A counting baseline that only memorizes the
 training mentions already reaches 85.84 on development data, against 87.84 for the neural
-model. An evaluation on independent human labels is registered as RQ5 in the protocol.
+model.
+
+On AgaCKNER, a Sorani corpus labelled by two linguists, the same model reaches 33.99 F1 on persons,
+places and organizations, against 87.41 on Adyan's own test set. Every other system trained on
+Adyan does about as badly. Most of the false entities repeat errors in the training labels. See the
+[results and discussion](docs/research/results-and-discussion.md).
 
 ### Language ID scores
 
@@ -68,7 +75,7 @@ src/kurdish_nlp/
 apps/api/      FastAPI service
 apps/web/      Kurdish NLP Studio (React)
 configs/       experiment definitions and hash locks
-docs/research/ protocol, dataset cards, literature review, results
+docs/research/ protocol, dataset cards, literature review, results, demonstration guide
 tests/         unit and integration tests
 ```
 

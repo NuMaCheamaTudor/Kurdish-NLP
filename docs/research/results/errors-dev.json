@@ -1,0 +1,347 @@
+{
+  "ckb-ner": {
+    "joint": {
+      "categories": {
+        "missed": 825.0,
+        "spurious": 775.3333333333334,
+        "wrong boundary": 344.0,
+        "wrong boundary and type": 71.33333333333333,
+        "wrong type": 51.0
+      },
+      "correct": 5475.333333333333,
+      "errors": 2066.6666666666665
+    },
+    "ner-shared": {
+      "categories": {
+        "missed": 837.3333333333334,
+        "spurious": 749.6666666666666,
+        "wrong boundary": 345.6666666666667,
+        "wrong boundary and type": 69.33333333333333,
+        "wrong type": 52.0
+      },
+      "correct": 5455.666666666667,
+      "errors": 2054.0
+    },
+    "single-ckb-ner": {
+      "categories": {
+        "missed": 786.0,
+        "spurious": 842.6666666666666,
+        "wrong boundary": 319.6666666666667,
+        "wrong boundary and type": 71.0,
+        "wrong type": 52.666666666666664
+      },
+      "correct": 5532.0,
+      "errors": 2072.0
+    }
+  },
+  "ckb-pos": {
+    "joint": {
+      "categories": {
+        "ADJ read as NOUN": 96.0,
+        "ADJ read as VERB": 21.333333333333332,
+        "ADV read as ADJ": 49.666666666666664,
+        "ADV read as NOUN": 46.666666666666664,
+        "NOUN read as ADJ": 93.0,
+        "NOUN read as ADV": 49.666666666666664,
+        "NOUN read as PART": 25.666666666666668,
+        "NOUN read as VERB": 96.33333333333333,
+        "PART read as PRON": 29.0,
+        "VERB read as NOUN": 110.66666666666667
+      },
+      "correct": 10301.333333333334,
+      "errors": 748.6666666666666
+    },
+    "pos-ckb-kmr": {
+      "categories": {
+        "ADJ read as NOUN": 84.66666666666667,
+        "ADJ read as VERB": 23.666666666666668,
+        "ADV read as ADJ": 46.0,
+        "ADV read as NOUN": 42.333333333333336,
+        "NOUN read as ADJ": 96.0,
+        "NOUN read as ADV": 52.333333333333336,
+        "NOUN read as PART": 26.333333333333332,
+        "NOUN read as VERB": 110.66666666666667,
+        "PART read as PRON": 29.0,
+        "VERB read as NOUN": 98.66666666666667
+      },
+      "correct": 10314.666666666666,
+      "errors": 735.3333333333334
+    },
+    "pos-shared": {
+      "categories": {
+        "ADJ read as NOUN": 83.33333333333333,
+        "ADJ read as VERB": 22.666666666666668,
+        "ADV read as ADJ": 44.0,
+        "ADV read as NOUN": 43.0,
+        "NOUN read as ADJ": 95.0,
+        "NOUN read as ADV": 56.0,
+        "NOUN read as PART": 26.666666666666668,
+        "NOUN read as VERB": 104.0,
+        "PART read as PRON": 28.666666666666668,
+        "VERB read as NOUN": 103.0
+      },
+      "correct": 10313.666666666666,
+      "errors": 736.3333333333334
+    },
+    "single-ckb-pos": {
+      "categories": {
+        "ADJ read as NOUN": 88.66666666666667,
+        "ADJ read as VERB": 26.333333333333332,
+        "ADV read as ADJ": 48.0,
+        "ADV read as NOUN": 38.333333333333336,
+        "NOUN read as ADJ": 92.66666666666667,
+        "NOUN read as ADV": 56.0,
+        "NOUN read as PART": 27.0,
+        "NOUN read as VERB": 109.66666666666667,
+        "PART read as PRON": 26.666666666666668,
+        "VERB read as NOUN": 99.0
+      },
+      "correct": 10311.666666666666,
+      "errors": 738.3333333333334
+    }
+  },
+  "kmr-ner": {
+    "joint": {
+      "categories": {
+        "missed": 101.66666666666667,
+        "spurious": 127.0,
+        "wrong boundary": 106.33333333333333,
+        "wrong boundary and type": 48.666666666666664,
+        "wrong type": 95.0
+      },
+      "correct": 2018.0,
+      "errors": 478.6666666666667
+    },
+    "kmr-ner-100": {
+      "categories": {
+        "missed": 156.66666666666666,
+        "spurious": 213.0,
+        "wrong boundary": 208.66666666666666,
+        "wrong boundary and type": 105.66666666666667,
+        "wrong type": 175.33333333333334
+      },
+      "correct": 1775.0,
+      "errors": 859.3333333333334
+    },
+    "kmr-ner-100-from-v2": {
+      "categories": {
+        "missed": 174.66666666666666,
+        "spurious": 275.6666666666667,
+        "wrong boundary": 189.66666666666666,
+        "wrong boundary and type": 140.66666666666666,
+        "wrong type": 276.6666666666667
+      },
+      "correct": 1610.6666666666667,
+      "errors": 1057.3333333333333
+    },
+    "kmr-ner-2000": {
+      "categories": {
+        "missed": 110.0,
+        "spurious": 141.66666666666666,
+        "wrong boundary": 101.0,
+        "wrong boundary and type": 53.0,
+        "wrong type": 106.66666666666667
+      },
+      "correct": 1994.0,
+      "errors": 512.3333333333334
+    },
+    "kmr-ner-2000-from-v2": {
+      "categories": {
+        "missed": 104.33333333333333,
+        "spurious": 171.0,
+        "wrong boundary": 107.66666666666667,
+        "wrong boundary and type": 58.0,
+        "wrong type": 109.0
+      },
+      "correct": 1990.3333333333333,
+      "errors": 550.0
+    },
+    "kmr-ner-500": {
+      "categories": {
+        "missed": 133.66666666666666,
+        "spurious": 165.66666666666666,
+        "wrong boundary": 129.33333333333334,
+        "wrong boundary and type": 64.0,
+        "wrong type": 143.66666666666666
+      },
+      "correct": 1906.0,
+      "errors": 636.3333333333334
+    },
+    "kmr-ner-500-from-v2": {
+      "categories": {
+        "missed": 126.66666666666667,
+        "spurious": 190.66666666666666,
+        "wrong boundary": 142.33333333333334,
+        "wrong boundary and type": 76.66666666666667,
+        "wrong type": 154.66666666666666
+      },
+      "correct": 1878.3333333333333,
+      "errors": 691.0
+    },
+    "kmr-ner-from-v2": {
+      "categories": {
+        "missed": 93.66666666666667,
+        "spurious": 141.0,
+        "wrong boundary": 119.66666666666667,
+        "wrong boundary and type": 48.333333333333336,
+        "wrong type": 88.66666666666667
+      },
+      "correct": 2016.0,
+      "errors": 491.3333333333333
+    },
+    "ner-shared": {
+      "categories": {
+        "missed": 96.66666666666667,
+        "spurious": 126.66666666666667,
+        "wrong boundary": 111.33333333333333,
+        "wrong boundary and type": 40.333333333333336,
+        "wrong type": 90.33333333333333
+      },
+      "correct": 2029.3333333333333,
+      "errors": 465.3333333333333
+    },
+    "single-kmr-ner": {
+      "categories": {
+        "missed": 94.33333333333333,
+        "spurious": 128.66666666666666,
+        "wrong boundary": 112.33333333333333,
+        "wrong boundary and type": 46.0,
+        "wrong type": 83.66666666666667
+      },
+      "correct": 2032.0,
+      "errors": 465.0
+    }
+  },
+  "kmr-pos": {
+    "joint": {
+      "categories": {
+        "ADV read as NOUN": 4.0,
+        "AUX read as VERB": 15.333333333333334,
+        "NOUN read as ADP": 4.666666666666667,
+        "NOUN read as ADV": 4.666666666666667,
+        "NOUN read as PROPN": 7.333333333333333,
+        "PRON read as ADV": 2.6666666666666665,
+        "PRON read as DET": 3.3333333333333335,
+        "PRON read as NOUN": 3.3333333333333335,
+        "PROPN read as NOUN": 2.6666666666666665,
+        "VERB read as NOUN": 4.333333333333333
+      },
+      "correct": 297.6666666666667,
+      "errors": 91.33333333333333
+    },
+    "pos-ckb-kmr": {
+      "categories": {
+        "ADJ read as NOUN": 6.0,
+        "ADP read as ADV": 5.0,
+        "ADP read as CCONJ": 6.0,
+        "ADV read as NOUN": 4.666666666666667,
+        "AUX read as VERB": 10.333333333333334,
+        "NOUN read as ADV": 13.333333333333334,
+        "NOUN read as VERB": 5.333333333333333,
+        "PRON read as DET": 5.666666666666667,
+        "PROPN read as NOUN": 14.666666666666666,
+        "VERB read as NOUN": 5.333333333333333
+      },
+      "correct": 248.66666666666666,
+      "errors": 140.33333333333334
+    },
+    "pos-donors": {
+      "categories": {
+        "ADP read as PART": 6.0,
+        "ADV read as NOUN": 4.333333333333333,
+        "AUX read as VERB": 7.333333333333333,
+        "NOUN read as ADJ": 4.666666666666667,
+        "NOUN read as PROPN": 10.333333333333334,
+        "NOUN read as VERB": 3.3333333333333335,
+        "PRON read as NOUN": 7.0,
+        "PROPN read as NOUN": 5.0,
+        "VERB read as AUX": 5.333333333333333,
+        "VERB read as NOUN": 9.333333333333334
+      },
+      "correct": 274.3333333333333,
+      "errors": 114.66666666666667
+    },
+    "pos-donors-kmr": {
+      "categories": {
+        "ADP read as PART": 3.0,
+        "ADV read as NOUN": 4.0,
+        "AUX read as VERB": 10.333333333333334,
+        "NOUN read as ADJ": 3.0,
+        "NOUN read as ADV": 3.6666666666666665,
+        "NOUN read as PROPN": 6.666666666666667,
+        "NOUN read as VERB": 3.0,
+        "PRON read as DET": 3.0,
+        "PRON read as NOUN": 4.333333333333333,
+        "VERB read as NOUN": 5.666666666666667
+      },
+      "correct": 309.0,
+      "errors": 80.0
+    },
+    "pos-shared": {
+      "categories": {
+        "ADV read as NOUN": 4.0,
+        "AUX read as VERB": 11.333333333333334,
+        "NOUN read as ADJ": 2.6666666666666665,
+        "NOUN read as ADP": 2.6666666666666665,
+        "NOUN read as ADV": 5.0,
+        "NOUN read as PROPN": 4.0,
+        "PRON read as DET": 3.3333333333333335,
+        "PRON read as NOUN": 4.333333333333333,
+        "PROPN read as NOUN": 6.0,
+        "VERB read as NOUN": 5.0
+      },
+      "correct": 304.6666666666667,
+      "errors": 84.33333333333333
+    },
+    "pos-shared-latin": {
+      "categories": {
+        "ADJ read as NOUN": 3.3333333333333335,
+        "ADV read as NOUN": 2.6666666666666665,
+        "AUX read as VERB": 9.0,
+        "NOUN read as ADJ": 3.0,
+        "NOUN read as ADV": 3.3333333333333335,
+        "NOUN read as PROPN": 7.333333333333333,
+        "PRON read as DET": 4.0,
+        "PRON read as NOUN": 3.0,
+        "PROPN read as NOUN": 2.6666666666666665,
+        "VERB read as NOUN": 6.333333333333333
+      },
+      "correct": 302.6666666666667,
+      "errors": 86.33333333333333
+    },
+    "single-kmr-pos": {
+      "categories": {
+        "ADJ read as NOUN": 5.333333333333333,
+        "ADP read as ADV": 13.666666666666666,
+        "ADP read as NOUN": 5.0,
+        "ADV read as NOUN": 4.0,
+        "AUX read as VERB": 10.333333333333334,
+        "NOUN read as ADV": 14.666666666666666,
+        "NOUN read as VERB": 6.0,
+        "PRON read as DET": 6.0,
+        "PROPN read as NOUN": 12.0,
+        "VERB read as NOUN": 4.666666666666667
+      },
+      "correct": 243.66666666666666,
+      "errors": 145.33333333333334
+    }
+  },
+  "lid": {
+    "joint": {
+      "categories": {
+        "ar read as fa": 3.0,
+        "ckb read as ar": 3.3333333333333335,
+        "ckb read as fa": 6.0,
+        "ckb read as sdh": 25.666666666666668,
+        "fa read as ar": 5.333333333333333,
+        "fa read as ckb": 2.0,
+        "kmr read as tr": 4.0,
+        "sdh read as ckb": 57.333333333333336,
+        "tr read as ckb": 2.0,
+        "tr read as kmr": 3.6666666666666665
+      },
+      "correct": 12345.333333333334,
+      "errors": 122.66666666666667
+    }
+  }
+}

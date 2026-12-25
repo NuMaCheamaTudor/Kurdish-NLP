@@ -21,6 +21,7 @@ from kurdish_nlp.corpora.releases import encoded
 from kurdish_nlp.ner.dataset import sha256, spans
 
 from . import experiment
+from .punctuation import UNSEEN, trim
 from .tasks import HEADS, TASKS
 from .tokenizer import segment
 
@@ -111,7 +112,11 @@ class Tagger:
     @classmethod
     def load(cls, directory: Path, *, device="cpu", pinned: str | None = None):
         from safetensors.torch import load_file
-        from transformers import AutoModel, AutoTokenizer, XLMRobertaConfig
+        from transformers import (
+            AutoModel,
+            XLMRobertaConfig,
+            XLMRobertaTokenizerFast,
+        )
 
         from .model import MultitaskModel
         from .training import pick_device
@@ -123,7 +128,10 @@ class Tagger:
         )
         model = MultitaskModel(encoder, list(manifest["tasks"]))
         model.load_state_dict(load_file(directory / "model.safetensors"), strict=True)
-        tokenizer = AutoTokenizer.from_pretrained(directory, local_files_only=True)
+        # The bundle names no model type, so AutoTokenizer cannot choose a class.
+        tokenizer = XLMRobertaTokenizerFast.from_pretrained(
+            directory, local_files_only=True
+        )
         target = pick_device(device)
         return cls(model.to(target).eval(), tokenizer, manifest, target)
 
@@ -156,10 +164,18 @@ class Tagger:
         ]
 
     def entities(self, text: str, task: str) -> list[dict]:
-        """Entity spans. Confidence is the lowest word probability in the span."""
+        """Entity spans. Confidence is the lowest word probability in the span.
+
+        A head that never saw punctuation in training labels it at random, so for
+        such a task punctuation at the edge of a span is dropped.
+        """
         words = self.tokens(text, task)
         found = []
         for first, stop, kind in spans([w["label"] for w in words]):
+            if task in UNSEEN:
+                first, stop = trim([w["text"] for w in words], first, stop)
+                if first == stop:
+                    continue
             start, end = words[first]["start"], words[stop - 1]["end"]
             found.append(
                 {

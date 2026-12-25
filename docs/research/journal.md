@@ -4,6 +4,61 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-25: Milestone 6, test evaluation
+
+Each of the 54 locked runs was evaluated once on test data, after the lock was in Git. Details are in the
+[results and discussion](results-and-discussion.md).
+
+- **RQ1.** The joint model matches separate models on both NER tasks and Sorani POS (differences +0.03,
+  -0.37 and -0.05, all intervals include zero). On Kurmanji POS it loses 1.31 points (Holm p = 0.0016;
+  the interval that also resamples seeds includes zero).
+- **RQ2 to RQ4.** Sorani data does not improve Kurmanji POS beyond Persian and Turkish. The Sorani NER
+  encoder hurts Kurmanji NER, by 7.98 points at 100 sentences. Romanization has no measurable effect.
+- **RQ5, the main result.** On human labels every Sorani NER system falls to between 27.03 and 34.26 F1.
+  Between 43% and 99.5% of the wrongly labelled words repeat the training labels; for Sorani NER v2 it is 87.6%.
+- **Defect in the evaluation code.** The RQ5 script stopped at the first neural model from the shared code,
+  because AgaCKNER has types that no model knows. The human labels were passed along although prediction
+  does not need them. They are now removed first. The five results already written were kept, and no
+  score was seen for the systems that had not run.
+- **Defect in the exported model.** The bundle could not be loaded outside the training folder. The earlier
+  test had replaced the tokenizer loader and hid this. The test now loads a real tokenizer.
+- **Finding: punctuation.** Adyan has none, and the joint model labels it as entities (2,380 to 5,312 marks per
+  run). An analysis added after the results shows that this explains the weakest run: 27.03 becomes 34.05. The
+  registered scores are unchanged; the app now removes such labels.
+- **Defect in the tables.** Score and comparison tables listed the seeds in different orders without saying so.
+  They now share one order and name it. No value changed. Two registered metrics that were missing, recall on
+  new names and accuracy on new words, were added.
+- **Checks.** An independent recomputation of 234 test scores from saved predictions found no difference. Removing
+  records that overlap the training pool does not change the comparison between joint and separate models.
+- Verdict: **PASS** for the evaluation and for Kurmanji NER and Sorani POS. **CONDITIONAL PASS** for Kurmanji
+  POS (experimental). **NO-GO** for claiming that any Sorani NER model here is accurate on real text.
+
+## 2026-12-25: Milestone 5, development results complete
+
+All 54 registered runs, three ablations and two budget runs are finished
+([tables](results/dev.md), [errors](results/errors-dev.md)). No test data has been used.
+
+- **One joint model costs little on three tasks.** Against separate models it scores 0.23 points
+  lower on Sorani NER, 0.45 on Kurmanji NER and 0.09 on Sorani POS. All three intervals include
+  zero. On Kurmanji POS (UD) it scores 4.27 lower (interval -8.10 to -0.56, Holm p = 0.09); that
+  dev set has only 20 sentences.
+- **The Sorani NER encoder hurts Kurmanji NER** at every training size: 7.0 points with 100
+  sentences, 0.9 with all 6,223. With 100 sentences it adds spurious entities (276 against 213) and
+  wrong types (277 against 175).
+- **Persian and Turkish help Kurmanji POS, Sorani hardly does.** Without any Kurmanji training data,
+  the two donor languages reach 79.20 on UD; Sorani with Kurmanji reaches 57.71. The Sorani
+  corpus has its own eight-tag label set, so this does not separate language from tag set.
+- **Finding that changes the reading: three passes are too few on Sorani.** With ten passes, Sorani
+  NER rises from 81.63 to 85.70 and Sorani POS from 93.27 to 94.37 (one seed). The neural
+  models then match the linear baseline, which they trail by 3.5 and 0.9 points in the
+  registered runs. Earlier entries looked for the cause in the labels and in the tokenizer;
+  the training budget explains most of it.
+- **Weighting.** Learned loss weights change nothing measurable. Equal batches per task cost 5.5
+  points on Sorani NER.
+- **Checks before the lock.** All 59 weight files match their hashes, 278 scores recompute exactly,
+  and four reloaded models repeat every saved label on MPS.
+- Verdict: **PASS** for the development phase.
+
 ## 2026-12-25: Milestone 4, internal research audit
 
 Done before the selection lock and before any test prediction.
@@ -16,18 +71,26 @@ Done before the selection lock and before any test prediction.
   its own task. 5.3% of the Adyan test records share half of their five-word sequences with the
   training pool. Removing such records from dev moves NER scores by at most 0.3 points, and
   about equally for every system.
-- **Defect in the baselines.** The best linear penalty lay on the edge of its grid on four of five
-  pools. The grid was widened and a CRF was added.
+- **Baselines checked.** The best linear penalty lay on the edge of its grid on four of five pools.
+  The grid was widened; the same penalties won, so the earlier scores stand. A CRF was added. It
+  is the stronger baseline for Kurmanji NER (78.35 against 76.37), the linear model for
+  Sorani NER (85.10 against 83.64) and Sorani POS (94.19 against 93.56).
 - **Defect in the statistics.** Intervals covered only sentence sampling. A second interval now
   resamples seeds too.
 - **Main finding: many of Adyan's person labels are wrong.** At least 22% of its PER tokens are on
   words that linguists usually leave unlabelled, such as "said" and "more". Another 16% are on
   words that they give another type, such as "Kurdistan". The first idea, that the labels are
   inconsistent, was wrong: they repeat the same errors consistently ([details](datasets.md)).
-- **Correction: tokenization is at most a small part of the Sorani deficit.** The entry below
-  suggests that XLM-R's long splits explain it. On dev, with two seeds, the gap between the
-  neural model and the CRF is about the same for words of one or two subwords and for longer
-  ones: 12.0 and 11.8 points for Kurmanji NER, +0.1 and -0.4 for Sorani POS.
+- **Correction: long subword splits explain little of the Sorani deficit.** The entry below suggests
+  that they are the cause. We compared the neural model with the CRF on words of one or two
+  subwords and on longer ones, at equal shares of known words (dev, three seeds). The
+  neural model's relative loss on longer words is 0.2 points on Kurmanji NER, 0.5 on Sorani POS
+  and 2.1 on Sorani NER (accuracy per word; for NER, on entity words only). The Sorani NER value may be a
+  real cost, but it is smaller than the gap to the linear model in F1 (3.5).
+- **Evaluation path rehearsed.** The documented commands, from training to the test tables, now
+  run in an automated test on synthetic data. Changed weights never reach the test set.
+- **Significance test checked.** With two equally good simulated systems, the paired bootstrap
+  rejects in 4.0% to 6.4% of cases at the 5% level.
 - **Documentation errors fixed.** The study has 18 arms, not 17. Adyan does have a confirmed
   license, CC BY 4.0. "The same number of passes" was not exact for Kurmanji POS.
 - Verdict: **PASS** for data handling and metrics. **CONDITIONAL PASS** for every Sorani NER score,

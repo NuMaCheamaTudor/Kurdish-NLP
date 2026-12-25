@@ -1,8 +1,10 @@
 """Aggregation rules and rendering on synthetic numbers."""
 
+import numpy as np
 import pytest
 
 from kurdish_nlp.multitask import results
+from kurdish_nlp.multitask.evaluation import paired_difference
 
 
 def test_holm_is_monotone_and_keeps_the_original_order():
@@ -29,6 +31,7 @@ def synthetic():
         "interval_with_seeds": {"low": -0.02, "high": 0.04},
     }  # fmt: skip
     side = {"headline": 0.6, "boundary_only_f1": 0.7,
+            "per_label": {"PER": {"precision": 0.2, "recall": 0.3, "f1": 0.24}},
             "confidence_interval_95": {"low": 0.5, "high": 0.7}}  # fmt: skip
     return {
         "split": "test",
@@ -55,6 +58,40 @@ def test_tables_show_missing_runs_baselines_and_corrected_values():
     assert "| linear (no neural network) | 30.00 |" in text
     assert "| +1.00 | -1.00 to +3.00 | -2.00 to +4.00 | +0.00, +2.00 | 0.8000 |" in text
     assert "| `released-v2` | 90.00 | 60.00 |" in text
+    assert "| `released-v2` | 20.00 / 30.00 / 24.00 | - | - |" in text
+
+
+def test_every_table_lists_the_seeds_in_the_same_named_order():
+    """The two tables once used different orders without saying so."""
+    value = synthetic()
+    arm = value["scores"]["kmr-pos@ud"]["joint"]
+    arm["seeds"] = {"2": 0.72, "1": 0.68}
+    value["primary"][0] |= {"seeds": [2, 1], "difference_by_seed": [0.02, 0.0]}
+    text = results.markdown(value)
+    assert text.count("| Seeds 1, 2 |") == 3
+    assert "| 68.00, 72.00 |" in text
+    assert "| +0.00, +2.00 |" in text
+    del arm["seeds"]["1"]
+    assert "| -, 72.00 |" in results.markdown(value)
+
+
+def test_known_and_new_words_are_reported_apart():
+    def recall(seen, unseen):
+        parts = {"seen": (seen, 30), "unseen": (unseen, 10)}
+        return {"recall_by_training_mention": {
+            k: {"recall": r, "support": n} for k, (r, n) in parts.items()}}  # fmt: skip
+
+    found = results.familiarity([recall(0.9, 0.2), recall(0.8, 0.4)])
+    assert found == pytest.approx(
+        {"seen": 0.85, "unseen": 0.3, "seen_items": 30, "unseen_items": 10}
+    )
+    assert results.familiarity([{"headline": 0.5}]) is None
+    assert results.familiarity([recall(0.9, None)]) is None
+    value = synthetic()
+    assert "Known and new words" not in results.markdown(value)
+    value["scores"]["kmr-ner"]["single-kmr-ner"]["familiarity"] = found
+    text = results.markdown(value)
+    assert "| Kurmanji NER | `single-kmr-ner` | 85.00 | 30.00 | 30, 10 |" in text
 
 
 def test_every_figure_renders(tmp_path):
@@ -87,7 +124,6 @@ def test_each_entity_error_gets_exactly_one_category():
 
 
 def test_seed_aware_interval_widens_when_seeds_disagree():
-    import numpy as np
 
     rng = np.random.default_rng(0)
 
@@ -129,3 +165,101 @@ def test_baseline_predictions_are_scored_like_the_neural_ones(tmp_path, monkeypa
     assert everything.tolist() == [[1, 1, 0], [0, 1, 0]]
     only_ud = results.baseline_counts(tmp_path, path, "crf", "kmr-pos@ud", "dev")
     assert only_ud.tolist() == [[1, 1, 0]]
+
+
+@pytest.mark.parametrize("kind", ["pos", "ner"])
+def test_paired_bootstrap_rarely_rejects_equally_good_systems(kind):
+    """Nominal rate 5%. 200 simulated studies with 100 sentences and three seeds."""
+    rng, rejected = np.random.default_rng(7), 0
+
+    def system(size, chance):
+        hits = rng.binomial(size, chance)
+        if kind == "pos":
+            return np.stack([hits, size, 0 * size], 1).astype(float)
+        return np.stack([hits, rng.binomial(size, 0.15), size - hits], 1).astype(float)
+
+    for _ in range(200):
+        size = rng.integers(3, 25, 100)
+        chance = 0.55 + 0.5 * rng.beta(2, 2, 100).clip(0, 0.9)  # Some are harder.
+        left, right = ([system(size, chance) for _ in range(3)] for _ in range(2))
+        value = paired_difference(kind, left, right, samples=1000)
+        rejected += value["p_two_sided"] < 0.05
+    assert rejected / 200 < 0.1
+
+
+@pytest.mark.parametrize("v2_is_better", [True, False])
+def test_learning_curve_labels_stand_beside_their_own_line(v2_is_better):
+    pytest.importorskip("matplotlib")
+    from kurdish_nlp.multitask.figures import learning_curve
+
+    high, low = score(0.8), score(0.7)
+    figure = learning_curve(
+        {
+            "split": "test",
+            "scores": {
+                "kmr-ner": {
+                    "kmr-ner-100": low if v2_is_better else high,
+                    "kmr-ner-100-from-v2": high if v2_is_better else low,
+                }
+            },
+        }
+    )
+    offsets = {t.get_text(): t.xyann[1] for t in figure.axes[0].texts}
+    assert offsets["80.0"] > 0 > offsets["70.0"]
+
+
+def test_systems_have_readable_names():
+    from kurdish_nlp.multitask.figures import system_name
+
+    assert system_name("linear:ckb-ner-full") == "Linear, all data"
+    assert system_name("lexicon:ckb-ner") == "Lexicon"
+    assert system_name("single-ckb-ner-s42") == "Single task, seed 42"
+    assert system_name("released-v2") == "Sorani NER v2, all data"
+
+
+def test_variants_are_compared_with_their_registered_references(tmp_path, monkeypatch):
+    import json
+
+    from kurdish_nlp.multitask import experiment
+
+    config = {
+        "seeds": [1],
+        "arms": {
+            "long": {
+                "train": {"kmr-ner": {}},
+                "references": ["short", "other", "linear", "crf"],
+            },
+            "unfinished": {"train": {"kmr-ner": {}}},
+        },
+    }
+    for path in results.EXPLORATORY:
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_text(json.dumps({"seeds": [], "arms": {}}))
+    (tmp_path / results.EXPLORATORY[1]).write_text(json.dumps(config))
+    for arm, value in (("long", 0.8), ("short", 0.5), ("other", 0.9)):
+        directory = experiment.run_directory(tmp_path, arm, 1)
+        directory.mkdir(parents=True)
+        report = {"development": {"kmr-ner": {"headline": value}}}
+        (directory / "run.json").write_text(json.dumps(report))
+        if arm != "other":
+            (directory / "predictions-dev-kmr-ner.jsonl").write_text("")
+    table = {"long": [[4, 1, 1]], "short": [[2, 2, 2]], "linear": [[3, 1, 2]]}
+    monkeypatch.setattr(
+        results, "counts", lambda root, arm, *rest: np.array(table[arm], float)
+    )
+    monkeypatch.setattr(
+        results,
+        "baseline_counts",
+        lambda root, path, name, *rest: np.array(table[name], float),
+    )
+    monkeypatch.setattr(
+        results, "baseline_files", lambda *a: {"kmr-ner": {"linear": tmp_path}}
+    )
+    rows = results.ablations(tmp_path)
+    # "other" was not evaluated on this task and the CRF has no result yet.
+    # Both are left out, not filled in.
+    assert [(r["variant"], r["reference"]) for r in rows] == [
+        ("long", "short"), ("long", "linear"),
+    ]  # fmt: skip
+    assert rows[0]["reference_headline"] == 0.5
+    assert rows[0]["difference"] == pytest.approx(0.3)

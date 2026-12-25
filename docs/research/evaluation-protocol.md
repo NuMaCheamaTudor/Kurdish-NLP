@@ -144,7 +144,9 @@ confirmatory significance. Negative and null results are reported the same way.
      outputs are kept in `artifacts/multitask/classical-superseded-grid3/`.
   2. *CRF baseline added.* The linear baseline labels each word on its own. A linear-chain CRF
      over the same features is the usual non-neural reference. Its L2 penalty (0.001 to 10) is
-     chosen on development data.
+     chosen on development data. Sorani NER and Kurmanji POS chose the smallest value. Their
+     curves are flat there: a ten times larger penalty changes them by 0.06 and 0.26 points.
+     The grid was therefore not extended again.
   3. *Neural against non-neural.* Each `single-*` arm is compared with the linear and CRF
      baselines trained on the same records, using the same paired bootstrap. These comparisons
      are secondary.
@@ -164,3 +166,38 @@ confirmatory significance. Negative and null results are reported the same way.
   label-quality analysis in the [dataset cards](datasets.md) counts how Adyan and AgaCKNER label the
   same words. No model predicted on AgaCKNER. No arm, setting, baseline or label mapping was
   changed because of it, and the RQ5 evaluation stays as registered above.
+- **2026-12-25, before the selection lock and before any model predicted on AgaCKNER: how RQ5
+  errors are explained.** Descriptive only, one count per word. A word counts as falsely labelled
+  if a system gives it PER, LOC or ORG and the human label, after the registered mapping, is
+  different. Each such word is looked up in the system's own Adyan training pool:
+  1. *taught by the training labels*: more than half of its training labels have the same type;
+  2. *training labels differ*: it occurs in training, but without that majority;
+  3. *not in training*.
+  A large first group means that the error comes from the labels, not from the model.
+- **2026-12-25, outcome of the wider linear grid.** The same penalties won again on all five pools
+  (1e-5 for Sorani POS, 1e-6 elsewhere), so no linear development score changed. The chosen
+  models for Sorani NER, Kurmanji NER and Sorani POS stop on their own after 15 to 24 of at most
+  30 passes. Weaker penalties can reach that limit. With up to 100 passes, a penalty of 1e-7
+  still scores lower than the chosen one on Kurmanji NER (74.85 against 76.37) and Sorani POS
+  (93.62 against 94.19). The limit was not changed.
+- **2026-12-25, after all 54 runs, before the selection lock: training-budget check registered.** On
+  development data the neural models score below the linear model on Sorani NER (81.63 against
+  85.10) and Sorani POS (93.32 against 94.19). Three passes may simply be too few. Two
+  exploratory runs in `configs/multitask/budget-v1.json` repeat the Sorani single-task arms with
+  ten passes and nothing else changed (seed 1729, development data only). If they reach the
+  linear model, the deficit is a matter of training budget; if not, longer training does not
+  explain it. Ten passes were fixed before the runs started. Whatever the outcome, these
+  runs do not enter the lock, replace no registered arm and are never evaluated on test data.
+- **2026-12-25, before the selection lock: outcome of the budget check, and a robustness check.** With
+  ten passes instead of three, the Sorani single-task models rise from 81.63 to 85.70 (NER) and from
+  93.27 to 94.37 (POS) with seed 1729 on development data. They reach the linear model (85.10 and
+  94.19). The three-pass budget of the registered arms is therefore too small for the best
+  Sorani scores, and the deficit against the linear model is mainly a matter of training budget.
+  - *What stays.* All registered arms share the same budget, so the comparisons between them stay
+    valid for that budget. They are locked and tested as registered. Raising the budget now, after
+    seeing scores, would replace the registered study by another one.
+  - *What is added.* Three more exploratory runs in `configs/multitask/robustness-v1.json` ask
+    whether the answer to RQ1 depends on the budget: `joint`, `single-kmr-ner` and
+    `pos-donors-kmr` with ten passes, seed 1729, development data only. `joint` with ten passes is
+    compared with the four separate models with ten passes. The runs start after the test
+    evaluation because both need the GPU. Their design is fixed here, and they never see test data.

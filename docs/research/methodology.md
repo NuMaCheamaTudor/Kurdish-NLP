@@ -78,7 +78,9 @@ uninterrupted one. GPU kernels are not guaranteed to be bit-reproducible.
 
 Intervals come from resampling test sentences. System comparisons resample the same
 sentences for both systems and average over seeds first. The four primary comparisons are
-corrected with Holm's method. Three seeds describe variation between runs but are too few
+corrected with Holm's method. In simulations of two equally good systems (500 per setting, 46
+to 2,145 sentences, accuracy and F1) the test rejected in 4.0% to 6.4% of cases, close to the
+nominal 5%. Three seeds describe variation between runs but are too few
 to infer the seed population, so every per-seed score is shown.
 
 ## Hardware and software
@@ -90,16 +92,20 @@ notebook covers CUDA with float16; it has not been run on a real GPU yet.
 ## Reproduction
 
 ```bash
-pip install -e '.[ner]' scikit-learn==1.9.1
+pip install -e '.[ner]' scikit-learn==1.9.1 python-crfsuite==0.9.12 matplotlib
 python -m kurdish_nlp.corpora fetch && python -m kurdish_nlp.corpora build
 python scripts/ner_download_encoder.py
 python -m kurdish_nlp.multitask run                  # all arms, all seeds
 python -m kurdish_nlp.multitask.classical dev
+python -m kurdish_nlp.multitask.crf dev
 python -m kurdish_nlp.multitask.results dev
 # After the selection lock is committed:
 python -m kurdish_nlp.multitask test
 python -m kurdish_nlp.multitask.classical test
+python -m kurdish_nlp.multitask.crf test
 python -m kurdish_nlp.multitask.external
+python -m kurdish_nlp.multitask.propagation
+python -m kurdish_nlp.multitask.punctuation          # added after the results
 python -m kurdish_nlp.multitask.results test
 ```
 

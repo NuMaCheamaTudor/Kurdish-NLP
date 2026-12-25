@@ -7,6 +7,35 @@ from pathlib import Path
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
 # Colour-blind-safe pair; a fixed meaning within each figure.
 FIRST, SECOND = "#257de0", "#f47230"
+# The same names as in the Studio (apps/web/src/features/benchmarks/systems.ts).
+POS_ARMS = {
+    "single-kmr-pos": "Kurmanji only",
+    "pos-donors": "Persian + Turkish",
+    "pos-donors-kmr": "Persian + Turkish + Kurmanji",
+    "pos-ckb-kmr": "Sorani + Kurmanji",
+    "pos-shared": "All four POS corpora",
+    "pos-shared-latin": "All four, Sorani romanized",
+    "joint": "Joint, all tasks",
+}
+NER_SYSTEMS = {
+    "lexicon": "Lexicon",
+    "linear": "Linear",
+    "released-v2": "Sorani NER v2, all data",
+    "single-ckb-ner": "Single task",
+    "ner-shared": "Shared, both NER tasks",
+    "joint": "Joint, all tasks",
+}
+
+
+def system_name(identifier: str) -> str:
+    """Readable form of the system names that ``external`` writes."""
+    system, _, pool = identifier.partition(":")
+    if pool:
+        return NER_SYSTEMS[system] + (", all data" if pool.endswith("-full") else "")
+    arm, _, seed = identifier.rpartition("-s")
+    if seed.isdigit():
+        return f"{NER_SYSTEMS.get(arm, arm)}, seed {seed}"
+    return NER_SYSTEMS.get(identifier, identifier)
 
 
 def _axes(width: float, height: float):
@@ -32,7 +61,7 @@ def _title(axes, title: str) -> None:
 
 
 def differences(result: dict):
-    """Joint minus single-task, with paired bootstrap intervals and seeds."""
+    """The four registered comparisons, with paired bootstrap intervals and seeds."""
     from .results import NAMES
 
     rows = result["primary"][::-1]
@@ -57,7 +86,7 @@ def differences(result: dict):
     axes.set_ylim(-0.6, len(rows) - 0.4)
     axes.xaxis.grid(True, color=GRID, linewidth=0.8)
     axes.set_xlabel(
-        "Points: joint model minus single-task model. Small dots: single seeds"
+        "Points: joint model minus separate model. Small dots: single seeds"
     )
     _title(
         axes, f"One joint model compared with separate models ({result['split']} data)"
@@ -75,20 +104,22 @@ def learning_curve(result: dict):
         6223: "kmr-ner",
     }
     figure, axes = _axes(6.4, 3.6)
-    for label, suffix, color, below in (
-        ("From Sorani NER v2", "-from-v2", FIRST, False),
-        ("From XLM-R", "", SECOND, True),
+    curves = []
+    for label, suffix, color in (
+        ("From Sorani NER v2", "-from-v2", FIRST),
+        ("From XLM-R", "", SECOND),
     ):
-        points = []
+        points = {}
         for size, stem in sizes.items():
             arm = "single-kmr-ner" if stem + suffix == "kmr-ner" else stem + suffix
             if arm in scores:
-                points.append((size, 100 * scores[arm]["mean"], scores[arm]["seeds"]))
-        if not points:
-            continue
-        axes.plot([p[0] for p in points], [p[1] for p in points], color=color, linewidth=2,
+                points[size] = (100 * scores[arm]["mean"], scores[arm]["seeds"])
+        if points:
+            curves.append((label, color, points))
+    for label, color, points in curves:
+        axes.plot(list(points), [mean for mean, _ in points.values()], color=color, linewidth=2,
                   marker="o", markersize=8, markeredgecolor="white", markeredgewidth=2, label=label)  # fmt: skip
-        for size, mean, seeds in points:
+        for size, (mean, seeds) in points.items():
             axes.scatter(
                 [size] * len(seeds),
                 [100 * v for v in seeds.values()],
@@ -96,7 +127,10 @@ def learning_curve(result: dict):
                 color=color,
                 alpha=0.5,
             )
-            axes.annotate(f"{mean:.1f}", (size, mean), xytext=(0, -15 if below else 9),
+            # The label goes on the side away from the other curve.
+            others = [p[size][0] for _, _, p in curves if p is not points and size in p]
+            above = all(mean >= other for other in others)
+            axes.annotate(f"{mean:.1f}", (size, mean), xytext=(0, 9 if above else -15),
                           textcoords="offset points", ha="center")  # fmt: skip
     axes.set_xscale("log")
     axes.set_xticks(list(sizes), [f"{n:,}" for n in sizes])
@@ -126,7 +160,7 @@ def kurmanji_pos(result: dict):
         )
         axes.annotate(f"{100 * mean:.1f}", (100 * max(seeds.values()), y), xytext=(8, 0),
                       textcoords="offset points", va="center")  # fmt: skip
-    axes.set_yticks(range(len(rows)), [arm for _, arm, _ in rows])
+    axes.set_yticks(range(len(rows)), [POS_ARMS.get(arm, arm) for _, arm, _ in rows])
     axes.set_xlim(0, 100)
     axes.xaxis.grid(True, color=GRID, linewidth=0.8)
     axes.set_xlabel("Accuracy (%). Bars: mean. Dots: single seeds")
@@ -152,8 +186,13 @@ def external(result: dict):
             axes.annotate(f"{x:.1f}", (x, y), xytext=(-9 if x == human else 9, 0),
                           textcoords="offset points", va="center",
                           ha="right" if x == human else "left")  # fmt: skip
-    axes.set_yticks(range(len(rows)), [name for name, _ in rows])
-    axes.margins(x=0.12)
+    axes.set_yticks(range(len(rows)), [system_name(name) for name, _ in rows])
+    scores = [
+        100 * v[k]["headline"]
+        for _, v in rows
+        for k in ("agackner", "adyan_test_three_types")
+    ]
+    axes.set_xlim(min(scores) - 12, max(scores) + 8)  # Room for the value labels.
     axes.xaxis.grid(True, color=GRID, linewidth=0.8)
     axes.set_xlabel("Micro F1 on PER, LOC and ORG (%)")
     figure.legend(frameon=False, loc="outside lower center", ncols=2)

@@ -1,0 +1,968 @@
+{
+  "joint-s1729": {
+    "LOC": {
+      "false": 697,
+      "false_by_origin": {
+        "not in training": 42,
+        "taught by the training labels": 587,
+        "training labels differ": 68
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "بەریتانیا": 15,
+        "تورکیا": 34,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 54,
+        "کەرکووک": 14
+      },
+      "share_taught": 0.8421807747489239,
+      "words_labelled": 2529
+    },
+    "ORG": {
+      "false": 113,
+      "false_by_origin": {
+        "not in training": 7,
+        "taught by the training labels": 43,
+        "training labels differ": 63
+      },
+      "most_frequent_false": {
+        "،": 4,
+        "رووداو": 8,
+        "رووداوی": 3,
+        "رووداوەکە": 9,
+        "زانکۆ": 11,
+        "قوتابخانە": 5,
+        "قوتابخانەکان": 4,
+        "هێزەکانی": 6,
+        "پەرلەمان": 5,
+        "پەرلەمانی": 41
+      },
+      "share_taught": 0.3805309734513274,
+      "words_labelled": 615
+    },
+    "PER": {
+      "false": 2471,
+      "false_by_origin": {
+        "not in training": 179,
+        "taught by the training labels": 1840,
+        "training labels differ": 452
+      },
+      "most_frequent_false": {
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "زیاتر": 101,
+        "سلێمانی": 70,
+        "سنووری": 48,
+        "میدیایی": 48,
+        "وەزیری": 44,
+        "پارتی": 60,
+        "کوردستان": 327,
+        "گوتی": 115
+      },
+      "share_taught": 0.744637798462161,
+      "words_labelled": 4260
+    },
+    "training_pool": "ckb-ner"
+  },
+  "joint-s42": {
+    "LOC": {
+      "false": 2906,
+      "false_by_origin": {
+        "not in training": 2213,
+        "taught by the training labels": 596,
+        "training labels differ": 97
+      },
+      "most_frequent_false": {
+        ".": 444,
+        "،": 1715,
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "تورکیا": 34,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 54
+      },
+      "share_taught": 0.2050929112181693,
+      "words_labelled": 4764
+    },
+    "ORG": {
+      "false": 170,
+      "false_by_origin": {
+        "not in training": 10,
+        "taught by the training labels": 43,
+        "training labels differ": 117
+      },
+      "most_frequent_false": {
+        "باڵیۆزخانەی": 6,
+        "حکومەتی": 5,
+        "رووداو": 8,
+        "رووداوە": 6,
+        "رووداوەکە": 9,
+        "زانکۆ": 11,
+        "سوپای": 10,
+        "قوتابخانە": 5,
+        "هێزەکانی": 6,
+        "پەرلەمانی": 50
+      },
+      "share_taught": 0.2529411764705882,
+      "words_labelled": 814
+    },
+    "PER": {
+      "false": 2627,
+      "false_by_origin": {
+        "not in training": 304,
+        "taught by the training labels": 1838,
+        "training labels differ": 485
+      },
+      "most_frequent_false": {
+        ".": 69,
+        ":": 50,
+        "تەنیا": 70,
+        "زیاتر": 101,
+        "سلێمانی": 70,
+        "وەزیری": 43,
+        "پارتی": 63,
+        "کوردستان": 327,
+        "گوتی": 115,
+        "یەکێتیی": 50
+      },
+      "share_taught": 0.699657403882756,
+      "words_labelled": 4428
+    },
+    "training_pool": "ckb-ner"
+  },
+  "joint-s7": {
+    "LOC": {
+      "false": 924,
+      "false_by_origin": {
+        "not in training": 267,
+        "taught by the training labels": 582,
+        "training labels differ": 75
+      },
+      "most_frequent_false": {
+        ".": 126,
+        "،": 119,
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 64,
+        "ئەورووپا": 54,
+        "تورکیا": 34,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 54
+      },
+      "share_taught": 0.6298701298701299,
+      "words_labelled": 2798
+    },
+    "ORG": {
+      "false": 333,
+      "false_by_origin": {
+        "not in training": 203,
+        "taught by the training labels": 43,
+        "training labels differ": 87
+      },
+      "most_frequent_false": {
+        ".": 127,
+        ":": 25,
+        "،": 43,
+        "؟": 5,
+        "رووداو": 8,
+        "رووداوەکە": 9,
+        "زانکۆ": 11,
+        "سوپای": 10,
+        "قوتابخانە": 5,
+        "پەرلەمانی": 51
+      },
+      "share_taught": 0.12912912912912913,
+      "words_labelled": 858
+    },
+    "PER": {
+      "false": 2345,
+      "false_by_origin": {
+        "not in training": 151,
+        "taught by the training labels": 1795,
+        "training labels differ": 399
+      },
+      "most_frequent_false": {
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "دیاری": 36,
+        "زیاتر": 101,
+        "سلێمانی": 70,
+        "میدیایی": 52,
+        "وەزیری": 37,
+        "پارتی": 50,
+        "کوردستان": 327,
+        "گوتی": 115
+      },
+      "share_taught": 0.7654584221748401,
+      "words_labelled": 4204
+    },
+    "training_pool": "ckb-ner"
+  },
+  "lexicon-ckb-ner": {
+    "LOC": {
+      "false": 623,
+      "false_by_origin": {
+        "not in training": 0,
+        "taught by the training labels": 617,
+        "training labels differ": 6
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "بەریتانیا": 15,
+        "تورکیا": 35,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 68,
+        "کەرکووک": 14
+      },
+      "share_taught": 0.9903691813804173,
+      "words_labelled": 2356
+    },
+    "ORG": {
+      "false": 41,
+      "false_by_origin": {
+        "not in training": 0,
+        "taught by the training labels": 39,
+        "training labels differ": 2
+      },
+      "most_frequent_false": {
+        "ئیلۆن": 3,
+        "ئەوروپا": 1,
+        "رووداو": 8,
+        "رووداوەکە": 9,
+        "زانکۆ": 11,
+        "قوتابخانە": 5,
+        "نەخۆشخانە": 1,
+        "نەخۆشخانەی": 1,
+        "پەرلەمان": 1,
+        "یەکێتیی": 1
+      },
+      "share_taught": 0.9512195121951219,
+      "words_labelled": 361
+    },
+    "PER": {
+      "false": 1896,
+      "false_by_origin": {
+        "not in training": 0,
+        "taught by the training labels": 1890,
+        "training labels differ": 6
+      },
+      "most_frequent_false": {
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "دیاری": 37,
+        "دەستی": 32,
+        "زیاتر": 101,
+        "سلێمانی": 70,
+        "وەزیری": 47,
+        "پارتی": 68,
+        "کوردستان": 334,
+        "گوتی": 121
+      },
+      "share_taught": 0.9968354430379747,
+      "words_labelled": 2822
+    },
+    "training_pool": "ckb-ner"
+  },
+  "lexicon-ckb-ner-full": {
+    "LOC": {
+      "false": 639,
+      "false_by_origin": {
+        "not in training": 0,
+        "taught by the training labels": 619,
+        "training labels differ": 20
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "بەریتانیا": 15,
+        "تورکیا": 35,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 68,
+        "کەرکووک": 14
+      },
+      "share_taught": 0.9687010954616588,
+      "words_labelled": 2445
+    },
+    "ORG": {
+      "false": 49,
+      "false_by_origin": {
+        "not in training": 0,
+        "taught by the training labels": 40,
+        "training labels differ": 9
+      },
+      "most_frequent_false": {
+        "ئیلۆن": 3,
+        "ئەوروپا": 1,
+        "دەرەوە": 1,
+        "رووداو": 8,
+        "رووداوەکە": 9,
+        "زانکۆ": 11,
+        "قوتابخانە": 5,
+        "پەرلەمان": 1,
+        "پەیوەندییەکانی": 1,
+        "یەکێتیی": 1
+      },
+      "share_taught": 0.8163265306122449,
+      "words_labelled": 338
+    },
+    "PER": {
+      "false": 1949,
+      "false_by_origin": {
+        "not in training": 0,
+        "taught by the training labels": 1940,
+        "training labels differ": 9
+      },
+      "most_frequent_false": {
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "دیاری": 37,
+        "دەستی": 32,
+        "زیاتر": 101,
+        "سلێمانی": 70,
+        "وەزیری": 46,
+        "پارتی": 68,
+        "کوردستان": 334,
+        "گوتی": 121
+      },
+      "share_taught": 0.995382247306311,
+      "words_labelled": 3070
+    },
+    "training_pool": "ckb-ner-full"
+  },
+  "linear-ckb-ner": {
+    "LOC": {
+      "false": 586,
+      "false_by_origin": {
+        "not in training": 2,
+        "taught by the training labels": 567,
+        "training labels differ": 17
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 50,
+        "بەریتانیا": 14,
+        "تورکیا": 35,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 52,
+        "کەرکووک": 14
+      },
+      "share_taught": 0.9675767918088737,
+      "words_labelled": 2284
+    },
+    "ORG": {
+      "false": 48,
+      "false_by_origin": {
+        "not in training": 4,
+        "taught by the training labels": 35,
+        "training labels differ": 9
+      },
+      "most_frequent_false": {
+        ":": 1,
+        "،": 3,
+        "ئیلۆن": 2,
+        "رووداو": 8,
+        "رووداوەکە": 3,
+        "زانکۆ": 11,
+        "قوتابخانە": 5,
+        "پەرلەمان": 5,
+        "پەرلەمانی": 5,
+        "یەکێتیی": 2
+      },
+      "share_taught": 0.7291666666666666,
+      "words_labelled": 377
+    },
+    "PER": {
+      "false": 2104,
+      "false_by_origin": {
+        "not in training": 69,
+        "taught by the training labels": 1874,
+        "training labels differ": 161
+      },
+      "most_frequent_false": {
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "دیاری": 37,
+        "زیاتر": 101,
+        "سلێمانی": 69,
+        "هەینی": 31,
+        "وەزیری": 56,
+        "پارتی": 58,
+        "کوردستان": 334,
+        "گوتی": 120
+      },
+      "share_taught": 0.8906844106463878,
+      "words_labelled": 3537
+    },
+    "training_pool": "ckb-ner"
+  },
+  "linear-ckb-ner-full": {
+    "LOC": {
+      "false": 626,
+      "false_by_origin": {
+        "not in training": 7,
+        "taught by the training labels": 593,
+        "training labels differ": 26
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "بەریتانیا": 15,
+        "تورکیا": 35,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 55,
+        "کەرکووک": 14
+      },
+      "share_taught": 0.9472843450479234,
+      "words_labelled": 2425
+    },
+    "ORG": {
+      "false": 73,
+      "false_by_origin": {
+        "not in training": 1,
+        "taught by the training labels": 43,
+        "training labels differ": 29
+      },
+      "most_frequent_false": {
+        "ئیلۆن": 3,
+        "رووداو": 8,
+        "رووداوەکە": 9,
+        "زانکۆ": 11,
+        "زانکۆی": 1,
+        "سوپای": 4,
+        "قوتابخانە": 5,
+        "پەرلەمان": 5,
+        "پەرلەمانی": 19,
+        "یەکێتیی": 3
+      },
+      "share_taught": 0.589041095890411,
+      "words_labelled": 482
+    },
+    "PER": {
+      "false": 2161,
+      "false_by_origin": {
+        "not in training": 35,
+        "taught by the training labels": 1943,
+        "training labels differ": 183
+      },
+      "most_frequent_false": {
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "دیاری": 37,
+        "دەستی": 32,
+        "زیاتر": 101,
+        "سلێمانی": 70,
+        "وەزیری": 67,
+        "پارتی": 66,
+        "کوردستان": 333,
+        "گوتی": 121
+      },
+      "share_taught": 0.8991207774178621,
+      "words_labelled": 3792
+    },
+    "training_pool": "ckb-ner-full"
+  },
+  "ner-shared-s1729": {
+    "LOC": {
+      "false": 682,
+      "false_by_origin": {
+        "not in training": 22,
+        "taught by the training labels": 598,
+        "training labels differ": 62
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "بەریتانیا": 15,
+        "تورکیا": 34,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 54,
+        "کەرکووک": 14
+      },
+      "share_taught": 0.8768328445747801,
+      "words_labelled": 2544
+    },
+    "ORG": {
+      "false": 129,
+      "false_by_origin": {
+        "not in training": 3,
+        "taught by the training labels": 42,
+        "training labels differ": 84
+      },
+      "most_frequent_false": {
+        "رووداو": 8,
+        "رووداوە": 4,
+        "رووداوەکە": 8,
+        "زانکۆ": 11,
+        "سوپا": 4,
+        "قوتابخانە": 5,
+        "هێزەکانی": 4,
+        "پەرلەمان": 5,
+        "پەرلەمانی": 44,
+        "یەکێتیی": 3
+      },
+      "share_taught": 0.32558139534883723,
+      "words_labelled": 678
+    },
+    "PER": {
+      "false": 2422,
+      "false_by_origin": {
+        "not in training": 190,
+        "taught by the training labels": 1826,
+        "training labels differ": 406
+      },
+      "most_frequent_false": {
+        "،": 38,
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "زیاتر": 101,
+        "سلێمانی": 70,
+        "میدیایی": 51,
+        "وەزیری": 66,
+        "پارتی": 50,
+        "کوردستان": 327,
+        "گوتی": 115
+      },
+      "share_taught": 0.7539223781998349,
+      "words_labelled": 4183
+    },
+    "training_pool": "ckb-ner"
+  },
+  "ner-shared-s42": {
+    "LOC": {
+      "false": 658,
+      "false_by_origin": {
+        "not in training": 23,
+        "taught by the training labels": 581,
+        "training labels differ": 54
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "بەریتانیا": 15,
+        "تورکیا": 34,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 54,
+        "کەرکووک": 14
+      },
+      "share_taught": 0.8829787234042553,
+      "words_labelled": 2479
+    },
+    "ORG": {
+      "false": 117,
+      "false_by_origin": {
+        "not in training": 3,
+        "taught by the training labels": 42,
+        "training labels differ": 72
+      },
+      "most_frequent_false": {
+        "رووداو": 8,
+        "رووداوی": 3,
+        "رووداوە": 6,
+        "رووداوەکە": 8,
+        "زانکۆ": 11,
+        "سوپای": 5,
+        "قوتابخانە": 5,
+        "قوتابخانەکان": 3,
+        "پەرلەمان": 5,
+        "پەرلەمانی": 42
+      },
+      "share_taught": 0.358974358974359,
+      "words_labelled": 634
+    },
+    "PER": {
+      "false": 2456,
+      "false_by_origin": {
+        "not in training": 159,
+        "taught by the training labels": 1847,
+        "training labels differ": 450
+      },
+      "most_frequent_false": {
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "زیاتر": 101,
+        "سلێمانی": 70,
+        "سنووری": 38,
+        "میدیایی": 55,
+        "وەزیری": 68,
+        "پارتی": 55,
+        "کوردستان": 327,
+        "گوتی": 115
+      },
+      "share_taught": 0.7520358306188925,
+      "words_labelled": 4203
+    },
+    "training_pool": "ckb-ner"
+  },
+  "ner-shared-s7": {
+    "LOC": {
+      "false": 656,
+      "false_by_origin": {
+        "not in training": 19,
+        "taught by the training labels": 584,
+        "training labels differ": 53
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "بەریتانیا": 15,
+        "تورکیا": 34,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 54,
+        "کەرکووک": 14
+      },
+      "share_taught": 0.8902439024390244,
+      "words_labelled": 2500
+    },
+    "ORG": {
+      "false": 131,
+      "false_by_origin": {
+        "not in training": 4,
+        "taught by the training labels": 37,
+        "training labels differ": 90
+      },
+      "most_frequent_false": {
+        "باڵیۆزخانەی": 6,
+        "حکومەتی": 3,
+        "رووداو": 8,
+        "زانکۆ": 11,
+        "سوپای": 4,
+        "قوتابخانە": 5,
+        "قوتابخانەکان": 4,
+        "هێزەکانی": 6,
+        "پەرلەمان": 5,
+        "پەرلەمانی": 50
+      },
+      "share_taught": 0.2824427480916031,
+      "words_labelled": 730
+    },
+    "PER": {
+      "false": 2378,
+      "false_by_origin": {
+        "not in training": 152,
+        "taught by the training labels": 1788,
+        "training labels differ": 438
+      },
+      "most_frequent_false": {
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "زیاتر": 101,
+        "سلێمانی": 70,
+        "سنووری": 50,
+        "میدیایی": 55,
+        "وەزیری": 54,
+        "پارتی": 43,
+        "کوردستان": 327,
+        "گوتی": 115
+      },
+      "share_taught": 0.751892346509672,
+      "words_labelled": 4178
+    },
+    "training_pool": "ckb-ner"
+  },
+  "released-v2": {
+    "LOC": {
+      "false": 651,
+      "false_by_origin": {
+        "not in training": 20,
+        "taught by the training labels": 591,
+        "training labels differ": 40
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "بەریتانیا": 15,
+        "تورکیا": 34,
+        "سووریا": 32,
+        "عێراق": 69,
+        "هەرێمی": 54,
+        "کەرکووک": 14
+      },
+      "share_taught": 0.9078341013824884,
+      "words_labelled": 2487
+    },
+    "ORG": {
+      "false": 71,
+      "false_by_origin": {
+        "not in training": 5,
+        "taught by the training labels": 42,
+        "training labels differ": 24
+      },
+      "most_frequent_false": {
+        "،": 3,
+        "ئیلۆن": 3,
+        "رووداو": 8,
+        "رووداوەکە": 8,
+        "زانکۆ": 11,
+        "قوتابخانە": 5,
+        "نووسینگەی": 3,
+        "پەرلەمان": 5,
+        "پەرلەمانی": 5,
+        "یەکێتیی": 3
+      },
+      "share_taught": 0.5915492957746479,
+      "words_labelled": 466
+    },
+    "PER": {
+      "false": 2120,
+      "false_by_origin": {
+        "not in training": 45,
+        "taught by the training labels": 1857,
+        "training labels differ": 218
+      },
+      "most_frequent_false": {
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "دیاری": 36,
+        "زیاتر": 101,
+        "سلێمانی": 60,
+        "میدیایی": 45,
+        "وەزیری": 38,
+        "پارتی": 53,
+        "کوردستان": 327,
+        "گوتی": 115
+      },
+      "share_taught": 0.8759433962264151,
+      "words_labelled": 3791
+    },
+    "training_pool": "ckb-ner-full"
+  },
+  "single-ckb-ner-s1729": {
+    "LOC": {
+      "false": 673,
+      "false_by_origin": {
+        "not in training": 28,
+        "taught by the training labels": 590,
+        "training labels differ": 55
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "بەریتانیا": 15,
+        "تورکیا": 34,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 54,
+        "کەرکووک": 14
+      },
+      "share_taught": 0.8766716196136701,
+      "words_labelled": 2493
+    },
+    "ORG": {
+      "false": 145,
+      "false_by_origin": {
+        "not in training": 5,
+        "taught by the training labels": 37,
+        "training labels differ": 103
+      },
+      "most_frequent_false": {
+        "رووداو": 8,
+        "زانکۆ": 11,
+        "زانکۆکان": 7,
+        "سوپای": 6,
+        "قوتابخانە": 5,
+        "قوتابخانەکان": 4,
+        "هێزەکانی": 8,
+        "پەرلەمان": 5,
+        "پەرلەمانتاری": 4,
+        "پەرلەمانی": 50
+      },
+      "share_taught": 0.25517241379310346,
+      "words_labelled": 692
+    },
+    "PER": {
+      "false": 2472,
+      "false_by_origin": {
+        "not in training": 150,
+        "taught by the training labels": 1851,
+        "training labels differ": 471
+      },
+      "most_frequent_false": {
+        "تەنیا": 70,
+        "زیاتر": 101,
+        "سلێمانی": 70,
+        "سنووری": 46,
+        "میدیایی": 53,
+        "وەزیری": 61,
+        "پارتی": 58,
+        "کوردستان": 327,
+        "گوتی": 115,
+        "یەکێتیی": 58
+      },
+      "share_taught": 0.7487864077669902,
+      "words_labelled": 4193
+    },
+    "training_pool": "ckb-ner"
+  },
+  "single-ckb-ner-s42": {
+    "LOC": {
+      "false": 690,
+      "false_by_origin": {
+        "not in training": 17,
+        "taught by the training labels": 598,
+        "training labels differ": 75
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئێرانی": 15,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "بەریتانیا": 15,
+        "تورکیا": 34,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 54
+      },
+      "share_taught": 0.8666666666666667,
+      "words_labelled": 2564
+    },
+    "ORG": {
+      "false": 89,
+      "false_by_origin": {
+        "not in training": 4,
+        "taught by the training labels": 39,
+        "training labels differ": 46
+      },
+      "most_frequent_false": {
+        "ئیلۆن": 3,
+        "رووداو": 8,
+        "رووداوە": 4,
+        "رووداوەکە": 5,
+        "زانکۆ": 11,
+        "قوتابخانە": 5,
+        "قوتابخانەکان": 3,
+        "هێزەکانی": 8,
+        "پەرلەمان": 5,
+        "پەرلەمانی": 15
+      },
+      "share_taught": 0.43820224719101125,
+      "words_labelled": 598
+    },
+    "PER": {
+      "false": 2425,
+      "false_by_origin": {
+        "not in training": 167,
+        "taught by the training labels": 1812,
+        "training labels differ": 446
+      },
+      "most_frequent_false": {
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "زیاتر": 101,
+        "سلێمانی": 69,
+        "سنووری": 37,
+        "میدیایی": 38,
+        "وەزیری": 48,
+        "پارتی": 48,
+        "کوردستان": 327,
+        "گوتی": 115
+      },
+      "share_taught": 0.7472164948453608,
+      "words_labelled": 4171
+    },
+    "training_pool": "ckb-ner"
+  },
+  "single-ckb-ner-s7": {
+    "LOC": {
+      "false": 694,
+      "false_by_origin": {
+        "not in training": 33,
+        "taught by the training labels": 597,
+        "training labels differ": 64
+      },
+      "most_frequent_false": {
+        "ئیسرائیل": 17,
+        "ئێران": 60,
+        "ئەمریکا": 65,
+        "ئەورووپا": 54,
+        "بەریتانیا": 15,
+        "تورکیا": 34,
+        "سووریا": 32,
+        "عێراق": 73,
+        "هەرێمی": 54,
+        "کەرکووک": 14
+      },
+      "share_taught": 0.8602305475504323,
+      "words_labelled": 2576
+    },
+    "ORG": {
+      "false": 123,
+      "false_by_origin": {
+        "not in training": 4,
+        "taught by the training labels": 42,
+        "training labels differ": 77
+      },
+      "most_frequent_false": {
+        "رووداو": 8,
+        "رووداوە": 4,
+        "رووداوەکە": 8,
+        "زانکۆ": 11,
+        "زانکۆکان": 9,
+        "سوپای": 5,
+        "قوتابخانە": 5,
+        "قوتابخانەکان": 4,
+        "پەرلەمان": 5,
+        "پەرلەمانی": 34
+      },
+      "share_taught": 0.34146341463414637,
+      "words_labelled": 665
+    },
+    "PER": {
+      "false": 2532,
+      "false_by_origin": {
+        "not in training": 172,
+        "taught by the training labels": 1832,
+        "training labels differ": 528
+      },
+      "most_frequent_false": {
+        "ئامانج": 39,
+        "تەنیا": 70,
+        "دیاری": 37,
+        "زیاتر": 101,
+        "سلێمانی": 70,
+        "سنووری": 43,
+        "میدیایی": 55,
+        "پارتی": 55,
+        "کوردستان": 327,
+        "گوتی": 115
+      },
+      "share_taught": 0.7235387045813586,
+      "words_labelled": 4293
+    },
+    "training_pool": "ckb-ner"
+  }
+}

@@ -24,7 +24,12 @@ from . import experiment
 from .tasks import TASKS, records
 
 OUTPUT = Path("docs/research/results")
-CONFIGS = ("experiments-v1.json", "ablations-v1.json")
+CONFIGS = (
+    "experiments-v1.json",
+    "ablations-v1.json",
+    "budget-v1.json",
+    "robustness-v1.json",
+)
 WIDTH, COVERED = 5, 0.5
 TOLERANCE = 1e-9
 # The batching fix described in the protocol's amendment log.
@@ -270,7 +275,7 @@ def runs_audit(root: Path, split: str = "dev", weights: bool = False) -> dict:
     for name in CONFIGS:
         config = experiment.load_config(root, Path("configs/multitask") / name)
         if split == "test" and name != CONFIGS[0]:
-            continue  # Ablations never see test data.
+            continue  # Exploratory runs never see test data.
         for arm, spec in config["arms"].items():
             if spec.get("pilot"):
                 continue

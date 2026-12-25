@@ -27,7 +27,11 @@ from .evaluation import (
 from .tasks import TASKS, records
 
 CONFIG = Path("configs/multitask/experiments-v1.json")
-ABLATIONS = Path("configs/multitask/ablations-v1.json")
+EXPLORATORY = (
+    Path("configs/multitask/ablations-v1.json"),
+    Path("configs/multitask/budget-v1.json"),
+    Path("configs/multitask/robustness-v1.json"),
+)
 OUTPUT = Path("docs/research/results")
 LANGID = Path("artifacts/langid/experiments/baseline-v1")
 # (question, task, left arm, right arm); positive differences favour ``left``.
@@ -141,6 +145,24 @@ def load_results(root: Path, split: str) -> tuple[dict, list[str]]:
     return found, missing
 
 
+def familiarity(reports: list[dict]) -> dict | None:
+    """Mean score on names or words that occur in the training data and on new ones."""
+    found = {}
+    for part in ("seen", "unseen"):
+        values = [
+            r["recall_by_training_mention"][part]
+            if "recall_by_training_mention" in r
+            else r.get(f"accuracy_{part}_words")
+            for r in reports
+        ]
+        scores = [v.get("recall", v.get("accuracy")) for v in values if v]
+        if len(scores) != len(reports) or None in scores:
+            return None
+        found[part] = float(np.mean(scores))
+        found[f"{part}_items"] = values[0]["support"]
+    return found
+
+
 def summarize(root: Path, found: dict, split: str) -> dict:
     table = {}
     for arm, by_seed in found.items():
@@ -158,6 +180,7 @@ def summarize(root: Path, found: dict, split: str) -> dict:
                 else None,
                 "macro_f1_mean": float(np.mean(macro)),
                 "test_sampling_interval_95": pooled_interval(task, runs),
+                "familiarity": familiarity([r[task] for r in by_seed.values()]),
             }
     return table
 
@@ -226,36 +249,50 @@ def compare_baselines(root: Path, found: dict, files: dict, split: str) -> list[
 
 
 def ablations(root: Path) -> list[dict]:
-    """Variants of the joint model on development data, one seed each."""
-    config, rows = experiment.load_config(root, ABLATIONS), []
-    for arm in config["arms"]:
-        for seed in config["seeds"]:
-            paths = [
-                experiment.run_directory(root, a, seed) / "run.json"
-                for a in (arm, "joint")
-            ]
-            if not all(p.is_file() for p in paths):
-                continue
-            variant, joint = (
-                json.loads(p.read_text("utf-8"))["development"] for p in paths
-            )
-            for task in (t for t in variant if t in NAMES):
-                kind = TASKS[task.partition("@")[0]].kind
-                value = paired_difference(
-                    kind,
-                    [counts(root, arm, seed, task, "dev")],
-                    [counts(root, "joint", seed, task, "dev")],
-                )
-                rows.append(
-                    {
-                        "variant": arm,
-                        "seed": seed,
-                        "task": task,
-                        "headline": variant[task]["headline"],
-                        "joint": joint[task]["headline"],
-                    }
-                    | {k: value[k] for k in ("difference", "low", "high")}
-                )
+    """Exploratory variants on development data, one seed each.
+
+    A variant is compared with every system in its ``references``: another arm
+    with the same seed, or a baseline without a neural network.
+    """
+    files, rows = baseline_files(root, "dev"), []
+
+    def reference_counts(name: str, seed: int, task: str):
+        if name in ("lexicon", "linear", "crf"):
+            path = files.get(task.partition("@")[0], {}).get(name)
+            return path and baseline_counts(root, path, name, task, "dev")
+        # A reference may cover only some of the variant's tasks.
+        file = f"predictions-dev-{task.partition('@')[0]}.jsonl"
+        path = experiment.run_directory(root, name, seed) / file
+        return counts(root, name, seed, task, "dev") if path.is_file() else None
+
+    for config in (experiment.load_config(root, path) for path in EXPLORATORY):
+        for arm, spec in config["arms"].items():
+            for seed in config["seeds"]:
+                path = experiment.run_directory(root, arm, seed) / "run.json"
+                if not path.is_file():
+                    continue
+                variant = json.loads(path.read_text("utf-8"))["development"]
+                for task in (t for t in variant if t in NAMES):
+                    kind = TASKS[task.partition("@")[0]].kind
+                    mine = counts(root, arm, seed, task, "dev")
+                    for name in spec.get("references", ["joint"]):
+                        other = reference_counts(name, seed, task)
+                        if other is None:
+                            continue
+                        value = paired_difference(kind, [mine], [other])
+                        rows.append(
+                            {
+                                "variant": arm,
+                                "seed": seed,
+                                "task": task,
+                                "headline": variant[task]["headline"],
+                                "reference": name,
+                                "reference_headline": float(
+                                    headline(kind, other.sum(0))
+                                ),
+                            }
+                            | {k: value[k] for k in ("difference", "low", "high")}
+                        )
     return rows
 
 
@@ -298,6 +335,7 @@ def build(root: Path, split: str) -> dict:
                     k: {
                         "headline": v["headline"],
                         "interval": v["confidence_interval_95"],
+                        "familiarity": familiarity([v]),
                     }
                     for k, v in value.items()
                     if isinstance(v, dict)
@@ -316,6 +354,12 @@ def build(root: Path, split: str) -> dict:
                 k: {
                     n: value[k][n]
                     for n in ("headline", "boundary_only_f1", "confidence_interval_95")
+                }
+                | {
+                    "per_label": {
+                        label: {m: v[m] for m in ("precision", "recall", "f1")}
+                        for label, v in value[k]["per_label"].items()
+                    }
                 }
                 for k in ("agackner", "adyan_test_three_types")
             }
@@ -340,7 +384,15 @@ def signed(value: float) -> str:
     return f"{100 * value:+.2f}"
 
 
+def all_seeds(result: dict) -> list[str]:
+    """Every seed in ascending order, the column order of all tables."""
+    arms = [v for task in result["scores"].values() for v in task.values()]
+    return sorted({s for v in arms for s in v["seeds"]}, key=int)
+
+
 def markdown(result: dict) -> str:
+    order = all_seeds(result)
+    per_seed = f"Seeds {', '.join(order)}"
     lines = [
         f"# Results: {result['split']} data",
         "",
@@ -355,12 +407,14 @@ def markdown(result: dict) -> str:
         lines += [
             f"## {NAMES[task]}",
             "",
-            "| System | Mean | SD | Per seed | 95% interval | Macro F1 |",
+            f"| System | Mean | SD | {per_seed} | 95% interval | Macro F1 |",
             "| --- | ---: | ---: | --- | --- | ---: |",
         ]
         for arm, v in sorted(arms.items(), key=lambda item: -item[1]["mean"]):
             bounds = v["test_sampling_interval_95"]
-            seeds = ", ".join(pct(x) for x in v["seeds"].values())
+            seeds = ", ".join(
+                pct(v["seeds"][s]) if s in v["seeds"] else "-" for s in order
+            )
             lines.append(
                 f"| `{arm}` | {pct(v['mean'])} | {pct(v['std'])} | {seeds} | "
                 f"{pct(bounds['low'])} to {pct(bounds['high'])} | {pct(v['macro_f1_mean'])} |"
@@ -394,12 +448,15 @@ def markdown(result: dict) -> str:
         lines += [
             f"## {title}",
             "",
-            f"| Question | Task | Comparison | Difference (points) | 95% interval | Interval with seeds | Per seed | {last} |",
+            f"| Question | Task | Comparison | Difference (points) | 95% interval | Interval with seeds | {per_seed} | {last} |",
             "| --- | --- | --- | ---: | --- | --- | --- | ---: |",
         ]
         for r in result[key]:
             p = r.get("p_holm", r["p_two_sided"])
-            seeds = ", ".join(signed(d) for d in r["difference_by_seed"])
+            by_seed = dict(zip(map(str, r["seeds"]), r["difference_by_seed"]))
+            seeds = ", ".join(
+                signed(by_seed[s]) if s in by_seed else "-" for s in order
+            )
             wide = r["interval_with_seeds"]
             lines.append(
                 f"| {r['question']} | {NAMES[r['task']]} | `{r['left']}` - `{r['right']}` | "
@@ -407,20 +464,21 @@ def markdown(result: dict) -> str:
                 f"{signed(wide['low'])} to {signed(wide['high'])} | {seeds} | {p:.4f} |"
             )
         lines.append("")
+    lines += known_and_new(result)
     if result.get("ablations"):
         lines += [
-            "## Ablations of the joint model",
+            "## Exploratory variants",
             "",
-            "Development data and one seed only. Differences are variant minus `joint`.",
+            "Development data and one seed only. Differences are variant minus reference.",
             "",
-            "| Variant | Task | Variant score | `joint` | Difference (points) | 95% interval |",
-            "| --- | --- | ---: | ---: | ---: | --- |",
+            "| Variant | Task | Variant score | Reference | Reference score | Difference (points) | 95% interval |",
+            "| --- | --- | ---: | --- | ---: | ---: | --- |",
         ]
         for r in result["ablations"]:
             lines.append(
                 f"| `{r['variant']}` | {NAMES[r['task']]} | {pct(r['headline'])} | "
-                f"{pct(r['joint'])} | {signed(r['difference'])} | "
-                f"{signed(r['low'])} to {signed(r['high'])} |"
+                f"`{r['reference']}` | {pct(r['reference_headline'])} | "
+                f"{signed(r['difference'])} | {signed(r['low'])} to {signed(r['high'])} |"
             )
         lines.append("")
     if result["external"]:
@@ -440,8 +498,53 @@ def markdown(result: dict) -> str:
                 f"{pct(aga['headline'])} | {pct(low)} to {pct(high)} | "
                 f"{pct(aga['boundary_only_f1'])} |"
             )
+        lines += [
+            "",
+            "Precision, recall and F1 by type on AgaCKNER:",
+            "",
+            "| System | PER | LOC | ORG |",
+            "| --- | --- | --- | --- |",
+        ]
+        for name, v in result["external"].items():
+            types = v["agackner"].get("per_label", {})
+            cells = " | ".join(
+                " / ".join(pct(types[t][m]) for m in ("precision", "recall", "f1"))
+                if t in types
+                else "-"
+                for t in ("PER", "LOC", "ORG")
+            )
+            lines.append(f"| `{name}` | {cells} |")
         lines.append("")
     return "\n".join(lines)
+
+
+def known_and_new(result: dict) -> list[str]:
+    lines = [
+        "## Known and new words",
+        "",
+        "Recall on entities for NER, accuracy on words for POS. *Known* means that the entity",
+        "or word occurs in the training data for that task.",
+        "",
+        "| Task | System | Known | New | Number of known, new |",
+        "| --- | --- | ---: | ---: | ---: |",
+    ]
+    empty = len(lines)
+    for task, arms in result["scores"].items():
+        rows = [(f"`{a}`", v.get("familiarity")) for a, v in arms.items()]
+        for pool in (task, f"{task}-full"):
+            note = ", all training data" if pool != task else ""
+            rows += [
+                (f"{system}{note} (no neural network)", v.get("familiarity"))
+                for system, v in result["classical"].get(pool, {}).items()
+                if "@" not in system
+            ]
+        rows = [(name, v) for name, v in rows if v]
+        for name, v in sorted(rows, key=lambda row: -row[1]["unseen"]):
+            lines.append(
+                f"| {NAMES[task]} | {name} | {pct(v['seen'])} | {pct(v['unseen'])} | "
+                f"{v['seen_items']}, {v['unseen_items']} |"
+            )
+    return [*lines, ""] if len(lines) > empty else []
 
 
 def main() -> None:

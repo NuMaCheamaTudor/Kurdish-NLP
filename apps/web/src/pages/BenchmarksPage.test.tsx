@@ -27,7 +27,7 @@ const RESULT: BenchmarksResponse = {
   primary: [row({})],
   secondary: [row({ question: "RQ2", task: "kmr-pos@ud", left: "pos-shared", right: "pos-donors-kmr", p_holm: null })],
   against_baselines: [],
-  ablations: [{ variant: "joint-no-lid", seed: 1, task: "kmr-ner", headline: 0.51, joint: 0.5, difference: 0.01, low: -0.01, high: 0.03 }],
+  ablations: [{ variant: "joint-no-lid", seed: 1, task: "kmr-ner", headline: 0.51, reference: "joint", reference_headline: 0.5, difference: 0.01, low: -0.01, high: 0.03 }],
   external: {
     "released-v2": {
       agackner: { headline: 0.61, boundary_only_f1: 0.7, confidence_interval_95: interval },
@@ -95,7 +95,8 @@ describe("Benchmarks page", () => {
     expect(section.queryByRole("option", { name: /simpler ones/ })).not.toBeInTheDocument();
     await user.selectOptions(section.getByLabelText("Question"), "ablations");
     expect(section.getByText(/development data, one seed/)).toBeInTheDocument();
-    expect(section.getByRole("row", { name: /Without language ID/ })).toHaveTextContent("51.0050.00+1.00");
+    expect(section.getByRole("row", { name: /Without language ID minus Joint/ })).toHaveTextContent("51.0050.00+1.00");
+    expect(section.queryByRole("option", { name: /longer training/ })).not.toBeInTheDocument();
   });
 
   it("shows human-label results and the label quality of every dataset", async () => {

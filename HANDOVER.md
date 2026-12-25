@@ -8,27 +8,42 @@ State of the project for whoever continues it. Updated 2026-12-25. Details are i
 | Item | Location |
 | --- | --- |
 | Validated, merged work | `main` |
-| Running experiments and new docs | `feature/multitask-model` |
+| Work in progress | `feature/multitask-model` |
 | Rules for all evaluations | `docs/research/evaluation-protocol.md` |
+| Results, discussion, limitations | `docs/research/results-and-discussion.md` |
+| Installed joint model (not in Git) | `models/multitask/kurdish-joint-v1/` |
 | Runs (weights, predictions, logs; not in Git) | `artifacts/multitask/runs/<arm>-s<seed>/` |
 | Corpora (not in Git) | `data/corpora/releases/`, `data/ner/builds/`, `data/langid/builds/` |
 | Training environment | `.venv-ner` (Python 3.12, PyTorch) |
 | Everything else | `.venv` |
 
-## Continue the experiments
+## Experiment status
 
-Every step skips finished work, and an interrupted run resumes from its last saved state.
+| Step | State |
+| --- | --- |
+| 54 registered runs, selection lock, test evaluation, baselines, RQ5 | Finished. Never repeat the test evaluation |
+| Three ablations, two budget runs (exploratory) | Finished |
+| Three robustness runs with ten passes (exploratory, development data only) | Started 2026-12-25; see `artifacts/multitask/robustness.log` |
+| Joint model exported and pinned | Finished |
+
+## Commands
+
+These are all steps in order. Every step skips finished work, and an interrupted run resumes from its
+last saved state.
 
 ```bash
 export PYTHONPATH=src HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-# 1. Finish all arms (18 arms x 3 seeds), then the ablations
+# 1. Finish all arms (18 arms x 3 seeds), then the exploratory runs
 .venv-ner/bin/python -m kurdish_nlp.multitask run
 .venv-ner/bin/python -m kurdish_nlp.multitask run --config configs/multitask/ablations-v1.json
+.venv-ner/bin/python -m kurdish_nlp.multitask run --config configs/multitask/budget-v1.json
+.venv-ner/bin/python -m kurdish_nlp.multitask run --config configs/multitask/robustness-v1.json
 # 2. Baselines, development tables and audits; review them before going on
 .venv/bin/python -m kurdish_nlp.multitask.classical dev
 .venv/bin/python -m kurdish_nlp.multitask.crf dev
 .venv/bin/python -m kurdish_nlp.multitask.results dev
 .venv-ner/bin/python -m kurdish_nlp.multitask.fragmentation
+.venv/bin/python -m kurdish_nlp.multitask.errors summary
 .venv/bin/python -m kurdish_nlp.multitask.audit runs --weights
 .venv-ner/bin/python -m kurdish_nlp.multitask.audit reload joint-s1729
 # 3. Freeze the selection and commit the lock BEFORE any test evaluation
@@ -39,6 +54,8 @@ git add configs/multitask/selection-v1.lock.json && git commit -m "exp(multitask
 .venv/bin/python -m kurdish_nlp.multitask.classical test
 .venv/bin/python -m kurdish_nlp.multitask.crf test
 .venv-ner/bin/python -m kurdish_nlp.multitask.external
+.venv/bin/python -m kurdish_nlp.multitask.propagation
+.venv/bin/python -m kurdish_nlp.multitask.punctuation
 .venv/bin/python -m kurdish_nlp.multitask.results test
 .venv/bin/python -m kurdish_nlp.multitask.audit runs --split test
 # On an otherwise idle machine:

@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "multitask-v1-budget",
+  "seeds": [
+    1729
+  ],
+  "defaults": {
+    "epochs": 3,
+    "batch_size": 16,
+    "accumulate": 1,
+    "sampling": "proportional",
+    "loss_balancing": "fixed",
+    "loss_weights": {},
+    "encoder_lr": 5e-05,
+    "head_lr": 0.0005,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "dropout": 0.1,
+    "max_subwords": 160,
+    "mixed_precision": true,
+    "gradient_checkpointing": false,
+    "save_every": 600,
+    "log_every": 100,
+    "freeze_embeddings": true
+  },
+  "arms": {
+    "single-ckb-ner-10-passes": {
+      "train": {
+        "ckb-ner": {
+          "limit": 6223
+        }
+      },
+      "settings": {
+        "epochs": 10
+      },
+      "references": [
+        "single-ckb-ner",
+        "linear"
+      ]
+    },
+    "single-ckb-pos-10-passes": {
+      "train": {
+        "ckb-pos": {}
+      },
+      "settings": {
+        "epochs": 10
+      },
+      "references": [
+        "single-ckb-pos",
+        "linear"
+      ]
+    }
+  }
+}

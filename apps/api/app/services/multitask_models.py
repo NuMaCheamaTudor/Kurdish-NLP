@@ -33,7 +33,10 @@ SERVED = {
         "entities",
         "ckb",
         "Sorani NER (multitask)",
-        "Sorani entities from the shared model. Compare it with Sorani NER v2.",
+        (
+            "Sorani entities from the shared model, trained on the same labels as "
+            "Sorani NER v2 and with the same false persons."
+        ),
         "Lexicon-generated labels",
     ),
     "ckb-pos": (
@@ -51,6 +54,9 @@ SERVED = {
         "Manual labels",
     ),
 }
+
+
+PARTS = {"ud": "UD", "bezeyni": "Bezeyni"}
 
 
 class SharedBundle:
@@ -163,7 +169,7 @@ class MultitaskTaskModel:
         return [
             Evaluation(
                 dataset=self.bundle.manifest["training_releases"][self.task]
-                + (f" ({name.split('@')[1].capitalize()})" if "@" in name else ""),
+                + (f" ({PARTS[name.split('@')[1]]})" if "@" in name else ""),
                 metric=results[name]["headline_metric"],
                 score=results[name]["headline"],
                 records=results[name]["records"],
