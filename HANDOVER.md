@@ -71,7 +71,7 @@ $P -m kurdish_nlp.distillation references
 # Package a student and pin the printed digest in configs/distillation/deployment-v1.lock.json
 $P -m kurdish_nlp.distillation export ARM --seeds 1729 --output models/multitask/kurdish-distilled-v1
 # Check that no file of the completed study changed (about 80 GB to hash with --hash)
-.venv/bin/python -m kurdish_nlp.integrity verify
+.venv/bin/python -m kurdish_nlp.integrity verify configs/integrity/completed-study-v1.json
 ```
 
 ## Commands of the completed study
