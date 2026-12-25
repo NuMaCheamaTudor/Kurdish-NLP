@@ -73,6 +73,7 @@ def project(tmp_path, monkeypatch):
         "external",
         "propagation",
         "results",
+        "errors",
     ):
         module = importlib.import_module(f"kurdish_nlp.multitask.{name}")
         monkeypatch.setattr(module, "records", synthetic_records)
@@ -105,6 +106,9 @@ def test_documented_commands_run_from_training_to_test_tables(project, capsys):
     with pytest.raises(ValueError, match="selection lock"):
         command("classical", "test")
     runs = root / "artifacts/multitask/runs"
+    command("errors", "summary")
+    summary = (root / "docs/research/results/errors-dev.md").read_text("utf-8")
+    assert all(f"`{arm}`" in summary for arm in ARMS) and "Language ID" in summary
     before = {p: sha256(p) for p in runs.rglob("*") if p.is_file()}
     assert not [p for p in before if "test" in p.name]
 

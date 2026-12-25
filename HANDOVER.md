@@ -21,14 +21,16 @@ Every step skips finished work, and an interrupted run resumes from its last sav
 
 ```bash
 export PYTHONPATH=src HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-# 1. Finish all arms (18 arms x 3 seeds), then the ablations
+# 1. Finish all arms (18 arms x 3 seeds), then the exploratory runs
 .venv-ner/bin/python -m kurdish_nlp.multitask run
 .venv-ner/bin/python -m kurdish_nlp.multitask run --config configs/multitask/ablations-v1.json
+.venv-ner/bin/python -m kurdish_nlp.multitask run --config configs/multitask/budget-v1.json
 # 2. Baselines, development tables and audits; review them before going on
 .venv/bin/python -m kurdish_nlp.multitask.classical dev
 .venv/bin/python -m kurdish_nlp.multitask.crf dev
 .venv/bin/python -m kurdish_nlp.multitask.results dev
 .venv-ner/bin/python -m kurdish_nlp.multitask.fragmentation
+.venv/bin/python -m kurdish_nlp.multitask.errors summary
 .venv/bin/python -m kurdish_nlp.multitask.audit runs --weights
 .venv-ner/bin/python -m kurdish_nlp.multitask.audit reload joint-s1729
 # 3. Freeze the selection and commit the lock BEFORE any test evaluation
