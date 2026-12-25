@@ -100,7 +100,12 @@ def project(tmp_path, monkeypatch):
 def test_registered_runs_from_teachers_to_the_single_test_evaluation(project):
     root, command = project
     frozen = {p: sha256(p) for p in (root / study.RUNS).rglob("*") if p.is_file()}
-    for name in ("controlled-noise-v1", "experiments-v1", "ablations-v1"):
+    for name in (
+        "controlled-noise-v1",
+        "experiments-v1",
+        "ablations-v1",
+        "combined-v1",
+    ):
         path = OWN / f"{name}.json"
         seeds = ("--seeds", "1729") if name.startswith("controlled") else ()
         command(cli, "run", "--config", str(path), "--device", "cpu", *seeds)
@@ -121,6 +126,9 @@ def test_registered_runs_from_teachers_to_the_single_test_evaluation(project):
         command(cli, "lock")
     command(cli, "test", "--device", "cpu")
     command(cli, "test", "--device", "cpu", "--config", str(OWN / "ablations-v1.json"))
+    command(cli, "test", "--device", "cpu", "--config", str(OWN / "combined-v1.json"))
+    combined = root / experiment.RUNS / "kd-noise-aware-cross-task-s1729/test.json"
+    assert "morad2024" in json.loads(combined.read_text())  # No longer an ablation.
     registered = json.loads((root / experiment.RUNS / "kd-s42/test.json").read_text())
     assert {"ckb-ner", "kmr-pos@ud", "lid", "morad2024", "agackner"} <= set(registered)
     assert registered["morad2024"]["items"] == 1  # The masked word is not scored.
@@ -143,7 +151,13 @@ def test_registered_runs_from_teachers_to_the_single_test_evaluation(project):
     assert gate.references(root, device="cpu") == {}
     command(results, "test")
     table = json.loads((root / results.OUTPUT / "test.json").read_text())
-    assert {r["question"] for r in table["comparisons"]} == {"D1", "D3", "D4", "D5"}
+    assert {r["question"] for r in table["comparisons"]} == {
+        "D1",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+    }
     assert {"kd", "kd-noise-aware"} <= set(table["propagation"]["systems"])
     assert set(table["scores"]["morad2024"]) == {
         "joint",

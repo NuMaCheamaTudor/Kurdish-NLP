@@ -196,3 +196,11 @@ Every score is computed a second time by the independent audit code.
 - **2026-12-25, after the controlled runs, before any main arm.** The rule for arm E was applied. Mean clean F1 over three
   seeds: `trust` 75.38, `trust-referee` 81.42, `trust-referee-gce` 81.35. Arm E uses `trust-referee`, as
   the configuration file already did.
+- **2026-12-25, after eleven of twelve main students, before any held-out score and before any result of the
+  combined run.** On development data, arm E changes Sorani NER and arm F helps Kurmanji POS. Their combination
+  `kd-noise-aware-cross-task` was planned as an ablation with one seed. It becomes arm **G** with three seeds
+  (`configs/distillation/combined-v1.json`, same settings) and is evaluated like the other arms. New question **D6**: does G
+  keep both effects? Comparisons, Holm-corrected together: G - B on AgaCKNER, the four test sets and Morad.
+  This was decided from development data, so it is a weaker test than D1 to D5.
+- **Same date. Model for the Studio.** Arm G, seed 1729, whatever its held-out scores are. The seed is the one used for the
+  joint model. The export is marked as experimental, and the existing models stay the default.

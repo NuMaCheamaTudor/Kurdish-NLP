@@ -27,6 +27,7 @@ const SYSTEMS: Record<string, string> = {
   "kd-confidence": "Confidence-weighted",
   "kd-noise-aware": "Noise-aware",
   "kd-cross-task": "Cross-task teachers",
+  "kd-noise-aware-cross-task": "Noise-aware and cross-task",
 };
 const systemName = (id: string) => SYSTEMS[id] ?? "Separate models";
 
@@ -35,6 +36,7 @@ const QUESTIONS: Record<string, string> = {
   D3: "Does weighting by confidence help?",
   D4: "Does noise-aware training help Sorani NER?",
   D5: "Do teachers help on sentences of other tasks?",
+  D6: "Do both improvements combine?",
 };
 
 const METHODS: Record<string, string> = {

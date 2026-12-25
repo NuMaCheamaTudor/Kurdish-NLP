@@ -23,6 +23,7 @@ SYSTEMS = {
     "kd-confidence": "Confidence-weighted",
     "kd-noise-aware": "Noise-aware",
     "kd-cross-task": "Cross-task teachers",
+    "kd-noise-aware-cross-task": "Noise-aware and cross-task",
 }
 PANELS = ("agackner", "ckb-ner", "kmr-ner", "ckb-pos", "kmr-pos@ud", "morad2024")
 METHODS = {

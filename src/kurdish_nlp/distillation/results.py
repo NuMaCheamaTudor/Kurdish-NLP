@@ -40,7 +40,8 @@ from . import experiment, gate, gold
 
 OUTPUT = Path("docs/research/results/distillation")
 REFERENCE = "joint"
-STUDENTS = ("kd", "kd-confidence", "kd-noise-aware", "kd-cross-task")
+COMBINED = "kd-noise-aware-cross-task"
+STUDENTS = ("kd", "kd-confidence", "kd-noise-aware", "kd-cross-task", COMBINED)
 LONGER = "joint-10-passes"
 # Held-out set -> the task whose head is scored on it.
 HELD_OUT = {"agackner": "ckb-ner", "morad2024": "kmr-pos"}
@@ -74,13 +75,14 @@ REGISTERED = {
             ("kmr-pos@ud", "morad2024", "ckb-ner", "kmr-ner", "ckb-pos"),
         ),
     ),
+    # Added by an amendment, from development data only.
+    "D6": ((COMBINED, REFERENCE, ("agackner", *FOUR, "morad2024")),),
 }
 ABLATIONS = {
     "kd-temperature-1": "kd",
     "kd-temperature-4": "kd",
     "kd-only": "kd",
     "noise-aware-without-kd": "kd-noise-aware",
-    "kd-noise-aware-cross-task": "kd-noise-aware",
 }
 
 
@@ -302,7 +304,7 @@ def propagation(root: Path) -> dict:
             },
         }  # fmt: skip
     for left, right in (("kd", REFERENCE), ("kd-confidence", "kd"), ("kd-noise-aware", "kd"),
-                        ("kd-noise-aware", REFERENCE)):  # fmt: skip
+                        ("kd-noise-aware", REFERENCE), (COMBINED, REFERENCE)):  # fmt: skip
         if left not in shares or right not in shares:
             continue
         for part in ("all", "false_person"):

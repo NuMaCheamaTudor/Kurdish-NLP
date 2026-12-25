@@ -57,6 +57,7 @@ export PYTHONPATH=src HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 P=.venv-ner/bin/python
 $P -m kurdish_nlp.distillation run
 $P -m kurdish_nlp.distillation run --config configs/distillation/ablations-v1.json
+$P -m kurdish_nlp.distillation run --config configs/distillation/combined-v1.json
 $P -m kurdish_nlp.distillation run --config configs/distillation/controlled-noise-v1.json
 .venv/bin/python -m kurdish_nlp.distillation.controlled
 .venv/bin/python -m kurdish_nlp.distillation.results dev
@@ -65,11 +66,12 @@ $P -m kurdish_nlp.distillation run --config configs/distillation/controlled-nois
 $P -m kurdish_nlp.distillation lock
 $P -m kurdish_nlp.distillation test
 $P -m kurdish_nlp.distillation test --config configs/distillation/ablations-v1.json
+$P -m kurdish_nlp.distillation test --config configs/distillation/combined-v1.json
 $P -m kurdish_nlp.distillation references
 .venv/bin/python -m kurdish_nlp.distillation.results test
 .venv/bin/python -m kurdish_nlp.distillation.figures
 # Package a student and pin the printed digest in configs/distillation/deployment-v1.lock.json
-$P -m kurdish_nlp.distillation export ARM --seeds 1729 --output models/multitask/kurdish-distilled-v1
+$P -m kurdish_nlp.distillation export kd-noise-aware-cross-task --seeds 1729 --output models/multitask/kurdish-distilled-v1
 # Check that no file of the completed study changed (about 80 GB to hash with --hash)
 .venv/bin/python -m kurdish_nlp.integrity verify configs/integrity/completed-study-v1.json
 ```

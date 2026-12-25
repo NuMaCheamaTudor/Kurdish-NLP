@@ -22,9 +22,13 @@ from .soft_labels import blind
 
 LOCK = Path("configs/distillation/selection-v1.lock.json")
 PROTOCOL = Path("docs/research/distillation-protocol.md")
+# Ablations are scored on development data and AgaCKNER only. The combined arm was one
+# of them until the protocol amendment that gave it three seeds; the later entry counts.
+ABLATIONS = Path("configs/distillation/ablations-v1.json")
 CONFIGS = (
     Path("configs/distillation/experiments-v1.json"),
-    Path("configs/distillation/ablations-v1.json"),
+    ABLATIONS,
+    Path("configs/distillation/combined-v1.json"),
 )
 REFERENCE = Path("artifacts/distillation/reference")
 # Runs of the completed study that the registered comparisons need.
@@ -53,7 +57,7 @@ def lock(root: Path) -> dict:
                 entries[directory.name] = {
                     "arm": arm,
                     "seed": seed,
-                    "registered": path == CONFIGS[0],
+                    "registered": path != ABLATIONS,
                     "model_sha256": run["model_sha256"],
                     "development": {
                         t: round(r["headline"], 6)
@@ -108,7 +112,7 @@ def test(root: Path, arm: str, seed: int, *, device="auto") -> dict:
         raise ValueError("Weights differ from the selection lock")
     tokenizer = study.tokenizer_for(root)
     result = {}
-    if entry["registered"]:  # Ablations are scored on development data and AgaCKNER.
+    if entry["registered"]:
         result = study.evaluate(
             root, model, tokenizer, config, "test", target, directory
         )
