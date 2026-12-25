@@ -8,8 +8,11 @@ State of the project for whoever continues it. Updated 2026-12-25. Details are i
 | Item | Location |
 | --- | --- |
 | Validated, merged work | `main` |
-| Work in progress | `feature/multitask-model` |
+| Work in progress | `feature/distillation` |
 | Rules for all evaluations | `docs/research/evaluation-protocol.md` |
+| Rules of the distillation study | `docs/research/distillation-protocol.md` |
+| Students (weights, predictions, logs; not in Git) | `artifacts/distillation/runs/<arm>-s<seed>/` |
+| Hashes of all files of the completed study | `configs/integrity/completed-study-v1.json` |
 | Results, discussion, limitations | `docs/research/results-and-discussion.md` |
 | Installed joint model (not in Git) | `models/multitask/kurdish-joint-v1/` |
 | Runs (weights, predictions, logs; not in Git) | `artifacts/multitask/runs/<arm>-s<seed>/` |
@@ -32,10 +35,46 @@ State of the project for whoever continues it. Updated 2026-12-25. Details are i
 | `6786d7f` | Test results |
 | `25eaacb` | First merge of the test results into `main` |
 
-No process is running. Possible next steps are listed at the end of the
+Possible next steps are listed at the end of the
 [results and discussion](docs/research/results-and-discussion.md#what-we-would-do-next).
 
-## Commands
+## Distillation study (milestones 4 and 5)
+
+| Step | State |
+| --- | --- |
+| Protocol, frozen teachers, loss, noise tools, tests | Finished |
+| Controlled noise, seed 1729 and the three candidates for arm E | Finished; arm E is `trust-referee` |
+| Main arms `kd`, `kd-confidence`, `kd-noise-aware`, `kd-cross-task`, three seeds | **Running** |
+| Five ablations, remaining controlled seeds | Queued after the main arms |
+| Selection lock, held-out evaluation, references | Not started. Do it once, after all runs |
+| Export to the Studio, results chapter | Not started |
+
+Training runs from the worktree `../Kurdish-NLP-distillation-run`, so that edits here cannot change it. Every
+command below skips finished work and resumes an interrupted run:
+
+```bash
+export PYTHONPATH=src HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+P=.venv-ner/bin/python
+$P -m kurdish_nlp.distillation run
+$P -m kurdish_nlp.distillation run --config configs/distillation/ablations-v1.json
+$P -m kurdish_nlp.distillation run --config configs/distillation/controlled-noise-v1.json
+.venv/bin/python -m kurdish_nlp.distillation.controlled
+.venv/bin/python -m kurdish_nlp.distillation.results dev
+.venv/bin/python -m kurdish_nlp.distillation.audit --weights
+# Freeze, and commit the lock BEFORE any held-out evaluation
+$P -m kurdish_nlp.distillation lock
+$P -m kurdish_nlp.distillation test
+$P -m kurdish_nlp.distillation test --config configs/distillation/ablations-v1.json
+$P -m kurdish_nlp.distillation references
+.venv/bin/python -m kurdish_nlp.distillation.results test
+.venv/bin/python -m kurdish_nlp.distillation.figures
+# Package a student and pin the printed digest in configs/distillation/deployment-v1.lock.json
+$P -m kurdish_nlp.distillation export ARM --seeds 1729 --output models/multitask/kurdish-distilled-v1
+# Check that no file of the completed study changed (about 80 GB to hash with --hash)
+.venv/bin/python -m kurdish_nlp.integrity verify
+```
+
+## Commands of the completed study
 
 These are all steps in order. Every step skips finished work, and an interrupted run resumes from its
 last saved state.
@@ -80,6 +119,8 @@ git add configs/multitask/selection-v1.lock.json && git commit -m "exp(multitask
   unfinished. Their hashes are part of the resume identity.
 - Do not edit `src/kurdish_nlp/pos/conllu.py` or `pos/dataset.py`. A frozen data snapshot
   verifies their hashes.
+- Do not edit `experiment.py`, `losses.py`, `noise.py`, `soft_labels.py` or `training.py` in
+  `src/kurdish_nlp/distillation` while a student is unfinished, for the same reason.
 - Never train on test data, never evaluate a run twice on test, never rebuild a frozen release
   in place.
 - Do not switch branches in a checkout that is training. Use `git worktree`.
