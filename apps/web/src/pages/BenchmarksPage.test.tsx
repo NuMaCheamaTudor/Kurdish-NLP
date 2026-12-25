@@ -3,8 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { App } from "../App";
+import { pairedDifference } from "../features/benchmarks/DistillationStudy";
 import { pairedResult, signed, systemsFor, ticks } from "../features/benchmarks/systems";
-import type { BenchmarksResponse, Comparison, DatasetsResponse } from "../lib/types";
+import type { BenchmarksResponse, Comparison, DatasetsResponse, DistillationResponse } from "../lib/types";
 import { fixtures, mockApi } from "../test/mockApi";
 
 // Invented numbers that only exercise the layout.
@@ -43,11 +44,35 @@ const DATASETS: DatasetsResponse = {
   }],
 };
 
-function open(reply: { status?: number; body: unknown }) {
+const score = (mean: number) => ({
+  mean, std: 0.01, seeds: { "1": mean - 0.01, "2": mean + 0.01 }, sampling_interval_95: interval, precision: null, recall: null,
+});
+const STUDY: DistillationResponse = {
+  split: "test",
+  missing_runs: ["kd-s7", "kd-s42"],
+  scores: { agackner: { "single-ckb-ner": score(0.45), joint: score(0.5), kd: score(0.48) }, "kmr-ner": { joint: score(0.6) } },
+  comparisons: [{
+    question: "D1", board: "agackner", left: "kd", right: "joint", difference: -0.02, low: -0.03, high: -0.01, p_holm: 0.0002,
+    interval_with_seeds: { low: -0.04, high: 0.01 }, difference_by_seed: [-0.02],
+  }],
+  propagation: {
+    teacher: "t",
+    systems: { kd: { teacher_errors_repeated: { all: 0.8, false_person: 0.9 }, false_words: { PER: 1234 }, false_words_taught_by_the_labels: { PER: 1000 } } },
+  },
+  controlled: {
+    "single-kmr-ner": { f1: 0.85, seeds: 3, false_person: 0.01, wrong_type: 0.02, missing: 0.03 },
+    "sys-trust-referee": { f1: 0.7, seeds: 1, false_person: 0.4, wrong_type: 0.5, missing: 0.6 },
+    "rand-ce": { f1: 0.75, seeds: 1, false_person: 0.1, wrong_type: 0.2, missing: 0.3 },
+  },
+};
+const NONE = { status: 404, body: { error: { code: "no_benchmarks", message: "No distillation results have been published yet." } } };
+
+function open(reply: { status?: number; body: unknown }, study: { status?: number; body: unknown } = NONE) {
   window.history.replaceState(null, "", "/benchmarks");
   mockApi({
     "GET /api/v1/models": () => ({ body: fixtures.models }),
     "GET /api/v1/benchmarks": () => reply,
+    "GET /api/v1/benchmarks/distillation": () => study,
     "GET /api/v1/datasets": () => ({ body: DATASETS }),
   });
   render(<App />);
@@ -107,6 +132,36 @@ describe("Benchmarks page", () => {
     expect(data).toHaveTextContent("Train1,200Dev—Test30".replace("Train", "train").replace("Dev", "dev").replace("Test", "test"));
   });
 
+  it("shows the distillation study with its registered differences", async () => {
+    const user = userEvent.setup();
+    open({ body: RESULT }, { body: STUDY });
+    const scores = within(await screen.findByRole("region", { name: "Learning from teachers" }));
+    expect(scores.getByText(/2 planned runs are missing/)).toHaveTextContent("Exploratory");
+    const [joint, student, separate] = scores.getAllByRole("listitem");
+    expect(joint).toHaveTextContent("No teacher (joint)50.00ref.");
+    expect(student).toHaveTextContent("paired interval −3.00 to −1.00");
+    expect(separate).toHaveTextContent("Separate models45.00");
+    expect(separate).toHaveTextContent("not registered for testing");
+    await user.selectOptions(scores.getByLabelText("Data"), "kmr-ner");
+    expect(scores.getAllByRole("listitem")).toHaveLength(1);
+
+    const questions = within(screen.getByRole("region", { name: "Questions about teachers" }));
+    expect(questions.getByRole("row", { name: /human labels/ })).toHaveTextContent("−2.00−3.00 to −1.00−4.00 to +1.00<0.001");
+    const errors = within(screen.getByRole("region", { name: /repeat their teacher/ }));
+    expect(errors.getByRole("row", { name: /Four teachers/ })).toHaveTextContent("80.0090.001,234");
+    const damaged = within(screen.getByRole("region", { name: "Training on labels damaged on purpose" }));
+    expect(damaged.getByRole("row", { name: /^Undamaged labels/ })).toHaveTextContent("None85.00");
+    expect(damaged.getByRole("row", { name: /^Trust weights and referee/ })).toHaveTextContent("Same words always wrong70.0040.00");
+    expect(damaged.getByRole("row", { name: /^Cross-entropy/ })).toHaveTextContent("Random words wrong75.00");
+  });
+
+  it("leaves the study out when it has no results", async () => {
+    open({ body: RESULT });
+    expect(await screen.findByRole("region", { name: "Compare systems" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Learning from teachers" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
   it("explains when nothing has been published but still lists the data", async () => {
     open({ status: 404, body: { error: { code: "no_benchmarks", message: "No benchmark results have been published yet." } } });
     expect(await screen.findByRole("alert")).toHaveTextContent("No benchmark results have been published yet.");
@@ -119,6 +174,8 @@ describe("benchmark helpers", () => {
   it("reverses a registered comparison when it is read the other way round", () => {
     expect(pairedResult(RESULT, "kmr-ner", "single-kmr-ner", "joint")).toEqual({ difference: 0.0123, low: -0.001, high: 0.02 });
     expect(pairedResult(RESULT, "ckb-ner", "joint", "single-kmr-ner")).toBeNull();
+    expect(pairedDifference(STUDY, "agackner", "joint", "kd")).toEqual({ difference: 0.02, low: 0.01, high: 0.03 });
+    expect(pairedDifference(STUDY, "kmr-ner", "joint", "kd")).toBeNull();
   });
 
   it("covers the data with round ticks and stays inside 0 to 100", () => {

@@ -5,6 +5,7 @@ import type {
   DatasetsResponse,
   DetectRequest,
   DetectResponse,
+  DistillationResponse,
   ModelsResponse,
 } from "./types";
 
@@ -71,6 +72,9 @@ export const api = {
   },
   benchmarks(signal?: AbortSignal): Promise<BenchmarksResponse> {
     return request("/api/v1/benchmarks", { signal });
+  },
+  distillation(signal?: AbortSignal): Promise<DistillationResponse> {
+    return request("/api/v1/benchmarks/distillation", { signal });
   },
   datasets(signal?: AbortSignal): Promise<DatasetsResponse> {
     return request("/api/v1/datasets", { signal });

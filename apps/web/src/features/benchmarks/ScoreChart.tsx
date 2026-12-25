@@ -1,17 +1,16 @@
 import { cx } from "../../lib/cx";
-import type { BenchmarksResponse } from "../../lib/types";
-import { pairedResult, points, signed, ticks, type System } from "./systems";
+import { points, signed, ticks, type PairedResult, type System } from "./systems";
 
 interface Props {
-  data: BenchmarksResponse;
-  task: string;
   systems: System[];
+  /** The registered paired result of two systems, if there is one. */
+  paired: (left: string, right: string) => PairedResult | null;
   reference: string | null;
   onReference: (id: string | null) => void;
 }
 
 /** One row per system: mean, 95% interval and single seeds on a shared scale. */
-export function ScoreChart({ data, task, systems, reference, onReference }: Props) {
+export function ScoreChart({ systems, paired, reference, onReference }: Props) {
   const values = systems.flatMap((s) => [s.interval.low, s.interval.high, s.mean, ...s.seeds]).map((v) => 100 * v);
   const marks = ticks(Math.min(...values), Math.max(...values));
   const start = marks[0]!;
@@ -22,8 +21,12 @@ export function ScoreChart({ data, task, systems, reference, onReference }: Prop
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px] text-ink-2">
-        <Key neural label="Neural network" />
-        <Key label="No neural network" />
+        {systems.some((s) => !s.neural) && (
+          <>
+            <Key neural label="Neural network" />
+            <Key label="No neural network" />
+          </>
+        )}
         <span className="flex items-center gap-1.5">
           <span aria-hidden className="size-1 rounded-full bg-ink-3" />
           Single seed
@@ -32,7 +35,7 @@ export function ScoreChart({ data, task, systems, reference, onReference }: Prop
       <ul aria-label="Systems, best first">
         {systems.map((system, index) => {
           const active = system.id === reference;
-          const paired = chosen && !active ? pairedResult(data, task, system.id, chosen.id) : null;
+          const result = chosen && !active ? paired(system.id, chosen.id) : null;
           return (
             <li key={system.id} className="group relative">
               <button
@@ -89,7 +92,7 @@ export function ScoreChart({ data, task, systems, reference, onReference }: Prop
                   )}
                 </span>
               </button>
-              <Details system={system} reference={chosen} paired={paired} above={index >= systems.length - 2 && systems.length > 3} />
+              <Details system={system} reference={chosen} paired={result} above={index >= systems.length - 2 && systems.length > 3} />
             </li>
           );
         })}
@@ -121,7 +124,7 @@ function Key({ neural, label }: { neural?: boolean; label: string }) {
 }
 
 /** Shown on hover and keyboard focus. The same values are in the table view. */
-function Details(props: { system: System; reference: System | null; paired: ReturnType<typeof pairedResult>; above: boolean }) {
+function Details(props: { system: System; reference: System | null; paired: PairedResult | null; above: boolean }) {
   const { system, reference, paired, above } = props;
   const other = reference && reference.id !== system.id;
   return (

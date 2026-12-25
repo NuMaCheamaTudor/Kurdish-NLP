@@ -249,6 +249,49 @@ export interface Ablation {
   high: number;
 }
 
+export interface StudyScore {
+  mean: number;
+  std: number | null;
+  seeds: Record<string, number>;
+  sampling_interval_95: Interval;
+  precision: number | null;
+  recall: number | null;
+}
+
+export interface StudyComparison {
+  question: string;
+  board: string;
+  left: string;
+  right: string;
+  difference: number;
+  low: number;
+  high: number;
+  p_holm: number;
+  interval_with_seeds: Interval;
+  difference_by_seed: number[];
+}
+
+/** Results of the distillation study. */
+export interface DistillationResponse {
+  split: "dev" | "test";
+  missing_runs: string[];
+  scores: Record<string, Record<string, StudyScore>>;
+  comparisons: StudyComparison[];
+  propagation: {
+    teacher: string;
+    systems: Record<
+      string,
+      {
+        teacher_errors_repeated: { all: number; false_person: number };
+        false_words: Record<string, number>;
+        false_words_taught_by_the_labels: Record<string, number>;
+      }
+    >;
+  } | null;
+  /** Training on labels that were damaged on purpose; error rates on damaged words. */
+  controlled: Record<string, { f1: number; seeds: number; false_person: number; wrong_type: number; missing: number }>;
+}
+
 export interface Dataset {
   release: string;
   title: string;
