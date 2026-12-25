@@ -187,7 +187,12 @@ def external(result: dict):
                           textcoords="offset points", va="center",
                           ha="right" if x == human else "left")  # fmt: skip
     axes.set_yticks(range(len(rows)), [system_name(name) for name, _ in rows])
-    axes.margins(x=0.12)
+    scores = [
+        100 * v[k]["headline"]
+        for _, v in rows
+        for k in ("agackner", "adyan_test_three_types")
+    ]
+    axes.set_xlim(min(scores) - 12, max(scores) + 8)  # Room for the value labels.
     axes.xaxis.grid(True, color=GRID, linewidth=0.8)
     axes.set_xlabel("Micro F1 on PER, LOC and ORG (%)")
     figure.legend(frameon=False, loc="outside lower center", ncols=2)

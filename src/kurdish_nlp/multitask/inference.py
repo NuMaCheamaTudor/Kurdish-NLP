@@ -21,6 +21,7 @@ from kurdish_nlp.corpora.releases import encoded
 from kurdish_nlp.ner.dataset import sha256, spans
 
 from . import experiment
+from .punctuation import UNSEEN, trim
 from .tasks import HEADS, TASKS
 from .tokenizer import segment
 
@@ -163,10 +164,18 @@ class Tagger:
         ]
 
     def entities(self, text: str, task: str) -> list[dict]:
-        """Entity spans. Confidence is the lowest word probability in the span."""
+        """Entity spans. Confidence is the lowest word probability in the span.
+
+        A head that never saw punctuation in training labels it at random, so for
+        such a task punctuation at the edge of a span is dropped.
+        """
         words = self.tokens(text, task)
         found = []
         for first, stop, kind in spans([w["label"] for w in words]):
+            if task in UNSEEN:
+                first, stop = trim([w["text"] for w in words], first, stop)
+                if first == stop:
+                    continue
             start, end = words[first]["start"], words[stop - 1]["end"]
             found.append(
                 {

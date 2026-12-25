@@ -1,0 +1,225 @@
+{
+  "note": "Post hoc: added after the registered results were known.",
+  "punctuation_in_agackner": 7004,
+  "systems": {
+    "joint-s1729": {
+      "by_type": {
+        "COUNTRY": 19,
+        "CURRENCY": 107,
+        "ORG": 4,
+        "PER": 1,
+        "POSITION": 5181
+      },
+      "labelled_punctuation": 5312,
+      "registered": 0.33420655711677383,
+      "without_punctuation": 0.3368538076709283,
+      "without_punctuation_interval_95": {
+        "high": 0.3501713704909346,
+        "low": 0.3240897328207094,
+        "samples": 2000
+      }
+    },
+    "joint-s42": {
+      "by_type": {
+        "COUNTRY": 2180,
+        "PER": 156,
+        "POSITION": 31,
+        "RELIGION": 2,
+        "SPORT": 40
+      },
+      "labelled_punctuation": 2409,
+      "registered": 0.27025564723386986,
+      "without_punctuation": 0.3405320813771518,
+      "without_punctuation_interval_95": {
+        "high": 0.3537980880481081,
+        "low": 0.32785773774286936,
+        "samples": 2000
+      }
+    },
+    "joint-s7": {
+      "by_type": {
+        "COUNTRY": 154,
+        "CURRENCY": 1646,
+        "DAY": 1,
+        "LOC": 93,
+        "MISC": 5,
+        "MONTH": 2,
+        "ORG": 197,
+        "PER": 17,
+        "POLITICAL_PARTY": 3,
+        "POSITION": 249,
+        "SPORT": 13
+      },
+      "labelled_punctuation": 2380,
+      "registered": 0.31815336463223787,
+      "without_punctuation": 0.351176705225369,
+      "without_punctuation_interval_95": {
+        "high": 0.36465482096313906,
+        "low": 0.338283417768673,
+        "samples": 2000
+      }
+    },
+    "lexicon-ckb-ner": {
+      "by_type": {},
+      "labelled_punctuation": 0,
+      "registered": 0.3177570093457944,
+      "without_punctuation": 0.3177570093457944,
+      "without_punctuation_interval_95": {
+        "high": 0.33175065246026303,
+        "low": 0.30400751460177455,
+        "samples": 2000
+      }
+    },
+    "lexicon-ckb-ner-full": {
+      "by_type": {},
+      "labelled_punctuation": 0,
+      "registered": 0.33704929454798815,
+      "without_punctuation": 0.33704929454798815,
+      "without_punctuation_interval_95": {
+        "high": 0.3515792379467642,
+        "low": 0.32301437298257385,
+        "samples": 2000
+      }
+    },
+    "linear-ckb-ner": {
+      "by_type": {
+        "ORG": 4,
+        "PER": 28
+      },
+      "labelled_punctuation": 32,
+      "registered": 0.30611379631985075,
+      "without_punctuation": 0.3069996602106694,
+      "without_punctuation_interval_95": {
+        "high": 0.3214851742673834,
+        "low": 0.2938326762006389,
+        "samples": 2000
+      }
+    },
+    "linear-ckb-ner-full": {
+      "by_type": {
+        "ORG": 1,
+        "PER": 9
+      },
+      "labelled_punctuation": 10,
+      "registered": 0.32638318831062224,
+      "without_punctuation": 0.32657084188911706,
+      "without_punctuation_interval_95": {
+        "high": 0.3410199199520913,
+        "low": 0.3133334335023327,
+        "samples": 2000
+      }
+    },
+    "ner-shared-s1729": {
+      "by_type": {
+        "PER": 38
+      },
+      "labelled_punctuation": 38,
+      "registered": 0.3394904458598726,
+      "without_punctuation": 0.3404934919747664,
+      "without_punctuation_interval_95": {
+        "high": 0.3543693292397119,
+        "low": 0.3273312596980366,
+        "samples": 2000
+      }
+    },
+    "ner-shared-s42": {
+      "by_type": {},
+      "labelled_punctuation": 0,
+      "registered": 0.3399840383080607,
+      "without_punctuation": 0.3399840383080607,
+      "without_punctuation_interval_95": {
+        "high": 0.35374505059051314,
+        "low": 0.32701296855197615,
+        "samples": 2000
+      }
+    },
+    "ner-shared-s7": {
+      "by_type": {},
+      "labelled_punctuation": 0,
+      "registered": 0.3426345496462358,
+      "without_punctuation": 0.3426345496462358,
+      "without_punctuation_interval_95": {
+        "high": 0.35587502169724405,
+        "low": 0.32990248124580385,
+        "samples": 2000
+      }
+    },
+    "released-v2": {
+      "by_type": {
+        "COUNTRY": 1,
+        "ORG": 3,
+        "RELIGION": 10
+      },
+      "labelled_punctuation": 14,
+      "registered": 0.33991701244813277,
+      "without_punctuation": 0.34027720142750434,
+      "without_punctuation_interval_95": {
+        "high": 0.3545835602565714,
+        "low": 0.3263661370124835,
+        "samples": 2000
+      }
+    },
+    "single-ckb-ner-s1729": {
+      "by_type": {},
+      "labelled_punctuation": 0,
+      "registered": 0.3288649163163322,
+      "without_punctuation": 0.3288649163163322,
+      "without_punctuation_interval_95": {
+        "high": 0.34288997094464085,
+        "low": 0.31579684589892804,
+        "samples": 2000
+      }
+    },
+    "single-ckb-ner-s42": {
+      "by_type": {
+        "PER": 12,
+        "POSITION": 1
+      },
+      "labelled_punctuation": 13,
+      "registered": 0.33174300254452926,
+      "without_punctuation": 0.3320598535498249,
+      "without_punctuation_interval_95": {
+        "high": 0.34537014264560645,
+        "low": 0.31909463940186533,
+        "samples": 2000
+      }
+    },
+    "single-ckb-ner-s7": {
+      "by_type": {},
+      "labelled_punctuation": 0,
+      "registered": 0.3303411131059246,
+      "without_punctuation": 0.3303411131059246,
+      "without_punctuation_interval_95": {
+        "high": 0.34467679223402964,
+        "low": 0.31697042782565293,
+        "samples": 2000
+      }
+    }
+  },
+  "training": {
+    "ckb-ner": {
+      "punctuation": 0,
+      "tokens": 513364
+    },
+    "ckb-pos": {
+      "punctuation": 10179,
+      "tokens": 88052
+    },
+    "fa-pos": {
+      "punctuation": 10721,
+      "tokens": 121067
+    },
+    "kmr-ner": {
+      "punctuation": 20041,
+      "tokens": 185003
+    },
+    "kmr-pos": {
+      "punctuation": 137,
+      "tokens": 602
+    },
+    "tr-pos": {
+      "punctuation": 16711,
+      "tokens": 100713
+    }
+  }
+}

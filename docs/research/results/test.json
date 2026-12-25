@@ -377,6 +377,66 @@
     }
   },
   "external": {
+    "joint-s1729": {
+      "adyan_test_three_types": {
+        "boundary_only_f1": 0.8125622228255951,
+        "confidence_interval_95": {
+          "high": 0.8219076325424461,
+          "low": 0.7905821702041768,
+          "samples": 2000
+        },
+        "headline": 0.8067698434247443
+      },
+      "agackner": {
+        "boundary_only_f1": 0.3686592045725173,
+        "confidence_interval_95": {
+          "high": 0.3475028319432185,
+          "low": 0.32182338996180726,
+          "samples": 2000
+        },
+        "headline": 0.33420655711677383
+      }
+    },
+    "joint-s42": {
+      "adyan_test_three_types": {
+        "boundary_only_f1": 0.8105433609211947,
+        "confidence_interval_95": {
+          "high": 0.8217204557438067,
+          "low": 0.7884654868471179,
+          "samples": 2000
+        },
+        "headline": 0.8055055775458798
+      },
+      "agackner": {
+        "boundary_only_f1": 0.2970377384011903,
+        "confidence_interval_95": {
+          "high": 0.2813567610157624,
+          "low": 0.25960490639679473,
+          "samples": 2000
+        },
+        "headline": 0.27025564723386986
+      }
+    },
+    "joint-s7": {
+      "adyan_test_three_types": {
+        "boundary_only_f1": 0.8123580190822354,
+        "confidence_interval_95": {
+          "high": 0.8229249216961649,
+          "low": 0.7909219098810539,
+          "samples": 2000
+        },
+        "headline": 0.8076328941390277
+      },
+      "agackner": {
+        "boundary_only_f1": 0.34726134585289514,
+        "confidence_interval_95": {
+          "high": 0.3308778581965702,
+          "low": 0.30632975517345784,
+          "samples": 2000
+        },
+        "headline": 0.31815336463223787
+      }
+    },
     "lexicon:ckb-ner": {
       "adyan_test_three_types": {
         "boundary_only_f1": 0.8277121168444316,
@@ -455,6 +515,146 @@
           "samples": 2000
         },
         "headline": 0.32638318831062224
+      }
+    },
+    "ner-shared-s1729": {
+      "adyan_test_three_types": {
+        "boundary_only_f1": 0.8090982940698619,
+        "confidence_interval_95": {
+          "high": 0.8204651584796896,
+          "low": 0.7898135528335123,
+          "samples": 2000
+        },
+        "headline": 0.8054878599151548
+      },
+      "agackner": {
+        "boundary_only_f1": 0.3699044585987261,
+        "confidence_interval_95": {
+          "high": 0.3533300147627032,
+          "low": 0.32647856138178966,
+          "samples": 2000
+        },
+        "headline": 0.3394904458598726
+      }
+    },
+    "ner-shared-s42": {
+      "adyan_test_three_types": {
+        "boundary_only_f1": 0.8127729257641921,
+        "confidence_interval_95": {
+          "high": 0.8249549925105276,
+          "low": 0.793366562752076,
+          "samples": 2000
+        },
+        "headline": 0.8093158660844251
+      },
+      "agackner": {
+        "boundary_only_f1": 0.37382282521947324,
+        "confidence_interval_95": {
+          "high": 0.35374505059051314,
+          "low": 0.32701296855197615,
+          "samples": 2000
+        },
+        "headline": 0.3399840383080607
+      }
+    },
+    "ner-shared-s7": {
+      "adyan_test_three_types": {
+        "boundary_only_f1": 0.8091065136868733,
+        "confidence_interval_95": {
+          "high": 0.8171008809615398,
+          "low": 0.7876945074354808,
+          "samples": 2000
+        },
+        "headline": 0.8027825458487668
+      },
+      "agackner": {
+        "boundary_only_f1": 0.37538755067970425,
+        "confidence_interval_95": {
+          "high": 0.35587502169724405,
+          "low": 0.32990248124580385,
+          "samples": 2000
+        },
+        "headline": 0.3426345496462358
+      }
+    },
+    "released-v2": {
+      "adyan_test_three_types": {
+        "boundary_only_f1": 0.8759437039798676,
+        "confidence_interval_95": {
+          "high": 0.8885595847640676,
+          "low": 0.8587226238541391,
+          "samples": 2000
+        },
+        "headline": 0.8740795973529686
+      },
+      "agackner": {
+        "boundary_only_f1": 0.3674688796680498,
+        "confidence_interval_95": {
+          "high": 0.35421146511938967,
+          "low": 0.32605573429248474,
+          "samples": 2000
+        },
+        "headline": 0.33991701244813277
+      }
+    },
+    "single-ckb-ner-s1729": {
+      "adyan_test_three_types": {
+        "boundary_only_f1": 0.8126182965299684,
+        "confidence_interval_95": {
+          "high": 0.823679366391569,
+          "low": 0.7898829512298634,
+          "samples": 2000
+        },
+        "headline": 0.807210455159982
+      },
+      "agackner": {
+        "boundary_only_f1": 0.3609106052193226,
+        "confidence_interval_95": {
+          "high": 0.34288997094464085,
+          "low": 0.31579684589892804,
+          "samples": 2000
+        },
+        "headline": 0.3288649163163322
+      }
+    },
+    "single-ckb-ner-s42": {
+      "adyan_test_three_types": {
+        "boundary_only_f1": 0.8150487188740527,
+        "confidence_interval_95": {
+          "high": 0.8261248745203758,
+          "low": 0.7938004750855925,
+          "samples": 2000
+        },
+        "headline": 0.810357271743053
+      },
+      "agackner": {
+        "boundary_only_f1": 0.3619592875318066,
+        "confidence_interval_95": {
+          "high": 0.34503672614784625,
+          "low": 0.3187637077381453,
+          "samples": 2000
+        },
+        "headline": 0.33174300254452926
+      }
+    },
+    "single-ckb-ner-s7": {
+      "adyan_test_three_types": {
+        "boundary_only_f1": 0.8125889046941679,
+        "confidence_interval_95": {
+          "high": 0.822268791855078,
+          "low": 0.7934287784629097,
+          "samples": 2000
+        },
+        "headline": 0.8077880512091038
+      },
+      "agackner": {
+        "boundary_only_f1": 0.3635937865896495,
+        "confidence_interval_95": {
+          "high": 0.34467679223402964,
+          "low": 0.31697042782565293,
+          "samples": 2000
+        },
+        "headline": 0.3303411131059246
       }
     }
   },

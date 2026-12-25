@@ -89,6 +89,14 @@ def write_tokenizer(directory):
     tokenizer.save(str(directory / "tokenizer.json"))
 
 
+def test_punctuation_is_no_entity_where_training_had_none(tagger, monkeypatch):
+    output = {"labels": ["B-LOC", "I-LOC", "B-LOC"], "confidence": [0.9, 0.2, 0.3]}
+    monkeypatch.setattr(tagger, "_predict", lambda tokens, task: output)
+    place = {"text": "Hewlêr", "label": "LOC", "start": 0, "end": 6, "confidence": 0.9}
+    assert tagger.entities("Hewlêr ، .", "ckb-ner") == [place]
+    assert len(tagger.entities("Hewlêr ، .", "kmr-ner")) == 2  # Trained with it.
+
+
 @pytest.fixture
 def project(tmp_path, monkeypatch):
     encoder = tmp_path / "encoder"

@@ -122,7 +122,17 @@ Micro F1 on PER, LOC and ORG after the registered mapping.
 
 | System | Adyan test | AgaCKNER | 95% interval | AgaCKNER, boundaries only |
 | --- | ---: | ---: | --- | ---: |
+| `joint-s1729` | 80.68 | 33.42 | 32.18 to 34.75 | 36.87 |
+| `joint-s42` | 80.55 | 27.03 | 25.96 to 28.14 | 29.70 |
+| `joint-s7` | 80.76 | 31.82 | 30.63 to 33.09 | 34.73 |
 | `lexicon:ckb-ner-full` | 84.62 | 33.70 | 32.30 to 35.16 | 36.51 |
 | `lexicon:ckb-ner` | 82.10 | 31.78 | 30.40 to 33.18 | 34.64 |
 | `linear:ckb-ner-full` | 86.32 | 32.64 | 31.30 to 34.07 | 35.56 |
 | `linear:ckb-ner` | 83.51 | 30.61 | 29.29 to 32.05 | 33.66 |
+| `ner-shared-s1729` | 80.55 | 33.95 | 32.65 to 35.33 | 36.99 |
+| `ner-shared-s42` | 80.93 | 34.00 | 32.70 to 35.37 | 37.38 |
+| `ner-shared-s7` | 80.28 | 34.26 | 32.99 to 35.59 | 37.54 |
+| `released-v2` | 87.41 | 33.99 | 32.61 to 35.42 | 36.75 |
+| `single-ckb-ner-s1729` | 80.72 | 32.89 | 31.58 to 34.29 | 36.09 |
+| `single-ckb-ner-s42` | 81.04 | 33.17 | 31.88 to 34.50 | 36.20 |
+| `single-ckb-ner-s7` | 80.78 | 33.03 | 31.70 to 34.47 | 36.36 |
