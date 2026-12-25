@@ -193,3 +193,6 @@ Every score is computed a second time by the independent audit code.
   *Hewlêrê* counted as a word of the wrong type, although training shows it as unlabelled in 95% of its uses. A word now belongs to
   the damage that hit more than half of its uses. The training data and the rule for choosing arm E
   are unchanged. Random damage has no typical words, so its arms are judged on all words.
+- **2026-12-25, after the controlled runs, before any main arm.** The rule for arm E was applied. Mean clean F1 over three
+  seeds: `trust` 75.38, `trust-referee` 81.42, `trust-referee-gce` 81.35. Arm E uses `trust-referee`, as
+  the configuration file already did.
