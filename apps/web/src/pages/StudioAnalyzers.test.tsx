@@ -19,7 +19,12 @@ const capabilities = {
     analyzer("second", "Second NER", ["kmr"]),
     analyzer("sorani", "Sorani only", ["ckb"]),
   ],
-  tasks: fixtures.models.tasks.map((task) => ({ ...task, available: true, message: null })),
+  tasks: fixtures.models.tasks.map((task) => ({
+    ...task,
+    available: true,
+    message: null,
+    languages: task.id === "entities" ? ["ckb", "kmr"] : task.languages,
+  })),
 };
 const PERSON = { text: "Leyla", label: "PER", start: 0, end: 5, confidence: 0.91 };
 const PLACE = { text: "Amedê", label: "LOC", start: 9, end: 14, confidence: 0.62 };
@@ -68,6 +73,15 @@ describe("Studio analyzers", () => {
     const comparison = await panel.findByRole("region", { name: "Comparison with Second NER" });
     expect(comparison).toHaveTextContent("Same span and label in both: 1. Only First NER: 1. Only Second NER: 0.");
     expect(calls.at(-1)?.body).toMatchObject({ task_model: "second", language: "kmr" });
+  });
+
+  it("lists only the languages that the chosen task supports", async () => {
+    const { user } = setup();
+    await screen.findByRole("option", { name: "TF-IDF + LR" });
+    const panel = within(screen.getByRole("region", { name: "Results" }));
+    expect(panel.getByText("Turkish")).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: "Entities" }));
+    expect(panel.getAllByRole("listitem").map((item) => item.textContent)).toEqual(["Sorani", "Kurmanji"]);
   });
 
   it("sends the chosen analyzer", async () => {

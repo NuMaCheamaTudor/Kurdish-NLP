@@ -289,7 +289,7 @@ function External({ data }: { data: BenchmarksResponse }) {
   const rows = Object.entries(data.external).sort(([, a], [, b]) => b.agackner.headline - a.agackner.headline);
   if (!rows.length) return null;
   return (
-    <Section title="Sorani NER against human labels" note="Micro F1 on persons, locations and organizations.">
+    <Section title="Sorani NER against human labels" note="Micro F1 on persons, locations and organizations. All systems were trained on Adyan, whose labels are mostly automatic. A better score there does not mean a better score on human labels.">
       <Table caption="Sorani NER against human labels" head={["System", "Adyan test", "AgaCKNER", "95% interval", "Boundaries only"]}>
         {rows.map(([name, value]) => (
           <tr key={name} className="border-t border-line/70">

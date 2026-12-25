@@ -60,7 +60,10 @@ export function ResultPanel(props: ResultPanelProps) {
   );
 }
 
-function PanelBody({ view, task, showSpinner, languages, models, onRetry, onRerun, onUseLanguageTask, onChooseManually, compare }: ResultPanelProps) {
+function PanelBody({ view, task, showSpinner, languages, tasks, models, onRetry, onRerun, onUseLanguageTask, onChooseManually, compare }: ResultPanelProps) {
+  // Entities and grammar cover fewer languages than language detection.
+  const covered = tasks?.find((item) => item.id === task)?.languages ?? [];
+  const supported = languages.filter((language) => covered.includes(language.code));
   switch (view.kind) {
     case "unavailable":
       return (
@@ -152,11 +155,11 @@ function PanelBody({ view, task, showSpinner, languages, models, onRetry, onReru
             )}
           </p>
           <p className="mt-1 text-[13px] leading-relaxed text-ink-3">{EMPTY_HINTS[task]}</p>
-          {languages.length > 0 && (
+          {supported.length > 0 && (
             <div className="mt-5 border-t border-line pt-4">
               <p className="mb-2 text-[12px] text-ink-3">Supported languages</p>
               <ul className="flex flex-wrap gap-1.5">
-                {languages.map((language) => (
+                {supported.map((language) => (
                   <li key={language.code}>
                     <Tag>{language.name}</Tag>
                   </li>
