@@ -190,7 +190,7 @@ def score_table(root: Path, split: str) -> dict:
 
 def compare(root: Path, left: str, right: str, board: str, split: str) -> dict | None:
     a, b = (seeds_of(root, arm, board, split) for arm in (left, right))
-    seeds = sorted(set(a) & set(b))
+    seeds = [s for s in a if s in b]  # The order of all tables.
     if not seeds:
         return None
     kind, runs = kind_of(board), [[x[s] for s in seeds] for x in (a, b)]
@@ -403,7 +403,7 @@ def markdown(result: dict) -> str:
         "",
         "## Registered comparisons",
         "",
-        "| Question | Data | Comparison | Difference (points) | 95% interval | Interval with seeds | By seed | Holm p |",
+        "| Question | Data | Comparison | Difference (points) | 95% interval | Interval with seeds | By seed (1729, 42, 7) | Holm p |",
         "| --- | --- | --- | ---: | --- | --- | --- | ---: |",
     ]
     for r in result["comparisons"]:
