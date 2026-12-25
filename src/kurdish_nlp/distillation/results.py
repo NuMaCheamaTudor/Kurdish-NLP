@@ -45,6 +45,7 @@ LONGER = "joint-10-passes"
 # Held-out set -> the task whose head is scored on it.
 HELD_OUT = {"agackner": "ckb-ner", "morad2024": "kmr-pos"}
 BOARDS = NAMES | {
+    "ckb-ner": "Sorani NER, automatic labels (Adyan)",
     "agackner": "Sorani NER, human labels (AgaCKNER)",
     "morad2024": "Kurmanji POS (Morad et al.)",
 }
