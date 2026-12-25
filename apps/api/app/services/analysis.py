@@ -58,7 +58,8 @@ def sorani_v2_spec(path: Path | None, device: str = "cpu") -> TaskModelSpec:
         name="Sorani NER v2",
         description=(
             "Verified spaCy + XLM-RoBERTa model with 15 entity labels, "
-            "trained on lexicon-generated labels."
+            "trained on lexicon-generated labels. It marks some ordinary words, "
+            "such as گوتی (said), as persons."
         ),
         languages=("ckb",),
         path=path,

@@ -111,7 +111,11 @@ class Tagger:
     @classmethod
     def load(cls, directory: Path, *, device="cpu", pinned: str | None = None):
         from safetensors.torch import load_file
-        from transformers import AutoModel, AutoTokenizer, XLMRobertaConfig
+        from transformers import (
+            AutoModel,
+            XLMRobertaConfig,
+            XLMRobertaTokenizerFast,
+        )
 
         from .model import MultitaskModel
         from .training import pick_device
@@ -123,7 +127,10 @@ class Tagger:
         )
         model = MultitaskModel(encoder, list(manifest["tasks"]))
         model.load_state_dict(load_file(directory / "model.safetensors"), strict=True)
-        tokenizer = AutoTokenizer.from_pretrained(directory, local_files_only=True)
+        # The bundle names no model type, so AutoTokenizer cannot choose a class.
+        tokenizer = XLMRobertaTokenizerFast.from_pretrained(
+            directory, local_files_only=True
+        )
         target = pick_device(device)
         return cls(model.to(target).eval(), tokenizer, manifest, target)
 

@@ -40,11 +40,12 @@ HAS_CRF = importlib.util.find_spec("pycrfsuite") is not None
 
 
 def human_labels(*_):
+    """AgaCKNER has types, such as DATE, that no trained head knows."""
     return [
         {
             "id": f"aga-{i}",
-            "tokens": ["w1", "w2", "w3"],
-            "labels": ["B-PER", "O", "B-LOC"],
+            "tokens": ["w1", "w2", "w3", "w4"],
+            "labels": ["B-PER", "O", "B-LOC", "B-DATE"],
         }
         for i in range(4)
     ]

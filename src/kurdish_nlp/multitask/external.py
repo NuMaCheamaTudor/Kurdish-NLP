@@ -106,7 +106,9 @@ def multitask(root: Path, arm: str, seed: int, device: str):
 
     def label(rows):
         settings = {"device": target, "max_subwords": config["max_subwords"]}
-        output = predict(model, tokenizer, rows, "ckb-ner", **settings)
+        # The model never sees the human labels, and some of their types are unknown to it.
+        blind = [r | {"labels": [None] * len(r["tokens"])} for r in rows]
+        output = predict(model, tokenizer, blind, "ckb-ner", **settings)
         return [p["labels"] for p in output]
 
     return label

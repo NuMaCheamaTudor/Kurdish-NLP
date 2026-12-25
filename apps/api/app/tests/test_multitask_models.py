@@ -115,7 +115,7 @@ def test_evaluations_keep_kurmanji_pos_varieties_apart(tmp_path, loads) -> None:
     with client_for(tmp_path) as client:
         models = listed(client)
         names = [e["dataset"] for e in models["multitask-kmr-pos"]["evaluations"]]
-        assert names == ["pos (Ud)", "pos (Bezeyni)"]
+        assert names == ["pos (UD)", "pos (Bezeyni)"]
         assert models["multitask-ckb-ner"]["evaluations"][0]["labels"].startswith("Lexicon")
         # A task that the bundle lacks is reported, not served.
         missing = models["multitask-ckb-pos"]
