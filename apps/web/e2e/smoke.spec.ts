@@ -170,3 +170,38 @@ for (const [language, name, text] of [
     }
   });
 }
+
+test("distilled model answers beside the joint model", async ({ page, request }) => {
+  const { models } = await (await request.get("/api/v1/models")).json();
+  const student = models.find((m: { id: string }) => m.id === "distilled-ckb-ner");
+  test.skip(!student || student.status === "unavailable", "The distilled bundle is not installed on this server.");
+  test.setTimeout(120_000); // The first request loads and hashes 1.1 GB.
+  // Human labels stand next to the automatic ones, so the high score cannot mislead.
+  expect(student.evaluations.map((e: { labels: string }) => e.labels)).toEqual(["Lexicon-generated labels", "Manual labels"]);
+  const text = "سەرۆکی هەرێمی کوردستان لە هەولێر پێشوازی کرد.";
+  for (const id of ["multitask-ckb-ner", "distilled-ckb-ner"]) {
+    const response = await request.post("/api/v1/analyze", {
+      data: { text, task: "entities", language: "ckb", task_model: id }, timeout: 90_000,
+    });
+    expect(response.status()).toBe(200);
+    const { model, entities } = (await response.json()).entities;
+    expect(model.id).toBe(id);
+    for (const e of entities) expect(Array.from(text).slice(e.start, e.end).join("")).toBe(e.text);
+  }
+  await page.goto("/models");
+  await expect(page.getByText("Sorani NER (distilled)").first()).toBeVisible();
+});
+
+test("benchmarks page shows the distillation study", async ({ page, request }) => {
+  const reply = await request.get("/api/v1/benchmarks/distillation");
+  test.skip(!reply.ok(), "No distillation results are published on this server.");
+  const study = await reply.json();
+  await page.goto("/benchmarks");
+  const scores = page.getByRole("region", { name: "Learning from teachers" });
+  await expect(scores.getByRole("button", { name: /No teacher \(joint\)/ })).toBeVisible();
+  const board = await scores.getByLabel("Data").inputValue();
+  const mean = (100 * study.scores[board].joint.mean).toFixed(2);
+  await expect(scores.getByRole("button", { name: /No teacher \(joint\)/ })).toContainText(mean);
+  const damaged = page.getByRole("region", { name: "Training on labels damaged on purpose" });
+  await expect(damaged.getByRole("row", { name: /^Undamaged labels/ })).toBeVisible();
+});
