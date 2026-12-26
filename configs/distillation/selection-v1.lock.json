@@ -1,0 +1,298 @@
+{
+  "configs_sha256": {
+    "ablations-v1.json": "11529e749272c633027dc3c1058165412edcd79a705aadfddbf9bb2098e04409",
+    "combined-v1.json": "e9f8e3c9a258af61e63c728d2d42c8776774787a5e45b1e15ee2b1d04aceea92",
+    "experiments-v1.json": "4bdbf82e67906e1657acd2c0b8d08b5954e8fbfc634adb3b87f55be3747e450f"
+  },
+  "format": 1,
+  "protocol_sha256": "00ece8ef34a6d4e11928958d4f3693087143bcbaf2ed54ff1ab31c926ec636cd",
+  "runs": {
+    "kd-confidence-s1729": {
+      "arm": "kd-confidence",
+      "development": {
+        "ckb-ner": 0.807196,
+        "ckb-pos": 0.931041,
+        "kmr-ner": 0.852997,
+        "kmr-pos": 0.706941,
+        "kmr-pos@bezeyni": 0.761905,
+        "kmr-pos@ud": 0.673554,
+        "lid": 0.989974
+      },
+      "model_sha256": "b486adc686e17370ed06932f22c512d0420ff09941ed6c4c8118849383d84fe1",
+      "registered": true,
+      "seed": 1729
+    },
+    "kd-confidence-s42": {
+      "arm": "kd-confidence",
+      "development": {
+        "ckb-ner": 0.805678,
+        "ckb-pos": 0.936199,
+        "kmr-ner": 0.85372,
+        "kmr-pos": 0.750643,
+        "kmr-pos@bezeyni": 0.77551,
+        "kmr-pos@ud": 0.735537,
+        "lid": 0.989894
+      },
+      "model_sha256": "a2bbbf131978e2cecd1ee30d0daf322e09ed01570e5e5699874fe55be79d6d43",
+      "registered": true,
+      "seed": 42
+    },
+    "kd-confidence-s7": {
+      "arm": "kd-confidence",
+      "development": {
+        "ckb-ner": 0.808673,
+        "ckb-pos": 0.932308,
+        "kmr-ner": 0.849989,
+        "kmr-pos": 0.727506,
+        "kmr-pos@bezeyni": 0.761905,
+        "kmr-pos@ud": 0.706612,
+        "lid": 0.990375
+      },
+      "model_sha256": "4dd37a2e0ad05d49e4e0cc53d3a19896dc11a68ac834693a64ad93024423cdff",
+      "registered": true,
+      "seed": 7
+    },
+    "kd-cross-task-s1729": {
+      "arm": "kd-cross-task",
+      "development": {
+        "ckb-ner": 0.80872,
+        "ckb-pos": 0.938914,
+        "kmr-ner": 0.847094,
+        "kmr-pos": 0.807198,
+        "kmr-pos@bezeyni": 0.77551,
+        "kmr-pos@ud": 0.826446,
+        "lid": 0.991017
+      },
+      "model_sha256": "90d3e4f58acbb8531b8f50019589bdd5f922490ce425ed09cbf9496f12c178a4",
+      "registered": true,
+      "seed": 1729
+    },
+    "kd-cross-task-s42": {
+      "arm": "kd-cross-task",
+      "development": {
+        "ckb-ner": 0.807418,
+        "ckb-pos": 0.939276,
+        "kmr-ner": 0.851548,
+        "kmr-pos": 0.807198,
+        "kmr-pos@bezeyni": 0.795918,
+        "kmr-pos@ud": 0.81405,
+        "lid": 0.990055
+      },
+      "model_sha256": "a6dc0993f9926b13c00e9aa69a21604a0d1fa80c1ae1a1e4b62b9babfe32dcfd",
+      "registered": true,
+      "seed": 42
+    },
+    "kd-cross-task-s7": {
+      "arm": "kd-cross-task",
+      "development": {
+        "ckb-ner": 0.809479,
+        "ckb-pos": 0.938281,
+        "kmr-ner": 0.847835,
+        "kmr-pos": 0.807198,
+        "kmr-pos@bezeyni": 0.789116,
+        "kmr-pos@ud": 0.818182,
+        "lid": 0.991979
+      },
+      "model_sha256": "e051a9dc6a4cd479514bea03622c2bc1320a51c5699045957914c5ef83e6f6b9",
+      "registered": true,
+      "seed": 7
+    },
+    "kd-noise-aware-cross-task-s1729": {
+      "arm": "kd-noise-aware-cross-task",
+      "development": {
+        "ckb-ner": 0.749666,
+        "ckb-pos": 0.939005,
+        "kmr-ner": 0.84348,
+        "kmr-pos": 0.807198,
+        "kmr-pos@bezeyni": 0.77551,
+        "kmr-pos@ud": 0.826446,
+        "lid": 0.990616
+      },
+      "model_sha256": "824803fba80584c2abfa8b7bb559be4ff0be824c7f05d624e1d311b814624877",
+      "registered": true,
+      "seed": 1729
+    },
+    "kd-noise-aware-cross-task-s42": {
+      "arm": "kd-noise-aware-cross-task",
+      "development": {
+        "ckb-ner": 0.760006,
+        "ckb-pos": 0.940452,
+        "kmr-ner": 0.84837,
+        "kmr-pos": 0.817481,
+        "kmr-pos@bezeyni": 0.795918,
+        "kmr-pos@ud": 0.830579,
+        "lid": 0.991177
+      },
+      "model_sha256": "1d2c9da9739ab481f169b546349f2e311f6a55a72aded6aacdf17ae932968f7d",
+      "registered": true,
+      "seed": 42
+    },
+    "kd-noise-aware-cross-task-s7": {
+      "arm": "kd-noise-aware-cross-task",
+      "development": {
+        "ckb-ner": 0.753227,
+        "ckb-pos": 0.93991,
+        "kmr-ner": 0.852749,
+        "kmr-pos": 0.809769,
+        "kmr-pos@bezeyni": 0.802721,
+        "kmr-pos@ud": 0.81405,
+        "lid": 0.991578
+      },
+      "model_sha256": "b32ccb0c08d1cd45ccfdad0461c7d8f5707eb53779a5b935eaf60c23bff80afe",
+      "registered": true,
+      "seed": 7
+    },
+    "kd-noise-aware-s1729": {
+      "arm": "kd-noise-aware",
+      "development": {
+        "ckb-ner": 0.754796,
+        "ckb-pos": 0.932036,
+        "kmr-ner": 0.857745,
+        "kmr-pos": 0.727506,
+        "kmr-pos@bezeyni": 0.768707,
+        "kmr-pos@ud": 0.702479,
+        "lid": 0.990536
+      },
+      "model_sha256": "c54b7d1e50641db13d6487b1fcac50252d135d8048e555a1326ed316a46515ad",
+      "registered": true,
+      "seed": 1729
+    },
+    "kd-noise-aware-s42": {
+      "arm": "kd-noise-aware",
+      "development": {
+        "ckb-ner": 0.74536,
+        "ckb-pos": 0.932217,
+        "kmr-ner": 0.855579,
+        "kmr-pos": 0.737789,
+        "kmr-pos@bezeyni": 0.768707,
+        "kmr-pos@ud": 0.719008,
+        "lid": 0.991017
+      },
+      "model_sha256": "7d803fe4c04076f6e8d63ba6714c48134a90844c744940bda21de4955b879d7d",
+      "registered": true,
+      "seed": 42
+    },
+    "kd-noise-aware-s7": {
+      "arm": "kd-noise-aware",
+      "development": {
+        "ckb-ner": 0.751296,
+        "ckb-pos": 0.93267,
+        "kmr-ner": 0.85407,
+        "kmr-pos": 0.709512,
+        "kmr-pos@bezeyni": 0.755102,
+        "kmr-pos@ud": 0.681818,
+        "lid": 0.991338
+      },
+      "model_sha256": "59590287d126be36ee80c0f4b4de662be1914421265b94d901d11f3fbd8a54a2",
+      "registered": true,
+      "seed": 7
+    },
+    "kd-only-s1729": {
+      "arm": "kd-only",
+      "development": {
+        "ckb-ner": 0.804009,
+        "ckb-pos": 0.934208,
+        "kmr-ner": 0.845378,
+        "kmr-pos": 0.748072,
+        "kmr-pos@bezeyni": 0.795918,
+        "kmr-pos@ud": 0.719008,
+        "lid": 0.990135
+      },
+      "model_sha256": "42afdc09582b37bdb787ad4bc5938b0268f9a7903e2a46653aa20cabcc98874a",
+      "registered": false,
+      "seed": 1729
+    },
+    "kd-s1729": {
+      "arm": "kd",
+      "development": {
+        "ckb-ner": 0.806033,
+        "ckb-pos": 0.933122,
+        "kmr-ner": 0.852093,
+        "kmr-pos": 0.717224,
+        "kmr-pos@bezeyni": 0.789116,
+        "kmr-pos@ud": 0.673554,
+        "lid": 0.991017
+      },
+      "model_sha256": "894213253d6fa19cdbe01235746304eb5717134fc8338139ec4128b54d25a1b2",
+      "registered": true,
+      "seed": 1729
+    },
+    "kd-s42": {
+      "arm": "kd",
+      "development": {
+        "ckb-ner": 0.811697,
+        "ckb-pos": 0.933756,
+        "kmr-ner": 0.851135,
+        "kmr-pos": 0.748072,
+        "kmr-pos@bezeyni": 0.768707,
+        "kmr-pos@ud": 0.735537,
+        "lid": 0.991097
+      },
+      "model_sha256": "d263d7b51a63581563dea2517af91aae4a9f48e892c69a52938824a677e0ef2e",
+      "registered": true,
+      "seed": 42
+    },
+    "kd-s7": {
+      "arm": "kd",
+      "development": {
+        "ckb-ner": 0.810965,
+        "ckb-pos": 0.933575,
+        "kmr-ner": 0.85042,
+        "kmr-pos": 0.745501,
+        "kmr-pos@bezeyni": 0.768707,
+        "kmr-pos@ud": 0.731405,
+        "lid": 0.991659
+      },
+      "model_sha256": "681764b34258b952f02be574298d2a266660a2e8b7ec04627a3ab4ddd2f07973",
+      "registered": true,
+      "seed": 7
+    },
+    "kd-temperature-1-s1729": {
+      "arm": "kd-temperature-1",
+      "development": {
+        "ckb-ner": 0.821291,
+        "ckb-pos": 0.932398,
+        "kmr-ner": 0.846202,
+        "kmr-pos": 0.753213,
+        "kmr-pos@bezeyni": 0.761905,
+        "kmr-pos@ud": 0.747934,
+        "lid": 0.990456
+      },
+      "model_sha256": "887d244e17734ff94257f4f86c6dfb6d0643af73d5501b6bd0afd587b6b90d4f",
+      "registered": false,
+      "seed": 1729
+    },
+    "kd-temperature-4-s1729": {
+      "arm": "kd-temperature-4",
+      "development": {
+        "ckb-ner": 0.801308,
+        "ckb-pos": 0.93276,
+        "kmr-ner": 0.850652,
+        "kmr-pos": 0.714653,
+        "kmr-pos@bezeyni": 0.768707,
+        "kmr-pos@ud": 0.681818,
+        "lid": 0.991899
+      },
+      "model_sha256": "2211ebbe5e3253b5f66f4ee6a0718894c062231b22f3b4f90892eb5be2b5496a",
+      "registered": false,
+      "seed": 1729
+    },
+    "noise-aware-without-kd-s1729": {
+      "arm": "noise-aware-without-kd",
+      "development": {
+        "ckb-ner": 0.746337,
+        "ckb-pos": 0.931855,
+        "kmr-ner": 0.846817,
+        "kmr-pos": 0.742931,
+        "kmr-pos@bezeyni": 0.755102,
+        "kmr-pos@ud": 0.735537,
+        "lid": 0.991097
+      },
+      "model_sha256": "5584ca6291de71c37316326c42fa1533c3297503a171f7d19f5786318206e31d",
+      "registered": false,
+      "seed": 1729
+    }
+  },
+  "teachers_lock_sha256": "965df49b62857b92f9ee5ceac7961ca283f248502ec0f0b2b2cf4fad767e145f",
+  "test_evaluated_before_lock": false
+}
