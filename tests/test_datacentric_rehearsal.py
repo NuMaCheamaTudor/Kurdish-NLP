@@ -117,7 +117,7 @@ def project(tmp_path, monkeypatch):
 
 def test_registered_runs_from_training_to_the_audited_test_scores(project, monkeypatch):
     root = project
-    for path in (*gate.CONFIGS, gate.ABLATIONS):
+    for path in (*gate.CONFIGS, gate.ABLATIONS, gate.CONTROLS):
         config = experiment.load_config(root, path)
         for arm in config["arms"]:
             for seed in config["seeds"]:
@@ -156,12 +156,25 @@ def test_registered_runs_from_training_to_the_audited_test_scores(project, monke
     (root / results.OUTPUT / "test.json").write_text(json.dumps(value))
     checked = audit.audit(root, weights=True)
     assert checked["passed"], checked["problems"]
-    assert checked["runs_checked"] == len(frozen["runs"]) + 2
-    # The ablations have development scores only and cannot be tested.
+    assert checked["runs_checked"] == len(frozen["runs"]) + 2 + 6
+    # Ablations and controls have development scores only and cannot be tested.
     with pytest.raises(ValueError, match="not in the selection lock"):
         gate.test(root, "cross-trust-full", 1729, device="cpu")
     weights = [v["weight"] for v in selection.ablations(root)["arms"].values()]
     assert weights == [0, 0.25, 0.5, 1]
+    with pytest.raises(ValueError, match="not in the selection lock"):
+        gate.test(root, "ner-copies-4", 1729, device="cpu")
+    controls = selection.controls(root)
+    assert len(controls) == 2 + 3 * 3
+    for row in controls:
+        assert row["difference"] == pytest.approx(row["means"][0] - row["means"][1])
+        for arm, mean in zip((row["left"], row["right"]), row["means"], strict=True):
+            boards = [row["board"]]
+            stored = [
+                selection.recorded(root, f"datacentric/{arm}-s{s}", boards, "cpu")
+                for s in selection.SEEDS
+            ]
+            assert mean == pytest.approx(np.mean([v[row["board"]] for v in stored]))
 
     # A bundle for the Studio is complete and carries the scores of its own run.
     encoder = root / "encoder"
