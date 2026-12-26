@@ -101,6 +101,8 @@ def audit(root: Path, weights: bool = False) -> dict:
         for arm in config["arms"]:
             for seed in config["seeds"]:
                 directory = experiment.run_directory(root, arm, seed)
+                if directory.name in {*checked, *missing}:
+                    continue  # The combined arm is named in two configurations.
                 if not (directory / "run.json").is_file():
                     missing.append(directory.name)
                     continue

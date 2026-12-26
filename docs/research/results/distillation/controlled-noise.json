@@ -1,7 +1,7 @@
 {
   "arms": {
     "rand-ce": {
-      "mean_f1": 0.7400241837968561,
+      "mean_f1": 0.7348623411333969,
       "seeds": {
         "1729": {
           "errors": {
@@ -74,11 +74,155 @@
               "recall": 0.9478114478114478
             }
           }
+        },
+        "42": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 28,
+              "rate": 0.0017941817249775727
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 28,
+              "rate": 0.001827318410232983
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 688,
+              "rate": 0.29164900381517594
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 226,
+              "rate": 0.4977973568281938
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 462,
+              "rate": 0.24251968503937008
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 18,
+              "rate": 0.010198300283286119
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 1,
+              "rate": 0.015873015873015872
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 17,
+              "rate": 0.0099882491186839
+            }
+          },
+          "f1": 0.7328318369327833,
+          "per_label": {
+            "LOC": {
+              "f1": 0.897982062780269,
+              "precision": 0.9081632653061225,
+              "recall": 0.8880266075388027
+            },
+            "MISC": {
+              "f1": 0.556420233463035,
+              "precision": 0.5836734693877551,
+              "recall": 0.5315985130111525
+            },
+            "ORG": {
+              "f1": 0.0392156862745098,
+              "precision": 0.6666666666666666,
+              "recall": 0.020202020202020204
+            },
+            "PER": {
+              "f1": 0.9149463253509497,
+              "precision": 0.8978930307941653,
+              "recall": 0.9326599326599326
+            }
+          }
+        },
+        "7": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 24,
+              "rate": 0.0015378700499807767
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 24,
+              "rate": 0.0015662729230568426
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 696,
+              "rate": 0.29504027130139887
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 229,
+              "rate": 0.5044052863436124
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 467,
+              "rate": 0.2451443569553806
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 21,
+              "rate": 0.01189801699716714
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 21,
+              "rate": 0.012338425381903642
+            }
+          },
+          "f1": 0.7317310026705511,
+          "per_label": {
+            "LOC": {
+              "f1": 0.897025171624714,
+              "precision": 0.9267139479905437,
+              "recall": 0.8691796008869179
+            },
+            "MISC": {
+              "f1": 0.5714285714285714,
+              "precision": 0.5631768953068592,
+              "recall": 0.5799256505576208
+            },
+            "ORG": {
+              "f1": 0.03262642740619902,
+              "precision": 0.5263157894736842,
+              "recall": 0.016835016835016835
+            },
+            "PER": {
+              "f1": 0.9191419141914191,
+              "precision": 0.901294498381877,
+              "recall": 0.9377104377104377
+            }
+          }
         }
       }
     },
     "rand-gce": {
-      "mean_f1": 0.6375387797311272,
+      "mean_f1": 0.646493396442795,
       "seeds": {
         "1729": {
           "errors": {
@@ -151,11 +295,155 @@
               "recall": 0.8973063973063973
             }
           }
+        },
+        "42": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 39,
+              "rate": 0.002499038831218762
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 39,
+              "rate": 0.0025451934999673694
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 935,
+              "rate": 0.3963543874523103
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 244,
+              "rate": 0.5374449339207048
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 691,
+              "rate": 0.3627296587926509
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 54,
+              "rate": 0.03059490084985836
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 1,
+              "rate": 0.015873015873015872
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 53,
+              "rate": 0.031139835487661575
+            }
+          },
+          "f1": 0.6510416666666666,
+          "per_label": {
+            "LOC": {
+              "f1": 0.8115273775216139,
+              "precision": 0.8451380552220888,
+              "recall": 0.7804878048780488
+            },
+            "MISC": {
+              "f1": 0.0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "ORG": {
+              "f1": 0.0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "PER": {
+              "f1": 0.8792270531400966,
+              "precision": 0.8425925925925926,
+              "recall": 0.9191919191919192
+            }
+          }
+        },
+        "7": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 35,
+              "rate": 0.002242727156221966
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 35,
+              "rate": 0.0022841480127912287
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 885,
+              "rate": 0.3751589656634167
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 237,
+              "rate": 0.5220264317180616
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 648,
+              "rate": 0.3401574803149606
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 68,
+              "rate": 0.038526912181303115
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 1,
+              "rate": 0.015873015873015872
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 67,
+              "rate": 0.03936545240893067
+            }
+          },
+          "f1": 0.6508997429305913,
+          "per_label": {
+            "LOC": {
+              "f1": 0.8051948051948052,
+              "precision": 0.8204833141542003,
+              "recall": 0.7904656319290465
+            },
+            "MISC": {
+              "f1": 0.0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "ORG": {
+              "f1": 0.0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "PER": {
+              "f1": 0.8805732484076433,
+              "precision": 0.8353474320241692,
+              "recall": 0.930976430976431
+            }
+          }
         }
       }
     },
     "rand-kd": {
-      "mean_f1": 0.7386032977691561,
+      "mean_f1": 0.7365971454854382,
       "seeds": {
         "1729": {
           "errors": {
@@ -228,11 +516,155 @@
               "recall": 0.9393939393939394
             }
           }
+        },
+        "42": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 26,
+              "rate": 0.0016660258874791746
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 26,
+              "rate": 0.001696795666644913
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 674,
+              "rate": 0.2857142857142857
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 221,
+              "rate": 0.486784140969163
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 453,
+              "rate": 0.2377952755905512
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 22,
+              "rate": 0.012464589235127478
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 22,
+              "rate": 0.012925969447708578
+            }
+          },
+          "f1": 0.7350096711798839,
+          "per_label": {
+            "LOC": {
+              "f1": 0.9032620922384702,
+              "precision": 0.9166666666666666,
+              "recall": 0.8902439024390244
+            },
+            "MISC": {
+              "f1": 0.58195211786372,
+              "precision": 0.5766423357664233,
+              "recall": 0.587360594795539
+            },
+            "ORG": {
+              "f1": 0.032948929159802305,
+              "precision": 0.7692307692307693,
+              "recall": 0.016835016835016835
+            },
+            "PER": {
+              "f1": 0.9089403973509934,
+              "precision": 0.8941368078175895,
+              "recall": 0.9242424242424242
+            }
+          }
+        },
+        "7": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 26,
+              "rate": 0.0016660258874791746
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 26,
+              "rate": 0.001696795666644913
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 696,
+              "rate": 0.29504027130139887
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 230,
+              "rate": 0.5066079295154186
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 466,
+              "rate": 0.24461942257217847
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 18,
+              "rate": 0.010198300283286119
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 18,
+              "rate": 0.010575793184488837
+            }
+          },
+          "f1": 0.7361784675072744,
+          "per_label": {
+            "LOC": {
+              "f1": 0.9091940976163451,
+              "precision": 0.9313953488372093,
+              "recall": 0.8880266075388027
+            },
+            "MISC": {
+              "f1": 0.5739750445632799,
+              "precision": 0.5513698630136986,
+              "recall": 0.5985130111524164
+            },
+            "ORG": {
+              "f1": 0.02321724709784411,
+              "precision": 0.7777777777777778,
+              "recall": 0.011784511784511785
+            },
+            "PER": {
+              "f1": 0.9165275459098498,
+              "precision": 0.9089403973509934,
+              "recall": 0.9242424242424242
+            }
+          }
         }
       }
     },
     "rand-kd-confidence": {
-      "mean_f1": 0.7366125514901866,
+      "mean_f1": 0.7352481090902895,
       "seeds": {
         "1729": {
           "errors": {
@@ -305,11 +737,155 @@
               "recall": 0.9461279461279462
             }
           }
+        },
+        "42": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 29,
+              "rate": 0.0018582596437267717
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 29,
+              "rate": 0.0018925797820270181
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 704,
+              "rate": 0.29843153878762185
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 227,
+              "rate": 0.5
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 477,
+              "rate": 0.2503937007874016
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 22,
+              "rate": 0.012464589235127478
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 22,
+              "rate": 0.012925969447708578
+            }
+          },
+          "f1": 0.7281577026040399,
+          "per_label": {
+            "LOC": {
+              "f1": 0.8991549295774648,
+              "precision": 0.9140893470790378,
+              "recall": 0.88470066518847
+            },
+            "MISC": {
+              "f1": 0.5725190839694656,
+              "precision": 0.5882352941176471,
+              "recall": 0.5576208178438662
+            },
+            "ORG": {
+              "f1": 0.009983361064891847,
+              "precision": 0.42857142857142855,
+              "recall": 0.005050505050505051
+            },
+            "PER": {
+              "f1": 0.901571546732837,
+              "precision": 0.8861788617886179,
+              "recall": 0.9175084175084175
+            }
+          }
+        },
+        "7": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 21,
+              "rate": 0.0013456362937331796
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 21,
+              "rate": 0.0013704888076747374
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 694,
+              "rate": 0.29419245442984315
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 227,
+              "rate": 0.5
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 467,
+              "rate": 0.2451443569553806
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 25,
+              "rate": 0.014164305949008499
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 25,
+              "rate": 0.014688601645123384
+            }
+          },
+          "f1": 0.7409740731766417,
+          "per_label": {
+            "LOC": {
+              "f1": 0.9081632653061225,
+              "precision": 0.9292343387470998,
+              "recall": 0.8880266075388027
+            },
+            "MISC": {
+              "f1": 0.574585635359116,
+              "precision": 0.5693430656934306,
+              "recall": 0.5799256505576208
+            },
+            "ORG": {
+              "f1": 0.023026315789473683,
+              "precision": 0.5,
+              "recall": 0.011784511784511785
+            },
+            "PER": {
+              "f1": 0.9323432343234324,
+              "precision": 0.9142394822006472,
+              "recall": 0.9511784511784511
+            }
+          }
         }
       }
     },
     "rand-trust-referee": {
-      "mean_f1": 0.8258580753842915,
+      "mean_f1": 0.8301186269071253,
       "seeds": {
         "1729": {
           "errors": {
@@ -380,6 +956,150 @@
               "f1": 0.9087974172719936,
               "precision": 0.8728682170542635,
               "recall": 0.9478114478114478
+            }
+          }
+        },
+        "42": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 32,
+              "rate": 0.0020504933999743688
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 32,
+              "rate": 0.0020883638974091233
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 134,
+              "rate": 0.05680373039423484
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 11,
+              "rate": 0.024229074889867842
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 123,
+              "rate": 0.06456692913385827
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 24,
+              "rate": 0.013597733711048159
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 24,
+              "rate": 0.01410105757931845
+            }
+          },
+          "f1": 0.8323504633529908,
+          "per_label": {
+            "LOC": {
+              "f1": 0.89505830094392,
+              "precision": 0.896551724137931,
+              "recall": 0.893569844789357
+            },
+            "MISC": {
+              "f1": 0.5483870967741935,
+              "precision": 0.5294117647058824,
+              "recall": 0.5687732342007435
+            },
+            "ORG": {
+              "f1": 0.7822374039282665,
+              "precision": 0.7937608318890814,
+              "recall": 0.7710437710437711
+            },
+            "PER": {
+              "f1": 0.9178981937602627,
+              "precision": 0.8958333333333334,
+              "recall": 0.9410774410774411
+            }
+          }
+        },
+        "7": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 29,
+              "rate": 0.0018582596437267717
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 29,
+              "rate": 0.0018925797820270181
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 112,
+              "rate": 0.04747774480712166
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 12,
+              "rate": 0.02643171806167401
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 100,
+              "rate": 0.05249343832020997
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 38,
+              "rate": 0.02152974504249292
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 38,
+              "rate": 0.022326674500587545
+            }
+          },
+          "f1": 0.8321473419840938,
+          "per_label": {
+            "LOC": {
+              "f1": 0.8863134657836644,
+              "precision": 0.8824175824175824,
+              "recall": 0.8902439024390244
+            },
+            "MISC": {
+              "f1": 0.5659050966608085,
+              "precision": 0.5366666666666666,
+              "recall": 0.5985130111524164
+            },
+            "ORG": {
+              "f1": 0.7921300256629598,
+              "precision": 0.8052173913043478,
+              "recall": 0.7794612794612794
+            },
+            "PER": {
+              "f1": 0.9136807817589576,
+              "precision": 0.8848580441640379,
+              "recall": 0.9444444444444444
             }
           }
         }
@@ -607,7 +1327,7 @@
       }
     },
     "sys-ce": {
-      "mean_f1": 0.6610593316662878,
+      "mean_f1": 0.6607420464486932,
       "seeds": {
         "1729": {
           "errors": {
@@ -680,11 +1400,155 @@
               "recall": 0.9208754208754208
             }
           }
+        },
+        "42": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 314,
+              "rate": 0.020120466487248495
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 276,
+              "rate": 0.9752650176678446
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 38,
+              "rate": 0.002479932128173334
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 715,
+              "rate": 0.30309453158117844
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 372,
+              "rate": 0.8193832599118943
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 343,
+              "rate": 0.18005249343832022
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 49,
+              "rate": 0.027762039660056657
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 19,
+              "rate": 0.30158730158730157
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 30,
+              "rate": 0.01762632197414806
+            }
+          },
+          "f1": 0.6614857142857142,
+          "per_label": {
+            "LOC": {
+              "f1": 0.7885926844389337,
+              "precision": 0.8945147679324894,
+              "recall": 0.70509977827051
+            },
+            "MISC": {
+              "f1": 0.5469387755102041,
+              "precision": 0.6063348416289592,
+              "recall": 0.49814126394052044
+            },
+            "ORG": {
+              "f1": 0.3700787401574803,
+              "precision": 0.8392857142857143,
+              "recall": 0.23737373737373738
+            },
+            "PER": {
+              "f1": 0.7099337748344371,
+              "precision": 0.5851528384279476,
+              "recall": 0.9023569023569024
+            }
+          }
+        },
+        "7": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 314,
+              "rate": 0.020120466487248495
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 273,
+              "rate": 0.9646643109540636
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 41,
+              "rate": 0.0026757162435554396
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 694,
+              "rate": 0.29419245442984315
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 367,
+              "rate": 0.8083700440528634
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 327,
+              "rate": 0.17165354330708663
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 68,
+              "rate": 0.038526912181303115
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 20,
+              "rate": 0.31746031746031744
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 48,
+              "rate": 0.0282021151586369
+            }
+          },
+          "f1": 0.6596810933940774,
+          "per_label": {
+            "LOC": {
+              "f1": 0.7846829880728186,
+              "precision": 0.9044862518089725,
+              "recall": 0.6929046563192904
+            },
+            "MISC": {
+              "f1": 0.5414141414141415,
+              "precision": 0.5929203539823009,
+              "recall": 0.49814126394052044
+            },
+            "ORG": {
+              "f1": 0.36623376623376624,
+              "precision": 0.8011363636363636,
+              "recall": 0.23737373737373738
+            },
+            "PER": {
+              "f1": 0.7154046997389034,
+              "precision": 0.5842217484008528,
+              "recall": 0.9225589225589226
+            }
+          }
         }
       }
     },
     "sys-gce": {
-      "mean_f1": 0.5932067397699919,
+      "mean_f1": 0.5906272288377127,
       "seeds": {
         "1729": {
           "errors": {
@@ -757,11 +1621,155 @@
               "recall": 0.9191919191919192
             }
           }
+        },
+        "42": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 49,
+              "rate": 0.003139818018710752
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 49,
+              "rate": 0.0031978072179077205
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 1033,
+              "rate": 0.4378974141585418
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 375,
+              "rate": 0.8259911894273128
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 658,
+              "rate": 0.34540682414698165
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 64,
+              "rate": 0.036260623229461754
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 2,
+              "rate": 0.031746031746031744
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 62,
+              "rate": 0.036427732079905996
+            }
+          },
+          "f1": 0.5885790172642762,
+          "per_label": {
+            "LOC": {
+              "f1": 0.6963855421686747,
+              "precision": 0.762532981530343,
+              "recall": 0.6407982261640798
+            },
+            "MISC": {
+              "f1": 0.0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "ORG": {
+              "f1": 0.0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "PER": {
+              "f1": 0.8534621578099839,
+              "precision": 0.8179012345679012,
+              "recall": 0.8922558922558923
+            }
+          }
+        },
+        "7": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 59,
+              "rate": 0.0037805972062027425
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 0,
+              "rate": 0.0
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 59,
+              "rate": 0.0038504209358480716
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 961,
+              "rate": 0.407376006782535
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 360,
+              "rate": 0.7929515418502202
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 601,
+              "rate": 0.31548556430446195
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 106,
+              "rate": 0.06005665722379604
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 5,
+              "rate": 0.07936507936507936
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 101,
+              "rate": 0.05934195064629847
+            }
+          },
+          "f1": 0.5900959294788696,
+          "per_label": {
+            "LOC": {
+              "f1": 0.706865671641791,
+              "precision": 0.7658473479948253,
+              "recall": 0.656319290465632
+            },
+            "MISC": {
+              "f1": 0.0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "ORG": {
+              "f1": 0.0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "PER": {
+              "f1": 0.8278999241849886,
+              "precision": 0.7531034482758621,
+              "recall": 0.9191919191919192
+            }
+          }
         }
       }
     },
     "sys-kd": {
-      "mean_f1": 0.6718006795016987,
+      "mean_f1": 0.6670183718866255,
       "seeds": {
         "1729": {
           "errors": {
@@ -834,11 +1842,155 @@
               "recall": 0.9242424242424242
             }
           }
+        },
+        "42": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 316,
+              "rate": 0.020248622324746893
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 277,
+              "rate": 0.9787985865724381
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 39,
+              "rate": 0.0025451934999673694
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 686,
+              "rate": 0.29080118694362017
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 355,
+              "rate": 0.7819383259911894
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 331,
+              "rate": 0.17375328083989502
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 57,
+              "rate": 0.03229461756373938
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 22,
+              "rate": 0.3492063492063492
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 35,
+              "rate": 0.020564042303172738
+            }
+          },
+          "f1": 0.6627379873073436,
+          "per_label": {
+            "LOC": {
+              "f1": 0.7874608150470219,
+              "precision": 0.9062049062049062,
+              "recall": 0.6962305986696231
+            },
+            "MISC": {
+              "f1": 0.5297741273100616,
+              "precision": 0.591743119266055,
+              "recall": 0.4795539033457249
+            },
+            "ORG": {
+              "f1": 0.4425,
+              "precision": 0.8592233009708737,
+              "recall": 0.29797979797979796
+            },
+            "PER": {
+              "f1": 0.6901960784313725,
+              "precision": 0.5641025641025641,
+              "recall": 0.8888888888888888
+            }
+          }
+        },
+        "7": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 319,
+              "rate": 0.02044085608099449
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 275,
+              "rate": 0.9717314487632509
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 44,
+              "rate": 0.002871500358937545
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 666,
+              "rate": 0.2823230182280627
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 354,
+              "rate": 0.7797356828193832
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 312,
+              "rate": 0.16377952755905512
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 64,
+              "rate": 0.036260623229461754
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 25,
+              "rate": 0.3968253968253968
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 39,
+              "rate": 0.022914218566392478
+            }
+          },
+          "f1": 0.6665164488508337,
+          "per_label": {
+            "LOC": {
+              "f1": 0.782608695652174,
+              "precision": 0.8898305084745762,
+              "recall": 0.6984478935698448
+            },
+            "MISC": {
+              "f1": 0.5521472392638037,
+              "precision": 0.6136363636363636,
+              "recall": 0.5018587360594795
+            },
+            "ORG": {
+              "f1": 0.4164588528678304,
+              "precision": 0.8028846153846154,
+              "recall": 0.28114478114478114
+            },
+            "PER": {
+              "f1": 0.7117761873780091,
+              "precision": 0.5800636267232238,
+              "recall": 0.9208754208754208
+            }
+          }
         }
       }
     },
     "sys-kd-confidence": {
-      "mean_f1": 0.6614857142857142,
+      "mean_f1": 0.6634733283041884,
       "seeds": {
         "1729": {
           "errors": {
@@ -909,6 +2061,150 @@
               "f1": 0.7117761873780091,
               "precision": 0.5800636267232238,
               "recall": 0.9208754208754208
+            }
+          }
+        },
+        "42": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 318,
+              "rate": 0.020376778162245292
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 277,
+              "rate": 0.9787985865724381
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 41,
+              "rate": 0.0026757162435554396
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 699,
+              "rate": 0.29631199660873253
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 364,
+              "rate": 0.801762114537445
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 335,
+              "rate": 0.17585301837270342
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 57,
+              "rate": 0.03229461756373938
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 22,
+              "rate": 0.3492063492063492
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 35,
+              "rate": 0.020564042303172738
+            }
+          },
+          "f1": 0.659400544959128,
+          "per_label": {
+            "LOC": {
+              "f1": 0.7892768079800498,
+              "precision": 0.9017094017094017,
+              "recall": 0.7017738359201774
+            },
+            "MISC": {
+              "f1": 0.5319587628865979,
+              "precision": 0.5972222222222222,
+              "recall": 0.4795539033457249
+            },
+            "ORG": {
+              "f1": 0.3938223938223938,
+              "precision": 0.8360655737704918,
+              "recall": 0.25757575757575757
+            },
+            "PER": {
+              "f1": 0.6983094928478544,
+              "precision": 0.5688559322033898,
+              "recall": 0.9040404040404041
+            }
+          }
+        },
+        "7": {
+          "errors": {
+            "false_person/all": {
+              "cases": 15606,
+              "errors": 315,
+              "rate": 0.020184544405997693
+            },
+            "false_person/damaged": {
+              "cases": 283,
+              "errors": 277,
+              "rate": 0.9787985865724381
+            },
+            "false_person/other": {
+              "cases": 15323,
+              "errors": 38,
+              "rate": 0.002479932128173334
+            },
+            "missing/all": {
+              "cases": 2359,
+              "errors": 674,
+              "rate": 0.2857142857142857
+            },
+            "missing/damaged": {
+              "cases": 454,
+              "errors": 355,
+              "rate": 0.7819383259911894
+            },
+            "missing/other": {
+              "cases": 1905,
+              "errors": 319,
+              "rate": 0.16745406824146983
+            },
+            "wrong_type/all": {
+              "cases": 1765,
+              "errors": 67,
+              "rate": 0.037960339943342775
+            },
+            "wrong_type/damaged": {
+              "cases": 63,
+              "errors": 22,
+              "rate": 0.3492063492063492
+            },
+            "wrong_type/other": {
+              "cases": 1702,
+              "errors": 45,
+              "rate": 0.026439482961222092
+            }
+          },
+          "f1": 0.669533725667723,
+          "per_label": {
+            "LOC": {
+              "f1": 0.7868241143567433,
+              "precision": 0.8953323903818954,
+              "recall": 0.7017738359201774
+            },
+            "MISC": {
+              "f1": 0.5443548387096774,
+              "precision": 0.5947136563876652,
+              "recall": 0.5018587360594795
+            },
+            "ORG": {
+              "f1": 0.4005167958656331,
+              "precision": 0.8611111111111112,
+              "recall": 0.2609427609427609
+            },
+            "PER": {
+              "f1": 0.7225471085120208,
+              "precision": 0.5883597883597883,
+              "recall": 0.936026936026936
             }
           }
         }
@@ -1581,242 +2877,282 @@
   "chosen_for_arm_E": "sys-trust-referee",
   "comparisons": [
     {
-      "difference": -0.01074134783541092,
-      "high": -0.001311403626431741,
+      "difference": -0.0062763254379321065,
+      "high": -0.0003521565256091269,
       "left": "sys-ce",
-      "low": -0.019850278518211643,
-      "p_two_sided": 0.028,
+      "low": -0.012208131229179109,
+      "p_two_sided": 0.0364,
       "right": "sys-kd",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": -0.06785259189629589,
-      "high": -0.04901915824466384,
+      "difference": -0.0701148176109807,
+      "high": -0.0523701839264275,
       "left": "sys-gce",
-      "low": -0.08708121752527563,
+      "low": -0.08850233134975645,
       "p_two_sided": 0.0004,
       "right": "sys-ce",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": -0.07859393973170681,
-      "high": -0.0594474493232124,
+      "difference": -0.07639114304891281,
+      "high": -0.058180266953639474,
       "left": "sys-gce",
-      "low": -0.09772466575240533,
+      "low": -0.09511307964223815,
       "p_two_sided": 0.0004,
       "right": "sys-kd",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": 0.01074134783541092,
-      "high": 0.01985027851821164,
+      "difference": 0.0062763254379321065,
+      "high": 0.012208131229179109,
       "left": "sys-kd",
-      "low": 0.0013114036264317208,
-      "p_two_sided": 0.028,
+      "low": 0.0003521565256091264,
+      "p_two_sided": 0.0364,
       "right": "sys-ce",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": 0.000426382619426402,
-      "high": 0.010095926193868721,
+      "difference": 0.0027312818554952045,
+      "high": 0.008732604120710278,
       "left": "sys-kd-confidence",
-      "low": -0.009357505465458629,
-      "p_two_sided": 0.946,
+      "low": -0.003207164131516463,
+      "p_two_sided": 0.3704,
       "right": "sys-ce",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": -0.010314965215984517,
-      "high": -0.0008065489705548592,
+      "difference": -0.003545043582436902,
+      "high": 0.0016619728719263784,
       "left": "sys-kd-confidence",
-      "low": -0.02006049381613346,
-      "p_two_sided": 0.034,
+      "low": -0.008615559095755215,
+      "p_two_sided": 0.1664,
       "right": "sys-kd",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": 0.09021401298566467,
-      "high": 0.10512217679988445,
+      "difference": 0.0930943404337603,
+      "high": 0.10559617443534966,
       "left": "sys-trust",
-      "low": 0.07589343647499024,
+      "low": 0.08073252931803734,
       "p_two_sided": 0.0004,
       "right": "sys-ce",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": 0.07947266515025375,
-      "high": 0.09336545537575287,
+      "difference": 0.0868180149958282,
+      "high": 0.09913950402498765,
       "left": "sys-trust",
-      "low": 0.0651804246784151,
+      "low": 0.07467029416047147,
       "p_two_sided": 0.0004,
       "right": "sys-kd",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": 0.15150567769506018,
-      "high": 0.16844833531671904,
+      "difference": 0.15343738079166258,
+      "high": 0.1690667059223572,
       "left": "sys-trust-referee",
-      "low": 0.13425617614844357,
+      "low": 0.1379999273390509,
       "p_two_sided": 0.0004,
       "right": "sys-ce",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": 0.14076432985964926,
-      "high": 0.15753142159334527,
+      "difference": 0.14716105535373047,
+      "high": 0.16249367890927977,
       "left": "sys-trust-referee",
-      "low": 0.12355336338766482,
+      "low": 0.131785236132893,
       "p_two_sided": 0.0004,
       "right": "sys-kd",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": 0.1485240016670455,
-      "high": 0.1656551557525245,
+      "difference": 0.1527463710075534,
+      "high": 0.16873932212526838,
       "left": "sys-trust-referee-gce",
-      "low": 0.1307664635969722,
+      "low": 0.1370277870434509,
       "p_two_sided": 0.0004,
       "right": "sys-ce",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": 0.13778265383163457,
-      "high": 0.15506454591269958,
+      "difference": 0.1464700455696213,
+      "high": 0.16211594381515612,
       "left": "sys-trust-referee-gce",
-      "low": 0.11981554980896642,
+      "low": 0.1305084737638246,
       "p_two_sided": 0.0004,
       "right": "sys-kd",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": 0.0014208860276999635,
-      "high": 0.010528933933666926,
+      "difference": -0.0017348043520414302,
+      "high": 0.0041758326180661,
       "left": "rand-ce",
-      "low": -0.007324959680035828,
-      "p_two_sided": 0.7616,
+      "low": -0.007463892692780971,
+      "p_two_sided": 0.5448,
       "right": "rand-kd",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": -0.10248540406572892,
-      "high": -0.08486430969394193,
+      "difference": -0.08836894469060175,
+      "high": -0.07242560318001413,
       "left": "rand-gce",
-      "low": -0.12086715143309203,
+      "low": -0.10514224153939085,
       "p_two_sided": 0.0004,
       "right": "rand-ce",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": -0.10106451803802896,
-      "high": -0.08501727266023779,
+      "difference": -0.09010374904264318,
+      "high": -0.07397736425335677,
       "left": "rand-gce",
-      "low": -0.11814228071827829,
+      "low": -0.10664028461334842,
       "p_two_sided": 0.0004,
       "right": "rand-kd",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": -0.0014208860276999635,
-      "high": 0.007324959680035822,
+      "difference": 0.0017348043520414302,
+      "high": 0.00746389269278097,
       "left": "rand-kd",
-      "low": -0.010528933933666931,
-      "p_two_sided": 0.7616,
+      "low": -0.004175832618066105,
+      "p_two_sided": 0.5448,
       "right": "rand-ce",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": -0.003411632306669521,
-      "high": 0.0062843504081593615,
+      "difference": 0.000385767956892491,
+      "high": 0.006190444105198569,
       "left": "rand-kd-confidence",
-      "low": -0.012770316076001969,
-      "p_two_sided": 0.4868,
+      "low": -0.005282811049890343,
+      "p_two_sided": 0.898,
       "right": "rand-ce",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": -0.0019907462789695574,
-      "high": 0.004708601624511873,
+      "difference": -0.0013490363951489392,
+      "high": 0.003452549203602786,
       "left": "rand-kd-confidence",
-      "low": -0.008644727310224563,
-      "p_two_sided": 0.5608,
+      "low": -0.006300046521887512,
+      "p_two_sided": 0.5844,
       "right": "rand-kd",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": 0.08583389158743537,
-      "high": 0.10179662511332087,
+      "difference": 0.09525628577372858,
+      "high": 0.10854563791842378,
       "left": "rand-trust-referee",
-      "low": 0.07015662380003457,
+      "low": 0.08186132014482049,
       "p_two_sided": 0.0004,
       "right": "rand-ce",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     },
     {
-      "difference": 0.08725477761513534,
-      "high": 0.10244153148053246,
+      "difference": 0.09352148142168715,
+      "high": 0.10705347473090591,
       "left": "rand-trust-referee",
-      "low": 0.07216183400053125,
+      "low": 0.08016224070579209,
       "p_two_sided": 0.0004,
       "right": "rand-kd",
       "samples": 5000,
       "seeds": [
+        7,
+        42,
         1729
       ]
     }
