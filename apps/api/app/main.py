@@ -21,6 +21,7 @@ from app.routes import health, v1
 from app.services.analysis import AnalysisService, legacy_task_specs, sorani_v2_spec
 from app.services.langid import LanguageIdService
 from app.services.multitask_models import data_centric_models, distilled_models, multitask_models
+from app.services.parser_model import ParserModel
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
@@ -38,7 +39,8 @@ def build_service(settings: Settings) -> AnalysisService:
             settings.sorani_v3_model_path,
             settings.unified_model_path,
             settings.multitask_device,
-        ),
+        )
+        + [ParserModel(settings.parser_model_path, settings.multitask_device)],
     )
 
 

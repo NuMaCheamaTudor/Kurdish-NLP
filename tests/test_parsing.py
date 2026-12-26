@@ -235,3 +235,65 @@ def test_a_sentence_that_is_too_long_is_left_out_of_training_only(project):
     tokenizer, records = tokenizer_for(project), [record(1, 3), record(2, 60)]
     assert data.encode(tokenizer, records, 30)[1] is None
     assert len(data.encode(tokenizer, records, 512)[1]["starts"]) == 60
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("من هاتم. تۆ چوویت؟ باشە", ["من هاتم .", "تۆ چوویت ؟", "باشە"]),
+        ("د. ئازاد هات.", ["د . ئازاد هات ."]),
+        ('وتی "هاتم." پاشان ڕۆیشت.', ['وتی " هاتم . "', "پاشان ڕۆیشت ."]),
+        ("یەک\nدوو", ["یەک", "دوو"]),
+        ("...", ["..."]),
+        ("  ", []),
+    ],
+)
+def test_raw_text_is_split_into_sentences(text, expected):
+    from kurdish_nlp.parsing.inference import sentences
+
+    found = [" ".join(text[a:b] for a, b in words) for words in sentences(text)]
+    assert found == expected
+
+
+def test_a_tested_run_becomes_a_bundle_that_parses_raw_text(project, monkeypatch):
+    from test_multitask import FakeTokenizer, tiny
+
+    from kurdish_nlp.multitask.inference import BundleError
+    from kurdish_nlp.parsing import inference
+
+    monkeypatch.setattr(inference, "load", results.load)
+    config = tiny(["kmr-pos"]).encoder.config.to_dict()
+    (project / "config.json").write_text(json.dumps(config))
+    for name in inference.TOKENIZER_FILES:
+        (project / name).write_text("{}")
+    destination = project / "models/parsing/sorani-parser-v1"
+    for arm, seed in (("parser", 1), ("parser", 2), ("parser-2k", 1)):
+        experiment.run(project, arm, seed, device="cpu")
+    experiment.lock(project)
+    with pytest.raises(ValueError, match="tested"):
+        inference.export(project, "parser", 1, destination)
+    experiment.test(project, "parser-s1", device="cpu")
+    manifest = inference.export(project, "parser", 1, destination)
+    inference.register(project, manifest)
+    assert set(manifest["test"]) == {"upos", "ufeats", "uas", "las"}
+
+    import transformers
+
+    monkeypatch.setattr(
+        transformers.XLMRobertaTokenizerFast,
+        "from_pretrained",
+        lambda *_, **__: FakeTokenizer(),
+    )
+    pinned = inference.pinned_digest(project, "sorani-parser-v1")
+    parser = inference.SoraniParser.load(destination, pinned=pinned)
+    text = "a b\nb a c"
+    found = parser.parse(text)
+    assert [text[s["start"] : s["end"]] for s in found["sentences"]] == ["a b", "b a c"]
+    assert [t["text"] for t in found["tokens"]] == list("abbac")
+    for index, token in enumerate(found["tokens"]):
+        assert (token["dep"] == "root") == (token["head"] == index)
+        assert (token["head"] < 2) == (index < 2)  # Trees stay inside a sentence.
+    assert found["tokens"][1]["morph"] == {"Tense": "Past"}
+    assert parser.parse("")["tokens"] == []
+    with pytest.raises(BundleError):
+        inference.SoraniParser.load(destination, pinned="0" * 64)

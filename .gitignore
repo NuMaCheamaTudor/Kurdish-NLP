@@ -179,3 +179,4 @@ tmp/
 /artifacts/datacentric/
 /artifacts/parsing/
 /models/multitask/
+/models/parsing/

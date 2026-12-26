@@ -140,8 +140,13 @@ class SharedBundle:
                 return
             self.reasons = missing_packages("torch", "transformers", "safetensors")
 
+    def _open(self) -> Any:
+        from kurdish_nlp.multitask.inference import Tagger
+
+        return Tagger.load(self.path, device=self.device, pinned=self._pinned())
+
     def load(self) -> None:
-        from kurdish_nlp.multitask.inference import BundleError, Tagger
+        from kurdish_nlp.multitask.inference import BundleError
 
         self.prepare()
         with self.lock:
@@ -149,7 +154,7 @@ class SharedBundle:
                 return
             self.attempted = True
             try:
-                self.tagger = Tagger.load(self.path, device=self.device, pinned=self._pinned())
+                self.tagger = self._open()
             except ImportError:
                 self.reasons = ["PyTorch and Transformers are not installed."]
             except BundleError as error:

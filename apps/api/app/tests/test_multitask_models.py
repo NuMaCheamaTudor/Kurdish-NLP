@@ -196,7 +196,7 @@ def test_validated_sorani_ner_stays_first_choice() -> None:
     assert {f"multitask-{task}" for task in SERVED} <= set(ids)
     assert max(ids.index(f"multitask-{t}") for t in SERVED) < ids.index("distilled-kmr-ner")
     # The new models are offered, but nobody gets them without choosing them.
-    newest = ["sorani-ner-v3", *(f"unified-{t}" for t in UNIFIED)]
+    newest = ["sorani-ner-v3", *(f"unified-{t}" for t in UNIFIED), "sorani-parser"]
     assert ids[-len(newest) :] == newest
 
 
