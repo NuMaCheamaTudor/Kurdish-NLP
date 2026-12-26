@@ -141,7 +141,9 @@ def group(root: Path, name: str, device: str = "auto") -> dict:
     first = {a: v["by_seed"][str(FIRST)] for a, v in arms.items() if str(FIRST) in v["by_seed"]}  # fmt: skip
     stopped = [
         a for a, v in first.items()
-        if v < max(first.values()) - STOP and a not in spec["always"]
+        if v < max(first.values()) - STOP
+        and a not in spec["always"]
+        and len(arms[a]["by_seed"]) < 3  # A later arm may have raised the best.
     ]  # fmt: skip
     waiting = [a for a in arms if a not in stopped and len(arms[a]["by_seed"]) < 3]
     finalists = {a: v["mean"] for a, v in arms.items() if a not in stopped}

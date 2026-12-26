@@ -52,13 +52,22 @@
         "7": 0.8385163756586425
       },
       "mean": 0.8395284365813785
+    },
+    "ner-text": {
+      "boards": {
+        "ckb-ner-v3": 0.8483222933403081
+      },
+      "by_seed": {
+        "1729": 0.8472865822263412,
+        "42": 0.8498251388603169,
+        "7": 0.847855158934266
+      },
+      "mean": 0.8483222933403081
     }
   },
   "need_more_seeds": [],
-  "not_yet_trained": [
-    "ner-text"
-  ],
-  "selected": "ner-copies",
+  "not_yet_trained": [],
+  "selected": "ner-text",
   "stopped_after_one_seed": [
     "ner-kurmanji"
   ]
