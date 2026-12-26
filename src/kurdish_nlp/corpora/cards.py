@@ -14,7 +14,8 @@ from .releases import SPLITS, encoded, release_dir, verify
 
 OUTPUT = Path("docs/research/results/datasets.json")
 # label_quality: human, corrected (machine labels corrected by people), silver
-# (mostly automatic) or source (implied by where a text was collected).
+# (mostly automatic), derived (by rules from human glosses), none (no labels) or
+# source (implied by where a text was collected).
 CARDS = {
     "sorani-ner-v2.0": {
         "title": "Adyan",
@@ -80,6 +81,61 @@ CARDS = {
         "reference": "https://universaldependencies.org/",
         "label_quality": "human",
         "labels_made_by": "Universal Dependencies annotators; Persian was converted from manual labels",
+        "caution": "Training data only.",
+    },
+    "sorani-ner-karim-v1.0": {
+        "title": "Karim 2026",
+        "task": "Named entities",
+        "language": "Sorani",
+        "script": "Arabic",
+        "license": "CC BY 4.0",
+        "reference": "https://doi.org/10.17632/8xvxmpwrv6.1",
+        "label_quality": "human",
+        "labels_made_by": "The authors and two linguists; 8,910 training sentences are automatic copies",
+        "caution": "Almost no punctuation. 7% of the labels of repeated sentences disagree.",
+    },
+    "kurmanji-pos-glossed-v1.0": {
+        "title": "Multi-CAST Northern Kurdish",
+        "task": "Part of speech",
+        "language": "Kurmanji",
+        "script": "Latin",
+        "license": "CC BY 4.0",
+        "reference": "https://multicast.aspra.uni-bamberg.de/#nkurd",
+        "label_quality": "derived",
+        "labels_made_by": "Derived by rules from the glosses of linguists",
+        "caution": "Not gold tags. Three spoken narratives by two speakers. No test part.",
+    },
+    "ud-relatives-v1.0": {
+        "title": "UD Mukri and Zazaki",
+        "task": "Part of speech",
+        "language": "Mukri Sorani, Zazaki",
+        "script": "Latin",
+        "license": "CC BY-SA 4.0",
+        "reference": "https://universaldependencies.org/",
+        "label_quality": "human",
+        "labels_made_by": "Universal Dependencies annotators",
+        "caution": "Training data only.",
+    },
+    "kurmanji-text-v1.0": {
+        "title": "Kurmanji Wikipedia sample",
+        "task": "Text without labels",
+        "language": "Kurmanji",
+        "script": "Latin",
+        "license": "CC BY-SA 4.0",
+        "reference": "https://dumps.wikimedia.org/kuwiki/20261001/",
+        "label_quality": "none",
+        "labels_made_by": "Nobody; models predict labels during training",
+        "caution": "Training data only.",
+    },
+    "sorani-text-v1.0": {
+        "title": "Sorani Wikipedia sample",
+        "task": "Text without labels",
+        "language": "Sorani",
+        "script": "Arabic",
+        "license": "CC BY-SA 4.0",
+        "reference": "https://dumps.wikimedia.org/ckbwiki/20260801/",
+        "label_quality": "none",
+        "labels_made_by": "Nobody; models predict labels during training",
         "caution": "Training data only.",
     },
     "dataset-v1": {

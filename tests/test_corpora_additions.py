@@ -237,4 +237,19 @@ def test_text_releases_hold_no_labels_and_no_held_out_text(name):
     rows = releases.load(ROOT, name, "train")
     assert {label for r in rows for label in r["labels"]} == {None}
     language = "kmr" if name.startswith("kurmanji") else "ckb"
-    assert not releases.screen(rows, releases.held_out(ROOT, language))[1]
+    assert not releases.screen(rows, releases.held_out(ROOT, language, added=True))[1]
+
+
+@pytest.mark.skipif(
+    not releases.release_dir(ROOT, KARIM).is_dir(), reason="corpora are not in Git"
+)
+def test_held_out_text_does_not_depend_on_registered_tasks():
+    def names(**options):
+        return [r["id"] for r in releases.held_out(ROOT, "ckb", **options)]
+
+    before = names()
+    import kurdish_nlp.datacentric.tasks  # noqa: F401  # Registers more tasks.
+
+    assert names() == before
+    added = {r["id"] for s in ("dev", "test") for r in releases.load(ROOT, KARIM, s)}
+    assert added <= set(names(added=True)) and not added & set(before)

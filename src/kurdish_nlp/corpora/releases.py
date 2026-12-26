@@ -290,18 +290,37 @@ def sorani_ner_external(root: Path, lock: dict):
     )
 
 
-def held_out(root: Path, language: str) -> list[dict]:
-    """Development and test text of every frozen task of one language."""
+# Named one by one: a list derived from the registered tasks would change with
+# the modules that happen to be imported.
+EVALUATED = {
+    "ckb": ("sorani-ner-v2.0", "sorani-pos-v1.0", "sorani-ner-external-v1.0"),
+    "kmr": ("kurmanji-ner-v1.0", "kurmanji-pos-v2.1"),
+}
+ADDED = {"ckb": "sorani-ner-karim-v1.0", "kmr": "kurmanji-pos-glossed-v1.0"}
+
+
+def held_out(root: Path, language: str, *, added: bool = False) -> list[dict]:
+    """Development and test text of one language that new training text must avoid.
+
+    ``added`` includes the evaluation parts that the data-centric study adds. The
+    builders of those releases themselves cannot ask for it.
+    """
     from kurdish_nlp.multitask.tasks import TASKS, records
 
-    names = [t for t in TASKS if t.startswith(language)]
-    rows = [r for t in names for s in ("dev", "test") for r in records(root, t, s)]
+    by_release = {t.release: name for name, t in TASKS.items()}
+    rows = []
+    for name in EVALUATED[language]:
+        for split in ("dev", "test"):
+            task = by_release.get(name)
+            rows += records(root, task, split) if task else load(root, name, split)
     rows += [
         r for s in ("dev", "test") for r in records(root, "lid", s)
         if r["labels"] == language
     ]  # fmt: skip
+    if added:
+        rows += [r for s in ("dev", "test") for r in load(root, ADDED[language], s)]
     if language == "ckb":
-        return rows + load(root, "sorani-ner-external-v1.0", "test")
+        return rows
     from kurdish_nlp.distillation.gold import morad
 
     return rows + morad(root)[0]
@@ -411,7 +430,7 @@ def _wikipedia(language: str, size: int, share: float):
             for page in pages.values()
             for r in page
         ]
-        _, touched = screen(rows, held_out(root, language))
+        _, touched = screen(rows, held_out(root, language, added=True))
         barred = {r["article"] for r in touched}
         kept, audit = sample([p for n, p in pages.items() if n not in barred], size)
         kept = [finalize(r, f"wikipedia-{language}") for r in kept]

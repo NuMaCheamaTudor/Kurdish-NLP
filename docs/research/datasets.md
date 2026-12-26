@@ -18,6 +18,10 @@ python -m kurdish_nlp.corpora verify
 | `sorani-pos-v1.0` | Sorani POS, 8 tags | 4,023 / 511 / 501 | 11,044 | CRF pre-tags corrected by two experts |
 | `kurmanji-pos-v2.1` | Kurmanji POS, 17 UPOS | 119 / 46 / 759 | 10,157 | UD annotators |
 | `ud-donors-v1.0` | Persian and Turkish POS | 12,601 / 0 / 0 | - | UD treebanks |
+| `sorani-ner-karim-v1.0` | Sorani NER, 15 other types | 20,173 / 1,370 / 1,396 | 22,459 | Authors and two linguists; 8,910 training records are **automatic copies** |
+| `kurmanji-pos-glossed-v1.0` | Kurmanji POS, UPOS **derived** from glosses | 327 / 130 / 0 | - | Linguists wrote the glosses, our rules the tags |
+| `ud-relatives-v1.0` | Mukri Sorani and Zazaki POS | 230 / 0 / 0 | - | UD annotators |
+| `kurmanji-text-v1.0`, `sorani-text-v1.0` | Text without labels | 8,000 / 0 / 0 each | - | Nobody |
 | `dataset-v1` | Language ID, 7 classes | see `docs/language-identification.md` | - | Source-derived |
 
 Rules shared by all releases:
@@ -116,12 +120,56 @@ Training files only of UD Persian Seraji and UD Turkish BOUN. They give the UPOS
 enough data to learn from. Persian is a related language in Arabic script; Turkish is
 unrelated but shares the Latin alphabet and long contact with Kurmanji.
 
+## sorani-ner-karim-v1.0
+
+Karim (2026), CC BY 4.0, DOI 10.17632/8xvxmpwrv6.1. The file must be downloaded in a browser. Its SHA-256 matches the one Mendeley publishes.
+The authors report annotation by themselves and two linguists with a Cohen's kappa of 0.86. We checked the file before using it:
+
+| Finding | Number | What we do |
+| --- | --- | --- |
+| Automatic copies of other sentences with swapped entities, marked `_AUG_SWAP` in the file but **not mentioned** in the description | 12,011 of 26,365 sentences | Never in development or test. In training only with their original, marked `copy_of` |
+| Passages that occur twice | 113 | Merged |
+| Words of those passages with two different labels | 76 of 1,089 (7.0%) | Masked; such sentences are training only |
+| Inside tags that continue nothing | 1,601 | Read as the beginning of an entity |
+| Words that spell ە as heh with a non-joiner | 17.2% | Kept in the release; models read one spelling |
+| Punctuation | Almost none | Noted; matters for text with punctuation |
+
+- The 7.0% is our only direct measurement of label noise. It is far above Kurdish_POS (0.1%).
+- عێراق ("Iraq") is unlabelled about 1,045 times. Guidelines differ from AgaCKNER, where countries are places.
+- The authors say that part of the text was written by an LLM and reviewed by native speakers. The file does not mark it.
+- Splits are ours, by near-duplicate group. Types include ATTACK, THANKS and BLOOD_TYPE, so many sentences come from a few text kinds.
+- No sentence overlaps AgaCKNER.
+
+## kurmanji-pos-glossed-v1.0 (Multi-CAST)
+
+Three traditional narratives by two speakers, CC BY 4.0, from Haig, Vollmer and Thiele (2023). Linguists annotated word-by-word glosses and grammatical
+functions, not parts of speech. `corpora/multicast.py` derives UPOS from them by fixed rules and leaves a word unlabelled when the gloss does not decide:
+19% of the training words. **These are not gold UPOS labels.** 98 of 555 utterances whose text and analysis differ are left out. One narrative is
+development data. There is no test part. Tags follow UD Kurmanji practice, but we could not check them with a speaker.
+
+## ud-relatives-v1.0
+
+Training files only of UD Central Kurdish Mukri (92 sentences) and UD Zazaki ZSD (138 sentences of one spoken interview), CC BY-SA 4.0. Mukri is a Sorani variety in Latin
+transcription. Zazaki is a related language, not Kurmanji.
+
+## kurmanji-text-v1.0 and sorani-text-v1.0
+
+8,000 Wikipedia sentences per language, CC BY-SA 4.0, from the dumps already pinned for language identification. `corpora/wikipedia.py` picks them by a seeded hash,
+never by a model: 6 to 45 tokens, a final mark, at most two sentences per article and two per sentence pattern, because bots wrote many pages.
+An article is dropped if any of its sentences overlaps a held-out set. This removed 15,173 of 46,142 sampled Kurmanji articles and 4,097 of 39,740 Sorani ones, almost
+all because the language ID data came from the same dumps. Any label on this text comes from a model and is never reported as an annotation.
+
 ## Considered and not used
 
-- **Darbest** (Mendeley): the download sits behind a browser challenge that we did not
-  bypass. Its labels are mostly LLM-generated.
-- **Karim 2026** (Sorani NER, human labels, CC BY 4.0): the server requires a browser check that we did not bypass.
-  `python -m kurdish_nlp.distillation.gold` checks and converts the file once it is downloaded by hand.
+- **KurCorpus 2B** (Rawf et al. 2025, CC BY 4.0). Downloaded and read completely (155,307,417 lines): `python -m kurdish_nlp.corpora.kurcorpus`,
+  [counts](results/datacentric/kurcorpus-audit.json). It is described as multidialectal, but **no line is in Latin script** and only 0.02% contain a common Badini function
+  word. From line 40 million on, 76 to 79% of the lines have no final mark, and lines average nine words. The samples we read look like
+  machine-translated English books cut into lines, and the first 30 million lines like translated product reviews. That is our reading, not a statement of the authors.
+  We therefore did not train on it.
+- **Darbest** (Abdullah and Nabi 2026, CC BY-NC 4.0): 69,000 sentences labelled by an LLM with corrections, 500 verified by people. The server asks for a browser
+  check that we did not bypass. The importer and its test are ready: `corpora build sorani-ud-darbest-v1.0`.
+- **CKL Corpus** (Al-Raghefy et al. 2026, CC BY-NC-SA 4.0): manual Sorani POS with 86 tags. Zenodo gives access on request only.
+- **UD Hawrami**: only a test file, with automatic pre-annotation. Test files are not used for training.
 
 ## Evaluation only: Morad et al. (2024)
 
