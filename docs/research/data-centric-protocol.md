@@ -169,3 +169,12 @@ New release: `sorani-ud-darbest-v1.0`. Its 54,810 training and 6,866 development
 - *Expectations.* UPOS above 90% on the verified sentences. Little change for Kurmanji, because Sorani did not help it in the first study. No gain on Kurdish_POS, whose tagset differs.
 - *Threats.* The verified labels may have started from LLM output, and the authors chose their LLM on these sentences. Both would favour a model that imitates the LLM. The error rate of the training labels
   is unknown. The licence is non-commercial.
+
+**A3, 2026-12-26.** Written after the parser code was tested on artificial data and before any training on Darbest. Known in addition to A2: the development scores of all Sorani NER arms with seed 1729.
+
+1. *Parser.* A word's features are predicted as one label out of the 685 combinations in the training part; 0.03% of the development words have another combination. The scorer follows Dozat and Manning (2017): layers of
+   500 (arcs) and 100 (relations) with dropout 0.33. The loss is the plain sum of the four losses. 410 training sentences are longer than the 160 subwords that a model sees in training and are left out; no
+   sentence is left out of the scoring. Nothing is tuned. The configuration is `configs/parsing/parser-v1.json`.
+2. *Scores.* LAS follows the CoNLL 2018 shared task, which ignores relation subtypes; LAS with subtypes is reported as well. UFeats counts all features, including those of the possessor. The official CoNLL 2018 script checks the scores.
+3. *Lock.* No other model depends on the parser, so it has its own lock file. The verified sentences are opened after that lock is committed. The Studio gets seed 1729.
+4. *POS arms of C8.* `pos-darbest` follows the stopping rule. `ckb-pos-darbest` always gets three seeds and is not a candidate for a teacher.

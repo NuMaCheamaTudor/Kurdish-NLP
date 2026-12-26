@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "sorani-parser-v1",
+  "defaults": {
+    "epochs": 1,
+    "batch_size": 16,
+    "encoder_lr": 5e-05,
+    "head_lr": 0.0005,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "dropout": 0.1,
+    "max_subwords": 160,
+    "save_every": 1500,
+    "log_every": 100
+  },
+  "arms": {
+    "parser": {"sentences": null, "seeds": [1729, 42, 7]},
+    "parser-10k": {"sentences": 10000, "seeds": [1729]},
+    "parser-2k": {"sentences": 2000, "seeds": [1729]}
+  }
+}

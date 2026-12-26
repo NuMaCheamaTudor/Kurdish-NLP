@@ -1,0 +1,37 @@
+{
+  "arms": {
+    "multitask/pos-donors-kmr": {
+      "boards": {
+        "kmr-pos-glossed": 0.8383002207505519,
+        "kmr-pos@bezeyni": 0.7709750566893424,
+        "kmr-pos@ud": 0.8085399449035813
+      },
+      "by_seed": {
+        "1729": 0.8105105596504925,
+        "42": 0.8034091110766091,
+        "7": 0.8038955516163738
+      },
+      "mean": 0.8059384074478251
+    },
+    "pos-human": {
+      "boards": {
+        "kmr-pos-glossed": 0.9576894775570272,
+        "kmr-pos@bezeyni": 0.7324263038548753,
+        "kmr-pos@ud": 0.847107438016529
+      },
+      "by_seed": {
+        "1729": 0.8415621772033574,
+        "42": 0.8460129933424851,
+        "7": 0.8496480488825893
+      },
+      "mean": 0.8457410731428107
+    }
+  },
+  "need_more_seeds": [],
+  "not_yet_trained": [
+    "pos-text",
+    "pos-text-trust"
+  ],
+  "selected": "pos-human",
+  "stopped_after_one_seed": []
+}

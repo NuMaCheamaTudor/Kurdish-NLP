@@ -1,0 +1,63 @@
+{
+  "arms": {
+    "ner-adyan": {
+      "boards": {
+        "ckb-ner-v3": 0.836449558249435
+      },
+      "by_seed": {
+        "1729": 0.836449558249435
+      },
+      "mean": 0.836449558249435
+    },
+    "ner-copies": {
+      "boards": {
+        "ckb-ner-v3": 0.8441197654079637
+      },
+      "by_seed": {
+        "1729": 0.8441197654079637
+      },
+      "mean": 0.8441197654079637
+    },
+    "ner-kurmanji": {
+      "boards": {
+        "ckb-ner-v3": 0.8285743737758994
+      },
+      "by_seed": {
+        "1729": 0.8285743737758994
+      },
+      "mean": 0.8285743737758994
+    },
+    "ner-original": {
+      "boards": {
+        "ckb-ner-v3": 0.8298120527417893
+      },
+      "by_seed": {
+        "1729": 0.8325941206807633,
+        "42": 0.8287474332648871,
+        "7": 0.8280946042797174
+      },
+      "mean": 0.8298120527417893
+    },
+    "ner-original-6": {
+      "boards": {
+        "ckb-ner-v3": 0.8415525584268506
+      },
+      "by_seed": {
+        "1729": 0.8415525584268506
+      },
+      "mean": 0.8415525584268506
+    }
+  },
+  "need_more_seeds": [
+    "ner-original-6",
+    "ner-copies",
+    "ner-adyan"
+  ],
+  "not_yet_trained": [
+    "ner-text"
+  ],
+  "selected": null,
+  "stopped_after_one_seed": [
+    "ner-kurmanji"
+  ]
+}

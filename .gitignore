@@ -177,4 +177,5 @@ tmp/
 /artifacts/multitask/
 /artifacts/distillation/
 /artifacts/datacentric/
+/artifacts/parsing/
 /models/multitask/
