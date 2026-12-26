@@ -407,7 +407,7 @@ def sorani_ud_darbest(root: Path, lock: dict):
     )
     splits = {"train": train, "dev": dev, "test": test}
     splits = {s: [finalize(r, "darbest") for r in rows] for s, rows in splits.items()}
-    protected = held_out(root, "ckb")
+    protected = held_out(root, "ckb", added=True)
     quarantine = []
     for split in ("train", "dev"):
         splits[split], found = screen(splits[split], protected)

@@ -253,3 +253,23 @@ def test_held_out_text_does_not_depend_on_registered_tasks():
     assert names() == before
     added = {r["id"] for s in ("dev", "test") for r in releases.load(ROOT, KARIM, s)}
     assert added <= set(names(added=True)) and not added & set(before)
+
+
+DARBEST = "sorani-ud-darbest-v1.0"
+
+
+@pytest.mark.skipif(
+    not releases.release_dir(ROOT, DARBEST).is_dir(), reason="corpora are not in Git"
+)
+def test_darbest_release_tests_only_on_verified_sentences():
+    parts = {s: releases.load(ROOT, DARBEST, s) for s in releases.SPLITS}
+    assert {s: len(r) for s, r in parts.items()} == {
+        "train": 54810,
+        "dev": 6866,
+        "test": 500,
+    }
+    assert all(r["id"].startswith("darbest-verified-") for r in parts["test"])
+    assert not releases.screen(parts["dev"], parts["test"])[1]
+    for row in parts["test"]:
+        assert row["heads"].count(0) == 1 and max(row["heads"]) <= len(row["tokens"])
+        assert len(row["features"]) == len(row["relations"]) == len(row["tokens"])

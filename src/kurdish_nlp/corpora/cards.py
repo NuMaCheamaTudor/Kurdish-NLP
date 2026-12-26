@@ -116,6 +116,17 @@ CARDS = {
         "labels_made_by": "Universal Dependencies annotators",
         "caution": "Training data only.",
     },
+    "sorani-ud-darbest-v1.0": {
+        "title": "Darbest",
+        "task": "Part of speech, morphology, dependencies",
+        "language": "Sorani",
+        "script": "Arabic",
+        "license": "CC BY-NC 4.0",
+        "reference": "https://doi.org/10.17632/msy32gzj9j.3",
+        "label_quality": "silver",
+        "labels_made_by": "An LLM with targeted expert correction; people verified the 500 test sentences",
+        "caution": "Non-commercial use. The error rate of the training labels is unknown.",
+    },
     "kurmanji-text-v1.0": {
         "title": "Kurmanji Wikipedia sample",
         "task": "Text without labels",

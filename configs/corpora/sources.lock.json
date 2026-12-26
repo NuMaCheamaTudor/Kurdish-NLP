@@ -305,6 +305,7 @@
       "task": "pos, morphology, dependencies",
       "license": "CC-BY-NC-4.0",
       "revision": "Mendeley Data msy32gzj9j version 3 (2026-12-22)",
+      "retrieved": "2026-12-26",
       "access": "manual",
       "annotation": "LLM with expert correction; 500 sentences verified by humans",
       "citation": "https://doi.org/10.17632/msy32gzj9j.3",

@@ -13,7 +13,9 @@ Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated ga
 - **Finding: label noise in that corpus.** Repeated sentences disagree on 7.0% of their words.
 - **Finding: KurCorpus 2B has no Latin-script text at all** (155,307,417 lines read), and most of it reads like translated books cut into lines. Not used. Wikipedia took its place.
 - **Finding: two spellings of ە.** 17.2% of Karim's words use the older one, which the tokenizer cuts in two. New models read one spelling.
-- **Not available:** Darbest needs a manual browser download, and CKL needs the authors' permission. Dependency parsing and morphology wait for Darbest.
+- **Darbest arrived later that day**, downloaded by hand: 69,000 Sorani sentences with parts of speech, morphology and dependencies. The labels come from an LLM; 500 sentences were
+  verified by people and serve as test data. This makes a Sorani parser possible.
+- **Not available:** CKL needs the authors' permission.
 - **Defect found and fixed.** The list of held-out texts depended on which modules were loaded, so the Wikipedia text had not been compared with the two newest evaluation
   parts. No sentence overlapped. The list is now explicit.
 - **Protocol** registered in `746deb5` before any model of this study was trained.

@@ -140,9 +140,7 @@ A second, separately written program recomputes every score.
 
 ## Not studied
 
-Dependency parsing and morphology need Darbest, a Sorani treebank that must be downloaded by hand; its importer is ready
-(`sorani-ud-darbest-v1.0`). The existing Kurdish treebanks have 20, 119 and 92 training sentences, too few for a parser.
-The CKL corpus of Sorani POS is available on request from its authors only.
+The CKL corpus of Sorani POS is available on request from its authors only. Dependency parsing and morphology were listed here until amendment A2.
 
 ## Amendment log
 
@@ -154,3 +152,20 @@ The CKL corpus of Sorani POS is available on request from its authors only.
    donors do not, because no entity teacher knows these languages. In `unified-all` each Wikipedia sentence gets both kinds of labels, its own at weight 1 and the other at 0.5.
 3. *Added ablation on the loss weight.* `cross-trust-quarter` and `cross-trust-full` repeat `unified-cross-trust` with weights 0.25 and 1.0, with seed 1729. They are scored on development data only
    and cannot be selected.
+
+**A2, 2026-12-26.** Darbest was downloaded by hand after the registration. When this was written, no model had been trained on it and none had predicted on its verified sentences.
+Known at this time: development scores of `pos-human` (three seeds) and `ner-original` (two seeds). Nothing in the plan above changes.
+
+New release: `sorani-ud-darbest-v1.0`. Its 54,810 training and 6,866 development sentences have LLM labels, its 500 test sentences were verified by people.
+
+- **C7. Can a parser learn Sorani syntax and morphology from LLM labels?** One new model on the same encoder: parts of speech, morphological features, and dependencies with a biaffine
+  scorer and a maximum spanning tree. One pass over the training part, three seeds, all other settings as before. Scores on the 500 verified sentences with given words: UPOS accuracy, UFeats (all
+  features of a word correct), UAS and LAS. All words count, punctuation included; scores without punctuation are reported too. Baselines: the most frequent tag and features of each word, and
+  attachment to the neighbouring word. To show what the amount of silver data adds, one seed is also trained on 2,000 and on 10,000 sentences with the same number of passes.
+- **C8. Do silver UPOS labels help human-labelled POS?** `pos-darbest` is `pos-human` plus 2,000 Darbest sentences, compared with `pos-human` on UD Kurmanji and Morad. It becomes a candidate of the
+  Kurmanji POS group, between `pos-human` and `pos-text`. `ckb-pos-darbest` trains Kurdish_POS with an equal number of Darbest sentences as a second head, compared with
+  `single-ckb-pos` on Kurdish_POS.
+- *Selection* uses development data only. The verified sentences are opened once, after the lock.
+- *Expectations.* UPOS above 90% on the verified sentences. Little change for Kurmanji, because Sorani did not help it in the first study. No gain on Kurdish_POS, whose tagset differs.
+- *Threats.* The verified labels may have started from LLM output, and the authors chose their LLM on these sentences. Both would favour a model that imitates the LLM. The error rate of the training labels
+  is unknown. The licence is non-commercial.

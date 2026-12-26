@@ -21,6 +21,7 @@ python -m kurdish_nlp.corpora verify
 | `sorani-ner-karim-v1.0` | Sorani NER, 15 other types | 20,173 / 1,370 / 1,396 | 22,459 | Authors and two linguists; 8,910 training records are **automatic copies** |
 | `kurmanji-pos-glossed-v1.0` | Kurmanji POS, UPOS **derived** from glosses | 327 / 130 / 0 | - | Linguists wrote the glosses, our rules the tags |
 | `ud-relatives-v1.0` | Mukri Sorani and Zazaki POS | 230 / 0 / 0 | - | UD annotators |
+| `sorani-ud-darbest-v1.0` | Sorani UPOS, morphology, dependencies | 54,810 / 6,866 / 500 | 8,509 | **LLM** with expert correction; the test part was verified by people |
 | `kurmanji-text-v1.0`, `sorani-text-v1.0` | Text without labels | 8,000 / 0 / 0 each | - | Nobody |
 | `dataset-v1` | Language ID, 7 classes | see `docs/language-identification.md` | - | Source-derived |
 
@@ -152,6 +153,20 @@ development data. There is no test part. Tags follow UD Kurmanji practice, but w
 Training files only of UD Central Kurdish Mukri (92 sentences) and UD Zazaki ZSD (138 sentences of one spoken interview), CC BY-SA 4.0. Mukri is a Sorani variety in Latin
 transcription. Zazaki is a related language, not Kurmanji.
 
+## sorani-ud-darbest-v1.0
+
+Abdullah and Nabi (2026), version 3, **CC BY-NC 4.0**: research and other non-commercial use only. A Sorani treebank of 69,000 sentences in Universal Dependencies format. Downloaded by hand
+in a browser; all five files match the published SHA-256.
+
+- **Who made the labels.** Two linguists annotated 100 seed sentences. An LLM annotated the rest, with repeated annotation of uncertain cases and *targeted* expert
+  correction. People verified 500 sentences. We treat the training and development parts as silver labels.
+- **The error rate of the LLM labels is not known.** The 500 verified sentences are part of the official test file, which already holds their verified labels (all 8,509 tags are identical).
+  The files therefore do not show what the LLM had written.
+- **Only the 500 verified sentences are test data here.** The authors chose their LLM on them. The other 6,400 test sentences have silver labels and are not used.
+- 424 training and development sentences are left out because they overlap held-out text or each other; 212 of them overlap Adyan's held-out parts and 7 overlap AgaCKNER.
+  Three verified sentences overlap Adyan's training text, none overlaps Kurdish_POS or Karim.
+- All 69,000 trees are well-formed. The spelling is clean: 0.2 to 0.3% of the words change under our normalization, against 17% in Karim.
+
 ## kurmanji-text-v1.0 and sorani-text-v1.0
 
 8,000 Wikipedia sentences per language, CC BY-SA 4.0, from the dumps already pinned for language identification. `corpora/wikipedia.py` picks them by a seeded hash,
@@ -166,8 +181,6 @@ all because the language ID data came from the same dumps. Any label on this tex
   word. From line 40 million on, 76 to 79% of the lines have no final mark, and lines average nine words. The samples we read look like
   machine-translated English books cut into lines, and the first 30 million lines like translated product reviews. That is our reading, not a statement of the authors.
   We therefore did not train on it.
-- **Darbest** (Abdullah and Nabi 2026, CC BY-NC 4.0): 69,000 sentences labelled by an LLM with corrections, 500 verified by people. The server asks for a browser
-  check that we did not bypass. The importer and its test are ready: `corpora build sorani-ud-darbest-v1.0`.
 - **CKL Corpus** (Al-Raghefy et al. 2026, CC BY-NC-SA 4.0): manual Sorani POS with 86 tags. Zenodo gives access on request only.
 - **UD Hawrami**: only a test file, with automatic pre-annotation. Test files are not used for training.
 
