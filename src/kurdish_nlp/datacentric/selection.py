@@ -1,0 +1,183 @@
+"""Choices on development data, by the rules of the registered protocol.
+
+    python -m kurdish_nlp.datacentric.selection ner pos teachers unified
+
+No test part is read here. Every group is reported with all its candidates.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from kurdish_nlp.corpora.releases import encoded
+from kurdish_nlp.multitask.evaluation import decode_bio, headline, sentence_counts
+
+from . import experiment, teachers
+from .tasks import HEADS, TASKS, rows
+
+OUTPUT = Path("docs/research/results/datacentric")
+SEEDS = (1729, 42, 7)
+FIRST = SEEDS[0]
+MARGIN = 0.003  # A simpler arm this close to the best is preferred.
+STOP = 0.010  # Further below the best with the first seed: no more seeds.
+NER = ("ckb-ner-v3",)
+POS = ("kmr-pos@ud", "kmr-pos@bezeyni", "kmr-pos-glossed")
+FOUR = ("ckb-ner-v3", "kmr-ner", "ckb-pos", "kmr-pos@ud")
+# Candidates from simple to complex, and arms that always get three seeds.
+GROUPS = {
+    "ner": {
+        "boards": NER,
+        "arms": ("ner-original", "ner-original-6", "ner-copies", "ner-adyan",
+                 "ner-kurmanji", "ner-text"),
+        "always": {"ner-original"},
+    },
+    "pos": {
+        "boards": POS,
+        "arms": ("multitask/pos-donors-kmr", "pos-human", "pos-text", "pos-text-trust"),
+        "always": {"multitask/pos-donors-kmr", "pos-human"},
+    },
+    "unified": {
+        "boards": FOUR,
+        "arms": ("unified", "unified-cross", "unified-cross-trust", "unified-all",
+                 "unified-all-6"),
+        "always": {"unified", "unified-cross", "unified-cross-trust"},
+    },
+}  # fmt: skip
+# task -> candidate ensembles; the first study's best single run is one of them.
+CANDIDATES = {
+    "kmr-pos": {
+        "pos-donors-kmr": [f"multitask/pos-donors-kmr-s{s}" for s in SEEDS],
+        "pos-human": [f"datacentric/pos-human-s{s}" for s in SEEDS],
+        "kd-cross-task": [f"distillation/kd-cross-task-s{s}" for s in SEEDS],
+    },
+    "kmr-ner": {
+        "single-kmr-ner": [f"multitask/single-kmr-ner-s{s}" for s in SEEDS],
+        "single-kmr-ner-10-passes": ["multitask/single-kmr-ner-10-passes-s1729"],
+    },
+    "ckb-pos": {
+        "single-ckb-pos": [f"multitask/single-ckb-pos-s{s}" for s in SEEDS],
+        "single-ckb-pos-10-passes": ["multitask/single-ckb-pos-10-passes-s1729"],
+    },
+}
+BOARDS = {"kmr-pos": POS, "kmr-ner": ("kmr-ner",), "ckb-pos": ("ckb-pos",)}
+
+
+def full_name(arm: str) -> str:
+    return arm if "/" in arm else f"datacentric/{arm}"
+
+
+def board_score(root: Path, runs: list[str], board: str, device: str = "auto") -> float:
+    """Development score of an ensemble; one run is an ensemble of one."""
+    task, _, part = board.partition("@")
+    data = rows(root, task, "dev")
+    if part:
+        chosen = experiment.parts_of(task, data)[board]
+        data = [data[i] for i in chosen]
+    found = teachers.ensemble(root, {"runs": runs, "task": task}, data, device=device)
+    labels, kind = HEADS[TASKS[task].head], TASKS[task].kind
+    guesses = [
+        {
+            "labels": decode_bio(found[r["id"]], labels)
+            if kind == "ner"
+            else [labels[i] for i in found[r["id"]].argmax(-1)]
+        }
+        for r in data
+    ]
+    return float(headline(kind, sentence_counts(kind, data, guesses).sum(0)))
+
+
+def recorded(root: Path, run: str, boards, device: str) -> dict | None:
+    """Scores stored by the run itself; older runs lack the new development sets."""
+    path = experiment.find_run(root, run) / "run.json"
+    if not path.is_file():
+        return None
+    known = {
+        b: r["headline"]
+        for b, r in json.loads(path.read_text("utf-8"))["development"].items()
+    }
+    return {
+        b: known[b] if b in known else board_score(root, [run], b, device)
+        for b in boards
+    }
+
+
+def prefer(scores: dict[str, float]) -> str:
+    """The first candidate, from simple to complex, that is close to the best."""
+    best = max(scores.values())
+    return next(n for n, value in scores.items() if value >= best - MARGIN)
+
+
+def group(root: Path, name: str, device: str = "auto") -> dict:
+    spec, arms = GROUPS[name], {}
+    for arm in spec["arms"]:
+        found = {
+            seed: value
+            for seed in SEEDS
+            if (value := recorded(root, f"{full_name(arm)}-s{seed}", spec["boards"], device))
+        }  # fmt: skip
+        if found:
+            by_seed = {s: float(np.mean(list(v.values()))) for s, v in found.items()}
+            arms[arm] = {
+                "boards": {
+                    b: float(np.mean([v[b] for v in found.values()]))
+                    for b in spec["boards"]
+                },
+                "by_seed": {str(s): v for s, v in by_seed.items()},
+                "mean": float(np.mean(list(by_seed.values()))),
+            }
+    first = {a: v["by_seed"][str(FIRST)] for a, v in arms.items() if str(FIRST) in v["by_seed"]}  # fmt: skip
+    stopped = [
+        a for a, v in first.items()
+        if v < max(first.values()) - STOP and a not in spec["always"]
+    ]  # fmt: skip
+    waiting = [a for a in arms if a not in stopped and len(arms[a]["by_seed"]) < 3]
+    finalists = {a: v["mean"] for a, v in arms.items() if a not in stopped}
+    return {
+        "arms": arms,
+        "not_yet_trained": [a for a in spec["arms"] if a not in arms],
+        "stopped_after_one_seed": stopped,
+        "need_more_seeds": waiting,
+        "selected": None if waiting else prefer(finalists),
+    }
+
+
+def teacher_table(root: Path, device: str = "auto") -> dict:
+    result = {}
+    for task, candidates in CANDIDATES.items():
+        table = {}
+        for name, runs in candidates.items():
+            scores = {b: board_score(root, runs, b, device) for b in BOARDS[task]}
+            table[name] = {
+                "runs": runs,
+                "boards": scores,
+                "mean": float(np.mean(list(scores.values()))),
+            }
+        means = {n: v["mean"] for n, v in table.items()}
+        result[task] = {"candidates": table, "selected": max(means, key=means.get)}
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("parts", nargs="+", choices=[*GROUPS, "teachers"])
+    parser.add_argument("--device", default="auto")
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    args = parser.parse_args()
+    for part in args.parts:
+        value = (
+            teacher_table(args.root, args.device)
+            if part == "teachers"
+            else group(args.root, part, args.device)
+        )
+        output = args.root / OUTPUT / f"selection-{part}.json"
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(encoded(value))
+        print(json.dumps({part: value}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from kurdish_nlp.datacentric import tasks, teachers
+from kurdish_nlp.datacentric import selection, tasks, teachers
 from kurdish_nlp.multitask.tasks import HEADS, TASKS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,6 +117,8 @@ def synthetic(root, task, split, *, limit=None):
             given[1] = "B-PER"
         if "-text-" in task:
             given = [None] * 4
+        if spec.kind == "lid":
+            given = rng.choice(labels)
         prefix = ("ud-kmr", "bezeyni")[i % 2] if task == "kmr-pos" else task
         row = {"id": f"{prefix}-{split}-{i}", "tokens": tokens, "labels": given}
         result.append(row | ({"copy_of": "x"} if i == 5 and "v3" in task else {}))
@@ -216,3 +218,33 @@ def test_a_teacher_with_other_labels_is_refused(small):
         teachers.targets(
             root, "ckb-text-ner", [], experiment.resolve(config, "second", 1)
         )
+
+
+def test_a_simpler_arm_wins_when_it_is_close():
+    assert selection.prefer({"a": 0.800, "b": 0.802, "c": 0.799}) == "a"
+    assert selection.prefer({"a": 0.790, "b": 0.802, "c": 0.804}) == "b"
+
+
+def test_stopping_rule_and_selection_need_the_registered_seeds(tmp_path):
+    def finish(arm, seed, score):
+        path = tmp_path / f"artifacts/datacentric/runs/{arm}-s{seed}"
+        path.mkdir(parents=True)
+        value = {"development": {"ckb-ner-v3": {"headline": score}}}
+        (path / "run.json").write_text(json.dumps(value))
+
+    finish("ner-original", 1729, 0.70)  # Far behind, but it always gets three seeds.
+    finish("ner-copies", 1729, 0.705)
+    finish("ner-kurmanji", 1729, 0.72)
+    result = selection.group(tmp_path, "ner")
+    assert result["stopped_after_one_seed"] == ["ner-copies"]
+    assert result["need_more_seeds"] == ["ner-original", "ner-kurmanji"]
+    assert result["selected"] is None
+    for seed in (42, 7):
+        finish("ner-original", seed, 0.71)
+        finish("ner-kurmanji", seed, 0.72)
+    assert selection.group(tmp_path, "ner")["selected"] == "ner-kurmanji"
+
+
+def test_selection_never_reads_a_test_part():
+    source = Path(selection.__file__).read_text("utf-8")
+    assert '"dev"' in source and '"test"' not in source
