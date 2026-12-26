@@ -89,7 +89,7 @@ def students(result: dict):
     panels = [p for p in PANELS if result["scores"].get(p)]
     present = {a for p in panels for a in result["scores"][p]}
     names = [n for n in SYSTEMS if n in present or n == "specialist"][::-1]
-    columns = 3
+    columns = 2 if len(panels) == 4 else 3
     figure, axes = _panels(
         columns, -(-len(panels) // columns), 9.2, 2.9 * -(-len(panels) // columns)
     )

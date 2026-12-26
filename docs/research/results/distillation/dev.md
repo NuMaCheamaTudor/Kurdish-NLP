@@ -5,8 +5,6 @@ NER scores are micro entity F1, others are accuracy, in percent. Intervals are 9
 bootstrap intervals over sentences. See the [protocol](../../distillation-protocol.md):
 all comparisons are exploratory except those on Morad et al.
 
-**Missing runs:** kd-noise-aware-cross-task-s1729, kd-noise-aware-cross-task-s42, kd-noise-aware-cross-task-s7, kd-temperature-4-s1729, kd-only-s1729, noise-aware-without-kd-s1729
-
 | Data | System | Mean | SD | Seeds 1729, 42, 7 | 95% interval | Precision | Recall |
 | --- | --- | ---: | ---: | --- | --- | ---: | ---: |
 | Sorani NER, automatic labels (Adyan) | `single-ckb-ner` | 81.63 | 0.42 | 81.63, 82.05, 81.21 | 80.62 to 82.62 | 81.14 | 82.13 |
@@ -15,6 +13,7 @@ all comparisons are exploratory except those on Morad et al.
 | Sorani NER, automatic labels (Adyan) | `kd-confidence` | 80.72 | 0.15 | 80.72, 80.57, 80.87 | 79.71 to 81.76 | 79.23 | 82.26 |
 | Sorani NER, automatic labels (Adyan) | `kd-noise-aware` | 75.05 | 0.48 | 75.48, 74.54, 75.13 | 73.95 to 76.10 | 75.49 | 74.61 |
 | Sorani NER, automatic labels (Adyan) | `kd-cross-task` | 80.85 | 0.10 | 80.87, 80.74, 80.95 | 79.83 to 81.86 | 78.85 | 82.96 |
+| Sorani NER, automatic labels (Adyan) | `kd-noise-aware-cross-task` | 75.43 | 0.53 | 74.97, 76.00, 75.32 | 74.31 to 76.53 | 75.75 | 75.11 |
 | Sorani NER, automatic labels (Adyan) | `joint-10-passes` | 85.14 | - | 85.14, -, - | 84.06 to 86.12 | 83.77 | 86.56 |
 | Kurmanji NER | `single-kmr-ner` | 85.35 | 0.48 | 85.56, 84.80, 85.68 | 83.68 to 86.92 | 84.57 | 86.14 |
 | Kurmanji NER | `joint` | 84.90 | 0.43 | 84.71, 84.59, 85.39 | 83.24 to 86.57 | 84.26 | 85.54 |
@@ -22,6 +21,7 @@ all comparisons are exploratory except those on Morad et al.
 | Kurmanji NER | `kd-confidence` | 85.22 | 0.20 | 85.30, 85.37, 85.00 | 83.55 to 86.83 | 84.56 | 85.90 |
 | Kurmanji NER | `kd-noise-aware` | 85.58 | 0.18 | 85.77, 85.56, 85.41 | 83.91 to 87.14 | 85.08 | 86.08 |
 | Kurmanji NER | `kd-cross-task` | 84.88 | 0.24 | 84.71, 85.15, 84.78 | 83.17 to 86.51 | 84.29 | 85.49 |
+| Kurmanji NER | `kd-noise-aware-cross-task` | 84.82 | 0.46 | 84.35, 84.84, 85.27 | 83.07 to 86.48 | 84.26 | 85.39 |
 | Kurmanji NER | `joint-10-passes` | 84.93 | - | 84.93, -, - | 83.19 to 86.60 | 84.09 | 85.80 |
 | Sorani POS | `single-ckb-pos` | 93.32 | 0.04 | 93.27, 93.34, 93.35 | 92.55 to 94.01 | - | - |
 | Sorani POS | `joint` | 93.22 | 0.08 | 93.14, 93.30, 93.23 | 92.46 to 93.92 | - | - |
@@ -29,6 +29,7 @@ all comparisons are exploratory except those on Morad et al.
 | Sorani POS | `kd-confidence` | 93.32 | 0.27 | 93.10, 93.62, 93.23 | 92.57 to 94.00 | - | - |
 | Sorani POS | `kd-noise-aware` | 93.23 | 0.03 | 93.20, 93.22, 93.27 | 92.49 to 93.90 | - | - |
 | Sorani POS | `kd-cross-task` | 93.88 | 0.05 | 93.89, 93.93, 93.83 | 93.14 to 94.57 | - | - |
+| Sorani POS | `kd-noise-aware-cross-task` | 93.98 | 0.07 | 93.90, 94.05, 93.99 | 93.24 to 94.67 | - | - |
 | Sorani POS | `joint-10-passes` | 94.48 | - | 94.48, -, - | 93.77 to 95.14 | - | - |
 | Kurmanji POS (UD) | `pos-donors-kmr` | 80.85 | 0.95 | 81.40, 79.75, 81.40 | 76.26 to 84.79 | - | - |
 | Kurmanji POS (UD) | `joint` | 76.58 | 1.04 | 75.62, 77.69, 76.45 | 71.47 to 81.05 | - | - |
@@ -36,6 +37,7 @@ all comparisons are exploratory except those on Morad et al.
 | Kurmanji POS (UD) | `kd-confidence` | 70.52 | 3.10 | 67.36, 73.55, 70.66 | 65.16 to 76.19 | - | - |
 | Kurmanji POS (UD) | `kd-noise-aware` | 70.11 | 1.86 | 70.25, 71.90, 68.18 | 65.00 to 75.60 | - | - |
 | Kurmanji POS (UD) | `kd-cross-task` | 81.96 | 0.63 | 82.64, 81.40, 81.82 | 77.73 to 85.62 | - | - |
+| Kurmanji POS (UD) | `kd-noise-aware-cross-task` | 82.37 | 0.86 | 82.64, 83.06, 81.40 | 78.45 to 86.04 | - | - |
 | Kurmanji POS (UD) | `joint-10-passes` | 68.60 | - | 68.60, -, - | 61.25 to 75.75 | - | - |
 | Kurmanji POS (Bezeyni) | `pos-donors-kmr` | 77.10 | 2.08 | 78.91, 77.55, 74.83 | 70.65 to 83.45 | - | - |
 | Kurmanji POS (Bezeyni) | `joint` | 76.42 | 2.58 | 78.23, 73.47, 77.55 | 71.10 to 82.58 | - | - |
@@ -43,12 +45,14 @@ all comparisons are exploratory except those on Morad et al.
 | Kurmanji POS (Bezeyni) | `kd-confidence` | 76.64 | 0.79 | 76.19, 77.55, 76.19 | 71.15 to 82.95 | - | - |
 | Kurmanji POS (Bezeyni) | `kd-noise-aware` | 76.42 | 0.79 | 76.87, 76.87, 75.51 | 70.96 to 82.80 | - | - |
 | Kurmanji POS (Bezeyni) | `kd-cross-task` | 78.68 | 1.04 | 77.55, 79.59, 78.91 | 73.37 to 84.28 | - | - |
+| Kurmanji POS (Bezeyni) | `kd-noise-aware-cross-task` | 79.14 | 1.42 | 77.55, 79.59, 80.27 | 73.82 to 84.62 | - | - |
 | Kurmanji POS (Bezeyni) | `joint-10-passes` | 75.51 | - | 75.51, -, - | 70.20 to 81.75 | - | - |
 | Language ID | `joint` | 99.02 | 0.05 | 98.98, 99.07, 99.00 | 98.87 to 99.15 | - | - |
 | Language ID | `kd` | 99.13 | 0.03 | 99.10, 99.11, 99.17 | 98.99 to 99.26 | - | - |
 | Language ID | `kd-confidence` | 99.01 | 0.03 | 99.00, 98.99, 99.04 | 98.87 to 99.14 | - | - |
 | Language ID | `kd-noise-aware` | 99.10 | 0.04 | 99.05, 99.10, 99.13 | 98.96 to 99.23 | - | - |
 | Language ID | `kd-cross-task` | 99.10 | 0.10 | 99.10, 99.01, 99.20 | 98.96 to 99.24 | - | - |
+| Language ID | `kd-noise-aware-cross-task` | 99.11 | 0.05 | 99.06, 99.12, 99.16 | 98.98 to 99.24 | - | - |
 | Language ID | `joint-10-passes` | 99.09 | - | 99.09, -, - | 98.92 to 99.25 | - | - |
 
 ## Registered comparisons
@@ -75,6 +79,10 @@ all comparisons are exploratory except those on Morad et al.
 | D5 | Sorani NER, automatic labels (Adyan) | `kd-cross-task` - `kd` | -0.10 | -0.46 to +0.24 | -0.64 to +0.44 | +0.27, -0.43, -0.15 | 0.7336 |
 | D5 | Kurmanji NER | `kd-cross-task` - `kd` | -0.24 | -0.77 to +0.27 | -0.96 to +0.46 | -0.50, +0.04, -0.26 | 0.7336 |
 | D5 | Sorani POS | `kd-cross-task` - `kd` | +0.53 | +0.30 to +0.77 | +0.26 to +0.81 | +0.58, +0.55, +0.47 | 0.0016 |
+| D6 | Sorani NER, automatic labels (Adyan) | `kd-noise-aware-cross-task` - `joint` | -5.97 | -6.58 to -5.36 | -6.79 to -5.15 | -6.50, -5.37, -6.04 | 0.0016 |
+| D6 | Kurmanji NER | `kd-noise-aware-cross-task` - `joint` | -0.08 | -0.67 to +0.52 | -1.04 to +0.90 | -0.37, +0.25, -0.11 | 0.8036 |
+| D6 | Sorani POS | `kd-noise-aware-cross-task` - `joint` | +0.75 | +0.51 to +1.01 | +0.45 to +1.05 | +0.76, +0.74, +0.76 | 0.0016 |
+| D6 | Kurmanji POS (UD) | `kd-noise-aware-cross-task` - `joint` | +5.79 | +1.99 to +9.83 | +1.59 to +10.27 | +7.02, +5.37, +4.96 | 0.0072 |
 
 ## Ablations
 
@@ -88,6 +96,24 @@ One seed. Differences are variant minus reference.
 | `kd-temperature-1` | Kurmanji POS (UD) | 74.79 | `kd` | +7.44 | +4.31 to +10.22 |
 | `kd-temperature-1` | Kurmanji POS (Bezeyni) | 76.19 | `kd` | -2.72 | -6.00 to +0.76 |
 | `kd-temperature-1` | Language ID | 99.05 | `kd` | -0.06 | -0.20 to +0.08 |
+| `kd-temperature-4` | Sorani NER, automatic labels (Adyan) | 80.13 | `kd` | -0.47 | -1.02 to +0.09 |
+| `kd-temperature-4` | Kurmanji NER | 85.07 | `kd` | -0.14 | -1.15 to +0.86 |
+| `kd-temperature-4` | Sorani POS | 93.28 | `kd` | -0.04 | -0.33 to +0.26 |
+| `kd-temperature-4` | Kurmanji POS (UD) | 68.18 | `kd` | +0.83 | -1.81 to +4.00 |
+| `kd-temperature-4` | Kurmanji POS (Bezeyni) | 76.87 | `kd` | -2.04 | -6.71 to +2.96 |
+| `kd-temperature-4` | Language ID | 99.19 | `kd` | +0.09 | -0.05 to +0.22 |
+| `kd-only` | Sorani NER, automatic labels (Adyan) | 80.40 | `kd` | -0.20 | -0.72 to +0.28 |
+| `kd-only` | Kurmanji NER | 84.54 | `kd` | -0.67 | -1.61 to +0.25 |
+| `kd-only` | Sorani POS | 93.42 | `kd` | +0.11 | -0.16 to +0.38 |
+| `kd-only` | Kurmanji POS (UD) | 71.90 | `kd` | +4.55 | +1.44 to +7.99 |
+| `kd-only` | Kurmanji POS (Bezeyni) | 79.59 | `kd` | +0.68 | -3.91 to +4.91 |
+| `kd-only` | Language ID | 99.01 | `kd` | -0.09 | -0.23 to +0.05 |
+| `noise-aware-without-kd` | Sorani NER, automatic labels (Adyan) | 74.63 | `kd-noise-aware` | -0.85 | -1.43 to -0.30 |
+| `noise-aware-without-kd` | Kurmanji NER | 84.68 | `kd-noise-aware` | -1.09 | -2.12 to -0.08 |
+| `noise-aware-without-kd` | Sorani POS | 93.19 | `kd-noise-aware` | -0.02 | -0.30 to +0.25 |
+| `noise-aware-without-kd` | Kurmanji POS (UD) | 73.55 | `kd-noise-aware` | +3.31 | -0.41 to +7.20 |
+| `noise-aware-without-kd` | Kurmanji POS (Bezeyni) | 75.51 | `kd-noise-aware` | -1.36 | -5.97 to +3.28 |
+| `noise-aware-without-kd` | Language ID | 99.11 | `kd-noise-aware` | +0.06 | -0.07 to +0.19 |
 
 ## Training cost
 
@@ -104,3 +130,4 @@ One seed. Differences are variant minus reference.
 | `kd-confidence` | 30.6 | 4,806 | 1.11 |
 | `kd-noise-aware` | 30.8 | 4,806 | 1.11 |
 | `kd-cross-task` | 31.1 | 4,806 | 1.11 |
+| `kd-noise-aware-cross-task` | 30.9 | 4,806 | 1.11 |
