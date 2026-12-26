@@ -8,6 +8,7 @@ import type {
   DetectResponse,
   DistillationResponse,
   ModelsResponse,
+  ParserResponse,
 } from "./types";
 
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
@@ -79,6 +80,9 @@ export const api = {
   },
   distillation(signal?: AbortSignal): Promise<DistillationResponse> {
     return request("/api/v1/benchmarks/distillation", { signal });
+  },
+  parser(signal?: AbortSignal): Promise<ParserResponse> {
+    return request("/api/v1/benchmarks/parser", { signal });
   },
   datasets(signal?: AbortSignal): Promise<DatasetsResponse> {
     return request("/api/v1/datasets", { signal });

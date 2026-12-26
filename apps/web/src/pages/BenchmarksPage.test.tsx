@@ -98,15 +98,30 @@ const DATA_CENTRIC = {
   by_type: { agackner: { "datacentric/ner-original": { PER: { precision: 0.6, recall: 0.4, f1: 0.48 } } } },
 };
 
+const analysis = (value: number) => {
+  const metrics = ["upos", "ufeats", "uas", "las", "las_subtypes"];
+  const summary = {
+    mean: Object.fromEntries(metrics.map((m) => [m, value])),
+    interval: Object.fromEntries(metrics.map((m) => [m, [value - 0.01, value + 0.01]])),
+  };
+  return { seeds: 3, all_words: summary, without_punctuation: summary };
+};
+const PARSER = {
+  release: "treebank", sentences: 500, words: 8509,
+  systems: { baseline: analysis(0.3), parser: analysis(0.8) },
+  relations: { nsubj: { words: 600, las: 0.75 } },
+};
+
 type Reply = { status?: number; body: unknown };
 
-function open(reply: Reply, study: Reply = NONE, dataCentric: Reply = NONE) {
+function open(reply: Reply, study: Reply = NONE, dataCentric: Reply = NONE, parser: Reply = NONE) {
   window.history.replaceState(null, "", "/benchmarks");
   mockApi({
     "GET /api/v1/models": () => ({ body: fixtures.models }),
     "GET /api/v1/benchmarks": () => reply,
     "GET /api/v1/benchmarks/distillation": () => study,
     "GET /api/v1/benchmarks/data-centric": () => dataCentric,
+    "GET /api/v1/benchmarks/parser": () => parser,
     "GET /api/v1/datasets": () => ({ body: DATASETS }),
   });
   render(<App />);
@@ -208,6 +223,16 @@ describe("Benchmarks page", () => {
     );
     const types = within(screen.getByRole("region", { name: "Sorani entity types" }));
     expect(types.getByRole("row", { name: /PER/ })).toHaveTextContent("PERHuman labels60.0040.0048.00");
+  });
+
+  it("shows the parser next to its baseline and per relation", async () => {
+    open({ body: RESULT }, NONE, NONE, { body: PARSER });
+    const scores = within(await screen.findByRole("table", { name: "Sorani parser scores" }));
+    const rows = scores.getAllByRole("row").map((row) => row.textContent);
+    expect(rows[1]).toContain("Parser, all training sentences80.0079.00 to 81.00");
+    expect(rows[2]).toContain("Most frequent analysis30.00");
+    const relations = within(screen.getByRole("table", { name: "Parser scores by relation" }));
+    expect(relations.getByRole("row", { name: /nsubj/ })).toHaveTextContent("nsubj · subject60075.00");
   });
 
   it("leaves the study out when it has no results", async () => {

@@ -308,6 +308,21 @@ export interface DataCentricResponse {
   by_type: Record<string, Record<string, Record<string, { precision: number; recall: number; f1: number }>>>;
 }
 
+export type ParserMetric = "upos" | "ufeats" | "uas" | "las" | "las_subtypes";
+
+export interface ParserSummary {
+  mean: Record<ParserMetric, number>;
+  interval: Record<ParserMetric, [number, number]>;
+}
+
+export interface ParserResponse {
+  release: string;
+  sentences: number;
+  words: number;
+  systems: Record<string, { seeds: number; all_words: ParserSummary; without_punctuation: ParserSummary }>;
+  relations: Record<string, { words: number; las: number }>;
+}
+
 export interface Dataset {
   release: string;
   title: string;

@@ -161,6 +161,40 @@ class DataCentricResponse(BaseModel):
     )
 
 
+class ParserScores(BaseModel):
+    upos: float
+    ufeats: float
+    uas: float
+    las: float
+    las_subtypes: float
+
+
+class ParserSummary(BaseModel):
+    mean: ParserScores
+    interval: dict[str, tuple[float, float]] = Field(description="95%, over sentences.")
+
+
+class ParserSystem(BaseModel):
+    seeds: int
+    all_words: ParserSummary
+    without_punctuation: ParserSummary
+
+
+class RelationScore(BaseModel):
+    words: int
+    las: float
+
+
+class ParserResponse(BaseModel):
+    """The tracked result file of the Sorani parser."""
+
+    release: str
+    sentences: int
+    words: int
+    systems: dict[str, ParserSystem]
+    relations: dict[str, RelationScore]
+
+
 class Dataset(BaseModel):
     release: str
     title: str

@@ -118,6 +118,27 @@ def test_data_centric_results_are_served_once_published(tmp_path) -> None:
     assert body["by_type"]["karim"][arm] == kinds
 
 
+def test_parser_results_are_served_once_published(tmp_path) -> None:
+    name = "benchmarks/parser"
+    assert get(tmp_path, name).json()["error"]["code"] == "no_benchmarks"
+    metrics = ("upos", "ufeats", "uas", "las", "las_subtypes")
+    part = {
+        "mean": dict.fromkeys(metrics, 0.5),
+        "interval": {m: [0.4, 0.6] for m in metrics},
+        "spread": {},
+    }
+    result = {
+        "release": "treebank", "sentences": 5, "words": 50, "words_not_in_training": 2,
+        "systems": {"parser": {"seeds": 3, "all_words": part, "without_punctuation": part}},
+        "relations": {"nsubj": {"words": 7, "las": 0.9}},
+    }  # fmt: skip
+    (tmp_path / "parsing").mkdir()
+    (tmp_path / "parsing/test.json").write_text(json.dumps(result))
+    body = get(tmp_path, name).json()
+    assert body["systems"]["parser"]["all_words"]["interval"]["las"] == [0.4, 0.6]
+    assert body["relations"] == result["relations"]
+
+
 def test_datasets_are_served_with_their_label_provenance(tmp_path) -> None:
     assert get(tmp_path, "datasets").json()["error"]["code"] == "no_datasets"
     body = get(Settings().results_dir, "datasets").json()["datasets"]
