@@ -27,7 +27,7 @@ jobs:
       - run: python -m pip install "pybind11==3.1.0" "setuptools==84.0.0" wheel "numpy>=2,<3" && python -m pip install --no-build-isolation fasttext==0.9.2
         env: { CXXFLAGS: "-include cstdint" }
       - run: python -m pip install -e ".[experiments,dev]" ruff==0.16.10
-      - run: python -m ruff check src/kurdish_nlp/corpora src/kurdish_nlp/multitask src/kurdish_nlp/pos tests/test_corpora.py tests/test_multitask*.py tests/test_external.py tests/test_research_results.py
+      - run: python -m ruff check src/kurdish_nlp/corpora src/kurdish_nlp/distillation src/kurdish_nlp/integrity.py src/kurdish_nlp/multitask src/kurdish_nlp/pos tests/test_corpora.py tests/test_distillation*.py tests/test_integrity.py tests/test_multitask*.py tests/test_external.py tests/test_research_results.py
       - run: python -m pytest -q
 
   neural-cpu:
@@ -39,7 +39,7 @@ jobs:
         with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
       - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -e ".[ner,dev]" scikit-learn==1.9.1
-      - run: python -m pytest -q tests/test_multitask*.py tests/test_external.py tests/test_corpora.py tests/test_pos_*.py tests/test_ner_*.py
+      - run: python -m pytest -q tests/test_multitask*.py tests/test_distillation*.py tests/test_integrity.py tests/test_external.py tests/test_corpora.py tests/test_pos_*.py tests/test_ner_*.py
 
   web:
     runs-on: ubuntu-latest

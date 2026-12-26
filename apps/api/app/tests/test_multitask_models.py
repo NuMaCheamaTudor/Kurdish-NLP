@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 from kurdish_nlp.multitask import inference
 
-from app.config import DEFAULT_MULTITASK_MODEL
+from app.config import DEFAULT_DISTILLED_MODEL, DEFAULT_MULTITASK_MODEL
 from app.main import build_service, create_app
 from app.services import multitask_models
 from app.services.multitask_models import SERVED
@@ -123,6 +123,30 @@ def test_evaluations_keep_kurmanji_pos_varieties_apart(tmp_path, loads) -> None:
         assert analyze(client, "grammar", "ckb").json()["error"]["code"] == "unsupported_language"
 
 
+def test_distilled_models_are_a_separate_later_choice(tmp_path, loads, monkeypatch) -> None:
+    human = {**MANIFEST, "test": MANIFEST["test"] | {"agackner": SCORE | {"headline": 0.25}}}
+    monkeypatch.setattr(inference, "inspect", lambda path, pinned: human)
+    settings = make_settings(
+        artifacts_dir=tmp_path / "none",
+        multitask_model_path=tmp_path / "demo-v1",
+        distilled_model_path=tmp_path / "student-v1",
+    )
+    with TestClient(create_app(settings)) as client:
+        ids = list(listed(client))
+        assert ids.index("multitask-kmr-ner") < ids.index("distilled-kmr-ner")
+        body = analyze(client, "entities", "kmr").json()
+        assert body["entities"]["model"]["id"] == "multitask-kmr-ner"
+        body = analyze(client, "entities", "kmr", task_model="distilled-kmr-ner").json()
+        assert body["entities"]["model"]["name"] == "Kurmanji NER (distilled)"
+        assert loads == ["cpu", "cpu"]  # Two bundles, each loaded once.
+        # The score on human labels stands next to the one on automatic labels.
+        scores = listed(client)["distilled-ckb-ner"]["evaluations"]
+        assert [(e["score"], e["labels"]) for e in scores] == [
+            (0.5, "Lexicon-generated labels"),
+            (0.25, "Manual labels"),
+        ]
+
+
 def test_missing_or_unregistered_bundle_is_unavailable(tmp_path) -> None:
     with client_for(tmp_path) as client:
         model = listed(client)["multitask-kmr-ner"]
@@ -165,18 +189,25 @@ def test_validated_sorani_ner_stays_first_choice() -> None:
     ids = [m.spec.id for m in build_service(make_settings()).task_models]
     assert ids.index("sorani-ner-v2") < ids.index("multitask-ckb-ner")
     assert {f"multitask-{task}" for task in SERVED} <= set(ids)
+    assert max(ids.index(f"multitask-{t}") for t in SERVED) < ids.index("distilled-kmr-ner")
 
 
-@pytest.mark.skipif(not DEFAULT_MULTITASK_MODEL.is_dir(), reason="Multitask bundle not installed")
-def test_real_bundle_serves_every_task_offline(tmp_path, monkeypatch) -> None:
+@pytest.mark.parametrize(
+    ("family", "setting", "path"),
+    [
+        ("multitask", "multitask_model_path", DEFAULT_MULTITASK_MODEL),
+        ("distilled", "distilled_model_path", DEFAULT_DISTILLED_MODEL),
+    ],
+)
+def test_real_bundle_serves_every_task_offline(tmp_path, monkeypatch, family, setting, path):
+    if not path.is_dir():
+        pytest.skip(f"{path.name} is not installed")
     pytest.importorskip("torch")
     import socket
 
     monkeypatch.setattr(socket.socket, "connect", lambda *a: pytest.fail("network access"))
     monkeypatch.setitem(os.environ, "TOKENIZERS_PARALLELISM", "false")
-    settings = make_settings(
-        artifacts_dir=tmp_path / "none", multitask_model_path=DEFAULT_MULTITASK_MODEL
-    )
+    settings = make_settings(artifacts_dir=tmp_path / "none", **{setting: path})
     sorani = "😀 ئەمڕۆ لە هەولێر و عێراق کۆبوونەوەیەک بەڕێوەچوو."
     kurmanji = "😀 Leyla Zana îro li Amedê bi rojnamevanan re axivî."
     with TestClient(create_app(settings)) as client:
@@ -187,7 +218,7 @@ def test_real_bundle_serves_every_task_offline(tmp_path, monkeypatch) -> None:
             )
             assert response.status_code == 200, response.text
             result = response.json()[kind]
-            assert result["model"]["id"] == f"multitask-{task}"
+            assert result["model"]["id"] == f"{family}-{task}"
             found = result["entities"] if kind == "entities" else result["tokens"]
             assert found
             for item in found:

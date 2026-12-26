@@ -63,6 +63,43 @@ model, optimizer, scheduler, scaler and all random generators, is hashed, and is
 place only when complete. On CPU, a resumed run is tested to be bit-identical to an
 uninterrupted one. GPU kernels are not guaranteed to be bit-reproducible.
 
+## Distillation
+
+A second study trains the same joint model with teachers. Its rules are in the
+[distillation protocol](distillation-protocol.md). Architecture, data, batch plan and number of updates do not change.
+
+```mermaid
+flowchart LR
+  subgraph F[Frozen specialists]
+    T1[Sorani NER]
+    T2[Sorani POS]
+    T3[Kurmanji NER]
+    T4[Kurmanji POS]
+  end
+  D[Training sentences<br/>of the joint model] --> F
+  F -->|probabilities per word,<br/>computed once| S[(Soft labels)]
+  D -->|given labels| L[Loss per word]
+  S --> L
+  L --> M[Student: shared encoder,<br/>five heads]
+```
+
+Teachers and student may split a sentence into different subword windows, so probabilities are stored per
+word. The teachers run once, before training, and are not in memory while the student trains.
+
+The noise-aware arm also decides how far each Sorani NER label counts:
+
+```mermaid
+flowchart TB
+  W[Word with its given label] --> K[Kurmanji NER teacher<br/>as written and in Latin letters]
+  W --> P[Sorani POS teacher]
+  K -->|probability of a different<br/>entity group| R[Trust r, from 0 to 1<br/>averaged per word form]
+  P -->|probability of a noun,<br/>person labels only| R
+  R -->|weight r| G[Given label and<br/>Sorani NER teacher]
+  R -->|weight 1 - r| H[Entity group from the<br/>Kurmanji teacher]
+```
+
+Neither of the two judges was trained on the labels in question. No label is replaced.
+
 ## Baselines
 
 - **Lexicon.** POS: each word's most frequent training tag. NER: longest match against training
@@ -107,6 +144,27 @@ python -m kurdish_nlp.multitask.external
 python -m kurdish_nlp.multitask.propagation
 python -m kurdish_nlp.multitask.punctuation          # added after the results
 python -m kurdish_nlp.multitask.results test
+```
+
+The distillation study, after all runs above are finished:
+
+```bash
+python -m kurdish_nlp.distillation.teachers compare  # then: freeze
+python -m kurdish_nlp.distillation run --config configs/distillation/controlled-noise-v1.json
+python -m kurdish_nlp.distillation.controlled
+python -m kurdish_nlp.distillation run
+python -m kurdish_nlp.distillation run --config configs/distillation/ablations-v1.json
+python -m kurdish_nlp.distillation run --config configs/distillation/combined-v1.json
+python -m kurdish_nlp.distillation.results dev
+python -m kurdish_nlp.distillation lock              # commit the lock before going on
+python -m kurdish_nlp.distillation test
+python -m kurdish_nlp.distillation test --config configs/distillation/ablations-v1.json
+python -m kurdish_nlp.distillation test --config configs/distillation/combined-v1.json
+python -m kurdish_nlp.distillation references
+python -m kurdish_nlp.distillation.results test
+python -m kurdish_nlp.distillation.posthoc           # scores without punctuation labels
+python -m kurdish_nlp.distillation.figures
+python -m kurdish_nlp.distillation.audit --weights
 ```
 
 The Sorani NER release and Dataset V1 must be built first with their own commands.

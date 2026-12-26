@@ -71,6 +71,78 @@ class BenchmarksResponse(BaseModel):
     external: dict[str, dict[str, ExternalScore]]
 
 
+class StudyScore(BaseModel):
+    mean: float
+    std: float | None
+    seeds: dict[str, float]
+    sampling_interval_95: Interval
+    precision: float | None = None
+    recall: float | None = None
+
+
+class StudyComparison(BaseModel):
+    question: str
+    board: str
+    left: str
+    right: str
+    difference: float
+    low: float
+    high: float
+    p_holm: float
+    interval_with_seeds: Interval
+    difference_by_seed: list[float]
+
+
+class Repeated(BaseModel):
+    all: float
+    false_person: float
+
+
+class PropagationSystem(BaseModel):
+    teacher_errors_repeated: Repeated
+    false_words: dict[str, float]
+    false_words_taught_by_the_labels: dict[str, float]
+
+
+class Propagation(BaseModel):
+    teacher: str
+    systems: dict[str, PropagationSystem]
+
+
+class ControlledArm(BaseModel):
+    f1: float
+    seeds: int
+    false_person: float = Field(description="Error rate on word forms that were damaged.")
+    wrong_type: float
+    missing: float
+
+
+class WithoutPunctuation(BaseModel):
+    """AgaCKNER scores before and after punctuation loses its entity labels."""
+
+    registered: float
+    without_punctuation: float
+    labelled_punctuation: float = Field(description="Punctuation marks labelled, per run.")
+    person_precision: float
+    person_recall: float
+
+
+class DistillationResponse(BaseModel):
+    """The tracked result files of the distillation study."""
+
+    split: Literal["dev", "test"]
+    missing_runs: list[str]
+    scores: dict[str, dict[str, StudyScore]]
+    comparisons: list[StudyComparison]
+    propagation: Propagation | None = None
+    controlled: dict[str, ControlledArm] = Field(
+        default={}, description="Training on labels that were damaged on purpose."
+    )
+    punctuation: dict[str, WithoutPunctuation] = Field(
+        default={}, description="Post hoc: added after the held-out results were known."
+    )
+
+
 class Dataset(BaseModel):
     release: str
     title: str

@@ -29,9 +29,10 @@ const capabilities = {
 const PERSON = { text: "Leyla", label: "PER", start: 0, end: 5, confidence: 0.91 };
 const PLACE = { text: "Amedê", label: "LOC", start: 9, end: 14, confidence: 0.62 };
 
-function setup() {
+function setup(extra: string[] = []) {
+  const models = [...capabilities.models, ...extra.map((id) => analyzer(id, id, ["kmr"]))];
   const api = mockApi({
-    "GET /api/v1/models": () => ({ body: capabilities }),
+    "GET /api/v1/models": () => ({ body: { ...capabilities, models } }),
     "POST /api/v1/analyze": (call) => {
       const second = call.body?.task_model === "second";
       return {
@@ -73,6 +74,22 @@ describe("Studio analyzers", () => {
     const comparison = await panel.findByRole("region", { name: "Comparison with Second NER" });
     expect(comparison).toHaveTextContent("Same span and label in both: 1. Only First NER: 1. Only Second NER: 0.");
     expect(calls.at(-1)?.body).toMatchObject({ task_model: "second", language: "kmr" });
+  });
+
+  it("offers every other model of the language, and the rest after a comparison", async () => {
+    const { user } = setup(["third"]);
+    await screen.findByRole("option", { name: "TF-IDF + LR" });
+    await user.click(screen.getByRole("radio", { name: "Entities" }));
+    await user.click(screen.getByLabelText("Text to analyze"));
+    await user.paste(TEXT);
+    await user.click(screen.getByRole("button", { name: /Analyze/ }));
+    const panel = within(screen.getByRole("region", { name: "Results" }));
+    const offers = () => panel.getAllByRole("button", { name: /^Compare with/ }).map((b) => b.textContent);
+    await panel.findByRole("button", { name: "Compare with Second NER" });
+    expect(offers()).toEqual(["Compare with Second NER", "Compare with third"]);
+    await user.click(panel.getByRole("button", { name: "Compare with Second NER" }));
+    await panel.findByRole("region", { name: "Comparison with Second NER" });
+    expect(offers()).toEqual(["Compare with third"]);
   });
 
   it("lists only the languages that the chosen task supports", async () => {

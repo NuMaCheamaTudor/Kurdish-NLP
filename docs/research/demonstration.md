@@ -36,6 +36,9 @@ after installation.
 | 7 | Benchmarks | Choose a task, then select a baseline | Compare with simple systems first. On Sorani a linear model wins; on Kurmanji the neural model wins clearly |
 | 8 | Benchmarks, Data | The label-quality tags | Sorani NER labels are mostly automatic. On human labels all systems fall to about 27 to 34 F1 |
 
+| 9 | Studio, Grammar | A Kurmanji sentence; switch *Analyzer* from the joint to the distilled model | Teachers that label sentences of other tasks help the task with the least data |
+| 10 | Benchmarks, *Training on labels damaged on purpose* | Cross-entropy, teacher, trust weights and referee | A teacher passes on systematic label errors. Confidence does not reveal them |
+
 ## Questions to expect
 
 - **Why is a common word marked as a person?** The Sorani NER corpus labels words such as گوتی
@@ -44,6 +47,8 @@ after installation.
   same model reaches 33.99. See [RQ5](results-and-discussion.md#sorani-ner-judged-by-people-rq5).
 - **Is the joint model better?** No. It is as good on three tasks and worse on Kurmanji POS. Its
   advantage is one file of weights instead of four.
+- **Does distillation help?** Not by itself. It helps when teachers label sentences of other tasks, and when doubtful labels
+  count less. See the [distillation results](distillation-results.md).
 - **Why keep a weak Sorani NER model in the app?** It shows the problem that the thesis describes.
   The app says so next to the model.
 - **Can the numbers be checked?** Yes. The tables are generated from saved predictions, and an

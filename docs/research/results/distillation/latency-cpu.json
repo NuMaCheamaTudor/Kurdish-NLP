@@ -1,0 +1,27 @@
+{
+  "machine": "Darwin arm64",
+  "measurements": [
+    {
+      "arm": "joint",
+      "bundle": "kurdish-joint-v1",
+      "device": "cpu",
+      "median_ms": 32.7,
+      "p95_ms": 61.4,
+      "parameters_millions": 277.5,
+      "sentences": 200,
+      "task": "ckb-ner",
+      "weights_mb": 1110.1
+    },
+    {
+      "arm": "kd-noise-aware-cross-task",
+      "bundle": "kurdish-distilled-v1",
+      "device": "cpu",
+      "median_ms": 32.9,
+      "p95_ms": 60.9,
+      "parameters_millions": 277.5,
+      "sentences": 200,
+      "task": "ckb-ner",
+      "weights_mb": 1110.1
+    }
+  ]
+}

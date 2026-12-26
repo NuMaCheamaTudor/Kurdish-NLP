@@ -136,12 +136,11 @@ run("-m", "kurdish_nlp.multitask", "run", *ARMS, "--seeds", *SEEDS, "--device", 
 ]
 
 
-def main() -> None:
-    commit = sys.argv[1]
+def write(source: list[tuple[str, str]], commit: str, name: str) -> None:
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise SystemExit("Give a full 40-character commit hash")
     cells = []
-    for number, (kind, text) in enumerate(CELLS):
+    for number, (kind, text) in enumerate(source):
         cell = {
             "cell_type": kind,
             "id": f"cell-{number:02d}",
@@ -161,10 +160,10 @@ def main() -> None:
         "nbformat": 4,
         "nbformat_minor": 5,
     }
-    path = Path(__file__).resolve().parents[1] / "notebooks/multitask_colab.ipynb"
+    path = Path(__file__).resolve().parents[1] / "notebooks" / name
     path.write_text(json.dumps(notebook, indent=1, ensure_ascii=False) + "\n", "utf-8")
     print(path)
 
 
 if __name__ == "__main__":
-    main()
+    write(CELLS, sys.argv[1], "multitask_colab.ipynb")

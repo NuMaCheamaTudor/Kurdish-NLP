@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "id": "teachers-v1",
+  "rule": "Candidates are finished specialists trained on the same records as the joint model. The highest development score wins. If the paired 95% interval against the best score includes zero, the lowest calibrated development loss among those candidates decides, because distillation transfers probabilities.",
+  "candidates": {
+    "ckb-ner": ["single-ckb-ner-s1729", "single-ckb-ner-s42", "single-ckb-ner-s7", "single-ckb-ner-10-passes-s1729"],
+    "ckb-pos": ["single-ckb-pos-s1729", "single-ckb-pos-s42", "single-ckb-pos-s7", "single-ckb-pos-10-passes-s1729"],
+    "kmr-ner": ["single-kmr-ner-s1729", "single-kmr-ner-s42", "single-kmr-ner-s7", "single-kmr-ner-10-passes-s1729"],
+    "kmr-pos": ["pos-donors-kmr-s1729", "pos-donors-kmr-s42", "pos-donors-kmr-s7", "pos-donors-kmr-10-passes-s1729"]
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "format": 1,
+  "id": "controlled-noise-v1",
+  "seeds": [
+    1729,
+    42,
+    7
+  ],
+  "distill_defaults": {
+    "temperature": 2.0,
+    "weight": 0.5,
+    "confidence": false,
+    "cross_weight": 0.0,
+    "noise": null,
+    "robust": {},
+    "teachers": {}
+  },
+  "arms": {
+    "sys-ce": {
+      "base": "single-kmr-ner",
+      "corruption": "systematic",
+      "distill": null
+    },
+    "sys-gce": {
+      "base": "single-kmr-ner",
+      "corruption": "systematic",
+      "distill": {
+        "weight": 0.0,
+        "robust": {
+          "kmr-ner": 0.7
+        },
+        "teachers": {
+          "kmr-ner": {
+            "run": "sys-ce-s1729",
+            "temperature": 1.25
+          },
+          "referee": {
+            "run": "kmr-ner-100-s1729",
+            "head": "kmr-ner"
+          }
+        }
+      }
+    },
+    "sys-kd": {
+      "base": "single-kmr-ner",
+      "corruption": "systematic",
+      "distill": {
+        "teachers": {
+          "kmr-ner": {
+            "run": "sys-ce-s1729",
+            "temperature": 1.25
+          },
+          "referee": {
+            "run": "kmr-ner-100-s1729",
+            "head": "kmr-ner"
+          }
+        }
+      }
+    },
+    "sys-kd-confidence": {
+      "base": "single-kmr-ner",
+      "corruption": "systematic",
+      "distill": {
+        "confidence": true,
+        "teachers": {
+          "kmr-ner": {
+            "run": "sys-ce-s1729",
+            "temperature": 1.25
+          },
+          "referee": {
+            "run": "kmr-ner-100-s1729",
+            "head": "kmr-ner"
+          }
+        }
+      }
+    },
+    "sys-trust": {
+      "base": "single-kmr-ner",
+      "corruption": "systematic",
+      "distill": {
+        "confidence": true,
+        "noise": {
+          "task": "kmr-ner",
+          "referee": "referee",
+          "readings": [
+            "original"
+          ],
+          "pos_teacher": "kmr-pos",
+          "nominal_tags": [
+            "NOUN",
+            "PROPN"
+          ],
+          "referee_weight": 0.0
+        },
+        "teachers": {
+          "kmr-ner": {
+            "run": "sys-ce-s1729",
+            "temperature": 1.25
+          },
+          "referee": {
+            "run": "kmr-ner-100-s1729",
+            "head": "kmr-ner"
+          }
+        }
+      }
+    },
+    "sys-trust-referee": {
+      "base": "single-kmr-ner",
+      "corruption": "systematic",
+      "distill": {
+        "confidence": true,
+        "noise": {
+          "task": "kmr-ner",
+          "referee": "referee",
+          "readings": [
+            "original"
+          ],
+          "pos_teacher": "kmr-pos",
+          "nominal_tags": [
+            "NOUN",
+            "PROPN"
+          ],
+          "referee_weight": 1.0
+        },
+        "teachers": {
+          "kmr-ner": {
+            "run": "sys-ce-s1729",
+            "temperature": 1.25
+          },
+          "referee": {
+            "run": "kmr-ner-100-s1729",
+            "head": "kmr-ner"
+          }
+        }
+      }
+    },
+    "sys-trust-referee-gce": {
+      "base": "single-kmr-ner",
+      "corruption": "systematic",
+      "distill": {
+        "confidence": true,
+        "noise": {
+          "task": "kmr-ner",
+          "referee": "referee",
+          "readings": [
+            "original"
+          ],
+          "pos_teacher": "kmr-pos",
+          "nominal_tags": [
+            "NOUN",
+            "PROPN"
+          ],
+          "referee_weight": 1.0
+        },
+        "robust": {
+          "kmr-ner": 0.7
+        },
+        "teachers": {
+          "kmr-ner": {
+            "run": "sys-ce-s1729",
+            "temperature": 1.25
+          },
+          "referee": {
+            "run": "kmr-ner-100-s1729",
+            "head": "kmr-ner"
+          }
+        }
+      }
+    },
+    "rand-ce": {
+      "base": "single-kmr-ner",
+      "corruption": "random",
+      "distill": null
+    },
+    "rand-gce": {
+      "base": "single-kmr-ner",
+      "corruption": "random",
+      "distill": {
+        "weight": 0.0,
+        "robust": {
+          "kmr-ner": 0.7
+        },
+        "teachers": {
+          "kmr-ner": {
+            "run": "rand-ce-s1729",
+            "temperature": 1.25
+          },
+          "referee": {
+            "run": "kmr-ner-100-s1729",
+            "head": "kmr-ner"
+          }
+        }
+      }
+    },
+    "rand-kd": {
+      "base": "single-kmr-ner",
+      "corruption": "random",
+      "distill": {
+        "teachers": {
+          "kmr-ner": {
+            "run": "rand-ce-s1729",
+            "temperature": 1.25
+          },
+          "referee": {
+            "run": "kmr-ner-100-s1729",
+            "head": "kmr-ner"
+          }
+        }
+      }
+    },
+    "rand-kd-confidence": {
+      "base": "single-kmr-ner",
+      "corruption": "random",
+      "distill": {
+        "confidence": true,
+        "teachers": {
+          "kmr-ner": {
+            "run": "rand-ce-s1729",
+            "temperature": 1.25
+          },
+          "referee": {
+            "run": "kmr-ner-100-s1729",
+            "head": "kmr-ner"
+          }
+        }
+      }
+    },
+    "rand-trust-referee": {
+      "base": "single-kmr-ner",
+      "corruption": "random",
+      "distill": {
+        "confidence": true,
+        "noise": {
+          "task": "kmr-ner",
+          "referee": "referee",
+          "readings": [
+            "original"
+          ],
+          "pos_teacher": "kmr-pos",
+          "nominal_tags": [
+            "NOUN",
+            "PROPN"
+          ],
+          "referee_weight": 1.0
+        },
+        "teachers": {
+          "kmr-ner": {
+            "run": "rand-ce-s1729",
+            "temperature": 1.25
+          },
+          "referee": {
+            "run": "kmr-ner-100-s1729",
+            "head": "kmr-ner"
+          }
+        }
+      }
+    }
+  }
+}

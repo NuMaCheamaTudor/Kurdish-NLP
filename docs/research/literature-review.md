@@ -1,7 +1,7 @@
 # Literature review
 
 Each entry was opened at its source (ACL Anthology, arXiv, PubMed Central or DataCite)
-on 2026-12-23. Scores quoted from papers were measured on those papers' own data and
+on 2026-12-23, those on distillation and label noise on 2026-12-25. Scores quoted from papers were measured on those papers' own data and
 splits. They are context, not baselines, unless stated otherwise.
 
 ## Multilingual encoders and cross-lingual transfer
@@ -60,6 +60,40 @@ priority claim about either.
 **fastText** (Joulin et al. 2017) is often on par with neural classifiers at a fraction
 of the cost. It is one of the project's two frozen language-ID systems.
 
+## Knowledge distillation
+
+- **Hinton et al. (2015)** train a small model on the softened output probabilities of a large model
+  or an ensemble. Our teacher loss, with a temperature and the T² factor, is theirs.
+- **Clark et al. (2019)** are the closest precedent. Single-task teachers train one multi-task BERT model, and the
+  weight moves gradually from the teacher to the labels (*teacher annealing*). They report steady gains over
+  ordinary multi-task training on GLUE. We keep a constant weight, so that the teachers' influence is the same
+  in all arms. Annealing remains untested here.
+- **Wu et al. (2020)** use NER models of other languages as teachers for unlabelled text in the target
+  language. Our Kurmanji referee for Sorani follows the same idea, but only where a given label is doubted.
+- **Stanton et al. (2021)** find that students often differ much from their teachers even when they could match
+  them, and that a closer match does not always generalize better. We therefore measure
+  how often students repeat teacher errors and do not assume it.
+- **Kim et al. (2021)** show that the KL loss approaches label matching at low temperatures and logit
+  matching at high ones, which motivates our two temperature ablations.
+
+## Wrong labels
+
+- **Guo et al. (2017)** show that modern networks are poorly calibrated and that one temperature often
+  repairs it. We use this for the confidence weights. It corrects confidence only with respect to
+  the labels used for fitting: on Adyan, a calibrated teacher is still confident in Adyan's errors.
+- **Zhang and Sabuncu (2018)** propose generalized cross-entropy, which limits the influence of labels that the
+  model finds unlikely. It is our robust baseline.
+- **Wang et al. (2019)** (CrossWeigh) find label mistakes in 5.38% of the CoNLL-2003 test sentences. They train
+  on folds and give suspicious sentences less weight. **Northcutt et al. (2021)** estimate label errors
+  from out-of-sample predictions, assuming noise that depends only on the class.
+- **Liang et al. (2020)** (BOND) and **Meng et al. (2021)** (RoSTER) train NER from knowledge-base matches,
+  with self-training and noise-robust losses.
+
+The methods in the last two points learn what is normal from the noisy labels themselves. Adyan's errors come from a word
+list, so the same word is wrong nearly every time, and folds or self-training may confirm them. Our first
+attempt failed in exactly this way (see the [distillation protocol](distillation-protocol.md)). The rule we use relies
+on teachers that never saw these labels.
+
 ## Gap addressed
 
 We found no published system that trains Sorani and Kurmanji NER, POS and dialect
@@ -78,28 +112,50 @@ is not a claim to be first.
   aclanthology.org/2020.nlposs-1.11
 - Chovyan, W., Nabi, R. (2025). *Adyan: automated annotating named entity recognition
   dataset for Sorani Kurdish language.* PMC12433466. Data: 10.17632/6gffcrcj75.2.
+- Clark, K., Luong, M.-T., Khandelwal, U., Manning, C. D., Le, Q. V. (2019). *BAM! Born-Again
+  Multi-Task Networks for Natural Language Understanding.* arXiv:1907.04829.
 - Conneau, A., et al. (2020). *Unsupervised Cross-lingual Representation Learning at
   Scale.* ACL. aclanthology.org/2020.acl-main.747
 - Glavaš, G., Vulić, I. (2021). *Is Supervised Syntactic Parsing Beneficial for Language
   Understanding Tasks? An Empirical Investigation.* EACL. aclanthology.org/2021.eacl-main.270
 - Gökırmak, M., Tyers, F. M. (2017). *A Dependency Treebank for Kurmanji Kurdish.*
   Depling. aclanthology.org/W17-6509
+- Guo, C., Pleiss, G., Sun, Y., Weinberger, K. Q. (2017). *On Calibration of Modern Neural
+  Networks.* arXiv:1706.04599.
+- Hinton, G., Vinyals, O., Dean, J. (2015). *Distilling the Knowledge in a Neural Network.*
+  arXiv:1503.02531.
 - Joulin, A., et al. (2017). *Bag of Tricks for Efficient Text Classification.* EACL.
   aclanthology.org/E17-2068
 - Kendall, A., Gal, Y., Cipolla, R. (2017). *Multi-Task Learning Using Uncertainty to
   Weigh Losses for Scene Geometry and Semantics.* arXiv:1705.07115.
+- Kim, T., Oh, J., Kim, N., Cho, S., Yun, S.-Y. (2021). *Comparing Kullback-Leibler Divergence and
+  Mean Squared Error Loss in Knowledge Distillation.* arXiv:2105.08919.
 - Kondratyuk, D., Straka, M. (2019). *75 Languages, 1 Model: Parsing Universal
   Dependencies Universally.* EMNLP-IJCNLP. aclanthology.org/D19-1279
+- Liang, C., et al. (2020). *BOND: BERT-Assisted Open-Domain Named Entity Recognition with Distant
+  Supervision.* arXiv:2006.15509.
+- Meng, Y., et al. (2021). *Distantly-Supervised Named Entity Recognition with Noise-Robust
+  Learning and Language Model Augmented Self-Training.* arXiv:2109.05003.
 - Morad, P., Ahmadi, S., Gatti, L. (2024). *Part-of-Speech Tagging for Northern Kurdish.*
   MWE-UD. aclanthology.org/2024.mwe-1.11
 - Nawzad, A., Hassani, H. (2025). *Fine-tuning XLM-RoBERTa for Named Entity Recognition
   in Kurmanji Kurdish.* WiNLP, 41-45. aclanthology.org/2025.winlp-main.8
 - Nivre, J., et al. (2020). *Universal Dependencies v2: An Evergrowing Multilingual
   Treebank Collection.* LREC, 4034-4043. aclanthology.org/2020.lrec-1.497
+- Northcutt, C. G., Jiang, L., Chuang, I. L. (2021). *Confident Learning: Estimating Uncertainty in
+  Dataset Labels.* arXiv:1911.00068.
 - Pires, T., Schlinger, E., Garrette, D. (2019). *How Multilingual is Multilingual BERT?*
   ACL. aclanthology.org/P19-1493
 - Sabr, S. S., et al. (2025). *A Comprehensive Part-of-Speech Tagging to Standardize
   Central-Kurdish Language.* arXiv:2504.19645.
+- Stanton, S., Izmailov, P., Kirichenko, P., Alemi, A. A., Wilson, A. G. (2021). *Does Knowledge
+  Distillation Really Work?* arXiv:2106.05945.
 - Taher Karim, S. H. (2026). *Kurdish_POS.* 10.57967/hf/9940.
+- Wang, Z., et al. (2019). *CrossWeigh: Training Named Entity Tagger from Imperfect Annotations.*
+  arXiv:1909.01441.
+- Wu, Q., Lin, Z., Karlsson, B. F., Lou, J.-G., Huang, B. (2020). *Single-/Multi-Source Cross-Lingual
+  NER via Teacher-Student Learning on Unlabeled Data in Target Language.* arXiv:2004.12440.
 - Wu, S., Dredze, M. (2019). *Beto, Bentz, Becas: The Surprising Cross-Lingual
   Effectiveness of BERT.* EMNLP-IJCNLP. aclanthology.org/D19-1077
+- Zhang, Z., Sabuncu, M. R. (2018). *Generalized Cross Entropy Loss for Training Deep Neural
+  Networks with Noisy Labels.* arXiv:1805.07836.

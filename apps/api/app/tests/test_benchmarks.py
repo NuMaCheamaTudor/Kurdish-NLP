@@ -65,6 +65,42 @@ def test_ablations_stay_visible_next_to_test_results(tmp_path) -> None:
     assert body["split"] == "test" and body["ablations"] == [row]
 
 
+def test_distillation_results_summarize_the_controlled_experiment(tmp_path) -> None:
+    assert get(tmp_path, "benchmarks/distillation").status_code == 404
+    folder = tmp_path / "distillation"
+    folder.mkdir()
+    score = {"mean": 0.5, "std": None, "seeds": {"1729": 0.5}, "sampling_interval_95": BOUNDS}
+    result = {
+        "split": "dev", "missing_runs": ["kd-s7"], "scores": {"kmr-ner": {"kd": score}},
+        "comparisons": [], "propagation": {},
+    }  # fmt: skip
+    (folder / "dev.json").write_text(json.dumps(result))
+    rate = {k: {"rate": v} for k, v in
+            (("false_person/damaged", 0.2), ("wrong_type/damaged", 0.4), ("missing/damaged", 0.6))}  # fmt: skip
+    other = {k: {"rate": 0.0} for k in rate}
+    seeds = {"1": {"errors": rate}, "2": {"errors": other}}
+    (folder / "controlled-noise.json").write_text(
+        json.dumps({"arms": {"sys-ce": {"mean_f1": 0.7, "seeds": seeds}}})
+    )
+    entry = {
+        "registered": {"mean": 0.3}, "without_punctuation": {"mean": 0.4},
+        "labelled_punctuation": {"1": 10, "2": 20},
+        "by_type_without_punctuation": {"PER": {"precision": 0.1, "recall": 0.2, "f1": 0.13}},
+    }  # fmt: skip
+    (folder / "punctuation-posthoc.json").write_text(json.dumps({"systems": {"joint": entry}}))
+    body = get(tmp_path, "benchmarks/distillation").json()
+    assert body["missing_runs"] == ["kd-s7"] and body["propagation"] is None
+    assert body["punctuation"] == {}  # Held-out scores never appear beside development scores.
+    (folder / "test.json").write_text(json.dumps(result | {"split": "test"}))
+    assert get(tmp_path, "benchmarks/distillation").json()["punctuation"]["joint"] == {
+        "registered": 0.3, "without_punctuation": 0.4, "labelled_punctuation": 15,
+        "person_precision": 0.1, "person_recall": 0.2,
+    }  # fmt: skip
+    assert body["controlled"]["sys-ce"] == {
+        "f1": 0.7, "seeds": 2, "false_person": 0.1, "wrong_type": 0.2, "missing": 0.3,
+    }  # fmt: skip
+
+
 def test_datasets_are_served_with_their_label_provenance(tmp_path) -> None:
     assert get(tmp_path, "datasets").json()["error"]["code"] == "no_datasets"
     body = get(Settings().results_dir, "datasets").json()["datasets"]
@@ -79,3 +115,5 @@ def test_tracked_results_match_the_schema() -> None:
     if not any((folder / f"{split}.json").is_file() for split in ("dev", "test")):
         pytest.skip("No tracked results yet")
     assert get(folder).status_code == 200
+    if any((folder / "distillation" / f"{split}.json").is_file() for split in ("dev", "test")):
+        assert get(folder, "benchmarks/distillation").status_code == 200

@@ -1,24 +1,29 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Button } from "../components/Button";
 import { SelectField } from "../components/SelectField";
 import { DatasetList } from "../features/benchmarks/DatasetList";
+import { DistillationStudy } from "../features/benchmarks/DistillationStudy";
+import { Name, Section, Table, Value } from "../features/benchmarks/parts";
 import { ScoreChart } from "../features/benchmarks/ScoreChart";
 import { pairedResult, points, signed, systemName, systemsFor, TASKS, type System } from "../features/benchmarks/systems";
 import { useLatestRequest } from "../hooks/useLatestRequest";
 import { api } from "../lib/api";
 import { cx } from "../lib/cx";
 import { csvLine, download } from "../lib/export";
-import type { Ablation, BenchmarksResponse, Comparison, DatasetsResponse } from "../lib/types";
+import type { Ablation, BenchmarksResponse, Comparison, DatasetsResponse, DistillationResponse } from "../lib/types";
 
 export function BenchmarksPage() {
   const { status, data, error, run } = useLatestRequest<BenchmarksResponse>();
   const datasets = useLatestRequest<DatasetsResponse>();
+  const distillation = useLatestRequest<DistillationResponse>();
   const runDatasets = datasets.run;
+  const runDistillation = distillation.run;
   const load = useCallback(() => {
     void run((signal) => api.benchmarks(signal));
     void runDatasets((signal) => api.datasets(signal));
-  }, [run, runDatasets]);
+    void runDistillation((signal) => api.distillation(signal));
+  }, [run, runDatasets, runDistillation]);
   useEffect(load, [load]);
 
   return (
@@ -26,7 +31,7 @@ export function BenchmarksPage() {
       <div className="mb-8">
         <h1 className="text-[22px] leading-tight font-semibold tracking-[-0.02em]">Benchmarks</h1>
         <p className="mt-1 max-w-[72ch] text-[14px] text-ink-3">
-          Results of the multitask-v1 study, in percent. Intervals are 95% bootstrap intervals over sentences.
+          Scores in percent. Intervals are 95% bootstrap intervals over sentences.
         </p>
       </div>
       {status === "loading" && !data && <p className="text-[13px] text-ink-3">Loading results…</p>}
@@ -42,6 +47,8 @@ export function BenchmarksPage() {
       )}
       <div className="space-y-8">
         {data && <Results data={data} />}
+        {/* An optional second study: without results the page simply lacks this part. */}
+        {distillation.data && <DistillationStudy data={distillation.data} />}
         {datasets.data && (
           <Section title="Data" note="Every corpus behind these results. Counts are sentences or text segments.">
             <DatasetList datasets={datasets.data.datasets} />
@@ -115,7 +122,12 @@ function Explorer({ data, tasks }: { data: BenchmarksResponse; tasks: string[] }
         </Button>
       </div>
       {view === "chart" ? (
-        <ScoreChart data={data} task={task} systems={systems} reference={active} onReference={setReference} />
+        <ScoreChart
+          systems={systems}
+          paired={(left, right) => pairedResult(data, task, left, right)}
+          reference={active}
+          onReference={setReference}
+        />
       ) : (
         <ScoreTable data={data} task={task} systems={systems} reference={active} />
       )}
@@ -304,57 +316,5 @@ function External({ data }: { data: BenchmarksResponse }) {
         ))}
       </Table>
     </Section>
-  );
-}
-
-function Section({ title, note, children }: { title: string; note: string; children: ReactNode }) {
-  return (
-    <section aria-label={title} className="rounded-xl border border-line bg-surface p-5 shadow-card">
-      <h2 className="text-[15px] font-semibold tracking-[-0.01em]">{title}</h2>
-      <p className="mt-0.5 mb-4 max-w-[80ch] text-[12.5px] text-ink-3">{note}</p>
-      {children}
-    </section>
-  );
-}
-
-function Table({ caption, head, children }: { caption: string; head: string[]; children: ReactNode }) {
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left text-[13px]">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="text-[11.5px] text-ink-3">
-            {head.map((label, index) => (
-              <th
-                key={index}
-                scope="col"
-                className={cx(
-                  "py-2 font-medium whitespace-nowrap",
-                  index > 0 && "pl-4",
-                  index > 0 && label !== "Comparison" && label !== "Task" && "text-right",
-                )}
-              >
-                {label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>{children}</tbody>
-      </table>
-    </div>
-  );
-}
-
-function Name({ children }: { children: ReactNode }) {
-  return (
-    <th scope="row" className="py-1.5 text-[13px] font-normal whitespace-nowrap">
-      {children}
-    </th>
-  );
-}
-
-function Value({ children, strong }: { children: ReactNode; strong?: boolean }) {
-  return (
-    <td className={cx("tabular py-1.5 pl-4 text-right whitespace-nowrap", strong ? "font-semibold" : "text-ink-2")}>{children}</td>
   );
 }

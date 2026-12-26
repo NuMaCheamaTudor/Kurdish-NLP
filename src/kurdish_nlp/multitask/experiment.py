@@ -217,13 +217,16 @@ def evaluate(root, model, tokenizer, config, split, device, directory) -> dict:
 
 def load_run(root: Path, arm: str, seed: int, device: str = "auto"):
     """Restore a finished run after checking its weights against run.json."""
+    return restore(root, run_directory(root, arm, seed), device)
+
+
+def restore(root: Path, directory: Path, device: str = "auto"):
     from safetensors.torch import load_file
     from transformers import AutoConfig, AutoModel
 
     from .model import MultitaskModel
     from .training import pick_device
 
-    directory = run_directory(root, arm, seed)
     result = json.loads((directory / "run.json").read_text("utf-8"))
     if sha256(directory / "model.safetensors") != result["model_sha256"]:
         raise ValueError(f"{directory.name}: weights changed since training")

@@ -34,5 +34,6 @@ def make_settings(**overrides: object) -> Settings:
         ner_v2_model_path=None,
         grammar_model_path=None,
         multitask_model_path=None,
+        distilled_model_path=None,
     )
     return replace(base, **overrides)  # type: ignore[arg-type]

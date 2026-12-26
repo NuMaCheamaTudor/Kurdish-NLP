@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "morad2024": {
+    "task": "kmr-pos",
+    "source": "morad2024",
+    "status": "available, never predicted on before this study"
+  },
+  "karim2026": {
+    "task": "ckb-ner",
+    "title": "A BIO-Annotated Named Entity Recognition Dataset for Sorani (Central) Kurdish (V1)",
+    "doi": "10.17632/8xvxmpwrv6.1",
+    "license": "CC-BY-4.0",
+    "annotation": "authors and two linguists, reported Cohen's kappa 0.86; an unstated part is LLM-generated text reviewed by native speakers",
+    "path": "data/ner/raw/karim2026/karim2026.xlsx",
+    "bytes": 7788414,
+    "sha256": "9847040df189640dfac7a7c53193be6b19b3e88d063b65d86416274f5e65b3f3",
+    "status": "not downloaded: the server requires a browser check that this project does not bypass"
+  }
+}
