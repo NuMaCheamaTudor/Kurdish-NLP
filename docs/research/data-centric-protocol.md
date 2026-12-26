@@ -187,3 +187,8 @@ New release: `sorani-ud-darbest-v1.0`. Its 54,810 training and 6,866 development
 3. *Teachers.* Sorani entities: the `ner-text` ensemble. Kurmanji tags: the `pos-human` ensemble, the best registered candidate; `pos-text-trust` was not on that list and is not added now. Kurmanji entities:
    the three-pass ensemble. Sorani tags: the ten-pass run.
 4. *Known confound.* `ner-text` and both `pos-text` arms make more updates than their base arms. Their gains can come from the text or from the longer training.
+
+**A5, 2026-12-27.** Written while the shared models were training. Known: all development scores of the specialists and the first seed of three shared arms. No held-out data scored, except the parser's.
+
+*Added controls for the number of updates.* `ner-copies-4` is `ner-copies` with four passes (5,092 updates; `ner-text` makes 5,325). `pos-human-7` is `pos-human` with seven passes (2,772 updates;
+both `pos-text` arms make 2,688). Three seeds each. They are scored on development data only and cannot be selected. If a text arm is not better than its control, we do not credit its gain to the text.
