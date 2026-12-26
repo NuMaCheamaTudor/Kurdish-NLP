@@ -19,7 +19,9 @@ const SHOWN = 15;
 
 export function ParserResults({ data }: { data: ParserResponse }) {
   const systems = Object.entries(data.systems).sort((a, b) => b[1].all_words.mean.las - a[1].all_words.mean.las);
-  const relations = Object.entries(data.relations).slice(0, SHOWN);
+  const relations = Object.entries(data.relations)
+    .sort((a, b) => b[1].words - a[1].words)
+    .slice(0, SHOWN);
   return (
     <>
       <Section

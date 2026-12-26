@@ -58,6 +58,39 @@ def interval(tables: list[np.ndarray], samples=5000, seed=1729) -> dict:
     return {n: [float(low[i]), float(high[i])] for i, n in enumerate(COLUMNS)}
 
 
+def difference(left, right, samples=5000, seed=1729) -> dict:
+    """Left minus right on the same resampled sentences, averaged over seeds."""
+    rng, both = np.random.default_rng(seed), [np.stack(left), np.stack(right)]
+    size = both[0].shape[1]
+
+    def gap(rows):
+        totals = [side[:, rows].sum(1) for side in both]
+        a, b = ((t[:, :-1] / t[:, -1:]).mean(0) for t in totals)
+        return a - b
+
+    values = [gap(rng.integers(0, size, size)) for _ in range(samples)]
+    low, high = np.percentile(values, (2.5, 97.5), axis=0)
+    whole = gap(np.arange(size))
+    return {
+        n: {
+            "difference": float(whole[i]),
+            "low": float(low[i]),
+            "high": float(high[i]),
+        }
+        for i, n in enumerate(COLUMNS)
+    }
+
+
+def on_words(gold: list[dict], runs: list[list[dict]], chosen) -> dict[str, float]:
+    """Mean scores on the words for which ``chosen(token)`` holds."""
+    marks = [
+        correct(g, p)[[chosen(t) for t in g["tokens"]]]
+        for guesses in runs
+        for g, p in zip(gold, guesses, strict=True)
+    ]
+    return dict(zip(COLUMNS, np.concatenate(marks).mean(0).tolist()))
+
+
 def by_relation(gold: list[dict], runs: list[list[dict]]) -> dict[str, dict]:
     """Share of words of each gold relation with the right head and relation."""
     hits, seen = Counter(), Counter()
@@ -71,6 +104,38 @@ def by_relation(gold: list[dict], runs: list[list[dict]]) -> dict[str, dict]:
     return {
         n: {"words": seen[n] // len(runs), "las": hits[n] / seen[n]}
         for n, _ in seen.most_common()
+    }
+
+
+def distance_group(word: int, head: int) -> str:
+    """``word`` and ``head`` count from 1; head 0 is the root."""
+    if head == 0:
+        return "root"
+    apart = abs(word - head)
+    limits = ((1, "1"), (4, "2 to 4"), (9, "5 to 9"))
+    return next((name for limit, name in limits if apart <= limit), "10 or more")
+
+
+def errors(gold: list[dict], runs: list[list[dict]]) -> dict:
+    """Where the parser fails, over all seeds."""
+    hits, seen, confused, whole = Counter(), Counter(), Counter(), 0
+    for guesses in runs:
+        for g, p in zip(gold, guesses, strict=True):
+            whole += g["heads"] == p["heads"]
+            for i, (right, given) in enumerate(zip(g["heads"], p["heads"]), 1):
+                group = distance_group(i, right)
+                hits[group] += right == given
+                seen[group] += 1
+            for right, given in zip(g["labels"], p["upos"]):
+                if right != given:
+                    confused[f"{right} read as {given}"] += 1
+    wrong = confused.total()
+    return {
+        "uas_by_distance": {
+            n: {"words": seen[n] // len(runs), "uas": hits[n] / seen[n]} for n in seen
+        },
+        "complete_trees": whole / (len(gold) * len(runs)),
+        "share_of_upos_errors": {n: c / wrong for n, c in confused.most_common(8)},
     }
 
 

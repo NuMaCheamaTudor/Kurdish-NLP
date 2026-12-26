@@ -4,6 +4,17 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-26: Milestone 11, a Sorani parser (M6)
+
+- **Implemented:** parts of speech, features and dependency trees for Sorani, trained on Darbest (`src/kurdish_nlp/parsing/`). Five runs, 22 minutes each at full size. Details were registered in `ac14ac9`, weights
+  locked in `62a95eb`, and only then were the 500 verified sentences read.
+- **Result:** LAS 81.45, UAS 84.93, UPOS 96.22, UFeats 90.39 (three seeds). The official CoNLL 2018 script gives the same scores.
+- **Finding: the tagging score is mostly memory.** Each word's most frequent tag already gives 94.45 UPOS, because 96% of the words were seen in training. On unseen words the parser reaches 87.05, the word list 47.29.
+- **Tested:** the tree decoder against all possible trees of up to five words, CPU against GPU, resuming, padding, the API and a browser test with the real model.
+- **Studio:** the Grammar view draws the tree for right-to-left text. The parser is an experimental choice, not the default.
+- **Limits:** training labels by an LLM with unknown error rate; possibly dependent verification; non-commercial licence. Full account in the [results](parsing-results.md).
+- Verdict: **CONDITIONAL PASS.** The parser works on verified sentences of the same treebank. We know of no independent Sorani treebank to confirm it.
+
 ## 2026-12-26: Milestone 10, new data and a third protocol (M6)
 
 - **Five new releases**, pinned by hash: human Sorani NER (Karim 2026), POS derived from glossed Kurmanji narratives, UD Mukri and Zazaki, and unlabelled Wikipedia text for both

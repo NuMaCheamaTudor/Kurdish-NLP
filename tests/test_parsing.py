@@ -95,6 +95,12 @@ def test_metrics_by_hand():
         "las": 2 / 3,
         "las_subtypes": 1 / 3,
     }
+    wrong = evaluation.errors([gold], [[guess]])
+    assert wrong["complete_trees"] == 0
+    assert wrong["uas_by_distance"]["1"] == {"words": 2, "uas": 0.5}
+    assert wrong["share_of_upos_errors"] == {"VERB read as NOUN": 1}
+    unseen = evaluation.on_words([gold], [[guess]], lambda w: w in "b.")
+    assert unseen["upos"] == 0.5 and unseen["las"] == 0.5
     table = evaluation.counts([gold], [guess], punctuation=False)
     assert table.tolist() == [[1, 1, 2, 2, 1, 2]]
     with pytest.raises(ValueError):
@@ -176,6 +182,10 @@ def test_small_study_from_training_to_results(project):
     assert learned["upos"] > 0.95 and learned["ufeats"] > 0.95  # It learns the words.
     assert learned["las"] <= learned["uas"]
     assert "| baseline | 1 |" in results.markdown(found)
+    gap = found["parser_minus_baseline"]["las"]
+    baseline = found["systems"]["baseline"]["all_words"]["mean"]["las"]
+    assert gap["difference"] == pytest.approx(learned["las"] - baseline)
+    assert gap["low"] <= gap["difference"] <= gap["high"]
     for guess in experiment.read_predictions(
         project / experiment.RUNS / "parser-s1/predictions-test.jsonl"
     ):

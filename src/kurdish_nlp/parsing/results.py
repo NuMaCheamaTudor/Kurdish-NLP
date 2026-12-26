@@ -10,7 +10,17 @@ import numpy as np
 from kurdish_nlp.corpora.releases import encoded, load
 
 from .data import RELEASE, rows
-from .evaluation import COLUMNS, Baseline, by_relation, counts, interval, scores
+from .evaluation import (
+    COLUMNS,
+    Baseline,
+    by_relation,
+    counts,
+    difference,
+    errors,
+    interval,
+    on_words,
+    scores,
+)
 from .experiment import LOCK, RUNS, read_predictions
 
 OUTPUT = Path("docs/research/results/parsing")
@@ -63,10 +73,13 @@ def system(gold: list[dict], by_seed: dict[int, list[dict]]) -> dict:
 
 def collect(root: Path) -> dict:
     gold = load(root, RELEASE, "test")
-    locked, groups = json.loads((root / LOCK).read_text("utf-8"))["runs"], {}
+    locked = json.loads((root / LOCK).read_text("utf-8"))["runs"]
+    groups, development = {}, {}
     for name, entry in locked.items():
         found = read_predictions(root / RUNS / name / "predictions-test.jsonl")
         groups.setdefault(entry["arm"], {})[entry["seed"]] = found
+        run = json.loads((root / RUNS / name / "run.json").read_text("utf-8"))
+        development[name] = run["development"]["all_words"]
     training, readable = rows(root, "train"), rows(root, "test")
     baseline = Baseline(training)
     baseline.fit_direction(rows(root, "dev"))
@@ -78,7 +91,19 @@ def collect(root: Path) -> dict:
         "sentences": len(gold),
         "words": len(words),
         "words_not_in_training": sum(w not in known for w in words),
+        "scores_on_unseen_words": {
+            name: on_words(
+                readable, list(groups[name].values()), lambda w: w not in known
+            )
+            for name in ("parser", "baseline")
+        },
         "systems": {name: system(gold, runs) for name, runs in groups.items()},
+        "development_on_llm_labels": development,
+        "errors": errors(gold, list(groups["parser"].values())),
+        "parser_minus_baseline": difference(
+            [counts(gold, r) for r in groups["parser"].values()],
+            [counts(gold, groups["baseline"][0])],
+        ),
         "relations": by_relation(gold, list(groups["parser"].values())),
     }
 

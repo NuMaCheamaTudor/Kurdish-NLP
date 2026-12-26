@@ -109,7 +109,7 @@ const analysis = (value: number) => {
 const PARSER = {
   release: "treebank", sentences: 500, words: 8509,
   systems: { baseline: analysis(0.3), parser: analysis(0.8) },
-  relations: { nsubj: { words: 600, las: 0.75 } },
+  relations: { aux: { words: 12, las: 0.5 }, nsubj: { words: 600, las: 0.75 } },
 };
 
 type Reply = { status?: number; body: unknown };
@@ -232,6 +232,7 @@ describe("Benchmarks page", () => {
     expect(rows[1]).toContain("Parser, all training sentences80.0079.00 to 81.00");
     expect(rows[2]).toContain("Most frequent analysis30.00");
     const relations = within(screen.getByRole("table", { name: "Parser scores by relation" }));
+    expect(relations.getAllByRole("row")[1]).toHaveTextContent("nsubj"); // Most frequent first.
     expect(relations.getByRole("row", { name: /nsubj/ })).toHaveTextContent("nsubj · subject60075.00");
   });
 
