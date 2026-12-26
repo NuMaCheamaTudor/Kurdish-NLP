@@ -8,7 +8,10 @@ State of the project for whoever continues it. Updated 2026-12-26. Details are i
 | Item | Location |
 | --- | --- |
 | Validated, merged work | `main` |
-| Work in progress | None |
+| Work in progress | `feature/data-centric`: the data-centric study (M6), see below |
+| Rules of the data-centric study | `docs/research/data-centric-protocol.md` |
+| Runs of that study (not in Git) | `artifacts/datacentric/runs/<arm>-s<seed>/`, `artifacts/parsing/runs/` |
+| Installed Sorani parser (not in Git) | `models/parsing/sorani-parser-v1/` |
 | Installed distilled model (not in Git) | `models/multitask/kurdish-distilled-v1/` |
 | Rules for all evaluations | `docs/research/evaluation-protocol.md` |
 | Rules of the distillation study | `docs/research/distillation-protocol.md` |
@@ -39,6 +42,40 @@ State of the project for whoever continues it. Updated 2026-12-26. Details are i
 Possible next steps are listed at the end of the
 [results and discussion](docs/research/results-and-discussion.md#what-we-would-do-next).
 
+## Data-centric study (milestones 10 and 11, running)
+
+| Step | State |
+| --- | --- |
+| Six new data releases, protocol with amendments A1 to A3 | Finished |
+| Sorani parser: 5 runs, lock, one evaluation on 500 verified sentences, official-script audit, export | Finished; experimental. **Never repeat the evaluation** |
+| Specialists for Sorani NER and Kurmanji POS | First group trained and selected on development data |
+| Arms with Darbest and self-labelled text | Training |
+| Unified models | Waiting for the selected teachers |
+| Lock, held-out evaluation, audit, export, Studio | Waiting |
+| CKL corpus (Sorani POS) | Needs an access request on Zenodo: 10.5281/zenodo.21320625 |
+
+| Commit | Content |
+| --- | --- |
+| `746deb5` | Protocol, before the first model |
+| `ac14ac9` | Parser details, before the first parser |
+| `62a95eb` | Parser lock, before the verified sentences were read |
+| `bdda3ba` | Parser results and bundle digest |
+
+All commands in order. Each skips finished work and resumes an interrupted run:
+
+```bash
+export PYTHONPATH=src HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+P=.venv-ner/bin/python
+$P -m kurdish_nlp.parsing run && $P -m kurdish_nlp.parsing lock   # commit the lock
+$P -m kurdish_nlp.parsing test && $P -m kurdish_nlp.parsing results
+$P -m kurdish_nlp.parsing.audit conll18_ud_eval.py                # official script, hash in audit.py
+$P -m kurdish_nlp.parsing.inference export parser 1729 models/parsing/sorani-parser-v1
+$P -m kurdish_nlp.datacentric run --config configs/datacentric/specialists-v1.json   # then darbest-v1, text-v1, unified-v1
+$P -m kurdish_nlp.datacentric.selection ner pos teachers unified                     # development data only
+```
+
+Darbest and Karim cannot be fetched by script. Download them in a browser; the expected files and hashes are in `configs/corpora/sources.lock.json`.
+
 ## Distillation study (milestones 8 and 9)
 
 Finished. Results: [distillation-results.md](docs/research/distillation-results.md).
@@ -52,7 +89,7 @@ Finished. Results: [distillation-results.md](docs/research/distillation-results.
 | Punctuation analysis (post hoc) | Finished |
 | Export to the Studio (`models/multitask/kurdish-distilled-v1/`) | Finished; experimental, never the default |
 | Review of 400 Sorani labels | Waits for Sorani speakers. Form: `artifacts/distillation/review/review-form.html` |
-| Sorani NER corpus by Karim (2026) | Waits for a manual download, see below |
+| Sorani NER corpus by Karim (2026) | Arrived; used in the data-centric study |
 | Colab notebook on a real GPU | Not run |
 
 | Commit | Content |
@@ -61,11 +98,6 @@ Finished. Results: [distillation-results.md](docs/research/distillation-results.
 | `3e060ba` | Selection lock, before any held-out evaluation |
 | `c156a8c` | Held-out results |
 | `2890d65` | Export, punctuation analysis, written results |
-
-**Karim (2026).** Open <https://data.mendeley.com/datasets/8xvxmpwrv6/1> in a browser and save the file as
-`data/ner/raw/karim2026/karim2026.xlsx`. Its SHA-256 must be
-`9847040df189640dfac7a7c53193be6b19b3e88d063b65d86416274f5e65b3f3`. Then run `python -m kurdish_nlp.distillation.gold`. Register
-how it will be used before any model predicts on it.
 
 All commands in order. Each skips finished work and resumes an interrupted run:
 
@@ -155,5 +187,5 @@ git add configs/multitask/selection-v1.lock.json && git commit -m "exp(multitask
 - Trust weights do not apply to the cross-task path. The combined model therefore keeps errors that the
   noise-aware model drops. Fix this in a new study, on human labels not used so far.
 - Kurmanji POS has almost no Kurmanji training data. Treat it as experimental.
-- Dependency parsing and lemmatization are not available.
+- Sorani lemmatization is not available. The Sorani parser learned from labels written by an LLM.
 - `git stash` holds older notebook edits by the repository owner. They were not applied.

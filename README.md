@@ -16,7 +16,8 @@ to be checkable.
 | Kurmanji POS, 17 tags | Experimental: 119 Kurmanji training sentences | Test accuracy on UD 80.73 |
 | One joint model for all tasks | Validated; used in the web app | No measurable loss on three tasks, -1.31 on Kurmanji POS; [model card](docs/research/model-card-kurdish-joint-v1.md) |
 | Distilled joint model | Experimental option in the web app | Kurmanji POS +3.30, Sorani POS +0.85 over the joint model; no gain on NER; [results](docs/research/distillation-results.md) |
-| Dependency parsing, lemmatization | Not available | Historical v1 weights are missing |
+| Sorani parser: parts of speech, features, dependencies | Experimental option in the web app; trained on **labels by an LLM** | LAS 81.45 and UPOS 96.22 on 500 human-verified sentences; a word list alone reaches UPOS 94.45; [results](docs/research/parsing-results.md) |
+| Lemmatization, Kurmanji dependency parsing | Not available | Historical v1 weights are missing |
 
 See the [capability inventory](docs/research/inventory.md) for the full list and the
 [research journal](docs/research/journal.md) for progress.
@@ -77,6 +78,8 @@ src/kurdish_nlp/
   pos/         Kurmanji POS v2 data audit and preparation
   multitask/   shared-encoder training, evaluation, inference bundles
   distillation/ teachers, noise-aware training, controlled label noise, label review
+  datacentric/ new data, teacher ensembles, trust weights (study in progress)
+  parsing/     Sorani parser: tags, features, dependency trees
 apps/api/      FastAPI service
 apps/web/      Kurdish NLP Studio (React)
 configs/       experiment definitions and hash locks
@@ -90,7 +93,8 @@ historical v1 pipeline.
 ## Kurdish NLP Studio (local web app)
 
 A FastAPI service (`apps/api`) in front of the trained models, and a React app
-(`apps/web`) for language identification, named entities and part-of-speech tags.
+(`apps/web`) for language identification, named entities, part-of-speech tags and
+Sorani sentence structure.
 Sorani named entities use the verified v2 model when installed, with lazy loading,
 original-text offsets and interactive highlighting. The legacy NER and Kurmanji
 grammar pipelines remain registered; unavailable models are reported honestly.
