@@ -4,8 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from .acquire import fetch, load_lock
-from .releases import BUILDERS, build, verify
+from .acquire import defaults, fetch, load_lock
+from .releases import available, build, verify
 
 
 def main() -> None:
@@ -17,12 +17,12 @@ def main() -> None:
     try:
         if args.command == "fetch":
             lock = load_lock(args.root)
-            names = args.names or list(lock["sources"])
+            names = args.names or defaults(lock)
             result = [fetch(args.root, name, lock) for name in names]
         else:
             action = build if args.command == "build" else verify
             result = {}
-            for name in args.names or list(BUILDERS):
+            for name in args.names or available(args.root):
                 manifest = action(args.root, name)
                 result[name] = {
                     "content_sha256": manifest["content_sha256"],

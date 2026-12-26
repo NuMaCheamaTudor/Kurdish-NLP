@@ -18,7 +18,11 @@ from kurdish_nlp.ner.dataset import sha256
 from kurdish_nlp.ner.grouping import group_records, normalized_tokens, shingles
 from kurdish_nlp.pos.conllu import UPOS
 
-from .acquire import load_lock, verify_source
+from .acquire import load_lock, source_path, verify_source
+from .darbest import SILVER, VERIFIED, read_darbest
+from .karim import NAMES as KARIM_TYPES
+from .karim import read_karim
+from .multicast import read_multicast
 from .readers import (
     AGACKNER_TYPES,
     KUNER_TYPES,
@@ -285,6 +289,116 @@ def sorani_ner_external(root: Path, lock: dict):
     )
 
 
+def held_out(root: Path, language: str) -> list[dict]:
+    """Development and test text of every frozen task of one language."""
+    from kurdish_nlp.multitask.tasks import TASKS, records
+
+    names = [t for t in TASKS if t.startswith(language)]
+    rows = [r for t in names for s in ("dev", "test") for r in records(root, t, s)]
+    rows += [
+        r for s in ("dev", "test") for r in records(root, "lid", s)
+        if r["labels"] == language
+    ]  # fmt: skip
+    if language == "ckb":
+        return rows + load(root, "sorani-ner-external-v1.0", "test")
+    from kurdish_nlp.distillation.gold import morad
+
+    return rows + morad(root)[0]
+
+
+def sorani_ner_karim(root: Path, lock: dict):
+    """Split the original sentences; automatic copies can only enter training."""
+    from kurdish_nlp.multitask.tasks import records as frozen
+
+    source = lock["sources"]["karim2026"]
+    rows, audit = read_karim(source_path(root, source, "karim2026.xlsx"))
+    rows = [finalize(r, "karim2026") for r in rows]
+    originals = [r for r in rows if "copy_of" not in r]
+    merged, collapsed = collapse_exact(originals)
+    clean, overlapping = screen(merged, held_out(root, "ckb"))
+    quarantine = [{**r, "removed_from": "all"} for r in overlapping]
+    # Text that earlier models were trained on, and sentences that the authors
+    # labelled in two ways, cannot test anything. Their whole group goes to train.
+    known = [r for t in ("ckb-ner", "ckb-pos") for r in frozen(root, t, "train")]
+    known += [r for r in frozen(root, "lid", "train") if r["labels"] == "ckb"]
+    barred = {r["id"] for r in screen(clean, known)[1]}
+    barred |= {r["id"] for r in clean if None in r["labels"]}
+    splits = assign_groups(clean)
+    for split in ("dev", "test"):
+        groups = {r["group"] for r in splits[split] if r["id"] in barred}
+        splits["train"] += [r for r in splits[split] if r["group"] in groups]
+        splits[split] = [r for r in splits[split] if r["group"] not in groups]
+    splits, removed = isolate(splits)
+    text = {tuple(r["tokens"]) for r in splits["train"]}
+    parents = {r["id"] for r in originals if tuple(r["tokens"]) in text}
+    copies, _ = collapse_exact([r for r in rows if r.get("copy_of") in parents])
+    copies = [r for r in copies if tuple(r["tokens"]) not in text]
+    copies, leaking = screen(copies, splits["dev"] + splits["test"])
+    copies, also = screen(copies, held_out(root, "ckb"))
+    splits["train"] = sorted(splits["train"], key=lambda r: r["id"]) + copies
+    quarantine += removed
+    quarantine += [{**r, "removed_from": "copies"} for r in leaking + also]
+    notes = {
+        **audit,
+        **collapsed,
+        "training_only_because_seen_or_labelled_twice": len(barred),
+        "automatic_copies_in_train": len(copies),
+        "copies": "Training records with copy_of are automatic copies.",
+    }
+    return splits, quarantine, notes, ["karim2026"], ["O"] + _bio(KARIM_TYPES)
+
+
+def kurmanji_pos_glossed(root: Path, lock: dict):
+    """UPOS derived from human glosses. One whole narrative is development data."""
+    source = lock["sources"]["multicast-kmr"]
+    rows, audit = read_multicast(source_path(root, source, "utterances.csv"))
+    rows = [finalize(r, "multicast-kmr") for r in rows]
+    clean, overlapping = screen(rows, held_out(root, "kmr"))
+    dev = [r for r in clean if r["document"] == "muserz02"]
+    train = [r for r in clean if r["document"] != "muserz02"]
+    splits, quarantine = isolate({"train": train, "dev": dev, "test": []})
+    quarantine += [{**r, "removed_from": "all"} for r in overlapping]
+    audit["labels"] = "derived from glosses by corpora/multicast.py, not UPOS gold"
+    return splits, quarantine, audit, ["multicast-kmr"], list(UPOS)
+
+
+def ud_relatives(root: Path, lock: dict):
+    """Training files of the closest relatives with manual UD annotation."""
+    train = []
+    for source_id, name in (
+        ("ud-ckb-mukri", "ckb_mukri"),
+        ("ud-zza-zsd", "zza_zsd"),
+    ):
+        path = source_path(root, lock["sources"][source_id], f"{name}-ud-train.conllu")
+        train += [finalize(r, source_id) for r in read_conllu(path, name)]
+    train, overlapping = screen(train, held_out(root, "kmr") + held_out(root, "ckb"))
+    quarantine = [{**r, "removed_from": "train"} for r in overlapping]
+    splits = {"train": train, "dev": [], "test": []}
+    return splits, quarantine, {}, ["ud-ckb-mukri", "ud-zza-zsd"], list(UPOS)
+
+
+def sorani_ud_darbest(root: Path, lock: dict):
+    """LLM labels train; only the 500 human-verified sentences are test data."""
+    source = lock["sources"]["darbest"]
+    test = read_darbest(source_path(root, source, VERIFIED), "darbest-verified")
+    train, dev = (
+        read_darbest(source_path(root, source, name), f"darbest-{split}")
+        for name, split in zip(SILVER, ("train", "dev"))
+    )
+    splits = {"train": train, "dev": dev, "test": test}
+    splits = {s: [finalize(r, "darbest") for r in rows] for s, rows in splits.items()}
+    protected = held_out(root, "ckb")
+    quarantine = []
+    for split in ("train", "dev"):
+        splits[split], found = screen(splits[split], protected)
+        quarantine += [{**r, "removed_from": split} for r in found]
+    splits, removed = isolate(splits)
+    notes = {
+        "labels": "train and dev: LLM with expert correction; test: human-verified"
+    }
+    return splits, quarantine + removed, notes, ["darbest"], list(UPOS)
+
+
 def _bio(types) -> list[str]:
     return [f"{prefix}-{kind}" for kind in types for prefix in "BI"]
 
@@ -295,11 +409,22 @@ BUILDERS = {
     "kurmanji-pos-v2.1": kurmanji_pos,
     "ud-donors-v1.0": ud_donors,
     "sorani-ner-external-v1.0": sorani_ner_external,
+    "sorani-ner-karim-v1.0": sorani_ner_karim,
+    "kurmanji-pos-glossed-v1.0": kurmanji_pos_glossed,
+    "ud-relatives-v1.0": ud_relatives,
+    "sorani-ud-darbest-v1.0": sorani_ud_darbest,
 }
 
 
 def release_dir(root: Path, name: str) -> Path:
     return root / "data/corpora/releases" / name
+
+
+def available(root: Path) -> list[str]:
+    """Releases with a tracked identity. A builder without one was never run."""
+    path = root / "configs/corpora/releases.lock.json"
+    pinned = json.loads(path.read_text("utf-8")) if path.is_file() else {}
+    return [name for name in BUILDERS if name in pinned]
 
 
 def build(root: Path, name: str, output: Path | None = None) -> dict:

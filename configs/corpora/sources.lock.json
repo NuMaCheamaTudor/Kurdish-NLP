@@ -207,6 +207,141 @@
           "sha256": "abd309e838ee9486800d065ab53916ccdd1d7e59708774defd57976ef7a22c30"
         }
       }
+    },
+    "karim2026": {
+      "directory": "data/ner/raw/karim2026",
+      "language": "ckb",
+      "script": "Arab",
+      "task": "ner",
+      "license": "CC-BY-4.0",
+      "revision": "Mendeley Data 8xvxmpwrv6 version 1 (2026-09-22)",
+      "retrieved": "2026-12-26",
+      "access": "manual",
+      "annotation": "authors and two linguists, reported Cohen kappa 0.86; an unstated part is LLM-written text reviewed by native speakers; 12,011 of 26,365 sentences are automatic copies with swapped entities, which the description does not mention",
+      "citation": "https://doi.org/10.17632/8xvxmpwrv6.1",
+      "files": {
+        "karim2026.xlsx": {
+          "url": "https://data.mendeley.com/datasets/8xvxmpwrv6/1",
+          "sha256": "9847040df189640dfac7a7c53193be6b19b3e88d063b65d86416274f5e65b3f3"
+        }
+      }
+    },
+    "multicast-kmr": {
+      "directory": "data/corpora/sources/multicast-kmr",
+      "language": "kmr",
+      "script": "Latn",
+      "task": "glosses",
+      "license": "CC-BY-4.0",
+      "revision": "4399f198de25dd921ba58f972b5b7d42391f47ed",
+      "retrieved": "2026-12-26",
+      "annotation": "manual glosses and GRAID forms by linguists; no part-of-speech layer",
+      "citation": "https://multicast.aspra.uni-bamberg.de/#nkurd",
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/Multi-CAST/mcnkurd/4399f198de25dd921ba58f972b5b7d42391f47ed/LICENSE",
+          "sha256": "945fbcb37deca05bccd7c3ca0e261679f1f5373515504fdbad68f6f3cf6f49b9"
+        },
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/Multi-CAST/mcnkurd/4399f198de25dd921ba58f972b5b7d42391f47ed/README.md",
+          "sha256": "f1e7599c482dd1008dc56ebbe9bb1c40cd3d0a7a6b0c37f570e0f8790f1876f5"
+        },
+        "utterances.csv": {
+          "url": "https://raw.githubusercontent.com/Multi-CAST/mcnkurd/4399f198de25dd921ba58f972b5b7d42391f47ed/cldf/utterances.csv",
+          "sha256": "3d551fd9aeebdec0f2605e7212f2aa4b32952f65dbbe17e4b92de6baa16b6b8c"
+        },
+        "annotation-notes.pdf": {
+          "url": "https://raw.githubusercontent.com/Multi-CAST/mcnkurd/4399f198de25dd921ba58f972b5b7d42391f47ed/cldf/media/annotation-notes.pdf",
+          "sha256": "3b7f312b3aa6de63cee7a7305845ef28bdd4a7d82736a2440ad5593330cd66e6"
+        }
+      }
+    },
+    "ud-zza-zsd": {
+      "directory": "data/pos/external/zazaki_zsd",
+      "language": "zza",
+      "script": "Latn",
+      "task": "pos",
+      "license": "CC-BY-SA-4.0",
+      "revision": "a70fa3d46014e41cf79347b32fd346fa2cf9b48b",
+      "retrieved": "2026-12-26",
+      "annotation": "manual native UD (r2.19), spoken interviews; training file only",
+      "citation": "https://github.com/UniversalDependencies/UD_Zazaki-ZSD",
+      "files": {
+        "LICENSE.txt": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Zazaki-ZSD/a70fa3d46014e41cf79347b32fd346fa2cf9b48b/LICENSE.txt",
+          "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+        },
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Zazaki-ZSD/a70fa3d46014e41cf79347b32fd346fa2cf9b48b/README.md",
+          "sha256": "2754a8099d9d12212bd9fdb323836ef0a03b2edc650975e81d96bb7ed01e058b"
+        },
+        "zza_zsd-ud-train.conllu": {
+          "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Zazaki-ZSD/a70fa3d46014e41cf79347b32fd346fa2cf9b48b/zza_zsd-ud-train.conllu",
+          "sha256": "4b1bf756562bc9b1a8e9de15ad5010ebcdafc0bc185b6a981b7773637850aa01"
+        }
+      }
+    },
+    "kurcorpus": {
+      "directory": "data/corpora/sources/kurcorpus",
+      "language": "ckb, kmr, hac",
+      "script": "Arab, Latn",
+      "task": "text",
+      "license": "CC-BY-4.0",
+      "revision": "00ee721a810a4641d8e5bf7120821e8e8c6d329c",
+      "retrieved": "2026-12-26",
+      "access": "large",
+      "annotation": "none; unlabelled web text of unstated origin",
+      "citation": "https://doi.org/10.17632/fb5xhhn6m5.1",
+      "files": {
+        "KurCorpus.7z": {
+          "url": "https://huggingface.co/datasets/abdulhade/Kurdishcorpus/resolve/00ee721a810a4641d8e5bf7120821e8e8c6d329c/KurCorpus%202B%20Dataset_Normalized.7z",
+          "sha256": "06b868c9e67f198210735c2e7c33f1449b290f6a380e5dfe44764ddf360654f2"
+        }
+      }
+    },
+    "darbest": {
+      "directory": "data/corpora/sources/darbest",
+      "language": "ckb",
+      "script": "Arab",
+      "task": "pos, morphology, dependencies",
+      "license": "CC-BY-NC-4.0",
+      "revision": "Mendeley Data msy32gzj9j version 3 (2026-12-22)",
+      "access": "manual",
+      "annotation": "LLM with expert correction; 500 sentences verified by humans",
+      "citation": "https://doi.org/10.17632/msy32gzj9j.3",
+      "files": {
+        "README.md": {
+          "url": "https://data.mendeley.com/datasets/msy32gzj9j/3",
+          "sha256": "f33b4cc6aa083cb44ca041e903e7dd57066efb92af10af024dc397fe4fe1cd68"
+        },
+        "ku_darbest-ud-train.conllu": {
+          "url": "https://data.mendeley.com/datasets/msy32gzj9j/3",
+          "sha256": "8751ece971f2e850b0ae33f523dca29872094090d2ed39500cf55a6e94899f47"
+        },
+        "ku_darbest-ud-dev.conllu": {
+          "url": "https://data.mendeley.com/datasets/msy32gzj9j/3",
+          "sha256": "b5bed98e8810407c4e4564a352510faa20439596c8951ef61c63e7755e4ad1b3"
+        },
+        "ku_darbest-ud-test.conllu": {
+          "url": "https://data.mendeley.com/datasets/msy32gzj9j/3",
+          "sha256": "3cb59be5b4afdd24be26ab4e63ebc65eeb8ed721abedaec1175c0db81b93e729"
+        },
+        "ku_darbest-LLM-eval-500.conllu": {
+          "url": "https://data.mendeley.com/datasets/msy32gzj9j/3",
+          "sha256": "237b8c5f98fdafb17bb8211795b8f3872ffa4023a6efea58c8517dcae15febab"
+        }
+      }
+    },
+    "ckl": {
+      "directory": "data/corpora/sources/ckl",
+      "language": "ckb",
+      "script": "Arab",
+      "task": "pos",
+      "license": "CC-BY-NC-SA-4.0",
+      "revision": "Zenodo 21320625 version 1.0.0",
+      "access": "restricted",
+      "annotation": "manual, 86 tags; 30.3% of the tokens have more than one tag",
+      "citation": "https://doi.org/10.5281/zenodo.21320625",
+      "files": {}
     }
   }
 }

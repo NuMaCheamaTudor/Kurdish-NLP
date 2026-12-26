@@ -166,7 +166,9 @@ def test_tracked_lock_pins_revisions_and_donor_train_only():
     for source in lock["sources"].values():
         assert source["license"].startswith("CC-BY")
         for spec in source["files"].values():
-            assert source["revision"] in spec["url"]
+            # A manual source names a page with a version, not a pinned file.
+            manual = source.get("access") == "manual"
+            assert manual or source["revision"] in spec["url"]
     for donor in ("ud-fa-seraji", "ud-tr-boun"):
         names = " ".join(lock["sources"][donor]["files"])
         assert "test" not in names and "dev" not in names

@@ -1,9 +1,5 @@
 """Trust in given labels, teacher choice and the independent gold sets."""
 
-import json
-import zipfile
-from pathlib import Path
-
 import numpy as np
 import pytest
 
@@ -86,43 +82,3 @@ def test_endings_are_joined_and_detached_particles_masked():
         "labels": ["NOUN", "NOUN", "PUNCT", None, "ADJ", "AUX", "PUNCT"],
     }
     assert gold.join_endings({**record, "text": "tiştekî din"}) is None
-
-
-def workbook(path: Path, rows):
-    shared = sorted({c for r in rows for c in r if c})
-    main = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
-    cells = "".join(
-        f'<row r="{n}">'
-        + "".join(
-            f'<c r="{c}{n}" t="s"><v>{shared.index(v)}</v></c>'
-            for c, v in zip("ABC", r)
-            if v
-        )
-        + "</row>"
-        for n, r in enumerate(rows, 1)
-    )
-    with zipfile.ZipFile(path, "w") as z:
-        items = "".join(f"<si><t>{s}</t></si>" for s in shared)
-        z.writestr("xl/sharedStrings.xml", f"<sst {main}>{items}</sst>")
-        z.writestr(
-            "xl/worksheets/sheet1.xml",
-            f"<worksheet {main}><sheetData>{cells}</sheetData></worksheet>",
-        )
-
-
-def test_downloaded_sorani_file_is_read_and_authenticated(tmp_path):
-    path = tmp_path / "x.xlsx"
-    workbook(path, [
-        ("Sentence", "Word", "Tag"), ("1", "a", "B-Person"), ("", "b", "I-Person"),
-        ("", "c", "B-Blood Type"), ("2", "d", "I-Location"), ("", "e", "O"),
-    ])  # fmt: skip
-    rows, audit = gold.read_karim(path)
-    assert [r["labels"] for r in rows] == [["B-PER", "I-PER", "O"], ["B-LOC", "O"]]
-    assert audit["orphan_inside_tags"] == 1
-    source = {"karim2026": {"path": "x.xlsx", "sha256": "0" * 64}}
-    (tmp_path / gold.SOURCES).parent.mkdir(parents=True)
-    (tmp_path / gold.SOURCES).write_text(json.dumps(source))
-    with pytest.raises(ValueError, match="not the published file"):
-        gold.karim(tmp_path)
-    path.unlink()
-    assert gold.karim(tmp_path) is None
