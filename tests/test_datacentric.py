@@ -243,6 +243,11 @@ def test_stopping_rule_and_selection_need_the_registered_seeds(tmp_path):
         finish("ner-original", seed, 0.71)
         finish("ner-kurmanji", seed, 0.72)
     assert selection.group(tmp_path, "ner")["selected"] == "ner-kurmanji"
+    # A later arm raises the best score. A finished arm was still never stopped.
+    finish("ner-text", 1729, 0.75)
+    result = selection.group(tmp_path, "ner")
+    assert result["stopped_after_one_seed"] == ["ner-copies"]
+    assert result["need_more_seeds"] == ["ner-text"]
 
 
 def test_selection_never_reads_a_test_part():
