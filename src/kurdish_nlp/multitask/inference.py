@@ -17,6 +17,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
+from kurdish_nlp.corpora.orthography import normalize_sorani
 from kurdish_nlp.corpora.releases import encoded
 from kurdish_nlp.ner.dataset import sha256, spans
 
@@ -29,8 +30,16 @@ from .tokenizer import segment
 BUNDLES = (
     Path("configs/multitask/deployment-v1.lock.json"),
     Path("configs/distillation/deployment-v1.lock.json"),
+    Path("configs/datacentric/deployment-v1.lock.json"),
 )
 TOKENIZER_FILES = ("tokenizer.json", "tokenizer_config.json", "sentencepiece.bpe.model")
+
+
+def known_heads() -> dict[str, tuple[str, ...]]:
+    """Labels of every task that a bundle of any study may contain."""
+    import kurdish_nlp.datacentric.tasks  # noqa: F401  # Registers the newer tasks.
+
+    return {name: HEADS[task.head] for name, task in TASKS.items()}
 
 
 class BundleError(ValueError):
@@ -105,8 +114,9 @@ def inspect(directory: Path, *, verify_files: bool = False, pinned: str | None =
         raise BundleError("Model bundle differs from the released version.")
     if any(p.is_symlink() for p in directory.iterdir()) or present != set(files):
         raise BundleError("Model bundle files are missing or unexpected.")
+    heads = known_heads()
     for task, labels in manifest["tasks"].items():
-        if task not in TASKS or tuple(labels) != HEADS[TASKS[task].head]:
+        if heads.get(task) != tuple(labels):
             raise BundleError("Model bundle labels do not match this code version.")
     if verify_files:
         for name, digest in files.items():
@@ -154,6 +164,8 @@ class Tagger:
 
         if task not in self.tasks:
             raise BundleError(f"This model has no {task!r} head.")
+        if task in self.manifest.get("respelled", ()):  # As in its training.
+            tokens = [normalize_sorani(t) for t in tokens]
         is_lid = TASKS[task].kind == "lid"
         labels = HEADS["lid"][0] if is_lid else [None] * len(tokens)  # Never scored.
         return predict(
@@ -183,10 +195,10 @@ class Tagger:
         A head that never saw punctuation in training labels it at random, so for
         such a task punctuation at the edge of a span is dropped.
         """
-        words = self.tokens(text, task)
-        found = []
+        words, found = self.tokens(text, task), []
+        unseen = UNSEEN | set(self.manifest.get("trained_without_punctuation", ()))
         for first, stop, kind in spans([w["label"] for w in words]):
-            if task in UNSEEN:
+            if task in unseen:
                 first, stop = trim([w["text"] for w in words], first, stop)
                 if first == stop:
                     continue
@@ -222,6 +234,7 @@ def main() -> None:
     packing.add_argument("--root", type=Path, default=Path.cwd())
     tagging = commands.add_parser("tag")
     tagging.add_argument("bundle", type=Path)
+    known_heads()
     tagging.add_argument("task", choices=[t for t in TASKS if TASKS[t].kind != "lid"])
     tagging.add_argument("text")
     tagging.add_argument("--device", default="cpu")

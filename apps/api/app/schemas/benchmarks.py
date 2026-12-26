@@ -143,6 +143,58 @@ class DistillationResponse(BaseModel):
     )
 
 
+class TypeScore(BaseModel):
+    precision: float
+    recall: float
+    f1: float
+
+
+class DataCentricResponse(BaseModel):
+    """The tracked result file of the data-centric study."""
+
+    missing_runs: list[str]
+    selected: dict[str, str] = Field(description="Arm chosen per group, on development data.")
+    scores: dict[str, dict[str, StudyScore]]
+    comparisons: list[StudyComparison]
+    by_type: dict[str, dict[str, dict[str, TypeScore]]] = Field(
+        default={}, description="Data set, system, entity type."
+    )
+
+
+class ParserScores(BaseModel):
+    upos: float
+    ufeats: float
+    uas: float
+    las: float
+    las_subtypes: float
+
+
+class ParserSummary(BaseModel):
+    mean: ParserScores
+    interval: dict[str, tuple[float, float]] = Field(description="95%, over sentences.")
+
+
+class ParserSystem(BaseModel):
+    seeds: int
+    all_words: ParserSummary
+    without_punctuation: ParserSummary
+
+
+class RelationScore(BaseModel):
+    words: int
+    las: float
+
+
+class ParserResponse(BaseModel):
+    """The tracked result file of the Sorani parser."""
+
+    release: str
+    sentences: int
+    words: int
+    systems: dict[str, ParserSystem]
+    relations: dict[str, RelationScore]
+
+
 class Dataset(BaseModel):
     release: str
     title: str
@@ -151,7 +203,7 @@ class Dataset(BaseModel):
     script: str
     license: str
     reference: str
-    label_quality: Literal["human", "corrected", "silver", "source"]
+    label_quality: Literal["human", "corrected", "silver", "source", "derived", "none"]
     labels_made_by: str
     caution: str
     records: dict[Literal["train", "dev", "test"], int]

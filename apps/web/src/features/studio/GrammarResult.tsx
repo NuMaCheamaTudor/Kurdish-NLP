@@ -4,6 +4,8 @@ import { cx } from "../../lib/cx";
 import { formatPercent } from "../../lib/format";
 import { firstStrongDirection } from "../../lib/text";
 import type { GrammarResult as GrammarData } from "../../lib/types";
+import { DependencyTree } from "./DependencyTree";
+import { bySentence, isRoot, meaning } from "./tree";
 
 // Colour groups related tags. The tag itself is always printed as well.
 const GROUPS: [string, string][] = [
@@ -60,6 +62,24 @@ export function GrammarResult({ result }: { result: GrammarData }) {
         ))}
       </ul>
 
+      {hasDependency && (
+        <section aria-label="Sentence structure" className="mt-5 border-t border-line pt-4">
+          <p className="mb-2 text-[12.5px] font-medium text-ink-3">Structure</p>
+          <div className="space-y-4">
+            {bySentence(result).map((sentence) => (
+              <DependencyTree
+                key={sentence[0]!.index}
+                tokens={sentence}
+                direction={direction}
+                selected={selected}
+                onSelect={setSelected}
+              />
+            ))}
+          </div>
+          <p className="mt-2 text-[12px] text-ink-3">Each arrow points from a word to one that depends on it.</p>
+        </section>
+      )}
+
       <div className="mt-5 -mx-1 overflow-x-auto px-1">
         <table className="w-full text-left text-[12.5px]">
           <caption className="sr-only">Tokens with their analysis</caption>
@@ -106,13 +126,30 @@ export function GrammarResult({ result }: { result: GrammarData }) {
       </div>
 
       {active && (
-        <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-lg bg-wash px-3 py-2.5 text-[12.5px]">
+        <dl
+          aria-label="Selected word"
+          className="sticky bottom-3 mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-lg border border-line bg-wash px-3 py-2.5 text-[12.5px] shadow-card"
+        >
           <dt className="text-ink-3">Token</dt>
           <dd dir="auto" className="[unicode-bidi:plaintext]">{active.text}</dd>
           {active.tag && (
             <>
               <dt className="text-ink-3">Tag</dt>
               <dd className="font-mono text-[12px]">{active.tag}</dd>
+            </>
+          )}
+          {active.dep && (
+            <>
+              <dt className="text-ink-3">Relation</dt>
+              <dd>
+                <span className="font-mono text-[12px]">{active.dep}</span>
+                {meaning(active.dep) && <span className="text-ink-2"> · {meaning(active.dep)}</span>}
+                {!isRoot(active) && (
+                  <span className="text-ink-2">
+                    {" "}of <bdi>{tokens.find((token) => token.index === active.head)?.text}</bdi>
+                  </span>
+                )}
+              </dd>
             </>
           )}
           {Object.keys(active.morph).length > 0 && (

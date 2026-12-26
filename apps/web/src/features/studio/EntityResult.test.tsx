@@ -36,6 +36,7 @@ describe("EntityResult", () => {
     await userEvent.click(mark);
     const details = screen.getByText("Offsets").closest("dl")!;
     expect(within(details).getByText(`${START}–${START + 6}`)).toBeInTheDocument();
+    expect(within(details).getByText("· place")).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Entity labels" })).toHaveTextContent("LOC 1");
   });
 });

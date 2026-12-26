@@ -205,3 +205,31 @@ test("benchmarks page shows the distillation study", async ({ page, request }) =
   const damaged = page.getByRole("region", { name: "Training on labels damaged on purpose" });
   await expect(damaged.getByRole("row", { name: /^Undamaged labels/ })).toBeVisible();
 });
+
+test("the Sorani parser draws one tree per sentence", async ({ page, request }) => {
+  const { models } = await (await request.get("/api/v1/models")).json();
+  const parser = models.find((m: { id: string }) => m.id === "sorani-parser");
+  test.skip(!parser || parser.status === "unavailable", "The Sorani parser is not installed on this server.");
+  test.setTimeout(120_000); // The first request loads and hashes 1.1 GB.
+  const text = "منداڵەکان لە باخچەکە یاری دەکەن. ئەمڕۆ هەوا خۆشە.";
+  const response = await request.post("/api/v1/analyze", {
+    data: { text, task: "grammar", language: "ckb", task_model: "sorani-parser" }, timeout: 90_000,
+  });
+  expect(response.status()).toBe(200);
+  const { tokens, sentences } = (await response.json()).grammar;
+  expect(sentences).toHaveLength(2);
+  expect(tokens.filter((t: { index: number; head: number }) => t.index === t.head)).toHaveLength(2);
+  await page.goto("/");
+  await page.evaluate(() => localStorage.setItem("knlp.taskModel", JSON.stringify("sorani-parser")));
+  await page.reload();
+  await editor(page).fill(text);
+  await page.getByRole("radio", { name: "Grammar" }).click();
+  await page.getByRole("combobox", { name: "Language" }).selectOption("ckb");
+  await page.getByRole("button", { name: /Analyze/ }).click();
+  const trees = results(page).getByRole("list", { name: "Dependency tree" });
+  await expect(trees).toHaveCount(2);
+  await expect(trees.getByRole("button")).toHaveCount(tokens.length);
+  const root = tokens.find((t: { index: number; head: number }) => t.index === t.head);
+  await trees.first().getByRole("button", { name: `${root.text}, root`, exact: true }).click();
+  await expect(results(page).getByText("Morphology")).toBeVisible();
+});

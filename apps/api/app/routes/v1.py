@@ -13,8 +13,10 @@ from app.schemas.analyze import AnalyzeRequest, AnalyzeResponse
 from app.schemas.benchmarks import (
     BenchmarksResponse,
     ControlledArm,
+    DataCentricResponse,
     DatasetsResponse,
     DistillationResponse,
+    ParserResponse,
     WithoutPunctuation,
 )
 from app.schemas.common import ErrorResponse, LanguageDetail
@@ -97,6 +99,24 @@ def distillation(request: Request) -> DistillationResponse:
         value["punctuation"] = {arm: without_punctuation(entry) for arm, entry in systems.items()}
     value["propagation"] = value.get("propagation") or None
     return DistillationResponse.model_validate(value)
+
+
+@router.get("/benchmarks/data-centric", response_model=DataCentricResponse, tags=["models"])
+def data_centric(request: Request) -> DataCentricResponse:
+    """Held-out results of the data-centric study."""
+    path = request.app.state.settings.results_dir / "datacentric" / "test.json"
+    if not path.is_file():
+        raise ApiError(404, "no_benchmarks", "No data-centric results have been published yet.")
+    return DataCentricResponse.model_validate_json(path.read_bytes())
+
+
+@router.get("/benchmarks/parser", response_model=ParserResponse, tags=["models"])
+def parser(request: Request) -> ParserResponse:
+    """Scores of the Sorani parser on the sentences that people verified."""
+    path = request.app.state.settings.results_dir / "parsing" / "test.json"
+    if not path.is_file():
+        raise ApiError(404, "no_benchmarks", "No parser results have been published yet.")
+    return ParserResponse.model_validate_json(path.read_bytes())
 
 
 def without_punctuation(entry: dict) -> WithoutPunctuation:

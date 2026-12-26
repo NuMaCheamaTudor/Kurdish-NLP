@@ -4,6 +4,34 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-26: Milestone 11, a Sorani parser (M6)
+
+- **Implemented:** parts of speech, features and dependency trees for Sorani, trained on Darbest (`src/kurdish_nlp/parsing/`). Five runs, 22 minutes each at full size. Details were registered in `ac14ac9`, weights
+  locked in `62a95eb`, and only then were the 500 verified sentences read.
+- **Result:** LAS 81.45, UAS 84.93, UPOS 96.22, UFeats 90.39 (three seeds). The official CoNLL 2018 script gives the same scores.
+- **Finding: the tagging score is mostly memory.** Each word's most frequent tag already gives 94.45 UPOS, because 96% of the words were seen in training. On unseen words the parser reaches 87.05, the word list 47.29.
+- **Tested:** the tree decoder against all possible trees of up to five words, CPU against GPU, resuming, padding, the API and a browser test with the real model.
+- **Studio:** the Grammar view draws the tree for right-to-left text. The parser is an experimental choice, not the default.
+- **Limits:** training labels by an LLM with unknown error rate; possibly dependent verification; non-commercial licence. Full account in the [results](parsing-results.md).
+- Verdict: **CONDITIONAL PASS.** The parser works on verified sentences of the same treebank. We know of no independent Sorani treebank to confirm it.
+
+## 2026-12-26: Milestone 10, new data and a third protocol (M6)
+
+- **Five new releases**, pinned by hash: human Sorani NER (Karim 2026), POS derived from glossed Kurmanji narratives, UD Mukri and Zazaki, and unlabelled Wikipedia text for both
+  dialects. All rebuild to the same hashes. See the [dataset cards](datasets.md).
+- **Finding: 12,011 of 26,365 sentences in Karim's file are automatic copies** with swapped entities. The description does not say so. They never enter development
+  or test data.
+- **Finding: label noise in that corpus.** Repeated sentences disagree on 7.0% of their words.
+- **Finding: KurCorpus 2B has no Latin-script text at all** (155,307,417 lines read), and most of it reads like translated books cut into lines. Not used. Wikipedia took its place.
+- **Finding: two spellings of ە.** 17.2% of Karim's words use the older one, which the tokenizer cuts in two. New models read one spelling.
+- **Darbest arrived later that day**, downloaded by hand: 69,000 Sorani sentences with parts of speech, morphology and dependencies. The labels come from an LLM; 500 sentences were
+  verified by people and serve as test data. This makes a Sorani parser possible.
+- **Not available:** CKL needs the authors' permission.
+- **Defect found and fixed.** The list of held-out texts depended on which modules were loaded, so the Wikipedia text had not been compared with the two newest evaluation
+  parts. No sentence overlapped. The list is now explicit.
+- **Protocol** registered in `746deb5` before any model of this study was trained.
+- Verdict: **PASS** for the data and the protocol.
+
 ## 2026-12-26: Milestone 9, noise-aware distillation (M5)
 
 Exploratory study with its own [protocol](distillation-protocol.md). Full account in the

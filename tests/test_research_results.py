@@ -11,6 +11,8 @@ RESEARCH = ROOT / "docs/research"
 PAGES = (
     "results-and-discussion.md",
     "distillation-results.md",
+    "parsing-results.md",
+    "model-card-sorani-parser-v1.md",
     "model-card-kurdish-joint-v1.md",
     "model-card-distillation-teachers.md",
     "model-card-kurdish-distilled-v1.md",

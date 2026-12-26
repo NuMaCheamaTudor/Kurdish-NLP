@@ -43,7 +43,10 @@ def test_manifest_agrees_with_the_earlier_locks():
     sources = json.loads((ROOT / "configs/corpora/sources.lock.json").read_text())[
         "sources"
     ]
-    for source in sources.values():
+    # Sources added after the study carry their own retrieval date or access rule.
+    first = [s for s in sources.values() if not {"retrieved", "access"} & set(s)]
+    assert len(first) == 8
+    for source in first:
         for name, spec in source["files"].items():
             assert files[f"{source['directory']}/{name}"]["sha256"] == spec["sha256"]
 

@@ -120,6 +120,32 @@ def _spreadsheet(path: Path):
         yield int(row.get("r")), cells.get("A"), cells.get("B"), cells.get("C")
 
 
+def sheet_rows(path: Path):
+    """Cells A to C as text. Streams, because the file has 420,896 rows."""
+    with zipfile.ZipFile(path) as archive:
+        shared = []
+        with archive.open("xl/sharedStrings.xml") as stream:
+            for _, node in ElementTree.iterparse(stream):
+                if node.tag == SHEET + "si":
+                    shared.append("".join(t.text or "" for t in node.iter(SHEET + "t")))
+                    node.clear()
+        with archive.open("xl/worksheets/sheet1.xml") as stream:
+            for _, node in ElementTree.iterparse(stream):
+                if node.tag != SHEET + "row":
+                    continue
+                cells = {}
+                for cell in node.iter(SHEET + "c"):
+                    value = cell.find(SHEET + "v")
+                    if value is not None:
+                        text = value.text or ""
+                        column = re.match("[A-Z]+", cell.get("r")).group()
+                        cells[column] = (
+                            shared[int(text)] if cell.get("t") == "s" else text
+                        )
+                yield tuple(cells.get(c, "").strip() for c in "ABC")
+                node.clear()
+
+
 def read_sorani_pos(path: Path) -> tuple[list[dict], dict]:
     """Token/POS/Sentence rows -> passages.
 

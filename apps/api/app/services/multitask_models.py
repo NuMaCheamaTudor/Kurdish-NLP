@@ -1,7 +1,7 @@
 """Task models served from shared multitask bundles.
 
-There are two bundles: the joint model, and the same architecture trained with
-teachers. All tasks of a bundle share one encoder, so its weights are verified and
+The bundles are the joint model, the same architecture trained with teachers, and
+two models of the data-centric study with better training data. All tasks of a bundle share one encoder, so its weights are verified and
 loaded once, on first use. Each task is registered as its own model, which lets the routing in
 ``analysis`` treat it exactly like a spaCy pipeline.
 """
@@ -68,10 +68,37 @@ DISTILLED = {
     for task, (kind, language, name, _, labels) in SERVED.items()
 }
 
+# Models of the data-centric study. Their Sorani entity types differ from v2.
+SORANI_V3 = {
+    "ckb-ner-v3": (
+        "entities",
+        "ckb",
+        "Sorani NER v3 (experimental)",
+        "Trained on human labels, with 15 types such as places, attacks and money.",
+        "Manual labels",
+    )
+}
+UNIFIED = {
+    "ckb-ner-v3": (*SORANI_V3["ckb-ner-v3"][:2], "Sorani NER (unified)",
+                   *SORANI_V3["ckb-ner-v3"][3:]),
+    **{
+        task: (
+            kind,
+            language,
+            f"{name.partition(' (')[0]} (unified)",
+            "One model for all tasks, trained on better data. Experimental.",
+            labels,
+        )
+        for task, (kind, language, name, _, labels) in SERVED.items()
+        if task != "ckb-ner"
+    },
+}  # fmt: skip
+
 PARTS = {"ud": "UD", "bezeyni": "Bezeyni"}
 # Independent human labels, if the bundle was scored on them.
 INDEPENDENT = {
     "ckb-ner": ("agackner", "sorani-ner-external-v1.0 (AgaCKNER)"),
+    "ckb-ner-v3": ("agackner", "sorani-ner-external-v1.0 (AgaCKNER)"),
     "kmr-pos": ("morad2024", "Morad et al. (2024)"),
 }
 
@@ -113,8 +140,13 @@ class SharedBundle:
                 return
             self.reasons = missing_packages("torch", "transformers", "safetensors")
 
+    def _open(self) -> Any:
+        from kurdish_nlp.multitask.inference import Tagger
+
+        return Tagger.load(self.path, device=self.device, pinned=self._pinned())
+
     def load(self) -> None:
-        from kurdish_nlp.multitask.inference import BundleError, Tagger
+        from kurdish_nlp.multitask.inference import BundleError
 
         self.prepare()
         with self.lock:
@@ -122,7 +154,7 @@ class SharedBundle:
                 return
             self.attempted = True
             try:
-                self.tagger = Tagger.load(self.path, device=self.device, pinned=self._pinned())
+                self.tagger = self._open()
             except ImportError:
                 self.reasons = ["PyTorch and Transformers are not installed."]
             except BundleError as error:
@@ -138,12 +170,17 @@ class MultitaskTaskModel:
     framework = "PyTorch + XLM-RoBERTa"
 
     def __init__(
-        self, bundle: SharedBundle, task: str, family: str = "multitask", served: dict = SERVED
+        self,
+        bundle: SharedBundle,
+        task: str,
+        family: str = "multitask",
+        served: dict = SERVED,
+        model_id: str | None = None,
     ) -> None:
         kind, language, name, description, self.label_source = served[task]
         self.bundle, self.task = bundle, task
         self.spec = TaskModelSpec(
-            id=f"{family}-{task}",
+            id=model_id or f"{family}-{task}",
             task=kind,  # type: ignore[arg-type]
             name=name,
             description=description,
@@ -258,3 +295,14 @@ def multitask_models(path: Path | None, device: str = "cpu") -> list[MultitaskTa
 def distilled_models(path: Path | None, device: str = "cpu") -> list[MultitaskTaskModel]:
     bundle = SharedBundle(path, device)
     return [MultitaskTaskModel(bundle, task, "distilled", DISTILLED) for task in DISTILLED]
+
+
+def data_centric_models(
+    specialist: Path | None, unified: Path | None, device: str = "cpu"
+) -> list[MultitaskTaskModel]:
+    """Two bundles: the Sorani NER specialist, and one model for all tasks."""
+    alone, shared = SharedBundle(specialist, device), SharedBundle(unified, device)
+    return [
+        MultitaskTaskModel(alone, "ckb-ner-v3", served=SORANI_V3, model_id="sorani-ner-v3"),
+        *(MultitaskTaskModel(shared, task, "unified", UNIFIED) for task in UNIFIED),
+    ]

@@ -9,6 +9,8 @@ const QUALITY: Record<Dataset["label_quality"], string> = {
   corrected: "Corrected machine labels",
   silver: "Mostly automatic labels",
   source: "Labels from the source",
+  derived: "Derived from human glosses",
+  none: "No labels",
 };
 
 export function DatasetList({ datasets }: { datasets: Dataset[] }) {

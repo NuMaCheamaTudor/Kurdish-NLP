@@ -2,8 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Button } from "../components/Button";
 import { SelectField } from "../components/SelectField";
+import { DataCentricStudy } from "../features/benchmarks/DataCentricStudy";
 import { DatasetList } from "../features/benchmarks/DatasetList";
 import { DistillationStudy } from "../features/benchmarks/DistillationStudy";
+import { ParserResults } from "../features/benchmarks/ParserResults";
 import { Name, Section, Table, Value } from "../features/benchmarks/parts";
 import { ScoreChart } from "../features/benchmarks/ScoreChart";
 import { pairedResult, points, signed, systemName, systemsFor, TASKS, type System } from "../features/benchmarks/systems";
@@ -11,19 +13,25 @@ import { useLatestRequest } from "../hooks/useLatestRequest";
 import { api } from "../lib/api";
 import { cx } from "../lib/cx";
 import { csvLine, download } from "../lib/export";
-import type { Ablation, BenchmarksResponse, Comparison, DatasetsResponse, DistillationResponse } from "../lib/types";
+import type { Ablation, BenchmarksResponse, Comparison, DataCentricResponse, DatasetsResponse, DistillationResponse, ParserResponse } from "../lib/types";
 
 export function BenchmarksPage() {
   const { status, data, error, run } = useLatestRequest<BenchmarksResponse>();
   const datasets = useLatestRequest<DatasetsResponse>();
   const distillation = useLatestRequest<DistillationResponse>();
   const runDatasets = datasets.run;
+  const dataCentric = useLatestRequest<DataCentricResponse>();
+  const parser = useLatestRequest<ParserResponse>();
+  const runParser = parser.run;
   const runDistillation = distillation.run;
+  const runDataCentric = dataCentric.run;
   const load = useCallback(() => {
     void run((signal) => api.benchmarks(signal));
     void runDatasets((signal) => api.datasets(signal));
     void runDistillation((signal) => api.distillation(signal));
-  }, [run, runDatasets, runDistillation]);
+    void runDataCentric((signal) => api.dataCentric(signal));
+    void runParser((signal) => api.parser(signal));
+  }, [run, runDatasets, runDistillation, runDataCentric, runParser]);
   useEffect(load, [load]);
 
   return (
@@ -47,8 +55,10 @@ export function BenchmarksPage() {
       )}
       <div className="space-y-8">
         {data && <Results data={data} />}
-        {/* An optional second study: without results the page simply lacks this part. */}
+        {/* Optional later studies: without results the page simply lacks these parts. */}
         {distillation.data && <DistillationStudy data={distillation.data} />}
+        {dataCentric.data && <DataCentricStudy data={dataCentric.data} />}
+        {parser.data && <ParserResults data={parser.data} />}
         {datasets.data && (
           <Section title="Data" note="Every corpus behind these results. Counts are sentences or text segments.">
             <DatasetList datasets={datasets.data.datasets} />

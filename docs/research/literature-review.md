@@ -55,6 +55,14 @@ priority claim about either.
 - **KLPT** (Ahmadi 2020) is the main general Kurdish toolkit: preprocessing, stemming,
   tokenization, lemmatization and transliteration.
 
+## Kurdish syntax and morphology
+
+- **Darbest** (Abdullah and Nabi 2026) is the first large Sorani treebank that we know of: 69,000 sentences, labelled by an LLM and partly corrected. Its description gives no parsing scores, and a search on
+  2026-12-26 found none for Sorani elsewhere. Our parser therefore has only simple baselines to be compared with.
+- **UD Kurmanji** took part in the CoNLL shared tasks as a low-resource language.
+- **Dozat and Manning (2017)** score every pair of words with a biaffine function and train heads and relations as two classification tasks. We use their scorer and layer sizes on top of XLM-R.
+- **Zeman et al. (2018)** define the scores of the CoNLL 2018 shared task, which we follow. Their LAS ignores relation subtypes such as the *poss* in *nmod:poss*.
+
 ## Text classification for dialect identification
 
 **fastText** (Joulin et al. 2017) is often on par with neural classifiers at a fraction
@@ -101,6 +109,15 @@ identification in one model and compares it with single-task models under a fixe
 protocol. This statement is limited to the sources above and a non-exhaustive search. It
 is not a claim to be first.
 
+## Learning from unlabelled text and from ensembles
+
+- **Self-training.** A model labels new text and a student learns from it. **Xie et al. (2019)** do this with a teacher that labels without noise and a student
+  trained with noise such as dropout. Our text arms follow that pattern, with one round and a student of equal size.
+- **Oliver et al. (2018)** show that semi-supervised methods look better than they are when the baseline gets less tuning, and that unlabelled data from other classes can hurt.
+  We therefore keep all settings equal and compare filtered with unfiltered labels.
+- **Lakshminarayanan et al. (2016)** average the probabilities of networks that differ only in their random start. The average is better calibrated than one network. Our
+  teachers are such ensembles of three.
+
 ## References
 
 - Abdalla, B., Nabi, R. M., Eshkiki, H., Caraffini, F. (2025). *Named Entity Recognition
@@ -108,30 +125,42 @@ is not a claim to be first.
   arXiv:2511.22315. Data: 10.17632/b3wvj6jgx8.2.
 - Abdullah, A. A., et al. (2024). *NER-RoBERTa: Fine-Tuning RoBERTa for Named Entity
   Recognition (NER) within low-resource languages.* arXiv:2412.15252.
+- Abdullah, G., Nabi, R. (2026). *Darbest Dataset: A Large-Scale Universal Dependencies Treebank for
+  Central Kurdish (Standard Sorani).* Mendeley Data. 10.17632/msy32gzj9j.3.
 - Ahmadi, S. (2020). *KLPT - Kurdish Language Processing Toolkit.* NLP-OSS.
   aclanthology.org/2020.nlposs-1.11
+- Al-Raghefy, H., Maghdid, H. S., Taher, A. H. (2026). *CKL Corpus: A Manually Annotated Central
+  Kurdish Corpus for Part-of-Speech Tagging.* Zenodo. 10.5281/zenodo.21320625.
 - Chovyan, W., Nabi, R. (2025). *Adyan: automated annotating named entity recognition
   dataset for Sorani Kurdish language.* PMC12433466. Data: 10.17632/6gffcrcj75.2.
 - Clark, K., Luong, M.-T., Khandelwal, U., Manning, C. D., Le, Q. V. (2019). *BAM! Born-Again
   Multi-Task Networks for Natural Language Understanding.* arXiv:1907.04829.
 - Conneau, A., et al. (2020). *Unsupervised Cross-lingual Representation Learning at
   Scale.* ACL. aclanthology.org/2020.acl-main.747
+- Dozat, T., Manning, C. D. (2017). *Deep Biaffine Attention for Neural Dependency Parsing.* ICLR.
+  arXiv:1611.01734.
 - Glavaš, G., Vulić, I. (2021). *Is Supervised Syntactic Parsing Beneficial for Language
   Understanding Tasks? An Empirical Investigation.* EACL. aclanthology.org/2021.eacl-main.270
 - Gökırmak, M., Tyers, F. M. (2017). *A Dependency Treebank for Kurmanji Kurdish.*
   Depling. aclanthology.org/W17-6509
 - Guo, C., Pleiss, G., Sun, Y., Weinberger, K. Q. (2017). *On Calibration of Modern Neural
   Networks.* arXiv:1706.04599.
+- Haig, G., Vollmer, M., Thiele, H. (2023). *Multi-CAST Northern Kurdish.* In Haig, G., Schnell, S.
+  (eds.), Multi-CAST, version 2311. University of Bamberg. multicast.aspra.uni-bamberg.de/#nkurd
 - Hinton, G., Vinyals, O., Dean, J. (2015). *Distilling the Knowledge in a Neural Network.*
   arXiv:1503.02531.
 - Joulin, A., et al. (2017). *Bag of Tricks for Efficient Text Classification.* EACL.
   aclanthology.org/E17-2068
+- Karim, S. (2026). *A BIO-Annotated Named Entity Recognition Dataset for Sorani (Central)
+  Kurdish (V1).* Mendeley Data. 10.17632/8xvxmpwrv6.1.
 - Kendall, A., Gal, Y., Cipolla, R. (2017). *Multi-Task Learning Using Uncertainty to
   Weigh Losses for Scene Geometry and Semantics.* arXiv:1705.07115.
 - Kim, T., Oh, J., Kim, N., Cho, S., Yun, S.-Y. (2021). *Comparing Kullback-Leibler Divergence and
   Mean Squared Error Loss in Knowledge Distillation.* arXiv:2105.08919.
 - Kondratyuk, D., Straka, M. (2019). *75 Languages, 1 Model: Parsing Universal
   Dependencies Universally.* EMNLP-IJCNLP. aclanthology.org/D19-1279
+- Lakshminarayanan, B., Pritzel, A., Blundell, C. (2016). *Simple and Scalable Predictive Uncertainty
+  Estimation using Deep Ensembles.* arXiv:1612.01474.
 - Liang, C., et al. (2020). *BOND: BERT-Assisted Open-Domain Named Entity Recognition with Distant
   Supervision.* arXiv:2006.15509.
 - Meng, Y., et al. (2021). *Distantly-Supervised Named Entity Recognition with Noise-Robust
@@ -144,8 +173,12 @@ is not a claim to be first.
   Treebank Collection.* LREC, 4034-4043. aclanthology.org/2020.lrec-1.497
 - Northcutt, C. G., Jiang, L., Chuang, I. L. (2021). *Confident Learning: Estimating Uncertainty in
   Dataset Labels.* arXiv:1911.00068.
+- Oliver, A., Odena, A., Raffel, C., Cubuk, E. D., Goodfellow, I. J. (2018). *Realistic Evaluation of
+  Deep Semi-Supervised Learning Algorithms.* arXiv:1804.09170.
 - Pires, T., Schlinger, E., Garrette, D. (2019). *How Multilingual is Multilingual BERT?*
   ACL. aclanthology.org/P19-1493
+- Rawf, K. M., Abdullah, A., Hussein, A., Mohammed, H. (2025). *KurCorpus 2B: A Multidialectal
+  2-Billion-Token Corpus for Kurdish Language Modeling.* Mendeley Data. 10.17632/fb5xhhn6m5.1.
 - Sabr, S. S., et al. (2025). *A Comprehensive Part-of-Speech Tagging to Standardize
   Central-Kurdish Language.* arXiv:2504.19645.
 - Stanton, S., Izmailov, P., Kirichenko, P., Alemi, A. A., Wilson, A. G. (2021). *Does Knowledge
@@ -157,5 +190,9 @@ is not a claim to be first.
   NER via Teacher-Student Learning on Unlabeled Data in Target Language.* arXiv:2004.12440.
 - Wu, S., Dredze, M. (2019). *Beto, Bentz, Becas: The Surprising Cross-Lingual
   Effectiveness of BERT.* EMNLP-IJCNLP. aclanthology.org/D19-1077
+- Xie, Q., Luong, M.-T., Hovy, E., Le, Q. V. (2019). *Self-training with Noisy Student improves
+  ImageNet classification.* arXiv:1911.04252.
+- Zeman, D., et al. (2018). *CoNLL 2018 Shared Task: Multilingual Parsing from Raw Text to Universal
+  Dependencies.* aclanthology.org/K18-2001
 - Zhang, Z., Sabuncu, M. R. (2018). *Generalized Cross Entropy Loss for Training Deep Neural
   Networks with Noisy Labels.* arXiv:1805.07836.

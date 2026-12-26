@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "id": "datacentric-specialists-v1",
+  "seeds": [
+    1729,
+    42,
+    7
+  ],
+  "defaults": {
+    "epochs": 3,
+    "batch_size": 16,
+    "sampling": "proportional",
+    "encoder_lr": 5e-05,
+    "head_lr": 0.0005,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "dropout": 0.1,
+    "max_subwords": 160,
+    "mixed_precision": true,
+    "gradient_checkpointing": false,
+    "save_every": 1500,
+    "log_every": 100,
+    "freeze_embeddings": true,
+    "temperature": 2.0
+  },
+  "teachers": {},
+  "arms": {
+    "ner-original": {
+      "train": {
+        "ckb-ner-v3": {}
+      },
+      "evaluate": [
+        "ckb-ner-v3"
+      ]
+    },
+    "ner-original-6": {
+      "train": {
+        "ckb-ner-v3": {}
+      },
+      "evaluate": [
+        "ckb-ner-v3"
+      ],
+      "settings": {
+        "epochs": 6
+      }
+    },
+    "ner-copies": {
+      "train": {
+        "ckb-ner-v3": {
+          "copies": true
+        }
+      },
+      "evaluate": [
+        "ckb-ner-v3"
+      ]
+    },
+    "ner-adyan": {
+      "train": {
+        "ckb-ner-v3": {},
+        "ckb-ner": {
+          "limit": 6223
+        }
+      },
+      "evaluate": [
+        "ckb-ner-v3"
+      ]
+    },
+    "ner-kurmanji": {
+      "train": {
+        "ckb-ner-v3": {},
+        "kmr-ner": {}
+      },
+      "evaluate": [
+        "ckb-ner-v3"
+      ]
+    },
+    "pos-human": {
+      "train": {
+        "fa-pos": {
+          "limit": 2000
+        },
+        "tr-pos": {
+          "limit": 2000
+        },
+        "kmr-pos": {
+          "repeat": 5
+        },
+        "kmr-pos-glossed": {
+          "repeat": 3
+        },
+        "rel-pos": {
+          "repeat": 3
+        }
+      },
+      "evaluate": [
+        "kmr-pos",
+        "kmr-pos-glossed"
+      ]
+    }
+  }
+}

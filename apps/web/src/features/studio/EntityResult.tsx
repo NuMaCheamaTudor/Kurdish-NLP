@@ -5,6 +5,7 @@ import { cx } from "../../lib/cx";
 import { formatPercent } from "../../lib/format";
 import { segmentByCodePoints } from "../../lib/text";
 import type { EntitiesResult, Entity } from "../../lib/types";
+import { entityMeaning } from "./entityTypes";
 
 // Muted label hues; text stays dark enough for AA contrast on each background.
 const HUES = [
@@ -68,7 +69,7 @@ export function EntityResult({ text, result }: { text: string; result: EntitiesR
       {counts.size > 0 && (
         <ul aria-label="Entity labels" className="mt-4 flex flex-wrap gap-1.5">
           {[...counts].map(([label, count]) => (
-            <li key={label} className={cx("rounded-md px-1.5 py-0.5 text-[11.5px] font-medium ring-1 ring-inset", hueFor(label, labels))}>
+            <li key={label} title={entityMeaning(label)} className={cx("rounded-md px-1.5 py-0.5 text-[11.5px] font-medium ring-1 ring-inset", hueFor(label, labels))}>
               {label} <span className="tabular opacity-70">{count}</span>
             </li>
           ))}
@@ -80,7 +81,10 @@ export function EntityResult({ text, result }: { text: string; result: EntitiesR
           <dt className="text-ink-3">Text</dt>
           <dd dir="auto" className="[unicode-bidi:plaintext]">{active.text}</dd>
           <dt className="text-ink-3">Label</dt>
-          <dd>{active.label}</dd>
+          <dd>
+            {active.label}
+            {entityMeaning(active.label) && <span className="text-ink-2"> · {entityMeaning(active.label)}</span>}
+          </dd>
           {typeof active.confidence === "number" && (
             <>
               <dt className="text-ink-3">Confidence</dt>

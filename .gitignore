@@ -176,4 +176,7 @@ tmp/
 /data/corpora/
 /artifacts/multitask/
 /artifacts/distillation/
+/artifacts/datacentric/
+/artifacts/parsing/
 /models/multitask/
+/models/parsing/
