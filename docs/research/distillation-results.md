@@ -133,11 +133,11 @@ scores stand beside it.
 
 | System | Registered F1 | Punctuation labelled per run | F1 without punctuation |
 | --- | ---: | ---: | ---: |
-| Noise-aware | 33.43 | 6,506 | **37.00** |
+| Noise-aware | 33.43 | 6,507 | **37.00** |
 | No teacher | 30.75 | 3,367 | 34.29 |
-| Both NER tasks, no teacher | 34.07 | 12 | 34.10 |
+| Both NER tasks, no teacher | 34.07 | 13 | 34.10 |
 | Noise-aware and cross-task | 33.85 | 0 | 33.85 |
-| Confidence-weighted | 29.76 | 6,862 | 33.32 |
+| Confidence-weighted | 29.76 | 6,863 | 33.32 |
 | Four teachers | 29.42 | 6,893 | 33.30 |
 | Separate models | 33.03 | 4 | 33.04 |
 | Cross-task | 32.92 | 0 | 32.92 |

@@ -4,6 +4,41 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-26: Milestone 9, noise-aware distillation (M5)
+
+Exploratory study with its own [protocol](distillation-protocol.md). Full account in the
+[distillation results](distillation-results.md).
+
+- **Controlled experiment, 36 runs.** Human Kurmanji labels were damaged on purpose. After dictionary-like damage, a
+  student repeats 97.29% of the false persons without a teacher and 97.76% with one. Confidence weighting changes nothing (97.88%).
+  Trust weights with a referee bring F1 from 66.07 to 81.42; undamaged labels give 85.35.
+- **Sorani NER on human labels.** Noise-aware training: +2.68 over the joint model (Holm p = 0.0040). It repeats fewer of the
+  teacher's false persons (54.10% against 70.23%). It loses 6.49 points on Adyan's own test set, as predicted.
+- **A result that did not survive a check.** The combined model gained 3.09 points on human labels. Without punctuation, which the
+  joint model labels at random, the difference is -0.44. The noise-aware gain stays (+2.71). The check was added after the results were known and is
+  marked as such.
+- **Design flaw found.** Trust weights do not cover what the Sorani NER teacher says about POS sentences. Its errors return there.
+- **Human review prepared, not done.** 400 words, a form that works offline, and scoring code wait for Sorani speakers.
+- Verdict: **CONDITIONAL PASS.** The method helps, in a controlled experiment and on real text. Sorani NER stays poor (37.00 F1 at best), the
+  test set was known, and no Sorani speaker has confirmed the trust values.
+
+## 2026-12-26: Milestone 8, multi-teacher distillation (M4)
+
+- **Completed study preserved.** 819 files are listed with their hashes in `configs/integrity/completed-study-v1.json`. All were hashed again at the end; none has changed.
+- **Teachers frozen from development data**, by a rule written before they were compared.
+- **19 students** (five arms with three seeds, four ablations). Locked in commit `3e060ba` before any held-out score, then evaluated once
+  (`c156a8c`).
+- **Plain distillation does not help.** No measurable change on three tasks, and -4.31 on Kurmanji POS (Holm p = 0.0020).
+- **Teachers help on sentences of other tasks.** Kurmanji POS +7.64 over plain distillation, +6.76 on an independent set that no
+  model had seen. Sorani POS +0.66.
+- **Export.** The combined model, chosen before the evaluation, is an experimental option in the Studio. The bundle works alone and offline and repeats
+  its recorded predictions (0 of 5,263 labels differ). Speed and size equal those of the joint model.
+- **Verification.** All 698 recorded scores recomputed by independent code; all weight files match their hashes. Tests: main environment 408 passed
+  and 24 skipped; neural 310 and 13; API 88; web 41; browser 15 passed and 1 skipped. CI passed on the lock and on the results.
+- **Not run:** the Colab notebook on a real GPU.
+- Verdict: **PASS** for the experiment. **NO-GO** for plain distillation as an improvement. **CONDITIONAL PASS** for cross-task teachers: three seeds and an
+  independent test set agree, but that set has only 127 sentences.
+
 ## 2026-12-25: Milestone 7, training budget and cost
 
 Exploratory, development data, one seed. Registered before the runs started; no test data was used.

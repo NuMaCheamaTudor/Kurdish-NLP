@@ -73,7 +73,7 @@ updates. After a disconnect, run all cells again: finished runs are skipped.""",
     ),
     (
         "code",
-        """CONFIG = "configs/distillation/controlled-noise-v1.json"  # or experiments-v1.json
+        """CONFIG = "configs/distillation/controlled-noise-v1.json"  # or experiments-v1, ablations-v1, combined-v1
 ARMS = ["sys-ce", "sys-kd", "sys-trust-referee"]
 SEEDS = ["1729"]
 run("-m", "kurdish_nlp.distillation", "run", *ARMS, "--config", CONFIG, "--seeds", *SEEDS, "--device", "cuda")""",

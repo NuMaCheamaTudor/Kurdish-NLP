@@ -1,6 +1,6 @@
 # Handover
 
-State of the project for whoever continues it. Updated 2026-12-25. Details are in the
+State of the project for whoever continues it. Updated 2026-12-26. Details are in the
 [research journal](docs/research/journal.md).
 
 ## Where things are
@@ -8,12 +8,13 @@ State of the project for whoever continues it. Updated 2026-12-25. Details are i
 | Item | Location |
 | --- | --- |
 | Validated, merged work | `main` |
-| Work in progress | `feature/distillation` |
+| Work in progress | None |
+| Installed distilled model (not in Git) | `models/multitask/kurdish-distilled-v1/` |
 | Rules for all evaluations | `docs/research/evaluation-protocol.md` |
 | Rules of the distillation study | `docs/research/distillation-protocol.md` |
 | Students (weights, predictions, logs; not in Git) | `artifacts/distillation/runs/<arm>-s<seed>/` |
 | Hashes of all files of the completed study | `configs/integrity/completed-study-v1.json` |
-| Results, discussion, limitations | `docs/research/results-and-discussion.md` |
+| Results, discussion, limitations | `docs/research/results-and-discussion.md`, `docs/research/distillation-results.md` |
 | Installed joint model (not in Git) | `models/multitask/kurdish-joint-v1/` |
 | Runs (weights, predictions, logs; not in Git) | `artifacts/multitask/runs/<arm>-s<seed>/` |
 | Corpora (not in Git) | `data/corpora/releases/`, `data/ner/builds/`, `data/langid/builds/` |
@@ -38,19 +39,35 @@ State of the project for whoever continues it. Updated 2026-12-25. Details are i
 Possible next steps are listed at the end of the
 [results and discussion](docs/research/results-and-discussion.md#what-we-would-do-next).
 
-## Distillation study (milestones 4 and 5)
+## Distillation study (milestones 8 and 9)
+
+Finished. Results: [distillation-results.md](docs/research/distillation-results.md).
 
 | Step | State |
 | --- | --- |
 | Protocol, frozen teachers, loss, noise tools, tests | Finished |
-| Controlled noise, seed 1729 and the three candidates for arm E | Finished; arm E is `trust-referee` |
-| Main arms `kd`, `kd-confidence`, `kd-noise-aware`, `kd-cross-task`, three seeds | **Running** |
-| Five ablations, remaining controlled seeds | Queued after the main arms |
-| Selection lock, held-out evaluation, references | Not started. Do it once, after all runs |
-| Export to the Studio, results chapter | Not started |
+| Controlled noise, 36 runs | Finished |
+| 19 students: five arms with three seeds, four ablations | Finished |
+| Selection lock, held-out evaluation, references | Finished. **Never repeat the evaluation** |
+| Punctuation analysis (post hoc) | Finished |
+| Export to the Studio (`models/multitask/kurdish-distilled-v1/`) | Finished; experimental, never the default |
+| Review of 400 Sorani labels | Waits for Sorani speakers. Form: `artifacts/distillation/review/review-form.html` |
+| Sorani NER corpus by Karim (2026) | Waits for a manual download, see below |
+| Colab notebook on a real GPU | Not run |
 
-Training runs from the worktree `../Kurdish-NLP-distillation-run`, so that edits here cannot change it. Every
-command below skips finished work and resumes an interrupted run:
+| Commit | Content |
+| --- | --- |
+| `139b093` | Protocol, teachers and code, before the first student |
+| `3e060ba` | Selection lock, before any held-out evaluation |
+| `c156a8c` | Held-out results |
+| `2890d65` | Export, punctuation analysis, written results |
+
+**Karim (2026).** Open <https://data.mendeley.com/datasets/8xvxmpwrv6/1> in a browser and save the file as
+`data/ner/raw/karim2026/karim2026.xlsx`. Its SHA-256 must be
+`9847040df189640dfac7a7c53193be6b19b3e88d063b65d86416274f5e65b3f3`. Then run `python -m kurdish_nlp.distillation.gold`. Register
+how it will be used before any model predicts on it.
+
+All commands in order. Each skips finished work and resumes an interrupted run:
 
 ```bash
 export PYTHONPATH=src HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
@@ -69,6 +86,7 @@ $P -m kurdish_nlp.distillation test --config configs/distillation/ablations-v1.j
 $P -m kurdish_nlp.distillation test --config configs/distillation/combined-v1.json
 $P -m kurdish_nlp.distillation references
 .venv/bin/python -m kurdish_nlp.distillation.results test
+.venv/bin/python -m kurdish_nlp.distillation.posthoc
 .venv/bin/python -m kurdish_nlp.distillation.figures
 # Package a student and pin the printed digest in configs/distillation/deployment-v1.lock.json
 $P -m kurdish_nlp.distillation export kd-noise-aware-cross-task --seeds 1729 --output models/multitask/kurdish-distilled-v1
@@ -132,8 +150,10 @@ git add configs/multitask/selection-v1.lock.json && git commit -m "exp(multitask
 
 - Adyan, the Sorani NER training corpus, has systematic errors in its person labels
   (see the dataset cards). Sorani NER scores measure agreement with those labels.
-- The CUDA mixed-precision path has never run on a real GPU. Use the preflight cell in
-  `notebooks/multitask_colab.ipynb` first.
+- The CUDA mixed-precision path has never run on a real GPU. Use the preflight cell of the
+  notebooks (`notebooks/multitask_colab.ipynb`, `notebooks/distillation_colab.ipynb`) first.
+- Trust weights do not apply to the cross-task path. The combined model therefore keeps errors that the
+  noise-aware model drops. Fix this in a new study, on human labels not used so far.
 - Kurmanji POS has almost no Kurmanji training data. Treat it as experimental.
 - Dependency parsing and lemmatization are not available.
 - `git stash` holds older notebook edits by the repository owner. They were not applied.
