@@ -4,6 +4,21 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-26: Milestone 10, new data and a third protocol (M6)
+
+- **Five new releases**, pinned by hash: human Sorani NER (Karim 2026), POS derived from glossed Kurmanji narratives, UD Mukri and Zazaki, and unlabelled Wikipedia text for both
+  dialects. All rebuild to the same hashes. See the [dataset cards](datasets.md).
+- **Finding: 12,011 of 26,365 sentences in Karim's file are automatic copies** with swapped entities. The description does not say so. They never enter development
+  or test data.
+- **Finding: label noise in that corpus.** Repeated sentences disagree on 7.0% of their words.
+- **Finding: KurCorpus 2B has no Latin-script text at all** (155,307,417 lines read), and most of it reads like translated books cut into lines. Not used. Wikipedia took its place.
+- **Finding: two spellings of ە.** 17.2% of Karim's words use the older one, which the tokenizer cuts in two. New models read one spelling.
+- **Not available:** Darbest needs a manual browser download, and CKL needs the authors' permission. Dependency parsing and morphology wait for Darbest.
+- **Defect found and fixed.** The list of held-out texts depended on which modules were loaded, so the Wikipedia text had not been compared with the two newest evaluation
+  parts. No sentence overlapped. The list is now explicit.
+- **Protocol** registered in `746deb5` before any model of this study was trained.
+- Verdict: **PASS** for the data and the protocol.
+
 ## 2026-12-26: Milestone 9, noise-aware distillation (M5)
 
 Exploratory study with its own [protocol](distillation-protocol.md). Full account in the

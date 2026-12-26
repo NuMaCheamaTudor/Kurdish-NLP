@@ -100,6 +100,29 @@ flowchart TB
 
 Neither of the two judges was trained on the labels in question. No label is replaced.
 
+## Better data
+
+A third study keeps the architecture and changes the training data. Its rules are in the [data-centric protocol](data-centric-protocol.md).
+
+```mermaid
+flowchart TB
+  H[Human labels<br/>Karim, glossed narratives, UD relatives] --> S[Specialists, three seeds each]
+  S --> E[Ensemble: mean of the<br/>three probabilities]
+  W[Wikipedia sentences<br/>without labels] --> E
+  G[Human-labelled sentences<br/>of another task] --> E
+  E -->|probability of the label| T{Trust}
+  G -->|human label of the same word<br/>excludes the predicted one| T
+  T -->|weight, or zero| M[Shared model]
+  H --> M
+```
+
+- **One spelling.** Sorani text writes the vowel ە in two ways. XLM-R shares no subword between them. New models read all Sorani text through
+  `corpora/orthography.py`, in training, evaluation and the Studio. Labels and character positions do not change.
+- **Trust** is the ensemble's probability of its label. It is zero below 0.5, and zero if the label contradicts what people wrote for the same word: for example, a
+  person's name that starts on a verb. This closes the gap found in the second study, where the cross-task path carried teacher errors
+  without any check.
+- **Storage.** A run saves only the parameters it trained (about 345 MB). The frozen word embeddings come from the pinned encoder, and the Studio bundle is complete again.
+
 ## Baselines
 
 - **Lexicon.** POS: each word's most frequent training tag. NER: longest match against training
