@@ -117,6 +117,16 @@ class ControlledArm(BaseModel):
     missing: float
 
 
+class WithoutPunctuation(BaseModel):
+    """AgaCKNER scores before and after punctuation loses its entity labels."""
+
+    registered: float
+    without_punctuation: float
+    labelled_punctuation: float = Field(description="Punctuation marks labelled, per run.")
+    person_precision: float
+    person_recall: float
+
+
 class DistillationResponse(BaseModel):
     """The tracked result files of the distillation study."""
 
@@ -127,6 +137,9 @@ class DistillationResponse(BaseModel):
     propagation: Propagation | None = None
     controlled: dict[str, ControlledArm] = Field(
         default={}, description="Training on labels that were damaged on purpose."
+    )
+    punctuation: dict[str, WithoutPunctuation] = Field(
+        default={}, description="Post hoc: added after the held-out results were known."
     )
 
 

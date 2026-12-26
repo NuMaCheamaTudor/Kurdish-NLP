@@ -120,5 +120,11 @@ unrelated but shares the Latin alphabet and long contact with Kurmanji.
 
 - **Darbest** (Mendeley): the download sits behind a browser challenge that we did not
   bypass. Its labels are mostly LLM-generated.
-- **Morad et al. gold set** (136 sentences): acquired and pinned as `morad2024`. Its tagset
-  differs from UPOS, for example a separate izafe tag.
+- **Karim 2026** (Sorani NER, human labels, CC BY 4.0): the server requires a browser check that we did not bypass.
+  `python -m kurdish_nlp.distillation.gold` checks and converts the file once it is downloaded by hand.
+
+## Evaluation only: Morad et al. (2024)
+
+136 Kurmanji sentences with part-of-speech labels, CC BY-SA 4.0, pinned as `morad2024`. Used only to score locked models in the
+[distillation study](distillation-protocol.md#data), after conversion to UPOS: 127 sentences and 2,051 scored words. Its tagset
+differs from UPOS, for example a separate izafe tag, so absolute scores are not comparable with UD.

@@ -18,7 +18,15 @@ pytest.importorskip("transformers")
 from test_multitask import FakeTokenizer, tiny
 
 from kurdish_nlp.distillation import __main__ as cli
-from kurdish_nlp.distillation import audit, experiment, gate, gold, results, teachers
+from kurdish_nlp.distillation import (
+    audit,
+    experiment,
+    gate,
+    gold,
+    posthoc,
+    results,
+    teachers,
+)
 from kurdish_nlp.multitask import experiment as study
 from kurdish_nlp.multitask import external
 from kurdish_nlp.multitask import results as study_results
@@ -159,11 +167,21 @@ def test_registered_runs_from_teachers_to_the_single_test_evaluation(project):
         "D6",
     }
     assert {"kd", "kd-noise-aware"} <= set(table["propagation"]["systems"])
+    chosen = json.loads((root / experiment.TEACHERS).read_text())["teachers"]
+    assert set(table["teachers"]) == {t["run"] for t in chosen.values()}
+    assert set(table["teachers"][chosen["ckb-ner"]["run"]]) == {"ckb-ner", "agackner"}
     assert set(table["scores"]["morad2024"]) == {
         "joint",
         "pos-donors-kmr",
         *results.STUDENTS,
     }
+    command(posthoc)  # Registered scores must equal those of the main table.
+    trimmed = json.loads(
+        (root / results.OUTPUT / "punctuation-posthoc.json").read_text()
+    )
+    for arm in ("kd", "kd-cross-task"):
+        ours, theirs = trimmed["systems"][arm], table["scores"]["agackner"][arm]
+        assert ours["registered"]["mean"] == pytest.approx(theirs["mean"])
     command(audit)
     checked = json.loads((root / audit.OUTPUT).read_text())
     assert checked["passed"] and checked["scores_recomputed"] > 200

@@ -82,8 +82,20 @@ def test_distillation_results_summarize_the_controlled_experiment(tmp_path) -> N
     (folder / "controlled-noise.json").write_text(
         json.dumps({"arms": {"sys-ce": {"mean_f1": 0.7, "seeds": seeds}}})
     )
+    entry = {
+        "registered": {"mean": 0.3}, "without_punctuation": {"mean": 0.4},
+        "labelled_punctuation": {"1": 10, "2": 20},
+        "by_type_without_punctuation": {"PER": {"precision": 0.1, "recall": 0.2, "f1": 0.13}},
+    }  # fmt: skip
+    (folder / "punctuation-posthoc.json").write_text(json.dumps({"systems": {"joint": entry}}))
     body = get(tmp_path, "benchmarks/distillation").json()
     assert body["missing_runs"] == ["kd-s7"] and body["propagation"] is None
+    assert body["punctuation"] == {}  # Held-out scores never appear beside development scores.
+    (folder / "test.json").write_text(json.dumps(result | {"split": "test"}))
+    assert get(tmp_path, "benchmarks/distillation").json()["punctuation"]["joint"] == {
+        "registered": 0.3, "without_punctuation": 0.4, "labelled_punctuation": 15,
+        "person_precision": 0.1, "person_recall": 0.2,
+    }  # fmt: skip
     assert body["controlled"]["sys-ce"] == {
         "f1": 0.7, "seeds": 2, "false_person": 0.1, "wrong_type": 0.2, "missing": 0.3,
     }  # fmt: skip

@@ -2074,5 +2074,22 @@
       }
     }
   },
-  "split": "test"
+  "split": "test",
+  "teachers": {
+    "pos-donors-kmr-s1729": {
+      "kmr-pos@bezeyni": 0.7928571428571428,
+      "kmr-pos@ud": 0.7999401018268942,
+      "morad2024": 0.8098488542174549
+    },
+    "single-ckb-ner-10-passes-s1729": {
+      "agackner": 0.32584441387742624,
+      "ckb-ner": 0.8457038133502502
+    },
+    "single-ckb-pos-10-passes-s1729": {
+      "ckb-pos": 0.9515266829754462
+    },
+    "single-kmr-ner-s7": {
+      "kmr-ner": 0.8484092326887087
+    }
+  }
 }

@@ -358,6 +358,21 @@ def costs(root: Path) -> dict:
 # Output --------------------------------------------------------------------
 
 
+def teacher_scores(root: Path) -> dict:
+    """Held-out scores of exactly the four frozen teacher runs, for the record."""
+    frozen = json.loads((root / experiment.TEACHERS).read_text("utf-8"))["teachers"]
+    result = {}
+    for task, teacher in frozen.items():
+        result[teacher["run"]] = {
+            board: float(headline(kind_of(board), found.sum(0)))
+            for board in boards("test")
+            if base_task(board) == task
+            and prediction_file(root, teacher["run"], board, "test").is_file()
+            and (found := counts(root, teacher["run"], board, "test")) is not None
+        }
+    return result
+
+
 def build(root: Path, split: str) -> dict:
     seeds = study.load_config(root, experiment.STUDY)["seeds"]
     marker = "run.json" if split == "dev" else "test.json"
@@ -372,6 +387,7 @@ def build(root: Path, split: str) -> dict:
         "comparisons": comparisons(root, split),
         "ablations": ablation_table(root, split),
         "propagation": propagation(root) if split == "test" else {},
+        "teachers": teacher_scores(root) if split == "test" else {},
         "costs": costs(root),
     }
 
@@ -428,6 +444,14 @@ def markdown(result: dict) -> str:
             f"| `{r['left']}` | {BOARDS[r['board']]} | {pct(r['headline'])} | `{r['right']}` | "
             f"{signed(r['difference'])} | {signed(r['low'])} to {signed(r['high'])} |"
             for r in result["ablations"]
+        ]
+    if any(result["teachers"].values()):
+        lines += ["", "## Teachers", "", "The four frozen runs themselves, one seed each.",
+                  "", "| Teacher | Data | Score |", "| --- | --- | ---: |"]  # fmt: skip
+        lines += [
+            f"| `{run}` | {BOARDS[board]} | {pct(score)} |"
+            for run, found in result["teachers"].items()
+            for board, score in found.items()
         ]
     if result["propagation"]:
         found = result["propagation"]

@@ -154,12 +154,16 @@ python -m kurdish_nlp.distillation run --config configs/distillation/controlled-
 python -m kurdish_nlp.distillation.controlled
 python -m kurdish_nlp.distillation run
 python -m kurdish_nlp.distillation run --config configs/distillation/ablations-v1.json
+python -m kurdish_nlp.distillation run --config configs/distillation/combined-v1.json
 python -m kurdish_nlp.distillation.results dev
 python -m kurdish_nlp.distillation lock              # commit the lock before going on
 python -m kurdish_nlp.distillation test
 python -m kurdish_nlp.distillation test --config configs/distillation/ablations-v1.json
+python -m kurdish_nlp.distillation test --config configs/distillation/combined-v1.json
 python -m kurdish_nlp.distillation references
 python -m kurdish_nlp.distillation.results test
+python -m kurdish_nlp.distillation.posthoc           # scores without punctuation labels
+python -m kurdish_nlp.distillation.figures
 python -m kurdish_nlp.distillation.audit --weights
 ```
 

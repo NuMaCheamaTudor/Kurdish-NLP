@@ -64,6 +64,11 @@ const STUDY: DistillationResponse = {
     "sys-trust-referee": { f1: 0.7, seeds: 1, false_person: 0.4, wrong_type: 0.5, missing: 0.6 },
     "rand-ce": { f1: 0.75, seeds: 1, false_person: 0.1, wrong_type: 0.2, missing: 0.3 },
   },
+  punctuation: {
+    joint: { registered: 0.3, without_punctuation: 0.4, labelled_punctuation: 3367, person_precision: 0.1, person_recall: 0.2 },
+    "kd-only": { registered: 0.9, without_punctuation: 0.9, labelled_punctuation: 0, person_precision: 0.1, person_recall: 0.2 },
+    kd: { registered: 0.2, without_punctuation: 0.45, labelled_punctuation: 1, person_precision: 0.1, person_recall: 0.2 },
+  },
 };
 const NONE = { status: 404, body: { error: { code: "no_benchmarks", message: "No distillation results have been published yet." } } };
 
@@ -147,10 +152,16 @@ describe("Benchmarks page", () => {
 
     const questions = within(screen.getByRole("region", { name: "Questions about teachers" }));
     expect(questions.getByRole("row", { name: /human labels/ })).toHaveTextContent("−2.00−3.00 to −1.00−4.00 to +1.00<0.001");
+    // Best first; single-seed ablations are left out.
+    const marks = within(screen.getByRole("region", { name: "Sorani NER without punctuation" }));
+    expect(marks.getAllByRole("row").slice(1).map((r) => r.textContent)).toEqual([
+      "Four teachers45.0020.00110.0020.00",
+      "No teacher (joint)40.0030.003,36710.0020.00",
+    ]);
     const errors = within(screen.getByRole("region", { name: /repeat their teacher/ }));
     expect(errors.getByRole("row", { name: /Four teachers/ })).toHaveTextContent("80.0090.001,234");
     const damaged = within(screen.getByRole("region", { name: "Training on labels damaged on purpose" }));
-    expect(damaged.getByRole("row", { name: /^Undamaged labels/ })).toHaveTextContent("None85.00");
+    expect(damaged.getAllByRole("row")[1]).toHaveTextContent("Undamaged labelsNone85.00");
     expect(damaged.getByRole("row", { name: /^Trust weights and referee/ })).toHaveTextContent("Same words always wrong70.0040.00");
     expect(damaged.getByRole("row", { name: /^Cross-entropy/ })).toHaveTextContent("Random words wrong75.00");
   });

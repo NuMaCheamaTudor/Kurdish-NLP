@@ -15,6 +15,7 @@ to be checkable.
 | Sorani POS, 8 tags | Validated | Test accuracy 93.86; a linear baseline reaches 94.87 |
 | Kurmanji POS, 17 tags | Experimental: 119 Kurmanji training sentences | Test accuracy on UD 80.73 |
 | One joint model for all tasks | Validated; used in the web app | No measurable loss on three tasks, -1.31 on Kurmanji POS; [model card](docs/research/model-card-kurdish-joint-v1.md) |
+| Distilled joint model | Experimental option in the web app | Kurmanji POS +3.30, Sorani POS +0.85 over the joint model; no gain on NER; [results](docs/research/distillation-results.md) |
 | Dependency parsing, lemmatization | Not available | Historical v1 weights are missing |
 
 See the [capability inventory](docs/research/inventory.md) for the full list and the
@@ -32,6 +33,9 @@ On AgaCKNER, a Sorani corpus labelled by two linguists, the same model reaches 3
 places and organizations, against 87.41 on Adyan's own test set. Every other system trained on
 Adyan does about as badly. Most of the false entities repeat errors in the training labels. See the
 [results and discussion](docs/research/results-and-discussion.md).
+
+Training that gives doubtful labels less weight raises this to 37.00 (joint model: 34.29, both without punctuation). That is an
+improvement and still poor. See the [distillation results](docs/research/distillation-results.md).
 
 ### Language ID scores
 
@@ -72,6 +76,7 @@ src/kurdish_nlp/
   ner/         Sorani NER v2: data, training, deployment
   pos/         Kurmanji POS v2 data audit and preparation
   multitask/   shared-encoder training, evaluation, inference bundles
+  distillation/ teachers, noise-aware training, controlled label noise, label review
 apps/api/      FastAPI service
 apps/web/      Kurdish NLP Studio (React)
 configs/       experiment definitions and hash locks

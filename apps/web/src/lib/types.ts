@@ -290,6 +290,11 @@ export interface DistillationResponse {
   } | null;
   /** Training on labels that were damaged on purpose; error rates on damaged words. */
   controlled: Record<string, { f1: number; seeds: number; false_person: number; wrong_type: number; missing: number }>;
+  /** AgaCKNER before and after punctuation loses its entity labels. Added after the results were known. */
+  punctuation: Record<
+    string,
+    { registered: number; without_punctuation: number; labelled_punctuation: number; person_precision: number; person_recall: number }
+  >;
 }
 
 export interface Dataset {

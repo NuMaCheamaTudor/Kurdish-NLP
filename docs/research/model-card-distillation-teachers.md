@@ -15,6 +15,20 @@ NER scores are micro F1, POS scores are accuracy. All four use XLM-RoBERTa base 
 XLM-R tokenizer and windows of 160 subwords. Kurmanji POS was trained on Persian, Turkish and 119 Kurmanji sentences; its
 development score covers UD and Bezeyni together.
 
+## Held-out scores
+
+The two ten-pass runs were scored once, after the students were locked.
+
+| Task | Test set of the task | On independent human labels |
+| --- | ---: | --- |
+| Sorani NER | 84.57 | 32.58 (AgaCKNER, three types) |
+| Sorani POS | 95.15 | - |
+| Kurmanji NER | 84.84 | - |
+| Kurmanji POS | 79.99 (UD) | 80.98 (Morad et al.) |
+
+The Sorani NER teacher shows the problem of this study: ten passes instead of three raise its score on Adyan by about four
+points and do nothing on human labels.
+
 ## How far their confidence can be trusted
 
 Measured per word on development data, in percent. The temperature was fitted on the same data.
@@ -37,8 +51,7 @@ they add little to the labels themselves.
 - **Kurmanji POS** learned from very little Kurmanji. About one word in five is wrong.
 - **Kurmanji NER on Sorani text** serves only as a referee in the noise-aware arm. It finds about 22% of the place
   words in Adyan as written, and 31% when the text is also given in Latin letters. Its silence is not evidence.
-- The two ten-pass teachers were chosen on development data. They have no held-out scores yet. These are
-  measured only after the students are locked.
+- The teachers were chosen on development data. Their held-out scores were not used for any choice.
 - Sorani NER v2, the released spaCy model, was not a candidate. It saw more data than the student and gives no
   probability per word and label.
 

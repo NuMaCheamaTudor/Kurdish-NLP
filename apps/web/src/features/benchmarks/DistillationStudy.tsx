@@ -7,7 +7,7 @@ import { ScoreChart } from "./ScoreChart";
 import { points, signed, type PairedResult, type System } from "./systems";
 
 const BOARDS: Record<string, { name: string; note: string }> = {
-  agackner: { name: "Sorani NER, human labels", note: "Micro F1 on persons, locations and organizations (AgaCKNER)." },
+  agackner: { name: "Sorani NER, human labels", note: "Micro F1 on persons, locations and organizations (AgaCKNER). Some models also label punctuation, which lowers their score here. See “Sorani NER without punctuation” below." },
   "ckb-ner": {
     name: "Sorani NER, automatic labels",
     note: "Micro entity F1. These labels contain the same errors as the training labels, so a higher score can mean more repeated errors.",
@@ -30,6 +30,7 @@ const SYSTEMS: Record<string, string> = {
   "kd-noise-aware-cross-task": "Noise-aware and cross-task",
 };
 const systemName = (id: string) => SYSTEMS[id] ?? "Separate models";
+const VARIANTS = { "ner-shared": "Both NER tasks, no teacher", "single-ckb-ner": "Separate models" };
 
 const QUESTIONS: Record<string, string> = {
   D1: "Do teachers help?",
@@ -56,6 +57,7 @@ export function DistillationStudy({ data }: { data: DistillationResponse }) {
     <>
       <Scores data={data} />
       <Comparisons data={data} />
+      <Punctuation data={data} />
       <Propagation data={data} />
       <Controlled data={data} />
     </>
@@ -160,6 +162,33 @@ function Comparisons({ data }: { data: DistillationResponse }) {
   );
 }
 
+function Punctuation({ data }: { data: DistillationResponse }) {
+  const rows = Object.entries(data.punctuation)
+    .map(([id, value]) => ({ name: { ...SYSTEMS, ...VARIANTS }[id], ...value }))
+    .filter((row) => row.name)
+    .sort((a, b) => b.without_punctuation - a.without_punctuation);
+  if (!rows.length) return null;
+  return (
+    <Section
+      title="Sorani NER without punctuation"
+      note="Human labels (AgaCKNER). The Sorani NER training data has no punctuation, so some models label it as entities. The Studio removes these labels, and this table shows the scores without them. Added after the results were known."
+    >
+      <Table caption="Scores without punctuation labels" head={["System", "Without punctuation", "Registered score", "Marks labelled", "Person precision", "Person recall"]}>
+        {rows.map((row) => (
+          <tr key={row.name} className="border-t border-line/70">
+            <Name>{row.name}</Name>
+            <Value strong>{points(row.without_punctuation)}</Value>
+            <Value>{points(row.registered)}</Value>
+            <Value>{Math.round(row.labelled_punctuation).toLocaleString("en-US")}</Value>
+            <Value>{points(row.person_precision)}</Value>
+            <Value>{points(row.person_recall)}</Value>
+          </tr>
+        ))}
+      </Table>
+    </Section>
+  );
+}
+
 function Propagation({ data }: { data: DistillationResponse }) {
   if (!data.propagation) return null;
   return (
@@ -182,7 +211,8 @@ function Propagation({ data }: { data: DistillationResponse }) {
 }
 
 function Controlled({ data }: { data: DistillationResponse }) {
-  const rows = Object.entries(data.controlled);
+  const order = (id: string) => ["sys", "rand"].indexOf(id.split("-")[0]!); // Undamaged labels first.
+  const rows = Object.entries(data.controlled).sort(([a], [b]) => order(a) - order(b));
   if (!rows.length) return null;
   return (
     <Section

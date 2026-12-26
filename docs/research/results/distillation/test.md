@@ -110,6 +110,20 @@ One seed. Differences are variant minus reference.
 | `kd-only` | Sorani NER, human labels (AgaCKNER) | 31.90 | `kd` | +1.76 | +1.21 to +2.33 |
 | `noise-aware-without-kd` | Sorani NER, human labels (AgaCKNER) | 35.49 | `kd-noise-aware` | +2.58 | +1.77 to +3.38 |
 
+## Teachers
+
+The four frozen runs themselves, one seed each.
+
+| Teacher | Data | Score |
+| --- | --- | ---: |
+| `single-ckb-ner-10-passes-s1729` | Sorani NER, automatic labels (Adyan) | 84.57 |
+| `single-ckb-ner-10-passes-s1729` | Sorani NER, human labels (AgaCKNER) | 32.58 |
+| `single-ckb-pos-10-passes-s1729` | Sorani POS | 95.15 |
+| `single-kmr-ner-s7` | Kurmanji NER | 84.84 |
+| `pos-donors-kmr-s1729` | Kurmanji POS (UD) | 79.99 |
+| `pos-donors-kmr-s1729` | Kurmanji POS (Bezeyni) | 79.29 |
+| `pos-donors-kmr-s1729` | Kurmanji POS (Morad et al.) | 80.98 |
+
 ## Do students repeat the errors of the Sorani NER teacher?
 
 Words on AgaCKNER that the teacher `single-ckb-ner-10-passes-s1729` labels wrongly, and the share

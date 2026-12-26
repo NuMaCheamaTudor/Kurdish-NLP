@@ -204,3 +204,7 @@ Every score is computed a second time by the independent audit code.
   This was decided from development data, so it is a weaker test than D1 to D5.
 - **Same date. Model for the Studio.** Arm G, seed 1729, whatever its held-out scores are. The seed is the one used for the
   joint model. The export is marked as experimental, and the existing models stay the default.
+- **2026-12-26, after the held-out evaluation. Post hoc.** The completed study had found that the joint model labels
+  punctuation as Sorani entities. `kurdish_nlp.distillation.posthoc` therefore scores all systems on AgaCKNER again
+  without labels on punctuation, as the Studio does. The registered scores and tests are unchanged and reported first. The analysis
+  matters for the reading of D6: without punctuation, G is not better than B on AgaCKNER.

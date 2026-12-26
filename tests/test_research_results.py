@@ -10,8 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "docs/research"
 PAGES = (
     "results-and-discussion.md",
+    "distillation-results.md",
     "model-card-kurdish-joint-v1.md",
     "model-card-distillation-teachers.md",
+    "model-card-kurdish-distilled-v1.md",
     "inventory.md",
 )
 NUMBER = re.compile(r"(?<![\d.,/])[+-]?\d+\.\d{2}(?![\d.])")

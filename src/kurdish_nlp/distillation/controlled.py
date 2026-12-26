@@ -147,8 +147,14 @@ def analyse(root: Path) -> dict:
                 "errors": errors(rows, predicted, forms),
             }
         if entries:
-            result[arm] = {"mean_f1": float(np.mean([e["f1"] for e in entries.values()])),
-                           "seeds": entries}  # fmt: skip
+            every = [e["errors"] for e in entries.values()]
+            result[arm] = {
+                "mean_f1": float(np.mean([e["f1"] for e in entries.values()])),
+                "mean_error_rates": {
+                    k: float(np.mean([e[k]["rate"] for e in every])) for k in every[0]
+                },
+                "seeds": entries,
+            }
     comparisons = []
     for arm in config["arms"]:
         prefix = arm.partition("-")[0]

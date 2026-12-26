@@ -15,6 +15,7 @@ from app.schemas.benchmarks import (
     ControlledArm,
     DatasetsResponse,
     DistillationResponse,
+    WithoutPunctuation,
 )
 from app.schemas.common import ErrorResponse, LanguageDetail
 from app.schemas.detect import DetectRequest, DetectResponse
@@ -90,8 +91,24 @@ def distillation(request: Request) -> DistillationResponse:
             arm: damaged_label_result(entry, "all" if arm.startswith("rand-") else "damaged")
             for arm, entry in json.loads(controlled.read_bytes())["arms"].items()
         }
+    posthoc = folder / "punctuation-posthoc.json"
+    if value["split"] == "test" and posthoc.is_file():
+        systems = json.loads(posthoc.read_bytes())["systems"]
+        value["punctuation"] = {arm: without_punctuation(entry) for arm, entry in systems.items()}
     value["propagation"] = value.get("propagation") or None
     return DistillationResponse.model_validate(value)
+
+
+def without_punctuation(entry: dict) -> WithoutPunctuation:
+    marks = list(entry["labelled_punctuation"].values())
+    person = entry["by_type_without_punctuation"]["PER"]
+    return WithoutPunctuation(
+        registered=entry["registered"]["mean"],
+        without_punctuation=entry["without_punctuation"]["mean"],
+        labelled_punctuation=sum(marks) / len(marks),
+        person_precision=person["precision"],
+        person_recall=person["recall"],
+    )
 
 
 def damaged_label_result(entry: dict, words: str) -> ControlledArm:

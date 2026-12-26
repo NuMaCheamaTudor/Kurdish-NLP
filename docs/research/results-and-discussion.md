@@ -256,6 +256,9 @@ We make no claim to be first; the [literature review](literature-review.md) was 
 
 ## What we would do next
 
+A follow-up study has since tested teachers and noise-aware training on this joint model. It answers part of points 1 and
+3 without new annotation: see [distillation results](distillation-results.md).
+
 1. Correct or replace Adyan's person labels, then repeat RQ3 and RQ5.
 2. Train on human-labelled Sorani news, with a new test set, because AgaCKNER serves as the test set here.
 3. Annotate Kurmanji training sentences for POS. 119 sentences are too few.

@@ -79,9 +79,12 @@ def _dots(axes, y: float, seeds: list[float], reference: float | None = None) ->
 
 
 def _room(axes, values: list[float], share: float = 0.22) -> None:
+    from matplotlib.ticker import MaxNLocator
+
     low, high = min(values), max(values)
     space = max(high - low, 1) * share
     axes.set_xlim(low - space, high + space)
+    axes.xaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
 
 
 def students(result: dict):
@@ -144,7 +147,7 @@ def controlled(report: dict):
             seeds = [read(r) for r in arms[f"sys-{name}"]["seeds"].values()]
             shown += seeds
             _dots(one, y, seeds, target)
-        _room(one, shown, 0.14)
+        _room(one, shown, 0.24)
         one.set_title(title, loc="left", fontsize=9.5, fontweight="bold")
         one.set_yticks(range(len(names)), [METHODS[n] for n in names])
         one.set_ylim(-0.6, len(names) - 0.4)
