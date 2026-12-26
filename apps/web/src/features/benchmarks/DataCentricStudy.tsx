@@ -41,6 +41,8 @@ const SYSTEMS: Record<string, string> = {
   "datacentric/ner-kurmanji": "With Kurmanji NER",
   "datacentric/ner-text": "With self-labelled text",
   "datacentric/pos-human": "New human annotations",
+  "datacentric/pos-darbest": "With Sorani tags by an LLM",
+  "datacentric/ckb-pos-darbest": "With Sorani tags by an LLM",
   "datacentric/pos-text": "Self-labelled text, unfiltered",
   "datacentric/pos-text-trust": "Self-labelled text, trust weights",
   "datacentric/unified": "Unified, no teacher",
@@ -58,6 +60,7 @@ const QUESTIONS: Record<string, string> = {
   C4: "Does the new unified model beat the earlier ones?",
   C5: "Do trust weights help on the cross-task path?",
   C6: "Do twice as many passes help?",
+  C8: "Do labels by an LLM help part-of-speech tagging?",
 };
 
 export function DataCentricStudy({ data }: { data: DataCentricResponse }) {
