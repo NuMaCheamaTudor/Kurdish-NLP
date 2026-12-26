@@ -248,3 +248,31 @@ def test_stopping_rule_and_selection_need_the_registered_seeds(tmp_path):
 def test_selection_never_reads_a_test_part():
     source = Path(selection.__file__).read_text("utf-8")
     assert '"dev"' in source and '"test"' not in source
+
+
+def test_a_new_bundle_respells_input_and_keeps_offsets(monkeypatch):
+    pytest.importorskip("torch")
+    from kurdish_nlp.multitask import evaluation
+    from kurdish_nlp.multitask.inference import Tagger
+
+    seen = []
+
+    def predict(model, tokenizer, rows, task, **_):
+        seen.append(rows[0]["tokens"])
+        labels = ["B-GEO"] * len(rows[0]["tokens"])
+        return [{"labels": labels, "confidence": [0.5] * len(labels)}]
+
+    monkeypatch.setattr(evaluation, "predict", predict)
+    manifest = {
+        "tasks": {"ckb-ner-v3": list(NER), "kmr-ner": []},
+        "respelled": ["ckb-ner-v3"],
+        "trained_without_punctuation": ["ckb-ner-v3"],
+        "max_subwords": 160,
+    }
+    text = "هه\u200cولێر ."
+    tagger = Tagger(None, None, manifest, "cpu")
+    found = tagger.entities(text, "ckb-ner-v3")
+    assert seen == [["هەولێر", "."]]
+    assert [e["text"] for e in found] == ["هه\u200cولێر"]  # As typed, without the mark.
+    tagger.tokens(text, "kmr-ner")
+    assert seen[1] == ["هه\u200cولێر", "."]

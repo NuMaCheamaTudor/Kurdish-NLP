@@ -14,12 +14,14 @@ import pytest
 pytest.importorskip("torch")
 pytest.importorskip("transformers")
 
+from safetensors.torch import load_file
 from test_datacentric import synthetic
 from test_multitask import FakeTokenizer, tiny
 
 from kurdish_nlp.datacentric import (
     audit,
     experiment,
+    export,
     gate,
     results,
     selection,
@@ -27,6 +29,7 @@ from kurdish_nlp.datacentric import (
     teachers,
 )
 from kurdish_nlp.multitask import external
+from kurdish_nlp.multitask.inference import inspect
 from kurdish_nlp.multitask.tasks import HEADS, TASKS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,6 +157,29 @@ def test_registered_runs_from_training_to_the_audited_test_scores(project, monke
     checked = audit.audit(root, weights=True)
     assert checked["passed"], checked["problems"]
     assert checked["runs_checked"] == len(frozen["runs"])
+
+    # A bundle for the Studio is complete and carries the scores of its own run.
+    encoder = root / "encoder"
+    encoder.mkdir()
+    settings = tiny(["lid"]).encoder.config.to_json_string()
+    (encoder / "config.json").write_text(settings)
+    for name in export.TOKENIZER_FILES:
+        (encoder / name).write_text("{}")
+    monkeypatch.setattr(experiment.study, "base_encoder", lambda _: encoder)
+    target = root / "models/multitask/test-v1"
+    manifest = export.export(root, "unified", 1729, target)
+    export.register(root, manifest)
+    pinned = json.loads((root / export.REGISTRY).read_text())["test-v1"]
+    assert inspect(target, verify_files=True, pinned=pinned) == manifest
+    assert "kmr-pos-glossed" not in manifest["tasks"]
+    assert "ckb-ner-v3" in manifest["respelled"] and "lid" not in manifest["respelled"]
+    unified = value["scores"]["karim"]["datacentric/unified"]["seeds"]["1729"]
+    assert manifest["test"]["ckb-ner-v3"]["headline"] == unified
+    assert manifest["test"]["kmr-pos@ud"]["records"] == 3
+    stored = load_file(target / "model.safetensors")
+    assert experiment.FROZEN in stored
+    with pytest.raises(FileExistsError):
+        export.export(root, "unified", 1729, target)
 
     # The audit must notice a changed score and changed predictions.
     value["scores"]["agackner"]["datacentric/unified"]["seeds"]["42"] += 0.01
