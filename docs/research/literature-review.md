@@ -55,6 +55,14 @@ priority claim about either.
 - **KLPT** (Ahmadi 2020) is the main general Kurdish toolkit: preprocessing, stemming,
   tokenization, lemmatization and transliteration.
 
+## Kurdish syntax and morphology
+
+- **Darbest** (Abdullah and Nabi 2026) is the first large Sorani treebank that we know of: 69,000 sentences, labelled by an LLM and partly corrected. Its description gives no parsing scores, and a search on
+  2026-12-26 found none for Sorani elsewhere. Our parser therefore has only simple baselines to be compared with.
+- **UD Kurmanji** took part in the CoNLL shared tasks as a low-resource language.
+- **Dozat and Manning (2017)** score every pair of words with a biaffine function and train heads and relations as two classification tasks. We use their scorer and layer sizes on top of XLM-R.
+- **Zeman et al. (2018)** define the scores of the CoNLL 2018 shared task, which we follow. Their LAS ignores relation subtypes such as the *poss* in *nmod:poss*.
+
 ## Text classification for dialect identification
 
 **fastText** (Joulin et al. 2017) is often on par with neural classifiers at a fraction
@@ -129,6 +137,8 @@ is not a claim to be first.
   Multi-Task Networks for Natural Language Understanding.* arXiv:1907.04829.
 - Conneau, A., et al. (2020). *Unsupervised Cross-lingual Representation Learning at
   Scale.* ACL. aclanthology.org/2020.acl-main.747
+- Dozat, T., Manning, C. D. (2017). *Deep Biaffine Attention for Neural Dependency Parsing.* ICLR.
+  arXiv:1611.01734.
 - Glavaš, G., Vulić, I. (2021). *Is Supervised Syntactic Parsing Beneficial for Language
   Understanding Tasks? An Empirical Investigation.* EACL. aclanthology.org/2021.eacl-main.270
 - Gökırmak, M., Tyers, F. M. (2017). *A Dependency Treebank for Kurmanji Kurdish.*
@@ -182,5 +192,7 @@ is not a claim to be first.
   Effectiveness of BERT.* EMNLP-IJCNLP. aclanthology.org/D19-1077
 - Xie, Q., Luong, M.-T., Hovy, E., Le, Q. V. (2019). *Self-training with Noisy Student improves
   ImageNet classification.* arXiv:1911.04252.
+- Zeman, D., et al. (2018). *CoNLL 2018 Shared Task: Multilingual Parsing from Raw Text to Universal
+  Dependencies.* aclanthology.org/K18-2001
 - Zhang, Z., Sabuncu, M. R. (2018). *Generalized Cross Entropy Loss for Training Deep Neural
   Networks with Noisy Labels.* arXiv:1805.07836.

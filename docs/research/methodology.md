@@ -123,6 +123,27 @@ flowchart TB
   without any check.
 - **Storage.** A run saves only the parameters it trained (about 345 MB). The frozen word embeddings come from the pinned encoder, and the Studio bundle is complete again.
 
+## The Sorani parser
+
+A separate model (`src/kurdish_nlp/parsing/`) uses the same encoder and training settings, one pass over Darbest, and four outputs that are trained together:
+
+```mermaid
+flowchart LR
+  T[Words, normalized spelling] --> X[XLM-R, frozen word embeddings]
+  X --> P[Part of speech<br/>17 tags]
+  X --> F[Features<br/>685 combinations]
+  X --> A[Biaffine score<br/>for each pair of words]
+  A --> M[Maximum spanning tree<br/>with one root]
+  M --> R[Relation of each word<br/>to its head, 41 labels]
+```
+
+- **The tree is exact.** 12% of the development sentences have crossing arcs, so the decoder is the algorithm of Chu, Liu and Edmonds, which allows them. UD permits one word under the root. If the best tree has
+  more, every word is tried as the only one. A test compares the decoder with all possible trees of up to five words.
+- **A sentence is never cut,** because a tree cannot be. Sentences above 160 subwords are left out of training (410 of 54,810). Up to 512 subwords can be analyzed.
+- **Raw text.** The Studio splits text into words with the same rules as for the taggers. On Darbest's development part 99.5% of the words it produces are correct and it finds 99.8% of the words. A sentence ends at a full
+  stop, question mark, exclamation mark or new line; a point after a single letter counts as an abbreviation. The scores in the tables use the given words and sentences.
+- **Second check.** `python -m kurdish_nlp.parsing.audit` recomputes the scores with the official script of the CoNLL 2018 shared task.
+
 ## Baselines
 
 - **Lexicon.** POS: each word's most frequent training tag. NER: longest match against training

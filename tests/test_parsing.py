@@ -297,3 +297,31 @@ def test_a_tested_run_becomes_a_bundle_that_parses_raw_text(project, monkeypatch
     assert parser.parse("")["tokens"] == []
     with pytest.raises(BundleError):
         inference.SoraniParser.load(destination, pinned="0" * 64)
+
+
+def test_the_audit_compares_every_metric(monkeypatch, tmp_path):
+    from kurdish_nlp.parsing import audit
+
+    gold = [record(i, 5) for i in range(6)]
+    guesses = [
+        {
+            "id": g["id"],
+            "upos": g["labels"],
+            "features": ["_"] * 5,
+            "heads": g["heads"],
+            "relations": [r.partition(":")[0] for r in g["relations"]],
+        }
+        for g in gold
+    ]
+    ours = evaluation.scores(evaluation.counts(gold, guesses))
+    assert ours["las"] == 1 and ours["las_subtypes"] < 1 and ours["ufeats"] < 1
+    perfect = {"UPOS": 1.0, "UAS": 1.0, "LAS": 1.0}
+    monkeypatch.setattr(audit, "official", lambda *_: perfect)
+    assert audit.compare(tmp_path, gold, guesses, ours) == []
+    for name in evaluation.COLUMNS:
+        wrong = {**ours, name: ours[name] - 0.001}
+        assert len(audit.compare(tmp_path, gold, guesses, wrong)) == 1
+    monkeypatch.undo()
+    (tmp_path / "other.py").write_text("print()")
+    with pytest.raises(ValueError, match="reviewed"):
+        audit.official(tmp_path / "other.py", "", "")

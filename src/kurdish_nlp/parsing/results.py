@@ -41,9 +41,9 @@ def conllu(records: list[dict], predictions: list[dict] | None = None) -> str:
     return "\n".join(lines) + "\n"
 
 
-def system(gold: list[dict], runs: list[list[dict]]) -> dict:
+def system(gold: list[dict], by_seed: dict[int, list[dict]]) -> dict:
     """Mean over seeds, with an interval that resamples sentences."""
-    result = {}
+    result, runs = {}, list(by_seed.values())
     for name, marks in (("all_words", True), ("without_punctuation", False)):
         tables = [counts(gold, r, punctuation=marks) for r in runs]
         each = [scores(t) for t in tables]
@@ -57,6 +57,7 @@ def system(gold: list[dict], runs: list[list[dict]]) -> dict:
             },
             "interval": interval(tables),
         }
+    result["by_seed"] = {str(s): scores(counts(gold, r)) for s, r in by_seed.items()}
     return result | {"seeds": len(runs)}
 
 
@@ -65,11 +66,11 @@ def collect(root: Path) -> dict:
     locked, groups = json.loads((root / LOCK).read_text("utf-8"))["runs"], {}
     for name, entry in locked.items():
         found = read_predictions(root / RUNS / name / "predictions-test.jsonl")
-        groups.setdefault(entry["arm"], []).append(found)
+        groups.setdefault(entry["arm"], {})[entry["seed"]] = found
     training, readable = rows(root, "train"), rows(root, "test")
     baseline = Baseline(training)
     baseline.fit_direction(rows(root, "dev"))
-    groups["baseline"] = [[baseline.predict(r) for r in readable]]
+    groups["baseline"] = {0: [baseline.predict(r) for r in readable]}
     known = {t for r in training for t in r["tokens"]}
     words = [t for r in readable for t in r["tokens"]]
     return {
@@ -78,7 +79,7 @@ def collect(root: Path) -> dict:
         "words": len(words),
         "words_not_in_training": sum(w not in known for w in words),
         "systems": {name: system(gold, runs) for name, runs in groups.items()},
-        "relations": by_relation(gold, groups["parser"]),
+        "relations": by_relation(gold, list(groups["parser"].values())),
     }
 
 
