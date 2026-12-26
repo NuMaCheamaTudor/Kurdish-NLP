@@ -29,6 +29,7 @@
   },
   "need_more_seeds": [],
   "not_yet_trained": [
+    "pos-darbest",
     "pos-text",
     "pos-text-trust"
   ],

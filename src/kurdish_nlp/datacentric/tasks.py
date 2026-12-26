@@ -17,6 +17,8 @@ NEW_TASKS = {
     "ckb-ner-v3": Task("ner", "ner_ckb_v3", "sorani-ner-karim-v1.0"),
     "kmr-pos-glossed": Task("pos", "upos", "kurmanji-pos-glossed-v1.0"),
     "rel-pos": Task("pos", "upos", "ud-relatives-v1.0"),
+    # Tags written by an LLM. The tagset is that of the Kurmanji head.
+    "ckb-ud-pos": Task("pos", "upos", "sorani-ud-darbest-v1.0"),
     # Text without labels. The head says what a teacher predicts on it.
     "ckb-text-ner": Task("ner", "ner_ckb_v3", "sorani-text-v1.0"),
     "ckb-text-pos": Task("pos", "pos_ckb", "sorani-text-v1.0"),
@@ -29,7 +31,7 @@ for inventory, added in ((HEADS, NEW_HEADS), (TASKS, NEW_TASKS)):
 
 # Language ID is left alone: respelling would erase what it has to recognize.
 RESPELLED = frozenset(
-    {"ckb-ner", "ckb-ner-v3", "ckb-pos", "ckb-text-ner", "ckb-text-pos"}
+    {"ckb-ner", "ckb-ner-v3", "ckb-pos", "ckb-text-ner", "ckb-text-pos", "ckb-ud-pos"}
 )
 
 

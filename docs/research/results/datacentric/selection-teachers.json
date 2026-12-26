@@ -1,0 +1,96 @@
+{
+  "ckb-pos": {
+    "candidates": {
+      "single-ckb-pos": {
+        "boards": {
+          "ckb-pos": 0.934841628959276
+        },
+        "mean": 0.934841628959276,
+        "runs": [
+          "multitask/single-ckb-pos-s1729",
+          "multitask/single-ckb-pos-s42",
+          "multitask/single-ckb-pos-s7"
+        ]
+      },
+      "single-ckb-pos-10-passes": {
+        "boards": {
+          "ckb-pos": 0.9431674208144797
+        },
+        "mean": 0.9431674208144797,
+        "runs": [
+          "multitask/single-ckb-pos-10-passes-s1729"
+        ]
+      }
+    },
+    "selected": "single-ckb-pos-10-passes"
+  },
+  "kmr-ner": {
+    "candidates": {
+      "single-kmr-ner": {
+        "boards": {
+          "kmr-ner": 0.8675510633817646
+        },
+        "mean": 0.8675510633817646,
+        "runs": [
+          "multitask/single-kmr-ner-s1729",
+          "multitask/single-kmr-ner-s42",
+          "multitask/single-kmr-ner-s7"
+        ]
+      },
+      "single-kmr-ner-10-passes": {
+        "boards": {
+          "kmr-ner": 0.8576221430069196
+        },
+        "mean": 0.8576221430069196,
+        "runs": [
+          "multitask/single-kmr-ner-10-passes-s1729"
+        ]
+      }
+    },
+    "selected": "single-kmr-ner"
+  },
+  "kmr-pos": {
+    "candidates": {
+      "kd-cross-task": {
+        "boards": {
+          "kmr-pos-glossed": 0.8520971302428256,
+          "kmr-pos@bezeyni": 0.8095238095238095,
+          "kmr-pos@ud": 0.8264462809917356
+        },
+        "mean": 0.8293557402527902,
+        "runs": [
+          "distillation/kd-cross-task-s1729",
+          "distillation/kd-cross-task-s42",
+          "distillation/kd-cross-task-s7"
+        ]
+      },
+      "pos-donors-kmr": {
+        "boards": {
+          "kmr-pos-glossed": 0.8449227373068433,
+          "kmr-pos@bezeyni": 0.7959183673469388,
+          "kmr-pos@ud": 0.8181818181818182
+        },
+        "mean": 0.8196743076118667,
+        "runs": [
+          "multitask/pos-donors-kmr-s1729",
+          "multitask/pos-donors-kmr-s42",
+          "multitask/pos-donors-kmr-s7"
+        ]
+      },
+      "pos-human": {
+        "boards": {
+          "kmr-pos-glossed": 0.9608167770419426,
+          "kmr-pos@bezeyni": 0.7482993197278912,
+          "kmr-pos@ud": 0.8553719008264463
+        },
+        "mean": 0.8548293325320934,
+        "runs": [
+          "datacentric/pos-human-s1729",
+          "datacentric/pos-human-s42",
+          "datacentric/pos-human-s7"
+        ]
+      }
+    },
+    "selected": "pos-human"
+  }
+}

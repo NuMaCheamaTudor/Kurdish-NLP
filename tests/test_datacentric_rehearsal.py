@@ -35,7 +35,7 @@ from kurdish_nlp.multitask.tasks import HEADS, TASKS
 ROOT = Path(__file__).resolve().parents[1]
 CONFIGS = ROOT / "configs/datacentric"
 pytestmark = pytest.mark.skipif(
-    len(list(CONFIGS.glob("*-v1.json"))) < 4, reason="configurations are not final"
+    len(list(CONFIGS.glob("*-v1.json"))) < 5, reason="configurations are not final"
 )
 
 
@@ -147,7 +147,7 @@ def test_registered_runs_from_training_to_the_audited_test_scores(project, monke
     assert "datacentric/pos-text" in value["scores"]["morad2024"]
     assert gate.RELEASED in value["scores"]["karim3"]
     questions = {row["question"] for row in value["comparisons"]}
-    assert questions >= {"C2", "C3", "C5", "C6"}
+    assert questions >= {"C2", "C3", "C5", "C6", "C8"}
     assert value["default_rule"]
     # The full stop inside the stored entity must not count.
     assert value["scores"]["agackner"][gate.RELEASED]["recall"] == 1

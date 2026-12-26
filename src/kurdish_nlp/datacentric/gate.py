@@ -24,8 +24,9 @@ LOCK = Path("configs/datacentric/selection-v1.lock.json")
 PROTOCOL = Path("docs/research/data-centric-protocol.md")
 CONFIGS = tuple(
     Path(f"configs/datacentric/{name}-v1.json")
-    for name in ("specialists", "text", "unified")
+    for name in ("specialists", "darbest", "text", "unified")
 )
+TEXT = Path("configs/datacentric/text-v1.json")
 # Scored on development data only; never locked, never selected.
 ABLATIONS = Path("configs/datacentric/ablations-v1.json")
 REFERENCE = Path("artifacts/datacentric/reference")

@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "datacentric-darbest-v1",
+  "seeds": [
+    1729,
+    42,
+    7
+  ],
+  "defaults": {
+    "epochs": 3,
+    "batch_size": 16,
+    "sampling": "proportional",
+    "encoder_lr": 5e-05,
+    "head_lr": 0.0005,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "dropout": 0.1,
+    "max_subwords": 160,
+    "mixed_precision": true,
+    "gradient_checkpointing": false,
+    "save_every": 1500,
+    "log_every": 100,
+    "freeze_embeddings": true,
+    "temperature": 2.0
+  },
+  "teachers": {},
+  "arms": {
+    "pos-darbest": {
+      "train": {
+        "fa-pos": {
+          "limit": 2000
+        },
+        "tr-pos": {
+          "limit": 2000
+        },
+        "kmr-pos": {
+          "repeat": 5
+        },
+        "kmr-pos-glossed": {
+          "repeat": 3
+        },
+        "rel-pos": {
+          "repeat": 3
+        },
+        "ckb-ud-pos": {
+          "limit": 2000
+        }
+      },
+      "evaluate": [
+        "kmr-pos",
+        "kmr-pos-glossed"
+      ]
+    },
+    "ckb-pos-darbest": {
+      "train": {
+        "ckb-pos": {},
+        "ckb-ud-pos": {
+          "limit": 4023
+        }
+      },
+      "evaluate": [
+        "ckb-pos"
+      ]
+    }
+  }
+}

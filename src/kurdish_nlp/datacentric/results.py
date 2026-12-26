@@ -87,6 +87,10 @@ def plan(selected: dict[str, str]) -> dict[str, list[tuple]]:
             (own("unified-cross"), own("unified"), SIX),
         ],
         "C6": [(own("unified-all-6"), own("unified-all"), SIX)],
+        "C8": [
+            (own("pos-darbest"), own("pos-human"), POS_BOARDS),
+            (own("ckb-pos-darbest"), "multitask/single-ckb-pos", ("ckb-pos",)),
+        ],
     }
 
 
@@ -334,7 +338,7 @@ def build(root: Path) -> dict:
 
 def ner_base(root: Path) -> str:
     """The arm whose ensemble labelled the text of ``ner-text``."""
-    config = experiment.load_config(root, gate.CONFIGS[1])
+    config = experiment.load_config(root, gate.TEXT)
     runs = config["teachers"]["sorani-entities"]["runs"]
     return runs[0].removeprefix("datacentric/").rpartition("-s")[0]
 

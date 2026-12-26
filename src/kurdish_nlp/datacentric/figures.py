@@ -49,6 +49,7 @@ FIGURES = {
             **{k: EARLIER[k] for k in (M + "pos-donors-kmr", M + "joint", D + "kd-cross-task",
                                        D + "kd-noise-aware-cross-task")},
             N + "pos-human": "New annotations",
+            N + "pos-darbest": "+ Sorani, labels by an LLM",
             N + "pos-text": "+ self-labelled text",
             N + "pos-text-trust": "+ the same, trust weights",
         },

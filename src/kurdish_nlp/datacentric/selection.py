@@ -37,7 +37,8 @@ GROUPS = {
     },
     "pos": {
         "boards": POS,
-        "arms": ("multitask/pos-donors-kmr", "pos-human", "pos-text", "pos-text-trust"),
+        "arms": ("multitask/pos-donors-kmr", "pos-human", "pos-darbest", "pos-text",
+                 "pos-text-trust"),
         "always": {"multitask/pos-donors-kmr", "pos-human"},
     },
     "unified": {
