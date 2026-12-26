@@ -276,3 +276,16 @@ def test_a_new_bundle_respells_input_and_keeps_offsets(monkeypatch):
     assert [e["text"] for e in found] == ["هه\u200cولێر"]  # As typed, without the mark.
     tagger.tokens(text, "kmr-ner")
     assert seen[1] == ["هه\u200cولێر", "."]
+
+
+def test_every_figure_leaves_out_systems_without_results():
+    pytest.importorskip("matplotlib")
+    from kurdish_nlp.datacentric import figures
+
+    score = {"mean": 0.5, "seeds": {"1729": 0.5}}
+    arms = {"multitask/joint": score, "datacentric/unified": score}
+    result = {"scores": {b: arms for b in figures.BOARDS}}
+    for name in figures.FIGURES:
+        drawn = figures.draw(result, name)
+        labels = {t.get_text() for t in drawn.axes[0].get_yticklabels()}
+        assert labels and labels <= {"Joint model", "New data, no teacher"}
