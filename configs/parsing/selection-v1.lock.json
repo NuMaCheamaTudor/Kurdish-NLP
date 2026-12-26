@@ -1,0 +1,33 @@
+{
+  "config_sha256": "9c18fe61be23208363d3ef088d2202e59fada74497ae36a5ff8d470f0c9732c9",
+  "format": 1,
+  "labels_sha256": "dcd14e97338c397a62325e4fa77d6f2aea65bd3a6cbb647013ec6f3cf69b74b3",
+  "runs": {
+    "parser-10k-s1729": {
+      "arm": "parser-10k",
+      "model_sha256": "0e852527e03827f689136f894fe21840c598afab514b8d172e5fd8510184d65e",
+      "seed": 1729
+    },
+    "parser-2k-s1729": {
+      "arm": "parser-2k",
+      "model_sha256": "d7ff15ba2a0ab708ee26a1b8ad4af70cc79c7c32a8b27c2ea31e092f6649dff6",
+      "seed": 1729
+    },
+    "parser-s1729": {
+      "arm": "parser",
+      "model_sha256": "308e87c0ba5446bf59e525249e203da4395ef70a5acb7d1e85e7382402afc327",
+      "seed": 1729
+    },
+    "parser-s42": {
+      "arm": "parser",
+      "model_sha256": "76514ebd849a6bf8e90edf7b06f6c67e71766ae82b2db85c012a1d18f750d117",
+      "seed": 42
+    },
+    "parser-s7": {
+      "arm": "parser",
+      "model_sha256": "1114258034a346e929e51e1c245662b74501f7532cac2189c5e601d696f6a3a4",
+      "seed": 7
+    }
+  },
+  "test_evaluated_before_lock": false
+}
