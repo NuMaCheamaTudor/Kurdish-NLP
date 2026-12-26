@@ -35,7 +35,7 @@ from kurdish_nlp.multitask.tasks import HEADS, TASKS
 ROOT = Path(__file__).resolve().parents[1]
 CONFIGS = ROOT / "configs/datacentric"
 pytestmark = pytest.mark.skipif(
-    len(list(CONFIGS.glob("*-v1.json"))) < 3, reason="configurations are not final"
+    len(list(CONFIGS.glob("*-v1.json"))) < 4, reason="configurations are not final"
 )
 
 
@@ -117,7 +117,7 @@ def project(tmp_path, monkeypatch):
 
 def test_registered_runs_from_training_to_the_audited_test_scores(project, monkeypatch):
     root = project
-    for path in gate.CONFIGS:
+    for path in (*gate.CONFIGS, gate.ABLATIONS):
         config = experiment.load_config(root, path)
         for arm in config["arms"]:
             for seed in config["seeds"]:
@@ -156,7 +156,12 @@ def test_registered_runs_from_training_to_the_audited_test_scores(project, monke
     (root / results.OUTPUT / "test.json").write_text(json.dumps(value))
     checked = audit.audit(root, weights=True)
     assert checked["passed"], checked["problems"]
-    assert checked["runs_checked"] == len(frozen["runs"])
+    assert checked["runs_checked"] == len(frozen["runs"]) + 2
+    # The ablations have development scores only and cannot be tested.
+    with pytest.raises(ValueError, match="not in the selection lock"):
+        gate.test(root, "cross-trust-full", 1729, device="cpu")
+    weights = [v["weight"] for v in selection.ablations(root)["arms"].values()]
+    assert weights == [0, 0.25, 0.5, 1]
 
     # A bundle for the Studio is complete and carries the scores of its own run.
     encoder = root / "encoder"

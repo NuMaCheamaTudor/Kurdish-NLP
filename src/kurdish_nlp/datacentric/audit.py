@@ -119,7 +119,7 @@ def audit(root: Path, weights: bool = False) -> dict:
     lock = {}
     if (root / gate.LOCK).is_file():
         lock = json.loads((root / gate.LOCK).read_text("utf-8"))["runs"]
-    for path in gate.CONFIGS:
+    for path in (*gate.CONFIGS, gate.ABLATIONS):
         if not (root / path).is_file():
             continue
         config = experiment.load_config(root, path)

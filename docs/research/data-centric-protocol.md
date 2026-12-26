@@ -145,3 +145,12 @@ Dependency parsing and morphology need Darbest, a Sorani treebank that must be d
 The CKL corpus of Sorani POS is available on request from its authors only.
 
 ## Amendment log
+
+**A1, 2026-12-26.** Written while the first specialists were training. No text or shared model had been trained and no held-out data scored.
+
+1. *Screening.* The program derived the list of held-out sets from the registered tasks, so the Wikipedia pools had not been compared with the new Karim and
+   glossed parts. We checked: no sentence overlaps. The list is now explicit and includes them. All releases rebuild to the same hashes.
+2. *Cross-task path, exact form.* Karim, Kurdish_POS, KuNER, UD Kurmanji with Bezeyni, and the glossed narratives get labels of the other task. The UD relatives and the Persian and Turkish
+   donors do not, because no entity teacher knows these languages. In `unified-all` each Wikipedia sentence gets both kinds of labels, its own at weight 1 and the other at 0.5.
+3. *Added ablation on the loss weight.* `cross-trust-quarter` and `cross-trust-full` repeat `unified-cross-trust` with weights 0.25 and 1.0, with seed 1729. They are scored on development data only
+   and cannot be selected.

@@ -26,6 +26,8 @@ CONFIGS = tuple(
     Path(f"configs/datacentric/{name}-v1.json")
     for name in ("specialists", "text", "unified")
 )
+# Scored on development data only; never locked, never selected.
+ABLATIONS = Path("configs/datacentric/ablations-v1.json")
 REFERENCE = Path("artifacts/datacentric/reference")
 # Earlier Sorani NER systems, as study/arm. All were trained on Adyan's labels.
 EARLIER = (

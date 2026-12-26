@@ -66,6 +66,14 @@ CANDIDATES = {
 BOARDS = {"kmr-pos": POS, "kmr-ner": ("kmr-ner",), "ckb-pos": ("ckb-pos",)}
 
 
+WEIGHTS = {
+    0.0: "unified",
+    0.25: "cross-trust-quarter",
+    0.5: "unified-cross-trust",
+    1.0: "cross-trust-full",
+}
+
+
 def full_name(arm: str) -> str:
     return arm if "/" in arm else f"datacentric/{arm}"
 
@@ -145,6 +153,17 @@ def group(root: Path, name: str, device: str = "auto") -> dict:
     }
 
 
+def ablations(root: Path, device: str = "auto") -> dict:
+    """The loss weight of the cross-task path, one seed, development data only."""
+    boards, table = (*FOUR, "kmr-pos@bezeyni", "kmr-pos-glossed"), {}
+    for weight, arm in WEIGHTS.items():
+        found = recorded(root, f"{full_name(arm)}-s{FIRST}", boards, device)
+        if found:
+            four = float(np.mean([found[b] for b in FOUR]))
+            table[arm] = {"weight": weight, "boards": found, "mean_of_four": four}
+    return {"seed": FIRST, "arms": table}
+
+
 def teacher_table(root: Path, device: str = "auto") -> dict:
     result = {}
     for task, candidates in CANDIDATES.items():
@@ -161,16 +180,19 @@ def teacher_table(root: Path, device: str = "auto") -> dict:
     return result
 
 
+OTHER = {"teachers": teacher_table, "ablations": ablations}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("parts", nargs="+", choices=[*GROUPS, "teachers"])
+    parser.add_argument("parts", nargs="+", choices=[*GROUPS, *OTHER])
     parser.add_argument("--device", default="auto")
     parser.add_argument("--root", type=Path, default=Path.cwd())
     args = parser.parse_args()
     for part in args.parts:
         value = (
-            teacher_table(args.root, args.device)
-            if part == "teachers"
+            OTHER[part](args.root, args.device)
+            if part in OTHER
             else group(args.root, part, args.device)
         )
         output = args.root / OUTPUT / f"selection-{part}.json"
