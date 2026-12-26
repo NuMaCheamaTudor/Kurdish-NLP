@@ -43,7 +43,7 @@ def official(script: Path, gold: str, guess: str) -> dict[str, float]:
             text=True,
         )
     rows = re.findall(
-        r"^(\w+)\s*\|\s*[\d.]+ \|\s*[\d.]+ \|\s*([\d.]+)", done.stdout, re.M
+        r"^(\w+)\s*\|\s*[\d.]+ \|\s*[\d.]+ \|\s*([\d.]+)", done.stdout, re.MULTILINE
     )
     return {name: float(value) / 100 for name, value in rows}
 
