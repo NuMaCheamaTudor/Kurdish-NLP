@@ -32,6 +32,7 @@ from .readers import (
     read_conllu,
     read_sorani_pos,
 )
+from .wikipedia import articles, sample
 
 SPLITS = ("train", "dev", "test")
 POLICY = {
@@ -399,6 +400,28 @@ def sorani_ud_darbest(root: Path, lock: dict):
     return splits, quarantine + removed, notes, ["darbest"], list(UPOS)
 
 
+def _wikipedia(language: str, size: int, share: float):
+    def builder(root: Path, lock: dict):
+        """Text only. An article that touches held-out text is left out entirely."""
+        source = lock["sources"][f"wikipedia-{language}"]
+        (name,) = source["files"]
+        pages = dict(articles(source_path(root, source, name), language, share))
+        rows = [
+            {k: r[k] for k in ("id", "tokens", "article")}
+            for page in pages.values()
+            for r in page
+        ]
+        _, touched = screen(rows, held_out(root, language))
+        barred = {r["article"] for r in touched}
+        kept, audit = sample([p for n, p in pages.items() if n not in barred], size)
+        kept = [finalize(r, f"wikipedia-{language}") for r in kept]
+        audit |= {"articles": len(pages), "articles_touching_held_out": len(barred)}
+        splits = {"train": kept, "dev": [], "test": []}
+        return splits, [], audit, [f"wikipedia-{language}"], []
+
+    return builder
+
+
 def _bio(types) -> list[str]:
     return [f"{prefix}-{kind}" for kind in types for prefix in "BI"]
 
@@ -413,6 +436,8 @@ BUILDERS = {
     "kurmanji-pos-glossed-v1.0": kurmanji_pos_glossed,
     "ud-relatives-v1.0": ud_relatives,
     "sorani-ud-darbest-v1.0": sorani_ud_darbest,
+    "kurmanji-text-v1.0": _wikipedia("kmr", 8000, 0.5),
+    "sorani-text-v1.0": _wikipedia("ckb", 8000, 0.5),
 }
 
 

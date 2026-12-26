@@ -5,7 +5,7 @@ import json
 import pytest
 from test_corpora import ROOT, workbook
 
-from kurdish_nlp.corpora import acquire, darbest, releases
+from kurdish_nlp.corpora import acquire, darbest, kurcorpus, releases, wikipedia
 from kurdish_nlp.corpora.karim import read_karim
 from kurdish_nlp.corpora.multicast import align, read_multicast, upos
 from kurdish_nlp.corpora.orthography import normalize_sorani
@@ -159,6 +159,8 @@ def test_every_new_source_states_license_and_annotation():
         "ud-zza-zsd",
         "kurcorpus",
         "darbest",
+        "wikipedia-kmr",
+        "wikipedia-ckb",
         "ckl",
     ):
         source = lock["sources"][name]
@@ -182,3 +184,57 @@ def test_karim_release_keeps_copies_and_overlap_out_of_the_held_out_parts():
     assert not groups["test"] & (groups["train"] | groups["dev"])
     protected = releases.load(ROOT, "sorani-ner-external-v1.0", "test")
     assert not releases.screen(parts["train"], protected)[1]
+
+
+def test_wikipedia_sample_is_deterministic_varied_and_limited():
+    def article(number, *texts):
+        return [
+            {
+                "id": f"w-{number}-{i}",
+                "article": str(number),
+                "revision": "1",
+                "tokens": text.split(),
+                "labels": [None] * len(text.split()),
+                "usable": wikipedia.usable(text, text.split()),
+            }
+            for i, text in enumerate(texts)
+        ]
+
+    pages = [
+        article(n, f"Gund{n} , gundekî Kurdistanê ye û li bakur e .") for n in range(9)
+    ]
+    pages.append(
+        article(
+            99,
+            "Ev kurt e .",
+            "Ew di sala borî de hat malê .",
+            "Zarok li ber çem bi hev re dilîzin .",
+            "Wî pirtûka xwe da hevalê xwe yê kevn .",
+            "Hevoka bê xal ku li vir diqede tune",
+        )
+    )
+    kept, audit = wikipedia.sample(pages, 100)
+    assert audit["usable_sentences"] == 12
+    assert sum(r["article"] == "99" for r in kept) == wikipedia.PER_ARTICLE
+    assert sum("gundekî" in r["tokens"] for r in kept) == wikipedia.PER_PATTERN
+    assert all("usable" not in r and set(r["labels"]) == {None} for r in kept)
+    assert wikipedia.sample(pages[::-1], 100)[0] == kept
+    assert len(wikipedia.sample(pages, 3)[0]) == 3
+
+
+def test_kurcorpus_audit_counts_scripts_and_badini():
+    lines = ["ئەم کتێبە زۆر باشە.\n", "ئەو ژ مالێ هات\n", "Ez diçim malê\n", "123\n"]
+    value = kurcorpus.audit(line.encode() for line in lines)
+    assert value["lines"] == 4 and value["lines_in_latin_script"] == 1
+    assert value["lines_with_a_badini_function_word"] == 1
+    assert value["parts"][0]["without_final_mark"] == 0.75
+
+
+@pytest.mark.parametrize("name", ["kurmanji-text-v1.0", "sorani-text-v1.0"])
+def test_text_releases_hold_no_labels_and_no_held_out_text(name):
+    if not releases.release_dir(ROOT, name).is_dir():
+        pytest.skip("corpora are not in Git")
+    rows = releases.load(ROOT, name, "train")
+    assert {label for r in rows for label in r["labels"]} == {None}
+    language = "kmr" if name.startswith("kurmanji") else "ckb"
+    assert not releases.screen(rows, releases.held_out(ROOT, language))[1]

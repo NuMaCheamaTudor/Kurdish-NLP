@@ -1,0 +1,200 @@
+{
+  "lines": 155307417,
+  "lines_in_latin_script": 0,
+  "lines_with_a_badini_function_word": 25671,
+  "part_size": 5000000,
+  "parts": [
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.26936,
+      "words_per_line": 28.57197
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.27833,
+      "words_per_line": 24.67686
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.31129,
+      "words_per_line": 23.23126
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 2e-05,
+      "without_final_mark": 0.28877,
+      "words_per_line": 34.73985
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.23455,
+      "words_per_line": 31.7599
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0003,
+      "without_final_mark": 0.24132,
+      "words_per_line": 30.44818
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.00408,
+      "without_final_mark": 0.76772,
+      "words_per_line": 21.08167
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.00061,
+      "without_final_mark": 0.71544,
+      "words_per_line": 11.44237
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.77152,
+      "words_per_line": 9.18298
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 1e-05,
+      "without_final_mark": 0.76409,
+      "words_per_line": 9.07887
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.78329,
+      "words_per_line": 9.30198
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.7733,
+      "words_per_line": 9.32368
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 1e-05,
+      "without_final_mark": 0.7784,
+      "words_per_line": 9.19911
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 1e-05,
+      "without_final_mark": 0.76363,
+      "words_per_line": 9.20312
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 1e-05,
+      "without_final_mark": 0.78973,
+      "words_per_line": 9.21168
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.76626,
+      "words_per_line": 9.10644
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.77315,
+      "words_per_line": 9.12132
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.76618,
+      "words_per_line": 8.99447
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.76988,
+      "words_per_line": 9.09454
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.77,
+      "words_per_line": 9.33017
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 1e-05,
+      "without_final_mark": 0.76485,
+      "words_per_line": 9.24935
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.76099,
+      "words_per_line": 9.25214
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.78061,
+      "words_per_line": 9.15195
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 1e-05,
+      "without_final_mark": 0.78057,
+      "words_per_line": 9.05783
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.7775,
+      "words_per_line": 9.17597
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 1e-05,
+      "without_final_mark": 0.7811,
+      "words_per_line": 9.09728
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 1e-05,
+      "without_final_mark": 0.78482,
+      "words_per_line": 9.04075
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.77724,
+      "words_per_line": 8.97894
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 1e-05,
+      "without_final_mark": 0.78211,
+      "words_per_line": 8.93764
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 1e-05,
+      "without_final_mark": 0.7874,
+      "words_per_line": 8.868
+    },
+    {
+      "lines": 5000000,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.78114,
+      "words_per_line": 8.72209
+    },
+    {
+      "lines": 307417,
+      "with_badini_word": 0.0,
+      "without_final_mark": 0.76573,
+      "words_per_line": 8.6188
+    }
+  ]
+}

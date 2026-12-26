@@ -342,6 +342,42 @@
       "annotation": "manual, 86 tags; 30.3% of the tokens have more than one tag",
       "citation": "https://doi.org/10.5281/zenodo.21320625",
       "files": {}
+    },
+    "wikipedia-kmr": {
+      "directory": "data/langid/raw/wikimedia/kuwiki",
+      "language": "kmr",
+      "script": "Latn",
+      "task": "text",
+      "license": "CC-BY-SA-4.0",
+      "revision": "kuwiki/20261001",
+      "retrieved": "2026-10-08",
+      "access": "large",
+      "annotation": "none; encyclopedia text",
+      "citation": "https://dumps.wikimedia.org/kuwiki/20261001/",
+      "files": {
+        "kuwiki-20261001-pages-articles-multistream.xml.bz2": {
+          "url": "https://dumps.wikimedia.org/kuwiki/20261001/kuwiki-20261001-pages-articles-multistream.xml.bz2",
+          "sha256": "3ba300b77f1203cd9d510db0210f0a5175b37b18c9df1c4208db4c58e24fe575"
+        }
+      }
+    },
+    "wikipedia-ckb": {
+      "directory": "data/langid/raw/wikimedia/ckbwiki",
+      "language": "ckb",
+      "script": "Arab",
+      "task": "text",
+      "license": "CC-BY-SA-4.0",
+      "revision": "ckbwiki/20260801",
+      "retrieved": "2026-10-08",
+      "access": "large",
+      "annotation": "none; encyclopedia text",
+      "citation": "https://dumps.wikimedia.org/ckbwiki/20260801/",
+      "files": {
+        "ckbwiki-20260801-pages-articles-multistream.xml.bz2": {
+          "url": "https://dumps.wikimedia.org/ckbwiki/20260801/ckbwiki-20260801-pages-articles-multistream.xml.bz2",
+          "sha256": "056a545e27e2aa36fed5e5dc65b9eb166cebea4193cef6d68fabfdf0f685837c"
+        }
+      }
     }
   }
 }
