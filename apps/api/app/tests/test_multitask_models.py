@@ -9,10 +9,15 @@ import pytest
 from fastapi.testclient import TestClient
 from kurdish_nlp.multitask import inference
 
-from app.config import DEFAULT_DISTILLED_MODEL, DEFAULT_MULTITASK_MODEL
+from app.config import (
+    DEFAULT_DISTILLED_MODEL,
+    DEFAULT_MULTITASK_MODEL,
+    DEFAULT_SORANI_V3_MODEL,
+    DEFAULT_UNIFIED_MODEL,
+)
 from app.main import build_service, create_app
 from app.services import multitask_models
-from app.services.multitask_models import SERVED
+from app.services.multitask_models import DISTILLED, SERVED, SORANI_V3, UNIFIED
 from app.tests.helpers import make_settings
 
 KMR = "👋 Leyla Zana çû Amedê."
@@ -190,16 +195,53 @@ def test_validated_sorani_ner_stays_first_choice() -> None:
     assert ids.index("sorani-ner-v2") < ids.index("multitask-ckb-ner")
     assert {f"multitask-{task}" for task in SERVED} <= set(ids)
     assert max(ids.index(f"multitask-{t}") for t in SERVED) < ids.index("distilled-kmr-ner")
+    # The new models are offered, but nobody gets them without choosing them.
+    newest = ["sorani-ner-v3", *(f"unified-{t}" for t in UNIFIED)]
+    assert ids[-len(newest) :] == newest
+
+
+def test_the_specialist_and_the_unified_model_are_two_bundles(tmp_path, loads, monkeypatch):
+    v3 = ["O", "B-GEO", "I-GEO", "B-PER", "I-PER"]
+    manifest = {
+        **MANIFEST,
+        "tasks": {**MANIFEST["tasks"], "ckb-ner-v3": v3},
+        "training_releases": {**MANIFEST["training_releases"], "ckb-ner-v3": "karim"},
+        "test": {**MANIFEST["test"], "ckb-ner-v3": SCORE, "agackner": SCORE | {"headline": 0.4}},
+    }
+    monkeypatch.setattr(inference, "inspect", lambda path, pinned: manifest)
+    monkeypatch.setattr(FakeTagger, "manifest", manifest)
+    settings = make_settings(
+        artifacts_dir=tmp_path / "none",
+        sorani_v3_model_path=tmp_path / "v3",
+        unified_model_path=tmp_path / "unified-v2",
+    )
+    text = "Leyla Zana لە هەولێر"
+    with TestClient(create_app(settings)) as client:
+        for name in ("sorani-ner-v3", "unified-ckb-ner-v3", "sorani-ner-v3"):
+            body = {"text": text, "task": "entities", "language": "ckb", "task_model": name}
+            result = client.post("/api/v1/analyze", json=body).json()["entities"]
+            assert result["model"]["id"] == name and result["labels"] == ["GEO", "PER"]
+        assert loads == ["cpu", "cpu"]
+        scores = listed(client)["sorani-ner-v3"]["evaluations"]
+        assert [(e["dataset"], e["score"]) for e in scores] == [
+            ("karim", 0.5),
+            ("sorani-ner-external-v1.0 (AgaCKNER)", 0.4),
+        ]
 
 
 @pytest.mark.parametrize(
-    ("family", "setting", "path"),
+    ("served", "prefix", "setting", "path"),
     [
-        ("multitask", "multitask_model_path", DEFAULT_MULTITASK_MODEL),
-        ("distilled", "distilled_model_path", DEFAULT_DISTILLED_MODEL),
+        (SERVED, "multitask-", "multitask_model_path", DEFAULT_MULTITASK_MODEL),
+        (DISTILLED, "distilled-", "distilled_model_path", DEFAULT_DISTILLED_MODEL),
+        (SORANI_V3, "sorani-ner-v3", "sorani_v3_model_path", DEFAULT_SORANI_V3_MODEL),
+        (UNIFIED, "unified-", "unified_model_path", DEFAULT_UNIFIED_MODEL),
     ],
+    ids=["joint", "distilled", "sorani-v3", "unified"],
 )
-def test_real_bundle_serves_every_task_offline(tmp_path, monkeypatch, family, setting, path):
+def test_real_bundle_serves_every_task_offline(
+    tmp_path, monkeypatch, served, prefix, setting, path
+):
     if not path.is_dir():
         pytest.skip(f"{path.name} is not installed")
     pytest.importorskip("torch")
@@ -211,14 +253,14 @@ def test_real_bundle_serves_every_task_offline(tmp_path, monkeypatch, family, se
     sorani = "😀 ئەمڕۆ لە هەولێر و عێراق کۆبوونەوەیەک بەڕێوەچوو."
     kurmanji = "😀 Leyla Zana îro li Amedê bi rojnamevanan re axivî."
     with TestClient(create_app(settings)) as client:
-        for task, (kind, language, *_) in SERVED.items():
+        for task, (kind, language, *_) in served.items():
             text = sorani if language == "ckb" else kurmanji
             response = client.post(
                 "/api/v1/analyze", json={"text": text, "task": kind, "language": language}
             )
             assert response.status_code == 200, response.text
             result = response.json()[kind]
-            assert result["model"]["id"] == f"{family}-{task}"
+            assert result["model"]["id"] == (f"{prefix}{task}" if prefix.endswith("-") else prefix)
             found = result["entities"] if kind == "entities" else result["tokens"]
             assert found
             for item in found:

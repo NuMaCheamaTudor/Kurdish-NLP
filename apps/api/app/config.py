@@ -19,6 +19,8 @@ DEFAULT_NER_MODEL = REPO_ROOT / "kurdish-ner-v1"
 DEFAULT_NER_V2_MODEL = REPO_ROOT / "models" / "ner" / "sorani-ner-v2"
 DEFAULT_MULTITASK_MODEL = REPO_ROOT / "models" / "multitask" / "kurdish-joint-v1"
 DEFAULT_DISTILLED_MODEL = REPO_ROOT / "models" / "multitask" / "kurdish-distilled-v1"
+DEFAULT_SORANI_V3_MODEL = REPO_ROOT / "models" / "multitask" / "sorani-ner-v3"
+DEFAULT_UNIFIED_MODEL = REPO_ROOT / "models" / "multitask" / "kurdish-unified-v2"
 DEFAULT_GRAMMAR_MODEL = REPO_ROOT / "kurdish-pos-output (1)" / "model-best"
 DEFAULT_CORS_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")
 
@@ -90,6 +92,8 @@ class Settings:
     grammar_model_path: Path | None = DEFAULT_GRAMMAR_MODEL
     multitask_model_path: Path | None = DEFAULT_MULTITASK_MODEL
     distilled_model_path: Path | None = DEFAULT_DISTILLED_MODEL
+    sorani_v3_model_path: Path | None = DEFAULT_SORANI_V3_MODEL
+    unified_model_path: Path | None = DEFAULT_UNIFIED_MODEL
     multitask_device: str = "cpu"
     results_dir: Path = REPO_ROOT / "docs" / "research" / "results"
     max_text_chars: int = 5000
@@ -112,6 +116,8 @@ class Settings:
             grammar_model_path=_path("KNLP_GRAMMAR_MODEL_PATH", DEFAULT_GRAMMAR_MODEL),
             multitask_model_path=_path("KNLP_MULTITASK_MODEL_PATH", DEFAULT_MULTITASK_MODEL),
             distilled_model_path=_path("KNLP_DISTILLED_MODEL_PATH", DEFAULT_DISTILLED_MODEL),
+            sorani_v3_model_path=_path("KNLP_SORANI_NER_V3_MODEL_PATH", DEFAULT_SORANI_V3_MODEL),
+            unified_model_path=_path("KNLP_UNIFIED_MODEL_PATH", DEFAULT_UNIFIED_MODEL),
             multitask_device=_device("KNLP_MULTITASK_DEVICE"),
             max_text_chars=max_text_chars,
             # Room for the JSON envelope and up to 4 UTF-8 bytes per character.

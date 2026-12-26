@@ -13,6 +13,7 @@ from app.schemas.analyze import AnalyzeRequest, AnalyzeResponse
 from app.schemas.benchmarks import (
     BenchmarksResponse,
     ControlledArm,
+    DataCentricResponse,
     DatasetsResponse,
     DistillationResponse,
     WithoutPunctuation,
@@ -97,6 +98,15 @@ def distillation(request: Request) -> DistillationResponse:
         value["punctuation"] = {arm: without_punctuation(entry) for arm, entry in systems.items()}
     value["propagation"] = value.get("propagation") or None
     return DistillationResponse.model_validate(value)
+
+
+@router.get("/benchmarks/data-centric", response_model=DataCentricResponse, tags=["models"])
+def data_centric(request: Request) -> DataCentricResponse:
+    """Held-out results of the data-centric study."""
+    path = request.app.state.settings.results_dir / "datacentric" / "test.json"
+    if not path.is_file():
+        raise ApiError(404, "no_benchmarks", "No data-centric results have been published yet.")
+    return DataCentricResponse.model_validate_json(path.read_bytes())
 
 
 def without_punctuation(entry: dict) -> WithoutPunctuation:

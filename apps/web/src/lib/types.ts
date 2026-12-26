@@ -297,6 +297,17 @@ export interface DistillationResponse {
   >;
 }
 
+/** Held-out results of the data-centric study. Systems are named study/arm. */
+export interface DataCentricResponse {
+  missing_runs: string[];
+  /** Arm chosen per group on development data. */
+  selected: Record<string, string>;
+  scores: Record<string, Record<string, StudyScore>>;
+  comparisons: StudyComparison[];
+  /** Data set, system, entity type. */
+  by_type: Record<string, Record<string, Record<string, { precision: number; recall: number; f1: number }>>>;
+}
+
 export interface Dataset {
   release: string;
   title: string;
@@ -305,7 +316,7 @@ export interface Dataset {
   script: string;
   license: string;
   reference: string;
-  label_quality: "human" | "corrected" | "silver" | "source";
+  label_quality: "human" | "corrected" | "silver" | "source" | "derived" | "none";
   labels_made_by: string;
   caution: string;
   records: { train: number; dev: number; test: number };

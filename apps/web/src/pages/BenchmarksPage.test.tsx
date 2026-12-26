@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { App } from "../App";
-import { pairedDifference } from "../features/benchmarks/DistillationStudy";
+import { pairedDifference } from "../features/benchmarks/Study";
 import { pairedResult, signed, systemsFor, ticks } from "../features/benchmarks/systems";
 import type { BenchmarksResponse, Comparison, DatasetsResponse, DistillationResponse } from "../lib/types";
 import { fixtures, mockApi } from "../test/mockApi";
@@ -72,12 +72,41 @@ const STUDY: DistillationResponse = {
 };
 const NONE = { status: 404, body: { error: { code: "no_benchmarks", message: "No distillation results have been published yet." } } };
 
-function open(reply: { status?: number; body: unknown }, study: { status?: number; body: unknown } = NONE) {
+const DATA_CENTRIC = {
+  missing_runs: [],
+  selected: { ner: "ner-original" },
+  scores: {
+    agackner: {
+      "multitask/joint": score(0.34),
+      "datacentric/ner-original": score(0.5),
+    },
+  },
+  comparisons: [
+    {
+      question: "C1",
+      board: "agackner",
+      left: "datacentric/ner-original",
+      right: "multitask/joint",
+      difference: 0.16,
+      low: 0.1,
+      high: 0.2,
+      p_holm: 0.0004,
+      interval_with_seeds: { low: 0.09, high: 0.21 },
+      difference_by_seed: [0.16],
+    },
+  ],
+  by_type: { agackner: { "datacentric/ner-original": { PER: { precision: 0.6, recall: 0.4, f1: 0.48 } } } },
+};
+
+type Reply = { status?: number; body: unknown };
+
+function open(reply: Reply, study: Reply = NONE, dataCentric: Reply = NONE) {
   window.history.replaceState(null, "", "/benchmarks");
   mockApi({
     "GET /api/v1/models": () => ({ body: fixtures.models }),
     "GET /api/v1/benchmarks": () => reply,
     "GET /api/v1/benchmarks/distillation": () => study,
+    "GET /api/v1/benchmarks/data-centric": () => dataCentric,
     "GET /api/v1/datasets": () => ({ body: DATASETS }),
   });
   render(<App />);
@@ -164,6 +193,21 @@ describe("Benchmarks page", () => {
     expect(damaged.getAllByRole("row")[1]).toHaveTextContent("Undamaged labelsNone85.00");
     expect(damaged.getByRole("row", { name: /^Trust weights and referee/ })).toHaveTextContent("Same words always wrong70.0040.00");
     expect(damaged.getByRole("row", { name: /^Cross-entropy/ })).toHaveTextContent("Random words wrong75.00");
+  });
+
+  it("shows the data-centric study with its comparisons and entity types", async () => {
+    open({ body: RESULT }, NONE, { body: DATA_CENTRIC });
+    const scores = within(await screen.findByRole("region", { name: "Better training data" }));
+    const [best, joint] = scores.getAllByRole("listitem");
+    expect(best).toHaveTextContent("Human labels50.00");
+    expect(best).toHaveTextContent("paired interval +10.00 to +20.00");
+    expect(joint).toHaveTextContent("Joint model34.00ref.");
+    const questions = within(screen.getByRole("region", { name: "Questions about data" }));
+    expect(questions.getByRole("row", { name: /Human labels minus Joint model/ })).toHaveTextContent(
+      "+16.00+10.00 to +20.00+9.00 to +21.00<0.001",
+    );
+    const types = within(screen.getByRole("region", { name: "Sorani entity types" }));
+    expect(types.getByRole("row", { name: /PER/ })).toHaveTextContent("PERHuman labels60.0040.0048.00");
   });
 
   it("leaves the study out when it has no results", async () => {

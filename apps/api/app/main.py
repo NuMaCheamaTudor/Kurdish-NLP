@@ -20,7 +20,7 @@ from app.middleware import BodySizeLimitMiddleware
 from app.routes import health, v1
 from app.services.analysis import AnalysisService, legacy_task_specs, sorani_v2_spec
 from app.services.langid import LanguageIdService
-from app.services.multitask_models import distilled_models, multitask_models
+from app.services.multitask_models import data_centric_models, distilled_models, multitask_models
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
@@ -31,9 +31,14 @@ def build_service(settings: Settings) -> AnalysisService:
         [sorani_v2_spec(settings.ner_v2_model_path, settings.ner_device)]
         + legacy_task_specs(settings.ner_model_path, settings.grammar_model_path),
         max_text_chars=settings.max_text_chars,
-        # Order is preference, so the experimental distilled models come last.
+        # Order is preference, so the experimental models come last.
         extra_models=multitask_models(settings.multitask_model_path, settings.multitask_device)
-        + distilled_models(settings.distilled_model_path, settings.multitask_device),
+        + distilled_models(settings.distilled_model_path, settings.multitask_device)
+        + data_centric_models(
+            settings.sorani_v3_model_path,
+            settings.unified_model_path,
+            settings.multitask_device,
+        ),
     )
 
 
