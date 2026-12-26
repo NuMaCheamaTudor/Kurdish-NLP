@@ -294,3 +294,20 @@ def test_every_figure_leaves_out_systems_without_results():
         drawn = figures.draw(result, name)
         labels = {t.get_text() for t in drawn.axes[0].get_yticklabels()}
         assert labels and labels <= {"Joint model", "New data, no teacher"}
+
+
+def test_no_comparison_counts_twice_in_the_correction(monkeypatch):
+    from kurdish_nlp.datacentric import results
+
+    def compare(root, left, right, board):
+        return {"left": left, "right": right, "board": board, "p_two_sided": 0.01}
+
+    monkeypatch.setattr(results, "compare", compare)
+    chosen = {"ner": "ner-text", "pos": "pos-text-trust", "unified": "unified"}
+    rows = results.comparisons(None, chosen | {"ner_base": "ner-copies"})
+    keys = [(r["question"], r["left"], r["right"], r["board"]) for r in rows]
+    assert len(keys) == len(set(keys))
+    assert {r["right"] for r in rows if r["question"] == "C4"} == {
+        "multitask/joint",
+        "distillation/kd-noise-aware-cross-task",
+    }

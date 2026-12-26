@@ -249,7 +249,7 @@ def comparisons(root: Path, selected: dict[str, str]) -> list[dict]:
     for question, entries in plan(selected).items():
         found = [
             row
-            for left, right, boards in entries
+            for left, right, boards in dict.fromkeys(entries)  # No pair twice.
             if left != right
             for board in boards
             if (row := compare(root, left, right, board))
