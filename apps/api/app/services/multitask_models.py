@@ -102,7 +102,20 @@ UNIFIED = {
         for task, (kind, language, name, _, labels) in SERVED.items()
         if task != "ckb-ner"
     },
+    "kmr-pos": (
+        "grammar",
+        "kmr",
+        "Kurmanji POS (unified)",
+        (
+            "Universal POS tags for Kurmanji, trained on more Kurmanji text than the joint "
+            "model. On test text, one word in eight to one in five is wrong."
+        ),
+        "Manual labels",
+    ),
 }
+# Tasks for which the unified model comes before the joint model. For its other tasks it
+# has to be chosen.
+UNIFIED_DEFAULTS = ("kmr-pos",)
 
 PARTS = {"ud": "UD", "bezeyni": "Bezeyni"}
 # Independent human labels, if the bundle was scored on them.

@@ -18,6 +18,20 @@ describe("Models page", () => {
     expect(within(row).queryByText("Not installed")).not.toBeInTheDocument();
   });
 
+  it("marks the model that answers when none is chosen", async () => {
+    window.history.replaceState(null, "", "/models");
+    const data = structuredClone(fixtures.models);
+    const pos = data.models.find((model) => model.id === "kurdish-pos-v1")!;
+    const joint = { ...pos, id: "multitask-kmr-pos", name: "Kurmanji POS", status: "installed" as const };
+    data.models.push({ ...joint, id: "unified-kmr-pos", name: "Kurmanji POS (unified)", default: true }, joint);
+    mockApi({ "GET /api/v1/models": () => ({ body: data }) });
+    render(<App />);
+    const row = (name: string) => within(screen.getByRole("heading", { name }).closest("li")!);
+    await screen.findByRole("heading", { name: "Kurmanji POS (unified)" });
+    expect(row("Kurmanji POS (unified)").getByText("Default")).toBeInTheDocument();
+    expect(row("Kurmanji POS").queryByText("Default")).not.toBeInTheDocument();
+  });
+
   it("shows measured metrics labelled as internal, and unavailable pipelines", async () => {
     window.history.replaceState(null, "", "/models");
     mockApi({ "GET /api/v1/models": () => ({ body: fixtures.models }) });

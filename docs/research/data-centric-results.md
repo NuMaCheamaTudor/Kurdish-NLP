@@ -140,6 +140,9 @@ margin of 0.3 that favours the simpler model. That development set comes from th
 - **The unified model is an experimental option.** Nothing was registered about defaults for its other tasks.
 - Both are the runs with seed 1729, fixed in advance: [Sorani NER v3](model-card-sorani-ner-v3.md), [unified model](model-card-kurdish-unified-v2.md).
 
+*Update 2026-12-28:* the unified model is now the default for Kurmanji parts of speech, and only for them. This was **decided after the evaluation**, with the scores above in view. It is not an outcome of the registered
+protocol, and no score on this page changed. Reasons and counter-arguments are in the [model card](model-card-kurdish-unified-v2.md#why-it-is-the-default-for-kurmanji-parts-of-speech).
+
 ## What this adds to the thesis
 
 1. **For Sorani NER, label quality mattered far more than method.** 11,263 human-labelled sentences beat every technique that we tried on 6,223 automatically labelled ones.

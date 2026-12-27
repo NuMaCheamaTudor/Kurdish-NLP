@@ -1,6 +1,6 @@
 # Handover
 
-State of the project for whoever continues it. Updated 2026-12-27. Details are in the
+State of the project for whoever continues it. Updated 2026-12-28. Details are in the
 [research journal](docs/research/journal.md).
 
 ## Where things are
@@ -53,7 +53,7 @@ Finished. Results: [data-centric-results.md](docs/research/data-centric-results.
 | 54 runs: specialists, shared models, ablations, controls | Finished |
 | Lock of 46 runs, held-out evaluation, references, audit | Finished. **Never repeat the evaluation** |
 | Sorani NER v3 (`models/multitask/sorani-ner-v3/`) | Default for Sorani entities in the Studio; v2 is the fallback |
-| Unified model (`models/multitask/kurdish-unified-v2/`) | Experimental option |
+| Unified model (`models/multitask/kurdish-unified-v2/`) | Default for Kurmanji POS since 2026-12-28, decided **after** the evaluation; experimental option for its other tasks |
 | CKL corpus (Sorani POS) | Needs an access request on Zenodo: 10.5281/zenodo.21320625 |
 
 | Commit | Content |
@@ -63,6 +63,21 @@ Finished. Results: [data-centric-results.md](docs/research/data-centric-results.
 | `92b91bb` | Lock of the study, before any held-out evaluation |
 | `6d523a3` | Held-out results |
 | `db13f4e` | Exported bundles and the new default |
+
+### Which model answers in the Studio
+
+`GET /api/v1/models` marks these with `"default": true`. The order is set in `build_service` in `apps/api/app/main.py`.
+
+| Task | Default | Next in line | Basis |
+| --- | --- | --- | --- |
+| Sorani entities | `sorani-ner-v3` | `sorani-ner-v2` | Rule registered before the evaluation |
+| Kurmanji entities | `multitask-kmr-ner` | `distilled-kmr-ner` | First study |
+| Sorani POS | `multitask-ckb-pos` | `distilled-ckb-pos` | First study |
+| Kurmanji POS | `unified-kmr-pos` | `multitask-kmr-pos` | Decision after the evaluation ([model card](docs/research/model-card-kurdish-unified-v2.md#why-it-is-the-default-for-kurmanji-parts-of-speech)) |
+| Language ID | `tfidf_lr` | `fasttext` | Dataset V1 study |
+
+The next model takes over when a bundle is missing, disabled or damaged. A model that a request names is never replaced. The old spaCy grammar pipeline (`kurdish-pos-v1`, weights missing) would come before the joint model
+if somebody installed it.
 
 Open question for a next study: the shared models with Wikipedia text scored best on independent news, but the development set, which comes from the training corpus, did not show it.
 Choose on text from another source, and do not use AgaCKNER for a choice.

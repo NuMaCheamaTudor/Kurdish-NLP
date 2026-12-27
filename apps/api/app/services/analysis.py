@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -13,6 +14,8 @@ from app.schemas.models import Evaluation, ModelInfo, TaskInfo
 from app.services.langid import LanguageIdService
 from app.services.multitask_models import MultitaskTaskModel
 from app.services.spacy_models import SpacyTaskModel, TaskModelSpec
+
+logger = logging.getLogger("kurdish_nlp.api.analysis")
 
 TASK_NAMES = {"language": "Language", "entities": "Named entities", "grammar": "Grammar"}
 TASK_UNSUPPORTED_LANGUAGE = {
@@ -96,6 +99,15 @@ class AnalysisService:
         ]
         self.max_text_chars = max_text_chars
 
+    def defaults(self) -> dict[tuple[str, str], str]:
+        """(task, language) -> id of the model that answers when a request names none."""
+        found: dict[tuple[str, str], str] = {}
+        for model in self.task_models:
+            if model.available:
+                for code in model.spec.languages:
+                    found.setdefault((model.spec.task, code), model.spec.id)
+        return found
+
     def load(self) -> None:
         self.langid.load()
         for model in self.task_models:
@@ -128,6 +140,7 @@ class AnalysisService:
         return infos
 
     def task_model_infos(self) -> list[ModelInfo]:
+        defaults = set(self.defaults().values())
         return [
             ModelInfo(
                 id=model.spec.id,
@@ -141,7 +154,7 @@ class AnalysisService:
                 else "installed"
                 if model.available
                 else "unavailable",
-                default=False,
+                default=model.spec.id in defaults,
                 unavailable_reasons=list(model.reasons),
                 version=model.version,
                 framework=model.framework,
@@ -182,8 +195,8 @@ class AnalysisService:
                 candidates = [m for m in candidates if m.spec.id == request.task_model]
                 if not candidates:
                     raise ApiError(422, "unknown_task_model", "Unknown model for this task.")
-            candidates = [m for m in candidates if m.available]
-            if not candidates:
+            installed = [m for m in candidates if m.available]
+            if not installed:
                 raise ApiError(
                     503,
                     "task_unavailable",
@@ -219,22 +232,29 @@ class AnalysisService:
                 "The language could not be determined. Choose it manually.",
                 {"task": request.task, "reason": detection.reason if detection else None},
             )
-        task_model = next((m for m in candidates if routed in m.spec.languages), None)
-        if task_model is None:
-            supported = sorted({c for m in candidates for c in m.spec.languages})
+        candidates = [m for m in installed if routed in m.spec.languages]
+        if not candidates:
+            supported = sorted({c for m in installed for c in m.spec.languages})
             raise ApiError(
                 422,
                 "unsupported_language",
                 TASK_UNSUPPORTED_LANGUAGE[request.task].format(language=info.name),
                 {"task": request.task, "language": routed, "supported": supported},
             )
-        task_model.load()
-        if not task_model.ready:
+        # A default that turns out to be damaged on first use hands over to the next model.
+        # A model that the request names is never replaced: it is then the only candidate.
+        for task_model in candidates:
+            task_model.load()
+            if task_model.ready:
+                break
+            logger.warning("%s is unavailable: %s", task_model.spec.id, task_model.reasons)
+        else:
+            reasons = candidates[0].reasons
             raise ApiError(
                 503,
                 "task_unavailable",
-                task_model.reasons[0] if task_model.reasons else TASK_UNAVAILABLE[request.task],
-                {"task": request.task, "reasons": task_model.reasons},
+                reasons[0] if reasons else TASK_UNAVAILABLE[request.task],
+                {"task": request.task, "reasons": reasons},
             )
         result = task_model.run(request.text)
         if request.task == "entities":

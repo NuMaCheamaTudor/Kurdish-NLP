@@ -183,10 +183,11 @@ Responses retain `entities.model`, `labels` and `entities[]` with text, label,
 start and end, and add `entities.metadata` with the source SHA-256, run id,
 selection/stopping updates, dev/test F1, encoder revision, device and offset
 unit. The optional `task_model` chooses an NER/grammar implementation;
-`model` continues to select the Language ID classifier. V2 is preferred when
-installed. `kurdish-ner-v1` and `kurdish-pos-v1` remain registered and selectable
-when available. Dialect detection, abstention and Kurmanji grammar routing are
-preserved. Missing/broken models yield the existing structured 503 errors.
+`model` continues to select the Language ID classifier. Since 2026-12-27 Sorani
+NER v3 is preferred, and V2 answers when v3 is missing or damaged. `kurdish-ner-v1` and `kurdish-pos-v1` remain registered and selectable
+when available. Dialect detection and abstention are preserved. A missing or broken
+model that was requested by name yields the existing structured 503 errors; so does a
+task without any working model.
 
 Settings (also documented in `apps/api/.env.example`):
 
