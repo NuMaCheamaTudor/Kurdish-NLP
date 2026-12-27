@@ -1,9 +1,10 @@
 """Task models served from shared multitask bundles.
 
-The bundles are the joint model, the same architecture trained with teachers, and
-two models of the data-centric study with better training data. All tasks of a bundle share one encoder, so its weights are verified and
-loaded once, on first use. Each task is registered as its own model, which lets the routing in
-``analysis`` treat it exactly like a spaCy pipeline.
+The bundles are the joint model, the same architecture trained with teachers, and two
+models of the data-centric study with better training data. All tasks of a bundle share
+one encoder, so its weights are verified and loaded once, on first use. Each task is
+registered as its own model, which lets the routing in ``analysis`` treat it exactly like
+a spaCy pipeline.
 """
 
 from __future__ import annotations
@@ -69,18 +70,27 @@ DISTILLED = {
 }
 
 # Models of the data-centric study. Their Sorani entity types differ from v2.
+# v3 met the condition that was registered for a new default (data-centric-protocol.md).
 SORANI_V3 = {
     "ckb-ner-v3": (
         "entities",
         "ckb",
-        "Sorani NER v3 (experimental)",
-        "Trained on human labels, with 15 types such as places, attacks and money.",
+        "Sorani NER v3",
+        (
+            "Trained on human labels, with 15 types such as persons, places, dates and money. "
+            "Far fewer false persons than Sorani NER v2."
+        ),
         "Manual labels",
     )
 }
 UNIFIED = {
-    "ckb-ner-v3": (*SORANI_V3["ckb-ner-v3"][:2], "Sorani NER (unified)",
-                   *SORANI_V3["ckb-ner-v3"][3:]),
+    "ckb-ner-v3": (
+        "entities",
+        "ckb",
+        "Sorani NER (unified)",
+        "The types of Sorani NER v3 from one model for all tasks. Experimental.",
+        "Manual labels",
+    ),
     **{
         task: (
             kind,
@@ -92,7 +102,7 @@ UNIFIED = {
         for task, (kind, language, name, _, labels) in SERVED.items()
         if task != "ckb-ner"
     },
-}  # fmt: skip
+}
 
 PARTS = {"ud": "UD", "bezeyni": "Bezeyni"}
 # Independent human labels, if the bundle was scored on them.
@@ -297,12 +307,11 @@ def distilled_models(path: Path | None, device: str = "cpu") -> list[MultitaskTa
     return [MultitaskTaskModel(bundle, task, "distilled", DISTILLED) for task in DISTILLED]
 
 
-def data_centric_models(
-    specialist: Path | None, unified: Path | None, device: str = "cpu"
-) -> list[MultitaskTaskModel]:
-    """Two bundles: the Sorani NER specialist, and one model for all tasks."""
-    alone, shared = SharedBundle(specialist, device), SharedBundle(unified, device)
-    return [
-        MultitaskTaskModel(alone, "ckb-ner-v3", served=SORANI_V3, model_id="sorani-ner-v3"),
-        *(MultitaskTaskModel(shared, task, "unified", UNIFIED) for task in UNIFIED),
-    ]
+def sorani_v3_models(path: Path | None, device: str = "cpu") -> list[MultitaskTaskModel]:
+    bundle = SharedBundle(path, device)
+    return [MultitaskTaskModel(bundle, "ckb-ner-v3", served=SORANI_V3, model_id="sorani-ner-v3")]
+
+
+def unified_models(path: Path | None, device: str = "cpu") -> list[MultitaskTaskModel]:
+    bundle = SharedBundle(path, device)
+    return [MultitaskTaskModel(bundle, task, "unified", UNIFIED) for task in UNIFIED]
