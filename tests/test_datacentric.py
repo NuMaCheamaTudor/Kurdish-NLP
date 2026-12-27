@@ -243,6 +243,11 @@ def test_stopping_rule_and_selection_need_the_registered_seeds(tmp_path):
         finish("ner-original", seed, 0.71)
         finish("ner-kurmanji", seed, 0.72)
     assert selection.group(tmp_path, "ner")["selected"] == "ner-kurmanji"
+    # A later arm raises the best score. A finished arm was still never stopped.
+    finish("ner-text", 1729, 0.75)
+    result = selection.group(tmp_path, "ner")
+    assert result["stopped_after_one_seed"] == ["ner-copies"]
+    assert result["need_more_seeds"] == ["ner-text"]
 
 
 def test_selection_never_reads_a_test_part():
@@ -289,3 +294,20 @@ def test_every_figure_leaves_out_systems_without_results():
         drawn = figures.draw(result, name)
         labels = {t.get_text() for t in drawn.axes[0].get_yticklabels()}
         assert labels and labels <= {"Joint model", "New data, no teacher"}
+
+
+def test_no_comparison_counts_twice_in_the_correction(monkeypatch):
+    from kurdish_nlp.datacentric import results
+
+    def compare(root, left, right, board):
+        return {"left": left, "right": right, "board": board, "p_two_sided": 0.01}
+
+    monkeypatch.setattr(results, "compare", compare)
+    chosen = {"ner": "ner-text", "pos": "pos-text-trust", "unified": "unified"}
+    rows = results.comparisons(None, chosen | {"ner_base": "ner-copies"})
+    keys = [(r["question"], r["left"], r["right"], r["board"]) for r in rows]
+    assert len(keys) == len(set(keys))
+    assert {r["right"] for r in rows if r["question"] == "C4"} == {
+        "multitask/joint",
+        "distillation/kd-noise-aware-cross-task",
+    }

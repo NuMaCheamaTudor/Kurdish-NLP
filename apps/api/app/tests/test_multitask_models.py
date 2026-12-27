@@ -190,13 +190,14 @@ def test_missing_runtime_is_reported_before_first_use(tmp_path, loads, monkeypat
         assert loads == []
 
 
-def test_validated_sorani_ner_stays_first_choice() -> None:
+def test_order_of_preference() -> None:
     ids = [m.spec.id for m in build_service(make_settings()).task_models]
+    assert ids[:2] == ["sorani-ner-v3", "sorani-ner-v2"]  # v2 is the fallback.
     assert ids.index("sorani-ner-v2") < ids.index("multitask-ckb-ner")
     assert {f"multitask-{task}" for task in SERVED} <= set(ids)
     assert max(ids.index(f"multitask-{t}") for t in SERVED) < ids.index("distilled-kmr-ner")
     # The new models are offered, but nobody gets them without choosing them.
-    newest = ["sorani-ner-v3", *(f"unified-{t}" for t in UNIFIED), "sorani-parser"]
+    newest = [*(f"unified-{t}" for t in UNIFIED), "sorani-parser"]
     assert ids[-len(newest) :] == newest
 
 

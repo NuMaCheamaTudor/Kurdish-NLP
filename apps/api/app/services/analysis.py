@@ -85,10 +85,12 @@ class AnalysisService:
         task_specs: list[TaskModelSpec],
         max_text_chars: int,
         extra_models: Sequence[MultitaskTaskModel] = (),
+        preferred_models: Sequence[MultitaskTaskModel] = (),
     ) -> None:
         self.langid = langid
         # Order is preference: the first available model for a language is used.
         self.task_models: list[SpacyTaskModel | MultitaskTaskModel] = [
+            *preferred_models,
             *(SpacyTaskModel(spec) for spec in task_specs),
             *extra_models,
         ]

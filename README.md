@@ -10,10 +10,12 @@ to be checkable.
 | Component | State | Evidence |
 | --- | --- | --- |
 | Language ID, 7 classes | Validated | Test macro F1 99.65 (TF-IDF) and 99.46 (fastText); [details](docs/language-identification.md) |
-| Sorani NER v2, 15 types | Validated on **lexicon-generated** labels | Test entity F1 86.90; [details](docs/sorani-ner-v2-deployment.md) |
+| Sorani NER v3, 15 types | Validated on human labels; default in the web app | F1 59.44 on independent news (v2: 34.03) and 84.36 on the test part of its own corpus; [model card](docs/research/model-card-sorani-ner-v3.md) |
+| Sorani NER v2, 15 other types | Validated on **lexicon-generated** labels only; fallback | Test entity F1 86.90 on such labels; [details](docs/sorani-ner-v2-deployment.md) |
 | Kurmanji NER, 4 types | Validated on manual labels | Test entity F1 84.86; [results](docs/research/results-and-discussion.md) |
 | Sorani POS, 8 tags | Validated | Test accuracy 93.86; a linear baseline reaches 94.87 |
-| Kurmanji POS, 17 tags | Experimental: 119 Kurmanji training sentences | Test accuracy on UD 80.73 |
+| Kurmanji POS, 17 tags | Experimental | Test accuracy on UD 87.50 and on an independent set 82.06 with the unified model |
+| Unified model v2 for all tasks | Experimental option in the web app | Against the joint model: Sorani NER +23.39, Kurmanji POS +8.10, Sorani POS +0.86, Kurmanji NER unchanged; [results](docs/research/data-centric-results.md) |
 | One joint model for all tasks | Validated; used in the web app | No measurable loss on three tasks, -1.31 on Kurmanji POS; [model card](docs/research/model-card-kurdish-joint-v1.md) |
 | Distilled joint model | Experimental option in the web app | Kurmanji POS +3.30, Sorani POS +0.85 over the joint model; no gain on NER; [results](docs/research/distillation-results.md) |
 | Sorani parser: parts of speech, features, dependencies | Experimental option in the web app; trained on **labels by an LLM** | LAS 81.45 and UPOS 96.22 on 500 human-verified sentences; a word list alone reaches UPOS 94.45; [results](docs/research/parsing-results.md) |
@@ -22,7 +24,12 @@ to be checkable.
 See the [capability inventory](docs/research/inventory.md) for the full list and the
 [research journal](docs/research/journal.md) for progress.
 
-### How to read the Sorani NER score
+### How to read the Sorani NER scores
+
+**v3** learned from sentences that people labelled ([Karim 2026](docs/research/datasets.md)). On other news with other guidelines it reaches
+59.44 F1, on held-out text from its own corpus 84.36. Expect something in between. Organizations are its weak point.
+
+**v2** learned from automatic labels.
 
 The Adyan corpus was labelled automatically by matching a 12,030-entry lexicon; its authors
 manually validated a random 30%. The 86.90 F1 therefore measures agreement with mostly
@@ -36,7 +43,8 @@ Adyan does about as badly. Most of the false entities repeat errors in the train
 [results and discussion](docs/research/results-and-discussion.md).
 
 Training that gives doubtful labels less weight raises this to 37.00 (joint model: 34.29, both without punctuation). That is an
-improvement and still poor. See the [distillation results](docs/research/distillation-results.md).
+improvement and still poor. See the [distillation results](docs/research/distillation-results.md). Human training labels raise it
+to 59.41 with the same architecture. See the [data-centric results](docs/research/data-centric-results.md).
 
 ### Language ID scores
 
@@ -78,7 +86,7 @@ src/kurdish_nlp/
   pos/         Kurmanji POS v2 data audit and preparation
   multitask/   shared-encoder training, evaluation, inference bundles
   distillation/ teachers, noise-aware training, controlled label noise, label review
-  datacentric/ new data, teacher ensembles, trust weights (study in progress)
+  datacentric/ new data, teacher ensembles, trust weights, unified model
   parsing/     Sorani parser: tags, features, dependency trees
 apps/api/      FastAPI service
 apps/web/      Kurdish NLP Studio (React)
@@ -95,8 +103,8 @@ historical v1 pipeline.
 A FastAPI service (`apps/api`) in front of the trained models, and a React app
 (`apps/web`) for language identification, named entities, part-of-speech tags and
 Sorani sentence structure.
-Sorani named entities use the verified v2 model when installed, with lazy loading,
-original-text offsets and interactive highlighting. The legacy NER and Kurmanji
+Sorani named entities use the verified v3 model when installed, otherwise v2, with lazy
+loading, original-text offsets and interactive highlighting. The legacy NER and Kurmanji
 grammar pipelines remain registered; unavailable models are reported honestly.
 For the combined application use the pinned Python 3.12 environment and startup
 commands in [the NER deployment guide](docs/sorani-ner-v2-deployment.md).

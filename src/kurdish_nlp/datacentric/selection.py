@@ -14,7 +14,12 @@ from pathlib import Path
 import numpy as np
 
 from kurdish_nlp.corpora.releases import encoded
-from kurdish_nlp.multitask.evaluation import decode_bio, headline, sentence_counts
+from kurdish_nlp.multitask.evaluation import (
+    decode_bio,
+    headline,
+    paired_difference,
+    sentence_counts,
+)
 
 from . import experiment, teachers
 from .tasks import HEADS, TASKS, rows
@@ -67,6 +72,12 @@ CANDIDATES = {
 BOARDS = {"kmr-pos": POS, "kmr-ner": ("kmr-ner",), "ckb-pos": ("ckb-pos",)}
 
 
+# group -> (longer or larger arm, its counterpart); amendment A5 of the protocol.
+CONTROLS = {
+    "ner": (("ner-text", "ner-copies-4"), ("ner-copies-4", "ner-copies")),
+    "pos": (("pos-text", "pos-human-7"), ("pos-text-trust", "pos-human-7"),
+            ("pos-human-7", "pos-human")),
+}  # fmt: skip
 WEIGHTS = {
     0.0: "unified",
     0.25: "cross-trust-quarter",
@@ -141,7 +152,9 @@ def group(root: Path, name: str, device: str = "auto") -> dict:
     first = {a: v["by_seed"][str(FIRST)] for a, v in arms.items() if str(FIRST) in v["by_seed"]}  # fmt: skip
     stopped = [
         a for a, v in first.items()
-        if v < max(first.values()) - STOP and a not in spec["always"]
+        if v < max(first.values()) - STOP
+        and a not in spec["always"]
+        and len(arms[a]["by_seed"]) < 3  # A later arm may have raised the best.
     ]  # fmt: skip
     waiting = [a for a in arms if a not in stopped and len(arms[a]["by_seed"]) < 3]
     finalists = {a: v["mean"] for a, v in arms.items() if a not in stopped}
@@ -165,6 +178,48 @@ def ablations(root: Path, device: str = "auto") -> dict:
     return {"seed": FIRST, "arms": table}
 
 
+def development_counts(root: Path, run: str, board: str) -> np.ndarray:
+    """Per-sentence counts from the predictions that a run saved."""
+    task, _, part = board.partition("@")
+    data = rows(root, task, "dev")
+    path = experiment.find_run(root, run) / f"predictions-dev-{task}.jsonl"
+    found = [json.loads(line) for line in path.read_text("utf-8").splitlines()]
+    if [p["id"] for p in found] != [r["id"] for r in data]:
+        raise ValueError(f"{path} does not match the data")
+    values = sentence_counts(TASKS[task].kind, data, found)
+    return values[experiment.parts_of(task, data)[board]] if part else values
+
+
+def controls(root: Path, device: str = "auto") -> list[dict]:
+    """Does text help more than training the base arm for as many updates?"""
+    result = []
+    for name, arms in CONTROLS.items():
+        for board in GROUPS[name]["boards"]:
+            for left, right in arms:
+                runs = [
+                    [
+                        development_counts(root, f"{full_name(arm)}-s{seed}", board)
+                        for seed in SEEDS
+                    ]
+                    for arm in (left, right)
+                ]
+                kind = TASKS[board.partition("@")[0]].kind
+                means = [
+                    float(np.mean([headline(kind, c.sum(0)) for c in side]))
+                    for side in runs
+                ]
+                result.append(
+                    {
+                        "board": board,
+                        "left": left,
+                        "right": right,
+                        "means": means,
+                        **paired_difference(kind, *runs),
+                    }
+                )
+    return result
+
+
 def teacher_table(root: Path, device: str = "auto") -> dict:
     result = {}
     for task, candidates in CANDIDATES.items():
@@ -181,7 +236,7 @@ def teacher_table(root: Path, device: str = "auto") -> dict:
     return result
 
 
-OTHER = {"teachers": teacher_table, "ablations": ablations}
+OTHER = {"teachers": teacher_table, "ablations": ablations, "controls": controls}
 
 
 def main() -> None:

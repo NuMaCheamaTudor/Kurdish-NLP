@@ -1,6 +1,6 @@
 # Handover
 
-State of the project for whoever continues it. Updated 2026-12-26. Details are in the
+State of the project for whoever continues it. Updated 2026-12-27. Details are in the
 [research journal](docs/research/journal.md).
 
 ## Where things are
@@ -8,7 +8,7 @@ State of the project for whoever continues it. Updated 2026-12-26. Details are i
 | Item | Location |
 | --- | --- |
 | Validated, merged work | `main` |
-| Work in progress | `feature/data-centric`: the data-centric study (M6), see below |
+| Work in progress | None |
 | Rules of the data-centric study | `docs/research/data-centric-protocol.md` |
 | Runs of that study (not in Git) | `artifacts/datacentric/runs/<arm>-s<seed>/`, `artifacts/parsing/runs/` |
 | Installed Sorani parser (not in Git) | `models/parsing/sorani-parser-v1/` |
@@ -42,24 +42,30 @@ State of the project for whoever continues it. Updated 2026-12-26. Details are i
 Possible next steps are listed at the end of the
 [results and discussion](docs/research/results-and-discussion.md#what-we-would-do-next).
 
-## Data-centric study (milestones 10 and 11, running)
+## Data-centric study (milestones 10 to 12)
+
+Finished. Results: [data-centric-results.md](docs/research/data-centric-results.md) and [parsing-results.md](docs/research/parsing-results.md).
 
 | Step | State |
 | --- | --- |
-| Six new data releases, protocol with amendments A1 to A3 | Finished |
+| Six new data releases, protocol with amendments A1 to A5 | Finished |
 | Sorani parser: 5 runs, lock, one evaluation on 500 verified sentences, official-script audit, export | Finished; experimental. **Never repeat the evaluation** |
-| Specialists for Sorani NER and Kurmanji POS | First group trained and selected on development data |
-| Arms with Darbest and self-labelled text | Training |
-| Unified models | Waiting for the selected teachers |
-| Lock, held-out evaluation, audit, export, Studio | Waiting |
+| 54 runs: specialists, shared models, ablations, controls | Finished |
+| Lock of 46 runs, held-out evaluation, references, audit | Finished. **Never repeat the evaluation** |
+| Sorani NER v3 (`models/multitask/sorani-ner-v3/`) | Default for Sorani entities in the Studio; v2 is the fallback |
+| Unified model (`models/multitask/kurdish-unified-v2/`) | Experimental option |
 | CKL corpus (Sorani POS) | Needs an access request on Zenodo: 10.5281/zenodo.21320625 |
 
 | Commit | Content |
 | --- | --- |
 | `746deb5` | Protocol, before the first model |
-| `ac14ac9` | Parser details, before the first parser |
-| `62a95eb` | Parser lock, before the verified sentences were read |
-| `bdda3ba` | Parser results and bundle digest |
+| `62a95eb`, `bdda3ba` | Parser lock, then its results |
+| `92b91bb` | Lock of the study, before any held-out evaluation |
+| `6d523a3` | Held-out results |
+| `db13f4e` | Exported bundles and the new default |
+
+Open question for a next study: the shared models with Wikipedia text scored best on independent news, but the development set, which comes from the training corpus, did not show it.
+Choose on text from another source, and do not use AgaCKNER for a choice.
 
 All commands in order. Each skips finished work and resumes an interrupted run:
 
@@ -70,8 +76,17 @@ $P -m kurdish_nlp.parsing run && $P -m kurdish_nlp.parsing lock   # commit the l
 $P -m kurdish_nlp.parsing test && $P -m kurdish_nlp.parsing results
 $P -m kurdish_nlp.parsing.audit conll18_ud_eval.py                # official script, hash in audit.py
 $P -m kurdish_nlp.parsing.inference export parser 1729 models/parsing/sorani-parser-v1
-$P -m kurdish_nlp.datacentric run --config configs/datacentric/specialists-v1.json   # then darbest-v1, text-v1, unified-v1
-$P -m kurdish_nlp.datacentric.selection ner pos teachers unified                     # development data only
+for c in specialists text darbest unified controls ablations; do
+  $P -m kurdish_nlp.datacentric run --config configs/datacentric/$c-v1.json          # also trains seeds that the stopping rule skips
+done
+$P -m kurdish_nlp.datacentric.selection ner pos teachers unified ablations controls  # development data only
+$P -m kurdish_nlp.datacentric lock                                                   # commit the lock
+$P -m kurdish_nlp.datacentric test && $P -m kurdish_nlp.datacentric references
+$P -m kurdish_nlp.datacentric.results && $P -m kurdish_nlp.datacentric.posthoc
+.venv/bin/python -m kurdish_nlp.datacentric.audit --weights
+.venv/bin/python -m kurdish_nlp.datacentric.figures
+$P -m kurdish_nlp.datacentric.export ner-text 1729 models/multitask/sorani-ner-v3
+$P -m kurdish_nlp.datacentric.export unified-cross 1729 models/multitask/kurdish-unified-v2
 ```
 
 Darbest and Karim cannot be fetched by script. Download them in a browser; the expected files and hashes are in `configs/corpora/sources.lock.json`.
@@ -184,8 +199,8 @@ git add configs/multitask/selection-v1.lock.json && git commit -m "exp(multitask
   (see the dataset cards). Sorani NER scores measure agreement with those labels.
 - The CUDA mixed-precision path has never run on a real GPU. Use the preflight cell of the
   notebooks (`notebooks/multitask_colab.ipynb`, `notebooks/distillation_colab.ipynb`) first.
-- Trust weights do not apply to the cross-task path. The combined model therefore keeps errors that the
-  noise-aware model drops. Fix this in a new study, on human labels not used so far.
-- Kurmanji POS has almost no Kurmanji training data. Treat it as experimental.
+- Sorani NER v3 misses more than a third of the organizations in independent news.
+- `docs/research/results/datasets.json` and the API belong together. After regenerating it, restart the API.
+- Kurmanji POS has small test sets, and part of its training tags were derived by rules. Treat it as experimental.
 - Sorani lemmatization is not available. The Sorani parser learned from labels written by an LLM.
 - `git stash` holds older notebook edits by the repository owner. They were not applied.

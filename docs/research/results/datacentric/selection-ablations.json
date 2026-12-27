@@ -1,0 +1,53 @@
+{
+  "arms": {
+    "cross-trust-full": {
+      "boards": {
+        "ckb-ner-v3": 0.8374293059125965,
+        "ckb-pos": 0.9406334841628959,
+        "kmr-ner": 0.8464939987365762,
+        "kmr-pos-glossed": 0.9608167770419426,
+        "kmr-pos@bezeyni": 0.7210884353741497,
+        "kmr-pos@ud": 0.8677685950413223
+      },
+      "mean_of_four": 0.8730813459633477,
+      "weight": 1.0
+    },
+    "cross-trust-quarter": {
+      "boards": {
+        "ckb-ner-v3": 0.8476357267950964,
+        "ckb-pos": 0.9390045248868778,
+        "kmr-ner": 0.8484338869035106,
+        "kmr-pos-glossed": 0.9608167770419426,
+        "kmr-pos@bezeyni": 0.7210884353741497,
+        "kmr-pos@ud": 0.8636363636363636
+      },
+      "mean_of_four": 0.8746776255554621,
+      "weight": 0.25
+    },
+    "unified": {
+      "boards": {
+        "ckb-ner-v3": 0.8440404875025821,
+        "ckb-pos": 0.9290497737556561,
+        "kmr-ner": 0.8409997899600924,
+        "kmr-pos-glossed": 0.9558498896247241,
+        "kmr-pos@bezeyni": 0.7482993197278912,
+        "kmr-pos@ud": 0.8264462809917356
+      },
+      "mean_of_four": 0.8601340830525165,
+      "weight": 0.0
+    },
+    "unified-cross-trust": {
+      "boards": {
+        "ckb-ner-v3": 0.8372571193584867,
+        "ckb-pos": 0.9404524886877828,
+        "kmr-ner": 0.8470290771175727,
+        "kmr-pos-glossed": 0.9608167770419426,
+        "kmr-pos@bezeyni": 0.7414965986394558,
+        "kmr-pos@ud": 0.8677685950413223
+      },
+      "mean_of_four": 0.873126820051291,
+      "weight": 0.5
+    }
+  },
+  "seed": 1729
+}

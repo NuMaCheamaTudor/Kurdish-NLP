@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "id": "datacentric-ablations-v1",
+  "seeds": [
+    1729
+  ],
+  "defaults": {
+    "epochs": 3,
+    "batch_size": 16,
+    "sampling": "proportional",
+    "encoder_lr": 5e-05,
+    "head_lr": 0.0005,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "dropout": 0.1,
+    "max_subwords": 160,
+    "mixed_precision": true,
+    "gradient_checkpointing": false,
+    "save_every": 1500,
+    "log_every": 100,
+    "freeze_embeddings": true,
+    "temperature": 2.0
+  },
+  "teachers": {
+    "sorani-entities": {
+      "task": "ckb-ner-v3",
+      "runs": [
+        "datacentric/ner-text-s1729",
+        "datacentric/ner-text-s42",
+        "datacentric/ner-text-s7"
+      ]
+    },
+    "kurmanji-tags": {
+      "task": "kmr-pos",
+      "runs": [
+        "datacentric/pos-human-s1729",
+        "datacentric/pos-human-s42",
+        "datacentric/pos-human-s7"
+      ]
+    },
+    "kurmanji-entities": {
+      "task": "kmr-ner",
+      "runs": [
+        "multitask/single-kmr-ner-s1729",
+        "multitask/single-kmr-ner-s42",
+        "multitask/single-kmr-ner-s7"
+      ]
+    },
+    "sorani-tags": {
+      "task": "ckb-pos",
+      "runs": [
+        "multitask/single-ckb-pos-10-passes-s1729"
+      ]
+    }
+  },
+  "arms": {
+    "cross-trust-quarter": {
+      "train": {
+        "ckb-ner-v3": {
+          "copies": true
+        },
+        "kmr-ner": {},
+        "ckb-pos": {},
+        "lid": {
+          "limit": 400
+        },
+        "fa-pos": {
+          "limit": 2000
+        },
+        "tr-pos": {
+          "limit": 2000
+        },
+        "kmr-pos": {
+          "repeat": 5
+        },
+        "kmr-pos-glossed": {
+          "repeat": 3
+        },
+        "rel-pos": {
+          "repeat": 3
+        }
+      },
+      "evaluate": [
+        "ckb-ner-v3",
+        "kmr-ner",
+        "ckb-pos",
+        "kmr-pos",
+        "kmr-pos-glossed",
+        "lid"
+      ],
+      "cross": {
+        "ckb-ner-v3": {
+          "teacher": "sorani-tags",
+          "weight": 0.25,
+          "trust": true
+        },
+        "ckb-pos": {
+          "teacher": "sorani-entities",
+          "weight": 0.25,
+          "trust": true
+        },
+        "kmr-ner": {
+          "teacher": "kurmanji-tags",
+          "weight": 0.25,
+          "trust": true
+        },
+        "kmr-pos": {
+          "teacher": "kurmanji-entities",
+          "weight": 0.25,
+          "trust": true
+        },
+        "kmr-pos-glossed": {
+          "teacher": "kurmanji-entities",
+          "weight": 0.25,
+          "trust": true
+        }
+      }
+    },
+    "cross-trust-full": {
+      "train": {
+        "ckb-ner-v3": {
+          "copies": true
+        },
+        "kmr-ner": {},
+        "ckb-pos": {},
+        "lid": {
+          "limit": 400
+        },
+        "fa-pos": {
+          "limit": 2000
+        },
+        "tr-pos": {
+          "limit": 2000
+        },
+        "kmr-pos": {
+          "repeat": 5
+        },
+        "kmr-pos-glossed": {
+          "repeat": 3
+        },
+        "rel-pos": {
+          "repeat": 3
+        }
+      },
+      "evaluate": [
+        "ckb-ner-v3",
+        "kmr-ner",
+        "ckb-pos",
+        "kmr-pos",
+        "kmr-pos-glossed",
+        "lid"
+      ],
+      "cross": {
+        "ckb-ner-v3": {
+          "teacher": "sorani-tags",
+          "weight": 1.0,
+          "trust": true
+        },
+        "ckb-pos": {
+          "teacher": "sorani-entities",
+          "weight": 1.0,
+          "trust": true
+        },
+        "kmr-ner": {
+          "teacher": "kurmanji-tags",
+          "weight": 1.0,
+          "trust": true
+        },
+        "kmr-pos": {
+          "teacher": "kurmanji-entities",
+          "weight": 1.0,
+          "trust": true
+        },
+        "kmr-pos-glossed": {
+          "teacher": "kurmanji-entities",
+          "weight": 1.0,
+          "trust": true
+        }
+      }
+    }
+  }
+}

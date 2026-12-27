@@ -120,7 +120,7 @@ flowchart TB
   `corpora/orthography.py`, in training, evaluation and the Studio. Labels and character positions do not change.
 - **Trust** is the ensemble's probability of its label. It is zero below 0.5, and zero if the label contradicts what people wrote for the same word: for example, a
   person's name that starts on a verb. This closes the gap found in the second study, where the cross-task path carried teacher errors
-  without any check.
+  without any check. It did not raise the scores: the new teachers have no systematic errors that it could catch ([results](data-centric-results.md)).
 - **Storage.** A run saves only the parameters it trained (about 345 MB). The frozen word embeddings come from the pinned encoder, and the Studio bundle is complete again.
 
 ## The Sorani parser
@@ -209,6 +209,38 @@ python -m kurdish_nlp.distillation.results test
 python -m kurdish_nlp.distillation.posthoc           # scores without punctuation labels
 python -m kurdish_nlp.distillation.figures
 python -m kurdish_nlp.distillation.audit --weights
+```
+
+The data-centric study, after the distillation study. Karim and Darbest must be downloaded in a browser first; `configs/corpora/sources.lock.json`
+lists the files and their hashes. The stopping rule of the [protocol](data-centric-protocol.md) decides which arms get more than the first seed.
+
+```bash
+python -m kurdish_nlp.datacentric run --seeds 1729   # specialists; then the seeds 42 and 7
+python -m kurdish_nlp.datacentric.selection ner pos teachers
+python -m kurdish_nlp.datacentric run --config configs/datacentric/text-v1.json
+python -m kurdish_nlp.datacentric run --config configs/datacentric/darbest-v1.json
+python -m kurdish_nlp.datacentric.selection ner pos  # again, now with all candidates
+python -m kurdish_nlp.datacentric run --config configs/datacentric/unified-v1.json
+python -m kurdish_nlp.datacentric run --config configs/datacentric/ablations-v1.json
+python -m kurdish_nlp.datacentric run --config configs/datacentric/controls-v1.json
+python -m kurdish_nlp.datacentric.selection unified ablations controls
+python -m kurdish_nlp.datacentric lock               # commit the lock before going on
+python -m kurdish_nlp.datacentric test
+python -m kurdish_nlp.datacentric references         # earlier models on the new test set
+python -m kurdish_nlp.datacentric.results
+python -m kurdish_nlp.datacentric.posthoc            # added after the results
+python -m kurdish_nlp.datacentric.audit --weights
+python -m kurdish_nlp.datacentric.figures
+```
+
+The Sorani parser has its own lock:
+
+```bash
+python -m kurdish_nlp.parsing run
+python -m kurdish_nlp.parsing lock                   # commit the lock before going on
+python -m kurdish_nlp.parsing test
+python -m kurdish_nlp.parsing results
+python -m kurdish_nlp.parsing.audit conll18_ud_eval.py  # official script, not in this repository
 ```
 
 The Sorani NER release and Dataset V1 must be built first with their own commands.

@@ -15,11 +15,19 @@ from app.tests.helpers import make_settings
 from app.tests.test_tasks import TEXT, FakeNlp, pipeline_dir, spec
 
 
+def v2_of(service):
+    return next(m for m in service.task_models if m.spec.id == "sorani-ner-v2")
+
+
 def test_lazy_loading_is_cached_and_thread_safe(tmp_path, monkeypatch):
     settings = make_settings(artifacts_dir=tmp_path, ner_v2_model_path=tmp_path / "bundle")
     service = build_service(settings)
-    v2 = service.task_models[0]
+    v2 = v2_of(service)
     calls = []
+
+    def listed():
+        models = client.get("/api/v1/models").json()["models"]
+        return next(m for m in models if m["id"] == "sorani-ner-v2")
 
     def loader(_):
         calls.append(1)
@@ -30,9 +38,7 @@ def test_lazy_loading_is_cached_and_thread_safe(tmp_path, monkeypatch):
     v2.loader = loader
     monkeypatch.setattr(deployment, "inspect_installation", lambda *a, **kw: {})
     with TestClient(create_app(settings, service)) as client:
-        body = client.get("/api/v1/models").json()
-        assert body["models"][2]["id"] == "sorani-ner-v2"
-        assert body["models"][2]["status"] == "installed"
+        assert listed()["status"] == "installed"
         assert calls == [] and v2.nlp is None
 
         def request(_):
@@ -44,7 +50,7 @@ def test_lazy_loading_is_cached_and_thread_safe(tmp_path, monkeypatch):
             responses = list(executor.map(request, range(4)))
         assert all(response.status_code == 200 for response in responses)
         assert calls == [1]
-        assert client.get("/api/v1/models").json()["models"][2]["status"] == "ready"
+        assert listed()["status"] == "ready"
 
 
 def test_v2_missing_model_and_failed_load_are_graceful(tmp_path, monkeypatch):
@@ -61,7 +67,7 @@ def test_v2_missing_model_and_failed_load_are_graceful(tmp_path, monkeypatch):
         assert response.json()["error"]["code"] == "task_unavailable"
     service = build_service(settings)
     monkeypatch.setattr(deployment, "inspect_installation", lambda *a, **kw: {})
-    service.task_models[0].loader = lambda _: (_ for _ in ()).throw(
+    v2_of(service).loader = lambda _: (_ for _ in ()).throw(
         deployment.DeploymentError("Model file failed its provenance SHA-256 check.")
     )
     with TestClient(create_app(settings, service)) as client:
@@ -140,8 +146,8 @@ def test_real_offline_v2_api_smoke_offsets_and_cached_model(tmp_path, monkeypatc
     monkeypatch.setattr(Language, "resume_training", forbidden)
     config_before = (DEFAULT_NER_V2_MODEL / "model/config.cfg").read_bytes()
     with TestClient(create_app(settings, service)) as client:
-        assert service.task_models[0].nlp is None
-        assert client.get("/api/v1/models").json()["models"][2]["status"] == "installed"
+        v2 = v2_of(service)
+        assert v2.nlp is None and v2.available
         for prefix in ("", "😀 "):
             text = prefix + deployment.SMOKE_TEXT
             response = client.post(
@@ -158,7 +164,7 @@ def test_real_offline_v2_api_smoke_offsets_and_cached_model(tmp_path, monkeypatc
             assert {("هەولێر", "LOC"), ("عێراق", "COUNTRY")} <= pairs
             for entity in result["entities"]:
                 assert text[entity["start"] : entity["end"]] == entity["text"]
-            loaded = service.task_models[0].nlp
+            loaded = v2_of(service).nlp
             assert loaded is not None
             if not prefix:
                 original = loaded

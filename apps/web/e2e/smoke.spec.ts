@@ -68,6 +68,9 @@ test.describe("Studio", () => {
     const v2 = capabilities.models.find((model: { id: string }) => model.id === "sorani-ner-v2");
     test.skip(!v2 || v2.status === "unavailable", "Install the verified v2 model and use the Python 3.12 inference environment.");
     await page.goto("/");
+    // v3 is the default now; v2 stays selectable.
+    await page.evaluate(() => localStorage.setItem("knlp.taskModel", JSON.stringify("sorani-ner-v2")));
+    await page.reload();
     await editor(page).fill("ئەمڕۆ لە هەولێر و عێراق کۆبوونەوەیەک بەڕێوەچوو.");
     await page.getByRole("radio", { name: "Entities" }).click();
     await page.getByRole("combobox", { name: "Language" }).selectOption("ckb");
@@ -190,6 +193,42 @@ test("distilled model answers beside the joint model", async ({ page, request })
   }
   await page.goto("/models");
   await expect(page.getByText("Sorani NER (distilled)").first()).toBeVisible();
+});
+
+test("Sorani NER v3 answers by default and marks no ordinary word as a person", async ({ page, request }) => {
+  const { models } = await (await request.get("/api/v1/models")).json();
+  const v3 = models.find((m: { id: string }) => m.id === "sorani-ner-v3");
+  test.skip(!v3 || v3.status === "unavailable", "Sorani NER v3 is not installed on this server.");
+  test.setTimeout(120_000); // The first request loads and hashes 1.1 GB.
+  const plain = "دایکم گوتی زیاتر بخۆ، چونکە زستان ساردە.";
+  const reply = await request.post("/api/v1/analyze", { data: { text: plain, task: "entities", language: "ckb" }, timeout: 90_000 });
+  expect((await reply.json()).entities).toMatchObject({ model: { id: "sorani-ner-v3" }, entities: [] });
+  await page.goto("/");
+  await editor(page).fill("نێچیرڤان بارزانی لە هەولێر چاوی بە وەزیری دەرەوەی ئەمریکا کەوت.");
+  await page.getByRole("radio", { name: "Entities" }).click();
+  await page.getByRole("combobox", { name: "Language" }).selectOption("ckb");
+  await page.getByRole("button", { name: /Analyze/ }).click();
+  await expect(results(page).getByRole("button", { name: "نێچیرڤان بارزانی, PER" })).toBeVisible();
+  await expect(results(page).getByRole("button", { name: "هەولێر, GEO" })).toBeVisible();
+  await expect(results(page).getByText(/Sorani NER v3/)).toBeVisible();
+});
+
+test("one unified bundle answers in both dialects", async ({ request }) => {
+  const { models } = await (await request.get("/api/v1/models")).json();
+  const unified = models.filter((m: { id: string }) => m.id.startsWith("unified-"));
+  test.skip(!unified.length || unified[0].status === "unavailable", "The unified bundle is not installed on this server.");
+  test.setTimeout(120_000);
+  expect(unified).toHaveLength(4);
+  for (const { id, task, languages } of unified) {
+    const text = languages[0] === "ckb" ? "سەرۆکی هەرێمی کوردستان لە هەولێر پێشوازی کرد." : "Leyla Zana îro li Amedê axivî.";
+    const response = await request.post("/api/v1/analyze", { data: { text, task, language: languages[0], task_model: id }, timeout: 90_000 });
+    expect(response.status()).toBe(200);
+    const result = (await response.json())[task];
+    expect(result.model.id).toBe(id);
+    const found = task === "entities" ? result.entities : result.tokens;
+    expect(found.length).toBeGreaterThan(0);
+    for (const e of found) expect(Array.from(text).slice(e.start, e.end).join("")).toBe(e.text);
+  }
 });
 
 test("benchmarks page shows the distillation study", async ({ page, request }) => {

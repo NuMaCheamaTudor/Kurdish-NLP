@@ -178,3 +178,17 @@ New release: `sorani-ud-darbest-v1.0`. Its 54,810 training and 6,866 development
 2. *Scores.* LAS follows the CoNLL 2018 shared task, which ignores relation subtypes; LAS with subtypes is reported as well. UFeats counts all features, including those of the possessor. The official CoNLL 2018 script checks the scores.
 3. *Lock.* No other model depends on the parser, so it has its own lock file. The verified sentences are opened after that lock is committed. The Studio gets seed 1729.
 4. *POS arms of C8.* `pos-darbest` follows the stopping rule. `ckb-pos-darbest` always gets three seeds and is not a candidate for a teacher.
+
+**A4, 2026-12-26.** Written after the last specialist and before the first shared model. No held-out data of this study scored, except the parser's. The choices follow the rules above; this only says how they apply.
+
+1. *Selected arms.* `ner-text` for Sorani NER (84.83 mean development F1; `ner-copies` 84.38) and `pos-text-trust` for Kurmanji POS (86.45; `pos-text` 86.09, `pos-human` 84.57).
+2. *Data of the shared models.* Both selected arms contain Wikipedia text, which enters the shared models only through `unified-all`. The other shared arms therefore use the labelled data of their
+   base arms: `ner-copies` and `pos-human`.
+3. *Teachers.* Sorani entities: the `ner-text` ensemble. Kurmanji tags: the `pos-human` ensemble, the best registered candidate; `pos-text-trust` was not on that list and is not added now. Kurmanji entities:
+   the three-pass ensemble. Sorani tags: the ten-pass run.
+4. *Known confound.* `ner-text` and both `pos-text` arms make more updates than their base arms. Their gains can come from the text or from the longer training.
+
+**A5, 2026-12-27.** Written while the shared models were training. Known: all development scores of the specialists and the first seed of three shared arms. No held-out data scored, except the parser's.
+
+*Added controls for the number of updates.* `ner-copies-4` is `ner-copies` with four passes (5,092 updates; `ner-text` makes 5,325). `pos-human-7` is `pos-human` with seven passes (2,772 updates;
+both `pos-text` arms make 2,688). Three seeds each. They are scored on development data only and cannot be selected. If a text arm is not better than its control, we do not credit its gain to the text.
