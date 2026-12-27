@@ -1,0 +1,501 @@
+{
+  "comparisons": {
+    "adyan_or_updates": [
+      {
+        "board": "agackner",
+        "difference": 0.006865566848827331,
+        "difference_by_seed": [
+          0.021587485324335076,
+          0.01868696681800297,
+          -0.019677751595856052
+        ],
+        "high": 0.014747478135134204,
+        "interval_with_seeds": {
+          "high": 0.024523557053998946,
+          "low": -0.012678504429139158
+        },
+        "left": "datacentric/ner-adyan",
+        "low": -0.001182020468741049,
+        "p_two_sided": 0.092,
+        "right": "datacentric/ner-original-6",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      },
+      {
+        "board": "karim",
+        "difference": -0.008823947541938049,
+        "difference_by_seed": [
+          -0.007639740667864547,
+          -0.008241388626260115,
+          -0.010590713331690038
+        ],
+        "high": -0.0035836525826447255,
+        "interval_with_seeds": {
+          "high": -0.0021053545908400967,
+          "low": -0.015701916533400508
+        },
+        "left": "datacentric/ner-adyan",
+        "low": -0.013920662932198532,
+        "p_two_sided": 0.0012,
+        "right": "datacentric/ner-original-6",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      }
+    ],
+    "cost_of_sharing": [
+      {
+        "board": "agackner",
+        "difference": -0.0174055486000797,
+        "difference_by_seed": [
+          -0.018124175598624115,
+          -0.015333685419567367,
+          -0.01875878478204751
+        ],
+        "high": -0.011297676810866415,
+        "interval_with_seeds": {
+          "high": -0.010190468345682026,
+          "low": -0.02496309827593229
+        },
+        "left": "datacentric/unified-cross",
+        "low": -0.023634887199600448,
+        "p_two_sided": 0.0004,
+        "right": "datacentric/ner-text",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      },
+      {
+        "board": "karim",
+        "difference": -0.002152782545393861,
+        "difference_by_seed": [
+          -0.004330984971362972,
+          0.0005198517353721677,
+          -0.0026472144001907782
+        ],
+        "high": 0.0022693256743878225,
+        "interval_with_seeds": {
+          "high": 0.0041575069808743575,
+          "low": -0.008995654397002048
+        },
+        "left": "datacentric/unified-cross",
+        "low": -0.006580746333438259,
+        "p_two_sided": 0.3312,
+        "right": "datacentric/ner-text",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      },
+      {
+        "board": "kmr-ner",
+        "difference": -0.0019227275333402183,
+        "difference_by_seed": [
+          -0.013304630851651345,
+          0.00855863117977329,
+          -0.0010221829281423789
+        ],
+        "high": 0.0045046345006473,
+        "interval_with_seeds": {
+          "high": 0.008648770718932004,
+          "low": -0.013222996613284205
+        },
+        "left": "datacentric/unified-cross",
+        "low": -0.008603383614032772,
+        "p_two_sided": 0.5952,
+        "right": "multitask/single-kmr-ner",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      },
+      {
+        "board": "ckb-pos",
+        "difference": 0.008033584005315508,
+        "difference_by_seed": [
+          0.005979885838543031,
+          0.008154389779831517,
+          0.009966476397571866
+        ],
+        "high": 0.010301660842620007,
+        "interval_with_seeds": {
+          "high": 0.010923734168827718,
+          "low": 0.005109818025053401
+        },
+        "left": "datacentric/unified-cross",
+        "low": 0.005900777767692172,
+        "p_two_sided": 0.0004,
+        "right": "multitask/single-ckb-pos",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      },
+      {
+        "board": "kmr-pos@ud",
+        "difference": 0.0009650261222587941,
+        "difference_by_seed": [
+          0.0019966057701906736,
+          0.0005989817310571022,
+          0.0002994908655286066
+        ],
+        "high": 0.003176810605806318,
+        "interval_with_seeds": {
+          "high": 0.0039350439792848095,
+          "low": -0.0019513536276118432
+        },
+        "left": "datacentric/unified-cross",
+        "low": -0.0012365728262673707,
+        "p_two_sided": 0.4072,
+        "right": "datacentric/pos-text-trust",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      },
+      {
+        "board": "morad2024",
+        "difference": -0.007476027953843722,
+        "difference_by_seed": [
+          -0.0034129692832763903,
+          -0.013164310092637743,
+          -0.005850804485616812
+        ],
+        "high": -0.0024887694429792584,
+        "interval_with_seeds": {
+          "high": -0.00032062479430893025,
+          "low": -0.015046879265629353
+        },
+        "left": "datacentric/unified-cross",
+        "low": -0.012475584355367692,
+        "p_two_sided": 0.0044,
+        "right": "datacentric/pos-text-trust",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      }
+    ],
+    "text_in_shared_models": [
+      {
+        "board": "agackner",
+        "difference": 0.027736209234443532,
+        "difference_by_seed": [
+          0.030044448362913534,
+          0.024626724284147805,
+          0.028537455056269256
+        ],
+        "high": 0.03379341209173422,
+        "interval_with_seeds": {
+          "high": 0.03504717794536936,
+          "low": 0.020666342877256445
+        },
+        "left": "datacentric/unified-all",
+        "low": 0.0218651880886453,
+        "p_two_sided": 0.0004,
+        "right": "datacentric/unified-cross",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      },
+      {
+        "board": "kmr-ner",
+        "difference": 0.004226848320296628,
+        "difference_by_seed": [
+          0.007237243483083744,
+          0.0012710996791206464,
+          0.004172201798685271
+        ],
+        "high": 0.010320143100463914,
+        "interval_with_seeds": {
+          "high": 0.0126606047597364,
+          "low": -0.004333764044648207
+        },
+        "left": "datacentric/unified-all",
+        "low": -0.0018285673416916254,
+        "p_two_sided": 0.1836,
+        "right": "datacentric/unified-cross",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      },
+      {
+        "board": "ckb-pos",
+        "difference": 0.002416115490320503,
+        "difference_by_seed": [
+          0.0035335689045936647,
+          0.0032617559119325623,
+          0.0004530216544350596
+        ],
+        "high": 0.003802933478005828,
+        "interval_with_seeds": {
+          "high": 0.0045945974288820616,
+          "low": 0.00017783218195499564
+        },
+        "left": "datacentric/unified-all",
+        "low": 0.001001351538509282,
+        "p_two_sided": 0.0008,
+        "right": "datacentric/unified-cross",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      },
+      {
+        "board": "kmr-pos@ud",
+        "difference": 0.002262819872882904,
+        "difference_by_seed": [
+          0.002395926924228853,
+          0.0019966057701906736,
+          0.0023959269242287418
+        ],
+        "high": 0.0042843410710841166,
+        "interval_with_seeds": {
+          "high": 0.00485172387859887,
+          "low": -0.00027029950919300606
+        },
+        "left": "datacentric/unified-all",
+        "low": 0.00030087639229539056,
+        "p_two_sided": 0.0196,
+        "right": "datacentric/unified-cross",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      },
+      {
+        "board": "morad2024",
+        "difference": 0.0030879245896312524,
+        "difference_by_seed": [
+          0.004388103364212581,
+          0.006338371526084852,
+          -0.0014627011214042307
+        ],
+        "high": 0.006737285061416814,
+        "interval_with_seeds": {
+          "high": 0.010028746024239369,
+          "low": -0.0036999332490800893
+        },
+        "left": "datacentric/unified-all",
+        "low": -0.00047271392022932285,
+        "p_two_sided": 0.0972,
+        "right": "datacentric/unified-cross",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      },
+      {
+        "board": "karim",
+        "difference": 8.6808331824062e-05,
+        "difference_by_seed": [
+          0.0012486159150308929,
+          0.0009755807141968997,
+          -0.0019637716337559397
+        ],
+        "high": 0.0038643427246820962,
+        "interval_with_seeds": {
+          "high": 0.006700276902230111,
+          "low": -0.006288639931235937
+        },
+        "left": "datacentric/unified-all",
+        "low": -0.003711050904379071,
+        "p_two_sided": 0.96,
+        "right": "datacentric/unified-cross",
+        "samples": 5000,
+        "seeds": [
+          1729,
+          42,
+          7
+        ]
+      }
+    ]
+  },
+  "fate_of_human_entities": {
+    "datacentric/ner-text": {
+      "LOC": {
+        "both_wrong": 0.0182799656483867,
+        "correct": 0.6664212980002454,
+        "entities": 2717,
+        "missed": 0.14611704085388297,
+        "other_boundary": 0.12513801987486198,
+        "other_type": 0.04404367562262299
+      },
+      "ORG": {
+        "both_wrong": 0.07466256620536477,
+        "correct": 0.356910985819238,
+        "entities": 1951,
+        "missed": 0.3608405945668888,
+        "other_boundary": 0.14419955578335897,
+        "other_type": 0.0633862976251495
+      },
+      "PER": {
+        "both_wrong": 0.009967547519703291,
+        "correct": 0.6886879925822902,
+        "entities": 1438,
+        "missed": 0.14441353732035234,
+        "other_boundary": 0.13096893834028744,
+        "other_type": 0.025961984237366714
+      }
+    },
+    "datacentric/unified-all": {
+      "LOC": {
+        "both_wrong": 0.02097902097902098,
+        "correct": 0.6773402036559931,
+        "entities": 2717,
+        "missed": 0.1371610845295056,
+        "other_boundary": 0.1241565452091768,
+        "other_type": 0.04036314562630352
+      },
+      "ORG": {
+        "both_wrong": 0.07039125234922262,
+        "correct": 0.37638817700324617,
+        "entities": 1951,
+        "missed": 0.33555441653852724,
+        "other_boundary": 0.14949598496497524,
+        "other_type": 0.06817016914402871
+      },
+      "PER": {
+        "both_wrong": 0.00927213722763097,
+        "correct": 0.7088548910523875,
+        "entities": 1438,
+        "missed": 0.12702828001854427,
+        "other_boundary": 0.1249420491423273,
+        "other_type": 0.029902642559109873
+      }
+    },
+    "datacentric/unified-cross": {
+      "LOC": {
+        "both_wrong": 0.01950680898049319,
+        "correct": 0.6399214820267451,
+        "entities": 2717,
+        "missed": 0.17592933382407067,
+        "other_boundary": 0.12599681020733652,
+        "other_type": 0.038645564961354434
+      },
+      "ORG": {
+        "both_wrong": 0.0840594566888775,
+        "correct": 0.32171535964462666,
+        "entities": 1951,
+        "missed": 0.3970613360669742,
+        "other_boundary": 0.13360669742012643,
+        "other_type": 0.06355715017939519
+      },
+      "PER": {
+        "both_wrong": 0.012749188687992583,
+        "correct": 0.6420955030134446,
+        "entities": 1438,
+        "missed": 0.18636995827538247,
+        "other_boundary": 0.1312007417709782,
+        "other_type": 0.027584608252202134
+      }
+    },
+    "distillation/kd-noise-aware": {
+      "LOC": {
+        "both_wrong": 0.02441418230891915,
+        "correct": 0.5432462274567538,
+        "entities": 2717,
+        "missed": 0.2465955097534045,
+        "other_boundary": 0.1291866028708134,
+        "other_type": 0.05655747761010919
+      },
+      "ORG": {
+        "both_wrong": 0.23902272338971467,
+        "correct": 0.11891337775499744,
+        "entities": 1951,
+        "missed": 0.430377584144883,
+        "other_boundary": 0.18930463010422005,
+        "other_type": 0.02238168460618486
+      },
+      "PER": {
+        "both_wrong": 0.00440426518312471,
+        "correct": 0.44204914232730647,
+        "entities": 1438,
+        "missed": 0.22369031061659714,
+        "other_boundary": 0.32174316179879464,
+        "other_type": 0.008113120074177098
+      }
+    },
+    "multitask/joint": {
+      "LOC": {
+        "both_wrong": 0.02932155563734511,
+        "correct": 0.5203042571463624,
+        "entities": 2717,
+        "missed": 0.2670837933995829,
+        "other_boundary": 0.127223653539443,
+        "other_type": 0.056066740277266595
+      },
+      "ORG": {
+        "both_wrong": 0.25798735691098584,
+        "correct": 0.07756705962754143,
+        "entities": 1951,
+        "missed": 0.4872714847086964,
+        "other_boundary": 0.1582094652315052,
+        "other_type": 0.018964633521271142
+      },
+      "PER": {
+        "both_wrong": 0.00440426518312471,
+        "correct": 0.4179415855354659,
+        "entities": 1438,
+        "missed": 0.26564673157162727,
+        "other_boundary": 0.30227167362076957,
+        "other_type": 0.009735744089012517
+      }
+    }
+  },
+  "status": "exploratory, added after the held-out results were known",
+  "updates": {
+    "ckb-pos-darbest": 1602,
+    "cross-trust-full": 7602,
+    "cross-trust-quarter": 7602,
+    "ner-adyan": 3474,
+    "ner-copies": 3819,
+    "ner-copies-4": 5092,
+    "ner-kurmanji": 3363,
+    "ner-original": 2133,
+    "ner-original-6": 4266,
+    "ner-text": 5325,
+    "pos-darbest": 1566,
+    "pos-human": 1188,
+    "pos-human-7": 2772,
+    "pos-text": 2688,
+    "pos-text-trust": 2688,
+    "unified": 7602,
+    "unified-all": 10608,
+    "unified-all-6": 21216,
+    "unified-cross": 7602,
+    "unified-cross-trust": 7602
+  }
+}
