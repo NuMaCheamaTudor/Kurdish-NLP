@@ -103,6 +103,108 @@
       "title": "UD Persian Seraji and Turkish BOUN"
     },
     {
+      "caution": "Almost no punctuation. 7% of the labels of repeated sentences disagree.",
+      "label_quality": "human",
+      "labels_made_by": "The authors and two linguists; 8,910 training sentences are automatic copies",
+      "language": "Sorani",
+      "license": "CC BY 4.0",
+      "records": {
+        "dev": 1370,
+        "test": 1396,
+        "train": 20173
+      },
+      "reference": "https://doi.org/10.17632/8xvxmpwrv6.1",
+      "release": "sorani-ner-karim-v1.0",
+      "script": "Arabic",
+      "task": "Named entities",
+      "title": "Karim 2026"
+    },
+    {
+      "caution": "Not gold tags. Three spoken narratives by two speakers. No test part.",
+      "label_quality": "derived",
+      "labels_made_by": "Derived by rules from the glosses of linguists",
+      "language": "Kurmanji",
+      "license": "CC BY 4.0",
+      "records": {
+        "dev": 130,
+        "test": 0,
+        "train": 327
+      },
+      "reference": "https://multicast.aspra.uni-bamberg.de/#nkurd",
+      "release": "kurmanji-pos-glossed-v1.0",
+      "script": "Latin",
+      "task": "Part of speech",
+      "title": "Multi-CAST Northern Kurdish"
+    },
+    {
+      "caution": "Training data only.",
+      "label_quality": "human",
+      "labels_made_by": "Universal Dependencies annotators",
+      "language": "Mukri Sorani, Zazaki",
+      "license": "CC BY-SA 4.0",
+      "records": {
+        "dev": 0,
+        "test": 0,
+        "train": 230
+      },
+      "reference": "https://universaldependencies.org/",
+      "release": "ud-relatives-v1.0",
+      "script": "Latin",
+      "task": "Part of speech",
+      "title": "UD Mukri and Zazaki"
+    },
+    {
+      "caution": "Non-commercial use. The error rate of the training labels is unknown.",
+      "label_quality": "silver",
+      "labels_made_by": "An LLM with targeted expert correction; people verified the 500 test sentences",
+      "language": "Sorani",
+      "license": "CC BY-NC 4.0",
+      "records": {
+        "dev": 6866,
+        "test": 500,
+        "train": 54810
+      },
+      "reference": "https://doi.org/10.17632/msy32gzj9j.3",
+      "release": "sorani-ud-darbest-v1.0",
+      "script": "Arabic",
+      "task": "Part of speech, morphology, dependencies",
+      "title": "Darbest"
+    },
+    {
+      "caution": "Training data only.",
+      "label_quality": "none",
+      "labels_made_by": "Nobody; models predict labels during training",
+      "language": "Kurmanji",
+      "license": "CC BY-SA 4.0",
+      "records": {
+        "dev": 0,
+        "test": 0,
+        "train": 8000
+      },
+      "reference": "https://dumps.wikimedia.org/kuwiki/20261001/",
+      "release": "kurmanji-text-v1.0",
+      "script": "Latin",
+      "task": "Text without labels",
+      "title": "Kurmanji Wikipedia sample"
+    },
+    {
+      "caution": "Training data only.",
+      "label_quality": "none",
+      "labels_made_by": "Nobody; models predict labels during training",
+      "language": "Sorani",
+      "license": "CC BY-SA 4.0",
+      "records": {
+        "dev": 0,
+        "test": 0,
+        "train": 8000
+      },
+      "reference": "https://dumps.wikimedia.org/ckbwiki/20260801/",
+      "release": "sorani-text-v1.0",
+      "script": "Arabic",
+      "task": "Text without labels",
+      "title": "Sorani Wikipedia sample"
+    },
+    {
       "caution": "Test data comes from the same sources as the training data.",
       "label_quality": "source",
       "labels_made_by": "The language each source declares",

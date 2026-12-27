@@ -4,6 +4,21 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-27: Milestone 12, better data for the models (M6)
+
+- **Implemented and trained:** 54 runs. Six Sorani NER arms, four Kurmanji POS arms, one arm for Sorani POS, five shared models, two ablations and two controls. The protocol was registered in `746deb5`, all 46 candidate runs were locked in
+  `92b91bb`, and then each was scored once.
+- **Result: Sorani NER on independent human labels rises from 34.29 to 59.41 F1.** Precision on persons goes from 17.37 to 67.74. The cause is the training data: human labels instead of a word list.
+- **Result: Kurmanji POS on UD rises from 79.42 to 87.52** in the shared model, and from 79.42 to 81.81 on the independent set.
+- **Negative results.** Trust weights between tasks do not help. Automatic copies, more passes for the shared model, and an LLM's POS labels add little or nothing.
+- **An expectation that failed.** Adyan as a second task gave +4.12 on AgaCKNER. Most of that is longer training, as an unregistered check showed.
+- **Controls added during the study** (amendment A5): on development data the text helps Kurmanji POS beyond the longer training. For Sorani NER that is not shown.
+- **Tested:** 556 scores recomputed by the second program, 54 weight files hashed, 18 browser tests with all real models.
+- **Studio:** Sorani NER v3 is the new default by the registered condition; v2 is the fallback. The unified model is an experimental option.
+- **Interruption:** the Mac slept for some hours and its battery ran low during one run. The run was paused and continued; its state and log are complete.
+- **Limits:** AgaCKNER was known, organizations are still poor (42.31 F1), and our rule for choosing a shared model did not pick the best one on new text. Full account in the [results](data-centric-results.md).
+- Verdict: **PASS** for Sorani NER v3 as the default. **CONDITIONAL PASS** for the unified model: its Kurmanji test sets are small.
+
 ## 2026-12-26: Milestone 11, a Sorani parser (M6)
 
 - **Implemented:** parts of speech, features and dependency trees for Sorani, trained on Darbest (`src/kurdish_nlp/parsing/`). Five runs, 22 minutes each at full size. Details were registered in `ac14ac9`, weights

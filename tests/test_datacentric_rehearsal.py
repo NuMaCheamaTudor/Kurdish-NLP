@@ -53,8 +53,9 @@ def fake_teacher(root, run, task, rows, *, device="auto"):
 @pytest.fixture
 def project(tmp_path, monkeypatch):
     shutil.copytree(CONFIGS, tmp_path / "configs/datacentric")
-    (tmp_path / gate.LOCK).unlink(missing_ok=True)
-    for path in (tmp_path / "configs/datacentric").glob("*.json"):
+    for lock in (gate.LOCK, export.REGISTRY):  # The rehearsal writes its own.
+        (tmp_path / lock).unlink(missing_ok=True)
+    for path in (tmp_path / "configs/datacentric").glob("*-v1.json"):
         config = json.loads(path.read_text("utf-8"))
         config["defaults"] |= {"epochs": 1, "batch_size": 4}
         path.write_text(json.dumps(config))

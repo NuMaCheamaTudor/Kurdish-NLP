@@ -120,7 +120,7 @@ flowchart TB
   `corpora/orthography.py`, in training, evaluation and the Studio. Labels and character positions do not change.
 - **Trust** is the ensemble's probability of its label. It is zero below 0.5, and zero if the label contradicts what people wrote for the same word: for example, a
   person's name that starts on a verb. This closes the gap found in the second study, where the cross-task path carried teacher errors
-  without any check.
+  without any check. It did not raise the scores: the new teachers have no systematic errors that it could catch ([results](data-centric-results.md)).
 - **Storage.** A run saves only the parameters it trained (about 345 MB). The frozen word embeddings come from the pinned encoder, and the Studio bundle is complete again.
 
 ## The Sorani parser
@@ -222,11 +222,13 @@ python -m kurdish_nlp.datacentric run --config configs/datacentric/darbest-v1.js
 python -m kurdish_nlp.datacentric.selection ner pos  # again, now with all candidates
 python -m kurdish_nlp.datacentric run --config configs/datacentric/unified-v1.json
 python -m kurdish_nlp.datacentric run --config configs/datacentric/ablations-v1.json
-python -m kurdish_nlp.datacentric.selection unified ablations
+python -m kurdish_nlp.datacentric run --config configs/datacentric/controls-v1.json
+python -m kurdish_nlp.datacentric.selection unified ablations controls
 python -m kurdish_nlp.datacentric lock               # commit the lock before going on
 python -m kurdish_nlp.datacentric test
 python -m kurdish_nlp.datacentric references         # earlier models on the new test set
 python -m kurdish_nlp.datacentric.results
+python -m kurdish_nlp.datacentric.posthoc            # added after the results
 python -m kurdish_nlp.datacentric.audit --weights
 python -m kurdish_nlp.datacentric.figures
 ```

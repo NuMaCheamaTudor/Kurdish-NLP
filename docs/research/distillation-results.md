@@ -237,6 +237,8 @@ NER takes 34.4 and brings no gain.
 
 ## What we would do next
 
+*Update 2026-12-27:* items 1, 3, 4 and 5 were done in the [data-centric study](data-centric-results.md). Human labels helped far more than any method on this page.
+
 1. Apply trust weights to the cross-task path as well, and test the result on human labels not used so far.
 2. Have two Sorani speakers complete the review form. It measures how good the trust values are.
 3. Evaluate on the new Sorani NER corpus by Karim (2026). It must be downloaded by hand; the code to check and convert it exists.
