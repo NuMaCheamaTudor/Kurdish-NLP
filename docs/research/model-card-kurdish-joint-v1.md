@@ -9,7 +9,7 @@
 | Size | 1.1 GB, one file of weights for all tasks |
 | Integrity | Digest pinned in `configs/multitask/deployment-v1.lock.json`; the server checks it before loading |
 | Availability | Local export; not hosted publicly |
-| State | Default for Kurmanji NER, Sorani POS and Kurmanji POS in the Studio. Sorani NER v2 stays the default for Sorani NER, and TF-IDF for language ID |
+| State | Default for Kurmanji NER and Sorani POS in the Studio. **Fallback for Kurmanji POS**: since 2026-12-28 the [unified model](model-card-kurdish-unified-v2.md) comes first. Sorani entities come from [Sorani NER v3](model-card-sorani-ner-v3.md), language ID from TF-IDF |
 
 ## Results
 
@@ -35,7 +35,7 @@ Test scores of exactly these weights. The mean of three seeds is in the
   entities. The scores above were measured without this step. It cannot change the Adyan score,
   because that test set has no punctuation either.
 - **Kurmanji POS is experimental.** It learned from 119 Kurmanji sentences plus Persian and Turkish. About
-  one word in five is wrong.
+  one word in five is wrong. The [unified model](model-card-kurdish-unified-v2.md) makes fewer errors.
 - **Confidence values are not calibrated probabilities.** Use them to compare words, not as a chance of
   being right.
 - Both NER corpora are news. Entities in other kinds of text were not tested.

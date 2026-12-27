@@ -31,12 +31,11 @@ after installation.
 | 2 | Studio, Language | Switch between TF-IDF and fastText | Both are frozen; the test data comes from the training sources |
 | 3 | Studio, Entities | A Sorani news sentence; select an entity | Offsets point into the original text; text runs right to left |
 | 4 | Studio, Entities | *Compare with* another model, if one is installed | Where the models disagree |
-| 5 | Studio, Grammar | A Sorani and a Kurmanji sentence | Kurmanji POS is experimental: 119 training sentences |
+| 5 | Studio, Grammar | A Sorani and a Kurmanji sentence | Kurmanji POS comes from the unified model and is still experimental: about one word in eight is wrong on UD test text |
 | 6 | Studio | *Export JSON* or *Export CSV* | The file holds the analyzer's own output, unchanged |
 | 7 | Benchmarks | Choose a task, then select a baseline | Compare with simple systems first. On Sorani a linear model wins; on Kurmanji the neural model wins clearly |
-| 8 | Benchmarks, Data | The label-quality tags | Sorani NER labels are mostly automatic. On human labels all systems fall to about 27 to 34 F1 |
-
-| 9 | Studio, Grammar | A Kurmanji sentence; switch *Analyzer* from the joint to the distilled model | Teachers that label sentences of other tasks help the task with the least data |
+| 8 | Benchmarks, Data | The label-quality tags | Sorani NER labels are mostly automatic. On human labels, systems trained on them fall to about 27 to 37 F1 |
+| 9 | Studio, Grammar | A Kurmanji sentence; under *Analyzer* choose the joint, the distilled and the unified model in turn | Teachers that label sentences of other tasks help the task with the least data. More human annotations help further |
 | 10 | Benchmarks, *Training on labels damaged on purpose* | Cross-entropy, teacher, trust weights and referee | A teacher passes on systematic label errors. Confidence does not reveal them |
 
 ## Questions to expect

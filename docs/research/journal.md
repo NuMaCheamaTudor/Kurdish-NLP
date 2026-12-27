@@ -4,6 +4,16 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-28: Milestone 13, a new default for Kurmanji POS
+
+- **Decision:** the unified model v2 is the Studio's default for Kurmanji parts of speech. All other defaults stay. The joint model is the fallback and can still be chosen.
+- **This is a deployment decision after the evaluation, not a registered outcome.** The protocol has a rule for a new default for Sorani entities only. The project owner decided with the held-out scores in view.
+- **Basis, already published:** +8.10 on UD Kurmanji and +2.39 on the independent set against the joint model, both intervals above zero. Slightly worse on the 25 Bezeyni sentences. See the
+  [model card](model-card-kurdish-unified-v2.md#why-it-is-the-default-for-kurmanji-parts-of-speech).
+- **Not done:** no training, no evaluation, no change to a protocol, lock, result file or bundle.
+- **Implemented:** the server's model list now marks the default for each task. A default that proves damaged on first use hands over at once; before, the first request failed and only the next one used the fallback.
+- Verdict: **CONDITIONAL PASS.** Routing and fallback are tested with the real models. The quality claim rests on small, known test sets.
+
 ## 2026-12-27: Milestone 12, better data for the models (M6)
 
 - **Implemented and trained:** 54 runs. Six Sorani NER arms, four Kurmanji POS arms, one arm for Sorani POS, five shared models, two ablations and two controls. The protocol was registered in `746deb5`, all 46 candidate runs were locked in

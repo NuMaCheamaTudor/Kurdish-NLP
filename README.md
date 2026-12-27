@@ -14,9 +14,9 @@ to be checkable.
 | Sorani NER v2, 15 other types | Validated on **lexicon-generated** labels only; fallback | Test entity F1 86.90 on such labels; [details](docs/sorani-ner-v2-deployment.md) |
 | Kurmanji NER, 4 types | Validated on manual labels | Test entity F1 84.86; [results](docs/research/results-and-discussion.md) |
 | Sorani POS, 8 tags | Validated | Test accuracy 93.86; a linear baseline reaches 94.87 |
-| Kurmanji POS, 17 tags | Experimental | Test accuracy on UD 87.50 and on an independent set 82.06 with the unified model |
-| Unified model v2 for all tasks | Experimental option in the web app | Against the joint model: Sorani NER +23.39, Kurmanji POS +8.10, Sorani POS +0.86, Kurmanji NER unchanged; [results](docs/research/data-centric-results.md) |
-| One joint model for all tasks | Validated; used in the web app | No measurable loss on three tasks, -1.31 on Kurmanji POS; [model card](docs/research/model-card-kurdish-joint-v1.md) |
+| Kurmanji POS, 17 tags | Experimental; the web app uses the unified model, [chosen after the evaluation](docs/research/model-card-kurdish-unified-v2.md#why-it-is-the-default-for-kurmanji-parts-of-speech) | Test accuracy on UD 87.50 and on an independent set 82.06 (joint model: 79.00 and 79.57) |
+| Unified model v2 for all tasks | Default for Kurmanji POS in the web app; experimental option for the other tasks | Against the joint model: Sorani NER +23.39, Kurmanji POS +8.10, Sorani POS +0.86, Kurmanji NER unchanged; [results](docs/research/data-centric-results.md) |
+| One joint model for all tasks | Validated; default for Kurmanji NER and Sorani POS in the web app, fallback for Kurmanji POS | No measurable loss on three tasks, -1.31 on Kurmanji POS; [model card](docs/research/model-card-kurdish-joint-v1.md) |
 | Distilled joint model | Experimental option in the web app | Kurmanji POS +3.30, Sorani POS +0.85 over the joint model; no gain on NER; [results](docs/research/distillation-results.md) |
 | Sorani parser: parts of speech, features, dependencies | Experimental option in the web app; trained on **labels by an LLM** | LAS 81.45 and UPOS 96.22 on 500 human-verified sentences; a word list alone reaches UPOS 94.45; [results](docs/research/parsing-results.md) |
 | Lemmatization, Kurmanji dependency parsing | Not available | Historical v1 weights are missing |

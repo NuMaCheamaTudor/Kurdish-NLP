@@ -8,7 +8,7 @@
 | Release | run `sorani-ner-v2-t4-continued-20261029-114426-eccc900a`, update 800 of 1,400, selected on dev F1 |
 | Size | 1.1 GB installed |
 | Availability | Private export; not hosted publicly |
-| State | Default Sorani NER model in the Studio |
+| State | Fallback for Sorani entities in the Studio. [Sorani NER v3](model-card-sorani-ner-v3.md) is the default since 2026-12-27 |
 
 ## Results
 
