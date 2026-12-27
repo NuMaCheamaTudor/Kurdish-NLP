@@ -120,9 +120,13 @@ test("fits a phone screen @mobile", async ({ page }) => {
 test("benchmarks page compares published systems and exports them", async ({ page, request }) => {
   const reply = await request.get("/api/v1/benchmarks");
   await page.goto("/benchmarks");
-  await expect(page.getByRole("region", { name: "Data" }).getByText("Mostly automatic labels", { exact: true })).toBeVisible();
+  const warnings = page.getByRole("region", { name: "Data" }).getByText("Mostly automatic labels", { exact: true });
+  await expect(warnings.first()).toBeVisible();
   test.skip(reply.status() === 404, "No tracked results yet.");
   const published = await reply.json();
+  // Every corpus that people did not label carries the warning.
+  const silver = published.datasets.filter((d: { label_quality: string }) => d.label_quality === "silver");
+  await expect(warnings).toHaveCount(silver.length);
   await page.getByLabel("Task").selectOption("kmr-ner");
   const systems = page.getByRole("list", { name: "Systems, best first" });
   const joint = systems.getByRole("button", { name: /^Joint, all tasks/ });
