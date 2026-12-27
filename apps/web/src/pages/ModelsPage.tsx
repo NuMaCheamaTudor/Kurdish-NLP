@@ -213,6 +213,7 @@ function TaskModelRow({ model, languages }: { model: ModelInfo; languages: Langu
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h3 className="text-[14.5px] font-semibold">{model.name}</h3>
+          {model.default && <Tag>Default</Tag>}
           <StatusBadge tone={ready ? "ready" : "muted"}>{ready ? "Ready" : installed ? "Installed" : "Not installed"}</StatusBadge>
         </div>
         <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{model.description}</p>
@@ -221,7 +222,7 @@ function TaskModelRow({ model, languages }: { model: ModelInfo; languages: Langu
           {installed ? " · Loads on first use" : ""}
         </p>
         {model.evaluations?.map((item) => (
-          <p key={item.dataset} className="mt-1.5 text-[12px] text-ink-2">
+          <p key={`${item.dataset} ${item.metric}`} className="mt-1.5 text-[12px] text-ink-2">
             <span className="tabular font-medium">{formatMetric(item.score)}</span> {item.metric}
             <span className="text-ink-3">
               {" "}

@@ -192,13 +192,132 @@ def test_missing_runtime_is_reported_before_first_use(tmp_path, loads, monkeypat
 
 def test_order_of_preference() -> None:
     ids = [m.spec.id for m in build_service(make_settings()).task_models]
-    assert ids[:2] == ["sorani-ner-v3", "sorani-ner-v2"]  # v2 is the fallback.
+    assert len(ids) == len(set(ids))
+    assert ids[:3] == ["sorani-ner-v3", "unified-kmr-pos", "sorani-ner-v2"]
     assert ids.index("sorani-ner-v2") < ids.index("multitask-ckb-ner")
     assert {f"multitask-{task}" for task in SERVED} <= set(ids)
     assert max(ids.index(f"multitask-{t}") for t in SERVED) < ids.index("distilled-kmr-ner")
-    # The new models are offered, but nobody gets them without choosing them.
-    newest = [*(f"unified-{t}" for t in UNIFIED), "sorani-parser"]
+    # For its other tasks nobody gets the unified model without choosing it.
+    newest = [*(f"unified-{t}" for t in UNIFIED if t != "kmr-pos"), "sorani-parser"]
     assert ids[-len(newest) :] == newest
+
+
+ALL_TASKS = {
+    **MANIFEST,
+    "tasks": {**MANIFEST["tasks"], "ckb-ner-v3": ["O", "B-GEO", "I-GEO"], "ckb-pos": ["NOUN"]},
+    "training_releases": {**MANIFEST["training_releases"], "ckb-ner-v3": "ner", "ckb-pos": "pos"},
+    "test": {**MANIFEST["test"], "ckb-ner-v3": SCORE, "ckb-pos": SCORE},
+}
+BUNDLES = {
+    "sorani_v3_model_path": "v3",
+    "multitask_model_path": "joint",
+    "distilled_model_path": "student",
+    "unified_model_path": "unified",
+}
+DEFAULTS = {
+    ("entities", "ckb"): "sorani-ner-v3",
+    ("entities", "kmr"): "multitask-kmr-ner",
+    ("grammar", "ckb"): "multitask-ckb-pos",
+    ("grammar", "kmr"): "unified-kmr-pos",
+}
+
+
+@pytest.fixture
+def studio(tmp_path, loads, monkeypatch):
+    """A client factory with all shared bundles; ``without`` disables or removes some."""
+    monkeypatch.setattr(FakeTagger, "manifest", ALL_TASKS)
+    missing: set[str] = set()
+
+    def inspect(path, pinned):
+        if path.name in missing:
+            raise inference.BundleError("The model bundle is not installed.")
+        return ALL_TASKS
+
+    monkeypatch.setattr(inference, "inspect", inspect)
+
+    def client(disabled: tuple[str, ...] = (), absent: tuple[str, ...] = ()) -> TestClient:
+        missing.update(absent)
+        paths = {k: None if v in disabled else tmp_path / v for k, v in BUNDLES.items()}
+        return TestClient(create_app(make_settings(artifacts_dir=tmp_path / "none", **paths)))
+
+    return client
+
+
+def answered_by(client: TestClient, task: str, language: str, **extra) -> str:
+    response = analyze(client, task, language, **extra)
+    assert response.status_code == 200, response.text
+    return response.json()[task]["model"]["id"]
+
+
+def test_only_kurmanji_pos_goes_to_the_unified_model(studio, loads) -> None:
+    with studio() as client:
+        assert {job: answered_by(client, *job) for job in DEFAULTS} == DEFAULTS
+        assert loads == ["cpu"] * 3  # v3, joint and unified; the student stays unloaded.
+        # The registry names the same models.
+        marked = {i for i, m in listed(client).items() if m["default"]}
+        assert marked == set(DEFAULTS.values())
+        # Both Kurmanji models can still be chosen, and one load serves the whole bundle.
+        for name in ("multitask-kmr-pos", "distilled-kmr-pos", "unified-kmr-pos"):
+            assert answered_by(client, "grammar", "kmr", task_model=name) == name
+        assert answered_by(client, "entities", "kmr", task_model="unified-kmr-ner")
+        assert loads == ["cpu"] * 4
+
+
+@pytest.mark.parametrize("how", ["disabled", "absent"])
+def test_the_joint_model_replaces_a_missing_unified_model(studio, how) -> None:
+    with studio(**{how: ("unified",)}) as client:
+        expected = DEFAULTS | {("grammar", "kmr"): "multitask-kmr-pos"}
+        assert {job: answered_by(client, *job) for job in DEFAULTS} == expected
+        models = listed(client)
+        assert models["multitask-kmr-pos"]["default"] is True
+        assert models["unified-kmr-pos"]["default"] is False
+        assert models["unified-kmr-pos"]["status"] == "unavailable"
+
+
+def test_a_damaged_default_hands_over_on_the_first_request(studio, monkeypatch) -> None:
+    def load(path, *, device, pinned):
+        if path.name == "unified":
+            raise inference.BundleError("model.safetensors failed its SHA-256 check.")
+        return FakeTagger()
+
+    monkeypatch.setattr(inference.Tagger, "load", load)
+    with studio() as client:
+        # Its weights are read on first use only, so it still counts as the default.
+        assert listed(client)["unified-kmr-pos"]["default"] is True
+        assert answered_by(client, "grammar", "kmr") == "multitask-kmr-pos"
+        models = listed(client)
+        assert models["unified-kmr-pos"]["status"] == "unavailable"
+        assert "SHA-256" in models["unified-kmr-pos"]["unavailable_reasons"][0]
+        assert models["multitask-kmr-pos"]["default"] is True
+        # Whoever asks for the damaged model gets an error, never another model's answer.
+        chosen = analyze(client, "grammar", "kmr", task_model="unified-kmr-pos")
+        assert chosen.status_code == 503
+    with studio() as client:
+        chosen = analyze(client, "grammar", "kmr", task_model="unified-kmr-pos")
+        assert chosen.status_code == 503 and "SHA-256" in chosen.json()["error"]["message"]
+
+
+def test_without_any_working_model_the_default_explains_itself(studio, monkeypatch) -> None:
+    def load(path, *, device, pinned):
+        raise inference.BundleError(f"{path.name} failed its SHA-256 check.")
+
+    monkeypatch.setattr(inference.Tagger, "load", load)
+    with studio() as client:
+        response = analyze(client, "grammar", "kmr")
+        assert response.status_code == 503
+        assert response.json()["error"]["message"].startswith("unified failed")
+
+
+def test_an_inference_error_is_not_hidden_by_another_model(studio, monkeypatch) -> None:
+    def broken(self, text, task):
+        raise RuntimeError("private text must not leak")
+
+    with studio() as client:
+        monkeypatch.setattr(FakeTagger, "tokens", broken)
+        response = analyze(client, "grammar", "kmr")
+        assert response.status_code == 503 and "private" not in response.text
+        assert response.json()["error"]["code"] == "task_inference_failed"
+        assert "(unified)" in response.json()["error"]["message"]
 
 
 def test_the_specialist_and_the_unified_model_are_two_bundles(tmp_path, loads, monkeypatch):
@@ -267,3 +386,24 @@ def test_real_bundle_serves_every_task_offline(
             for item in found:
                 assert text[item["start"] : item["end"]] == item["text"]
                 assert 0 < item["confidence"] <= 1
+
+
+def test_real_kurmanji_pos_default_and_its_fallback(tmp_path) -> None:
+    for path in (DEFAULT_UNIFIED_MODEL, DEFAULT_MULTITASK_MODEL):
+        if not path.is_dir():
+            pytest.skip(f"{path.name} is not installed")
+    pytest.importorskip("torch")
+    text = "Ehmed û Leyla li Amedê dijîn û li zanîngehê dixebitin."
+    paths = {"artifacts_dir": tmp_path / "none", "multitask_model_path": DEFAULT_MULTITASK_MODEL}
+    body = {"text": text, "task": "grammar", "language": "kmr"}
+    for unified, expected in (
+        (DEFAULT_UNIFIED_MODEL, "unified-kmr-pos"),
+        (tmp_path / "kurdish-unified-v2", "multitask-kmr-pos"),
+    ):
+        settings = make_settings(**paths, unified_model_path=unified)
+        with TestClient(create_app(settings)) as client:
+            result = client.post("/api/v1/analyze", json=body).json()["grammar"]
+            assert result["model"]["id"] == expected
+            tokens = result["tokens"]
+            assert "".join(t["text"] for t in tokens) == text.replace(" ", "")
+            assert all(text[t["start"] : t["end"]] == t["text"] for t in tokens)

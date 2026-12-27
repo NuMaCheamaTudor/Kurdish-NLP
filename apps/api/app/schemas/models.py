@@ -43,7 +43,7 @@ class ModelInfo(BaseModel):
     description: str
     languages: list[str]
     status: Status
-    default: bool
+    default: bool = Field(description="Whether this model answers when a request names none.")
     unavailable_reasons: list[str] = Field(default_factory=list)
     identifier: str | None = None
     version: str | None = None

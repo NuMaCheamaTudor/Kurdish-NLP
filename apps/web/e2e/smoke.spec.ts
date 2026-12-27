@@ -148,29 +148,33 @@ test("models page shows real metadata", async ({ page, request }) => {
   await expect(page.getByText("Not installed", { exact: true })).toHaveCount(missing.length);
 });
 
-// The Studio must show exactly what the API returns for the shared model.
-for (const [language, name, text] of [
-  ["kmr", "Kurmanji", "Ehmed û Leyla li Amedê dijîn û li zanîngehê dixebitin."],
-  ["ckb", "Sorani", "ئەمڕۆ لە هەولێر کۆبوونەوەیەکی گەورە بەڕێوەچوو."],
+// The Studio must show exactly what the API returns, for the default and for a chosen model.
+for (const [language, name, id, chosen, text] of [
+  ["kmr", "Kurmanji", "unified-kmr-pos", false, "Ehmed û Leyla li Amedê dijîn û li zanîngehê dixebitin."],
+  ["kmr", "Kurmanji", "multitask-kmr-pos", true, "Ehmed û Leyla li Amedê dijîn û li zanîngehê dixebitin."],
+  ["ckb", "Sorani", "multitask-ckb-pos", false, "ئەمڕۆ لە هەولێر کۆبوونەوەیەکی گەورە بەڕێوەچوو."],
 ] as const) {
-  test(`shared model tags every ${name} word`, async ({ page, request }) => {
-    const id = `multitask-${language}-pos`;
+  test(`${id} tags every ${name} word ${chosen ? "when chosen" : "by default"}`, async ({ page, request }) => {
     const capabilities = await (await request.get("/api/v1/models")).json();
     const model = capabilities.models.find((item: { id: string }) => item.id === id);
-    test.skip(!model || model.status === "unavailable", "The shared multitask model is not installed.");
+    test.skip(!model || model.status === "unavailable", `${id} is not installed on this server.`);
     test.setTimeout(90_000); // First use verifies and loads the 1.1 GB model.
+    expect(model.default).toBe(!chosen);
     const reply = await request.post("/api/v1/analyze", {
-      data: { text, task: "grammar", language, task_model: id },
+      data: { text, task: "grammar", language, ...(chosen ? { task_model: id } : {}) },
       timeout: 60_000,
     });
     expect(reply.status()).toBe(200);
-    const tokens: { text: string; pos: string }[] = (await reply.json()).grammar.tokens;
+    const { model: used, tokens }: { model: { id: string }; tokens: { text: string; pos: string }[] } = (await reply.json()).grammar;
+    expect(used.id).toBe(id);
     expect(tokens.map((token) => token.text).join("")).toBe(text.replace(/\s/g, ""));
     await page.goto("/");
     await editor(page).fill(text);
     await page.getByRole("radio", { name: "Grammar" }).click();
     await page.getByRole("combobox", { name: "Language" }).selectOption(language);
+    if (chosen) await page.getByRole("combobox", { name: "Analyzer" }).selectOption(id);
     await page.getByRole("button", { name: /Analyze/ }).click();
+    await expect(results(page).getByText(model.name).first()).toBeVisible();
     const tagged = results(page).getByRole("list", { name: "Tagged text" });
     await expect(tagged).toHaveAttribute("dir", language === "ckb" ? "rtl" : "ltr");
     for (const token of tokens) {
