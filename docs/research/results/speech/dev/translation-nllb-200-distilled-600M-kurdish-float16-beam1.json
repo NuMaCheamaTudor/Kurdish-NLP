@@ -1,0 +1,44 @@
+{
+  "beam": 1,
+  "checkpoint": "nllb-200-distilled-600M-kurdish-float16",
+  "mean_chrf": 35.74,
+  "scores": {
+    "en-ckb": {
+      "bleu": 8.92,
+      "chrf": 39.93,
+      "interval_95": [
+        38.37,
+        41.39
+      ],
+      "sentences": 200
+    },
+    "en-kmr": {
+      "bleu": 8.9,
+      "chrf": 34.17,
+      "interval_95": [
+        32.85,
+        35.58
+      ],
+      "sentences": 200
+    },
+    "ro-ckb": {
+      "bleu": 6.64,
+      "chrf": 36.95,
+      "interval_95": [
+        35.56,
+        38.28
+      ],
+      "sentences": 200
+    },
+    "ro-kmr": {
+      "bleu": 7.54,
+      "chrf": 31.92,
+      "interval_95": [
+        30.65,
+        33.17
+      ],
+      "sentences": 200
+    }
+  },
+  "split": "dev"
+}

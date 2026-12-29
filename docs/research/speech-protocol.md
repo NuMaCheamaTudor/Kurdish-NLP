@@ -115,7 +115,7 @@ All entries were written before the lock. At that time no test recording, no dev
 **A1, 2026-12-29: the window for partial text becomes a choice.** We had fixed the short encoder window for all partial text after trials with two recordings. On 100 development sentences per language it fails
 with the `large-v3-turbo` checkpoints: they repeat words without end, and `turbo-q5_0` reaches word error rates of 99 (English) and 253 (Romanian) for partial text, against 5.98 and 12.63 for final text. `medium` is hardly affected.
 
-- *New choice*, after choice 2: the chosen checkpoint transcribes the same 100 sentences per language as partial text with a *short* window (audio plus 2.6 seconds, at least 10.2), a *medium* one (plus 5.1, at least 20.5) and the *full* one of 30 seconds.
+- *New choice*, after choice 2: the chosen checkpoint with its chosen setting transcribes the same 100 sentences per language as partial text with a *short* window (audio plus 2.6 seconds, at least 10.2), a *medium* one (plus 5.1, at least 20.5) and the *full* one of 30 seconds.
   Lowest mean error rate; within 2.0 points the shorter window wins, because partial text is replaced soon and speed matters more.
 - *Seen before writing this*: a trial with 12 of these recordings and `turbo-q5_0`. Mean error rates were 61 (short), 7 (medium) and 4 (full). The tolerance of 2.0 was set with these numbers in view.
 - Choices 1 and 2 are unchanged. They use final text, which has the full window except in the setting *greedy with the short window*.

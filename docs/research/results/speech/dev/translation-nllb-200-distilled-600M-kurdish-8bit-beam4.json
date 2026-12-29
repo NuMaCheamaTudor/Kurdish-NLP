@@ -1,0 +1,44 @@
+{
+  "beam": 4,
+  "checkpoint": "nllb-200-distilled-600M-kurdish-8bit",
+  "mean_chrf": 36.27,
+  "scores": {
+    "en-ckb": {
+      "bleu": 9.6,
+      "chrf": 40.06,
+      "interval_95": [
+        38.54,
+        41.63
+      ],
+      "sentences": 200
+    },
+    "en-kmr": {
+      "bleu": 9.16,
+      "chrf": 35.09,
+      "interval_95": [
+        33.66,
+        36.49
+      ],
+      "sentences": 200
+    },
+    "ro-ckb": {
+      "bleu": 6.04,
+      "chrf": 36.91,
+      "interval_95": [
+        35.38,
+        38.3
+      ],
+      "sentences": 200
+    },
+    "ro-kmr": {
+      "bleu": 8.17,
+      "chrf": 33.03,
+      "interval_95": [
+        31.79,
+        34.4
+      ],
+      "sentences": 200
+    }
+  },
+  "split": "dev"
+}

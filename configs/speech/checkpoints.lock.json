@@ -84,6 +84,7 @@
     },
     "whisper-large-v3-turbo-q5_0": {
       "role": "asr",
+      "studio": true,
       "title": "Whisper large-v3-turbo-q5_0",
       "license": "MIT",
       "commercial_use": true,

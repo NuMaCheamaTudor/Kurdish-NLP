@@ -1,6 +1,6 @@
 """Benchmarks of the speech study (docs/research/speech-protocol.md).
 
-    python -m kurdish_nlp.speech.benchmark timing <checkpoint>
+    python -m kurdish_nlp.speech.benchmark timing <checkpoint> [setting]
     python -m kurdish_nlp.speech.benchmark recognition <checkpoint> [setting]
     python -m kurdish_nlp.speech.benchmark partial <window>
     python -m kurdish_nlp.speech.benchmark translation <checkpoint>
@@ -166,8 +166,9 @@ def partial(root: Path, window: str) -> None:
     """Partial text of the chosen checkpoint with another encoder window (A1)."""
     from .resources import gpu_percent
 
-    settings, name = config(root), current(root)["recognition"]
-    options, busy = settings["recognition"]["settings"]["greedy"], gpu_percent()
+    settings, chosen, busy = config(root), current(root), gpu_percent()
+    name, setting = chosen["recognition"], chosen["recognition_setting"]
+    options = settings["recognition"]["settings"][setting]
     engine, scores, seconds = None, {}, []
     for language in LANGUAGES:
         records = one_per_sentence(
@@ -197,6 +198,7 @@ def partial(root: Path, window: str) -> None:
         f"dev/partial-{name}-{window}",
         {
             "checkpoint": name,
+            "setting": setting,
             "window": window,
             "split": "dev",
             "gpu_percent_before": busy,
@@ -206,7 +208,7 @@ def partial(root: Path, window: str) -> None:
     )
 
 
-def timing(root: Path, name: str) -> dict:
+def timing(root: Path, name: str, setting: str = "greedy") -> dict:
     """Seconds per call and memory. Run on a quiet machine, one model per process."""
     from .resources import footprint, gpu_percent, machine
 
@@ -214,7 +216,7 @@ def timing(root: Path, name: str) -> dict:
     low, high = settings["timing"]["seconds"]
     before, busy = footprint()["megabytes"], gpu_percent()
     started = time.perf_counter()
-    engine = whisper(root, name, settings["recognition"]["settings"]["greedy"])
+    engine = whisper(root, name, settings["recognition"]["settings"][setting])
     loading = time.perf_counter() - started
     times: dict[str, list[float]] = {"final": [], "partial": [], "detect": []}
     audio_seconds = 0.0
@@ -242,6 +244,7 @@ def timing(root: Path, name: str) -> dict:
                 times[kind].append(time.perf_counter() - started)
     value = {
         "checkpoint": name,
+        "setting": setting,
         "machine": machine(),
         "gpu_percent_before": busy,
         "load_seconds": round(loading, 2),
@@ -252,7 +255,11 @@ def timing(root: Path, name: str) -> dict:
             sum(p.stat().st_size for p in directory(name, root).iterdir()) / 1e6
         ),
     }
-    write(root, f"dev/timing-{name}", value)
+    # The rule for checkpoints uses greedy search. Other settings are only reported.
+    file = (
+        f"timing-{name}" if setting == "greedy" else f"setting-timing-{name}-{setting}"
+    )
+    write(root, f"dev/{file}", value)
     return value
 
 
@@ -622,12 +629,12 @@ def choose(root: Path, *, partly: bool = False) -> dict:
     elif partly:
         chosen["recognition_setting"] = "greedy"
 
-    # Amendment A1. The short window was scored together with the checkpoint.
+    # Amendment A1. The short window was scored together with the chosen setting.
     windows = list(rules["partial_windows"])
     files = {
         w: folder
         / (
-            f"recognition-{chosen['recognition']}-greedy.json"
+            f"recognition-{chosen['recognition']}-{chosen['recognition_setting']}.json"
             if w == "short"
             else f"partial-{chosen['recognition']}-{w}.json"
         )
