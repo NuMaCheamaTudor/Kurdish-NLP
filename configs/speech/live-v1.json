@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "live-speech-v1",
+  "seed": 1729,
+  "bootstrap": 5000,
+  "recognition": {
+    "candidates": [
+      "whisper-base", "whisper-small-q5_1", "whisper-small", "whisper-medium-q5_0",
+      "whisper-large-v3-turbo-q5_0", "whisper-large-v3-turbo-q8_0", "whisper-large-v3-turbo",
+      "whisper-large-v3-q5_0"
+    ],
+    "sentences": 100,
+    "tie_wer": 0.5,
+    "limits": {"p95_seconds": 1.5, "peak_megabytes": 3000},
+    "settings": {
+      "greedy": {"beam": 1, "reduced": ["partial"]},
+      "greedy-reduced": {"beam": 1, "reduced": ["partial", "final"]},
+      "beam5": {"beam": 5, "reduced": ["partial"]}
+    },
+    "tie_settings_wer": 0.3
+  },
+  "timing": {"recordings": 10, "seconds": [4, 14]},
+  "segmentation": {
+    "min_silence_ms": [400, 600, 800],
+    "sentences": 100,
+    "gap_seconds": [0.8, 2.0],
+    "tie_chrf": 1.0
+  },
+  "translation": {
+    "candidates": [
+      "nllb-200-distilled-600M-kurdish-4bit", "nllb-200-distilled-600M-kurdish-8bit",
+      "nllb-200-distilled-600M-kurdish-float16"
+    ],
+    "beams": [1, 4],
+    "sentences": 200,
+    "tie_chrf": 0.5
+  },
+  "test": {"reference": "whisper-small-q5_1", "stream_sentences": 200},
+  "latency": {
+    "sentences": 20,
+    "claim": {"median_subtitle_s": 3.0, "p95_subtitle_s": 5.0, "median_first_text_s": 2.0, "real_time_factor": 1.0}
+  }
+}
