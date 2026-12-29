@@ -52,7 +52,7 @@ Trials on two FLEURS dev recordings and at most 100 FLORES dev sentences showed 
 4. **Pause that ends a segment**: 400, 600 or 800 ms, on 100 sentences per language played as streams with pauses of 0.8 to 2 seconds. We compare the translation of the live text with the translation of the *true transcript* (chrF++, mean of the four
    directions), because the human references are closed. Highest agreement; within 1.0 point the shorter pause wins.
 
-All other settings are fixed as they are in the code: they were set by hand, without a comparison. Partial text always uses the short window.
+All other settings are fixed as they are in the code: they were set by hand, without a comparison. ~~Partial text always uses the short window.~~ Changed by amendment A1.
 
 ## Held-out evaluation
 
@@ -110,4 +110,18 @@ reference in random order, rated for meaning and for fluency from 1 to 5. **No r
 
 ## Amendment log
 
-None.
+All entries were written before the lock. At that time no test recording, no devtest reference and no stream had been scored.
+
+**A1, 2026-12-29: the window for partial text becomes a choice.** We had fixed the short encoder window for all partial text after trials with two recordings. On 100 development sentences per language it fails
+with the `large-v3-turbo` checkpoints: they repeat words without end, and `turbo-q5_0` reaches word error rates of 99 (English) and 253 (Romanian) for partial text, against 5.98 and 12.63 for final text. `medium` is hardly affected.
+
+- *New choice*, after choice 2: the chosen checkpoint transcribes the same 100 sentences per language as partial text with a *short* window (audio plus 2.6 seconds, at least 10.2), a *medium* one (plus 5.1, at least 20.5) and the *full* one of 30 seconds.
+  Lowest mean error rate; within 2.0 points the shorter window wins, because partial text is replaced soon and speed matters more.
+- *Seen before writing this*: a trial with 12 of these recordings and `turbo-q5_0`. Mean error rates were 61 (short), 7 (medium) and 4 (full). The tolerance of 2.0 was set with these numbers in view.
+- Choices 1 and 2 are unchanged. They use final text, which has the full window except in the setting *greedy with the short window*.
+
+**A2, 2026-12-29: corrections to the code before it was used for a score.**
+
+- Beam search differed from Transformers in details (hypotheses still open at the length limit, the length in the ranking, the rule for stopping). It now gives the same subwords, tested on random models.
+- If a stream ends or is paused during a silence, the reported end of speech is now the last frame with speech. Before, it was the end of the stream, which would have made delays look shorter.
+- The speed of translation is measured in a separate run on a quieter machine and no longer during scoring.

@@ -93,6 +93,11 @@ def test_loops_are_recognized():
 # Selection -------------------------------------------------------------------
 
 
+def heard(wer, partial=30.0):
+    scores = {x: {"partial": {"wer": partial}} for x in ("en", "ro")}
+    return {"mean_wer": wer, "scores": scores}
+
+
 @pytest.fixture
 def study(tmp_path):
     """A copy of the study with invented development results."""
@@ -114,7 +119,9 @@ def study(tmp_path):
                 "file_megabytes": 100 * (i + 1),
             },
         )
-        save(f"recognition-{name}-greedy", {"mean_wer": 30.0 - i})
+        save(f"recognition-{name}-greedy", heard(30.0 - i))
+        for window in ("medium", "full"):
+            save(f"partial-{name}-{window}", heard(30.0))
     for name in CONFIG["translation"]["candidates"]:
         for beam in CONFIG["translation"]["beams"]:
             save(f"translation-{name}-beam{beam}", {"mean_chrf": 40.0})
@@ -126,7 +133,7 @@ def study(tmp_path):
 
 def settings_scores(save, name, scores):
     for setting, value in scores.items():
-        save(f"recognition-{name}-{setting}", {"mean_wer": value})
+        save(f"recognition-{name}-{setting}", heard(value))
 
 
 def test_too_slow_or_too_large_checkpoints_cannot_win(study):
@@ -150,9 +157,9 @@ def test_too_slow_or_too_large_checkpoints_cannot_win(study):
 def test_within_the_tolerance_the_smaller_file_wins(study):
     root, save = study
     names = CONFIG["recognition"]["candidates"]
-    save(f"recognition-{names[2]}-greedy", {"mean_wer": 23.5})  # Best is 23.0.
+    save(f"recognition-{names[2]}-greedy", heard(23.5))  # Best is 23.0.
     assert benchmark.choose(root, partly=True)["recognition"] == names[2]
-    save(f"recognition-{names[2]}-greedy", {"mean_wer": 23.51})
+    save(f"recognition-{names[2]}-greedy", heard(23.51))
     assert benchmark.choose(root, partly=True)["recognition"] == names[-1]
 
 
@@ -167,6 +174,23 @@ def test_the_fastest_equivalent_settings_win(study):
     assert chosen["recognition_setting"] == "greedy"
     assert chosen["min_silence_ms"] == 600
     assert (chosen["translation"], chosen["translation_beam"]) == (name, 4)
+
+
+def test_partial_text_gets_the_shortest_window_that_works(study):
+    root, save = study
+    best = CONFIG["recognition"]["candidates"][-1]
+    settings_scores(save, best, {"greedy": 23.0, "greedy-reduced": 30, "beam5": 30})
+    assert benchmark.choose(root)["partial_window"] == "short"
+    save(f"recognition-{best}-greedy", heard(23.0, partial=170.0))
+    save(f"partial-{best}-full", heard(0, partial=28.0))
+    assert benchmark.choose(root)["partial_window"] == "medium"
+    save(f"partial-{best}-full", heard(0, partial=27.9))
+    assert benchmark.choose(root)["partial_window"] == "full"
+
+    (root / benchmark.RESULTS / f"dev/partial-{best}-full.json").unlink()
+    assert "partial_window" not in benchmark.choose(root, partly=True)
+    with pytest.raises(SystemExit, match="every window"):
+        benchmark.choose(root)
 
 
 def test_test_data_stay_closed_without_a_valid_lock(study):

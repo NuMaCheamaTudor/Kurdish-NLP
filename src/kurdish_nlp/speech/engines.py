@@ -65,6 +65,8 @@ class WhisperCpp:
 
     # whisper.cpp rejects very short input; silence at the end is harmless.
     SHORTEST = int(1.1 * SAMPLE_RATE)
+    # Encoder window as (spare positions after the audio, smallest window).
+    SHORT = (128, 512)
     DETECT_CONTEXT = 512  # Encoder positions: 50 per second.
     DETECT_SAMPLES = 10 * SAMPLE_RATE
 
@@ -77,12 +79,18 @@ class WhisperCpp:
         gpu: bool = True,
         flash_attention: bool = True,
         reduced: tuple[str, ...] = ("partial",),
+        partial_window: tuple[int, int] | None = SHORT,
     ) -> None:
         import _pywhispercpp as binding
         from pywhispercpp.model import Model
 
         self.lock = threading.Lock()
-        self.binding, self.reduced = binding, reduced
+        self.binding = binding
+        # None is the full window of 30 seconds, for which Whisper was trained.
+        self.windows = {
+            "partial": partial_window if "partial" in reduced else None,
+            "final": self.SHORT if "final" in reduced else None,
+        }
         common = {
             "context_params": {"use_gpu": gpu, "flash_attn": flash_attention},
             "n_threads": threads,
@@ -139,9 +147,10 @@ class WhisperCpp:
     ) -> Transcript:
         audio = self._padded(audio)
         # The encoder always reads 30 seconds unless it is told to read less.
-        context = 0
-        if ("partial" if partial else "final") in self.reduced:
-            context = min(1500, max(512, len(audio) * 50 // SAMPLE_RATE + 128))
+        context, window = 0, self.windows["partial" if partial else "final"]
+        if window:
+            spare, smallest = window
+            context = min(1500, max(smallest, len(audio) * 50 // SAMPLE_RATE + spare))
         with self.lock:
             segments = self.model.transcribe(
                 audio,

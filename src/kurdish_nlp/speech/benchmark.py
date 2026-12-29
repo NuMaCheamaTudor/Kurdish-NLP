@@ -2,6 +2,7 @@
 
     python -m kurdish_nlp.speech.benchmark timing <checkpoint>
     python -m kurdish_nlp.speech.benchmark recognition <checkpoint> [setting]
+    python -m kurdish_nlp.speech.benchmark partial <window>
     python -m kurdish_nlp.speech.benchmark translation <checkpoint>
     python -m kurdish_nlp.speech.benchmark translation-timing <checkpoint>
     python -m kurdish_nlp.speech.benchmark stream <milliseconds>
@@ -94,9 +95,15 @@ def predict(
     return [done[item["id"]] for item in items]
 
 
-def whisper(root: Path, name: str, setting: dict) -> WhisperCpp:
+def whisper(root: Path, name: str, setting: dict, window: str = "short") -> WhisperCpp:
     (file,) = verify(name, root).glob("*.bin")
-    engine = WhisperCpp(file, beam=setting["beam"], reduced=tuple(setting["reduced"]))
+    size = config(root)["recognition"]["partial_windows"][window]
+    engine = WhisperCpp(
+        file,
+        beam=setting["beam"],
+        reduced=tuple(setting["reduced"]),
+        partial_window=tuple(size) if size else None,
+    )
     engine.transcribe(np.zeros(SAMPLE_RATE, np.float32), "en")  # Compiles the GPU code.
     return engine
 
@@ -153,6 +160,50 @@ def recognition(root: Path, name: str, setting: str = "greedy") -> dict:
     }
     write(root, f"dev/recognition-{name}-{setting}", value | {"scores": scores})
     return value
+
+
+def partial(root: Path, window: str) -> None:
+    """Partial text of the chosen checkpoint with another encoder window (A1)."""
+    from .resources import gpu_percent
+
+    settings, name = config(root), current(root)["recognition"]
+    options, busy = settings["recognition"]["settings"]["greedy"], gpu_percent()
+    engine, scores, seconds = None, {}, []
+    for language in LANGUAGES:
+        records = one_per_sentence(
+            data.speech(root, language, "dev"),
+            settings["recognition"]["sentences"],
+            settings["seed"],
+        )
+
+        def work(record: dict) -> dict:
+            nonlocal engine
+            engine = engine or whisper(root, name, options, window)
+            audio = data.recording(root, record)
+            started = time.perf_counter()
+            text = engine.transcribe(audio, record["language"], partial=True).text
+            return {"partial": text, "seconds": time.perf_counter() - started}
+
+        path = root / RUNS / f"partial-{name}-{window}-{language}-dev.jsonl"
+        found = predict(path, records, work)
+        seconds += [f["seconds"] for f in found]
+        scores[language] = {
+            "partial": score_recognition(
+                root, records, [f["partial"] for f in found], language, settings
+            )
+        }
+    write(
+        root,
+        f"dev/partial-{name}-{window}",
+        {
+            "checkpoint": name,
+            "window": window,
+            "split": "dev",
+            "gpu_percent_before": busy,
+            "seconds": scoring.spread(seconds),
+            "scores": scores,
+        },
+    )
 
 
 def timing(root: Path, name: str) -> dict:
@@ -439,6 +490,7 @@ def stream(root: Path, silence: int) -> None:
         root,
         chosen["recognition"],
         settings["recognition"]["settings"][chosen["recognition_setting"]],
+        chosen["partial_window"],
     )
     mt = Nllb(verify(chosen["translation"], root), beam=chosen["translation_beam"])
     scores, agreements = {}, []
@@ -570,6 +622,31 @@ def choose(root: Path, *, partly: bool = False) -> dict:
     elif partly:
         chosen["recognition_setting"] = "greedy"
 
+    # Amendment A1. The short window was scored together with the checkpoint.
+    windows = list(rules["partial_windows"])
+    files = {
+        w: folder
+        / (
+            f"recognition-{chosen['recognition']}-greedy.json"
+            if w == "short"
+            else f"partial-{chosen['recognition']}-{w}.json"
+        )
+        for w in windows
+    }
+    if all(f.is_file() for f in files.values()):
+        scores = {}
+        for window, file in files.items():
+            found = json.loads(file.read_text("utf-8"))["scores"].values()
+            scores[window] = round(
+                sum(s["partial"]["wer"] for s in found) / len(found), 2
+            )
+        limit = min(scores.values()) + rules["tie_partial_wer"]
+        # From the shortest to the longest.
+        chosen["partial_window"] = next(w for w in windows if scores[w] <= limit)
+        chosen["partial_window_scores"] = scores
+    elif not partly:
+        raise SystemExit("Score every window for partial text first")
+
     rules = settings["translation"]
     options = [
         (read(f"translation-{name}-beam{beam}")["mean_chrf"], name, beam)
@@ -686,7 +763,7 @@ def test(root: Path, part: str) -> None:
 
 def test_stream(root: Path, settings: dict, chosen: dict, options: dict) -> dict:
     """The live pipeline against human translations of what was read aloud."""
-    asr = whisper(root, chosen["recognition"], options)
+    asr = whisper(root, chosen["recognition"], options, chosen["partial_window"])
     mt = Nllb(verify(chosen["translation"], root), beam=chosen["translation_beam"])
     references = {r["line"]: r for r in data.rows(root, data.PARALLEL, "test")}
     value: dict = {
@@ -729,7 +806,7 @@ def test_stream(root: Path, settings: dict, chosen: dict, options: dict) -> dict
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = {
-        "timing": timing, "recognition": recognition, "translation": translation, "translation-timing": translation_timing,
+        "timing": timing, "recognition": recognition, "partial": partial, "translation": translation, "translation-timing": translation_timing,
         "stream": lambda root, ms: stream(root, int(ms)), "noise": noise,
         "select": select, "test": test,
     }  # fmt: skip

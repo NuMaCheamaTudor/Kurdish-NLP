@@ -17,7 +17,9 @@
       "greedy-reduced": {"beam": 1, "reduced": ["partial", "final"]},
       "beam5": {"beam": 5, "reduced": ["partial"]}
     },
-    "tie_settings_wer": 0.3
+    "tie_settings_wer": 0.3,
+    "partial_windows": {"short": [128, 512], "medium": [256, 1024], "full": null},
+    "tie_partial_wer": 2.0
   },
   "timing": {"recordings": 10, "seconds": [4, 14]},
   "segmentation": {

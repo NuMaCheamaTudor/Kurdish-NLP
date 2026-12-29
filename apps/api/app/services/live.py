@@ -157,7 +157,13 @@ class LiveService:
         chosen, options = self.chosen(), self._options()
         vad_file = checkpoints.verify(VAD, self.root) / "silero_vad.onnx"
         (file,) = checkpoints.verify(chosen["recognition"], self.root).glob("*.bin")
-        recognizer = WhisperCpp(file, beam=options["beam"], reduced=tuple(options["reduced"]))
+        window = self._recognition()["partial_windows"][chosen["partial_window"]]
+        recognizer = WhisperCpp(
+            file,
+            beam=options["beam"],
+            reduced=tuple(options["reduced"]),
+            partial_window=tuple(window) if window else None,
+        )
         # The first call compiles the GPU programs. Do that before somebody speaks.
         silence = np.zeros(SAMPLE_RATE, np.float32)
         recognizer.transcribe(silence, "en")
@@ -174,9 +180,11 @@ class LiveService:
         translator.translate("Good morning.", "en", ("ckb", "kmr"))
         return translator
 
+    def _recognition(self) -> dict[str, Any]:
+        return checkpoints_json(self.root / "configs/speech/live-v1.json")["recognition"]
+
     def _options(self) -> dict[str, Any]:
-        config = checkpoints_json(self.root / "configs/speech/live-v1.json")
-        return config["recognition"]["settings"][self.chosen()["recognition_setting"]]
+        return self._recognition()["settings"][self.chosen()["recognition_setting"]]
 
     def session_config(self) -> SessionConfig:
         if self._config:
