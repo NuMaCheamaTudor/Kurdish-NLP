@@ -38,6 +38,64 @@ after installation.
 | 9 | Studio, Grammar | A Kurmanji sentence; under *Analyzer* choose the joint, the distilled and the unified model in turn | Teachers that label sentences of other tasks help the task with the least data. More human annotations help further |
 | 10 | Benchmarks, *Training on labels damaged on purpose* | Cross-entropy, teacher, trust weights and referee | A teacher passes on systematic label errors. Confidence does not reveal them |
 
+## Live translation with a real microphone
+
+The page **Live** turns spoken Romanian or English into Kurdish subtitles. It needs a Mac with Apple Silicon, a microphone and about 4 GB of free memory.
+
+### Install once
+
+```bash
+uv venv --python 3.12 .venv-inference
+uv pip install -p .venv-inference/bin/python -r configs/speech/requirements-macos-py312.lock.txt
+export PYTHONPATH=src
+.venv-inference/bin/python -m kurdish_nlp.speech.checkpoints fetch     # downloads the models that the study chose
+.venv-inference/bin/python -m kurdish_nlp.speech.checkpoints convert   # prepares the translation model, one minute
+.venv-inference/bin/python -m kurdish_nlp.speech.checkpoints verify
+```
+
+fastText needs the extra build step from the [README](../../README.md#run). After the download no network is needed.
+
+### Before the audience arrives
+
+1. Start the server and the web app as above, but with `.venv-inference/bin/python` for the server.
+2. Open <http://localhost:5173/live> in Chrome. Use `localhost`, not the address of the computer in the network: browsers block the microphone there.
+3. Press **Start microphone** and allow access. macOS may also ask: *System Settings, Privacy & Security, Microphone*, then restart the browser.
+4. Say one sentence. The first session loads the models, which takes some seconds. After that they stay loaded.
+5. Look at the waveform. It should move clearly when you speak and rest when you are silent. If it stays flat, choose another input in *System Settings, Sound*.
+6. Use a headset or a microphone within half a meter. Close programs that use the graphics processor.
+
+### The tour
+
+| Step | Do | Say |
+| --- | --- | --- |
+| 1 | *Subtitles*: Sorani and Kurmanji. *Spoken*: Detect language | Everything runs on this computer. No audio is stored |
+| 2 | Speak two English sentences with a short pause between them | Grey text is unfinished and may change. Black text is final |
+| 3 | Continue in Romanian | The language is detected for each segment |
+| 4 | Point at a Sorani and a Kurmanji line | Sorani runs right to left, Kurmanji left to right |
+| 5 | Press *Pause*, talk, press *Resume* | Nothing is recorded during a pause |
+| 6 | Open the fullscreen subtitles, leave with Escape | For a projector |
+| 7 | *Stop*, then export SRT or WebVTT | The file is made in the browser |
+| 8 | *Open audio file* with `tests/fixtures/speech/live-en-ro.wav` | The fallback if the room is too loud. It uses the same path |
+| 9 | Page **Benchmarks**, speech sections | Measured error rates, chrF++ and waiting times, with their limits |
+
+Good sentences are short and complete: *"Good morning, everyone. Today I will talk about language technology."* and *"Bună ziua. Astăzi vorbim despre limba kurdă."*
+
+### What to be honest about
+
+- The subtitles contain mistakes, and no native speaker has checked their quality.
+- Error rates were measured on read speech in quiet rooms, not on a talk in a hall.
+- The translation model may be used only non-commercially.
+
+### If the microphone does not work
+
+| Message | Do this |
+| --- | --- |
+| The browser may not use the microphone | Click the icon left of the address, allow the microphone, start again. Also check the macOS setting above |
+| No microphone was found | Connect one or choose an input in the sound settings |
+| The microphone does not respond | Close other programs that record, for example a video call |
+| Live translation is not available | The page names the missing model or package. Run `checkpoints verify` |
+| Connection lost. Reconnecting | Keep talking. Audio is kept for a minute and sent when the server is back |
+
 ## Questions to expect
 
 - **Why is a common word marked as a person?** The Sorani NER corpus labels words such as گوتی
