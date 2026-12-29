@@ -3,6 +3,7 @@
     python -m kurdish_nlp.speech.benchmark timing <checkpoint>
     python -m kurdish_nlp.speech.benchmark recognition <checkpoint> [setting]
     python -m kurdish_nlp.speech.benchmark translation <checkpoint>
+    python -m kurdish_nlp.speech.benchmark translation-timing <checkpoint>
     python -m kurdish_nlp.speech.benchmark stream <milliseconds>
     python -m kurdish_nlp.speech.benchmark noise
     python -m kurdish_nlp.speech.benchmark select          # writes the lock
@@ -224,15 +225,13 @@ def translate_all(
     def work(record: dict) -> dict:
         nonlocal engine
         engine = engine or Nllb(verify(name, root), beam=beam)
-        started = time.perf_counter()
-        found = {
+        return {
             f"{source}-{target}": text
             for source in LANGUAGES
             for target, text in engine.sentence(
                 record[source], source, tuple(TARGETS)
             ).items()
         }
-        return found | {"seconds": (time.perf_counter() - started) / len(LANGUAGES)}
 
     return predict(path, records, work)
 
@@ -256,10 +255,44 @@ def translation(root: Path, name: str) -> None:
                 "beam": beam,
                 "split": "dev",
                 "mean_chrf": round(mean, 2),
-                "seconds_per_sentence": scoring.spread([f["seconds"] for f in found]),
                 "scores": scores,
             },
         )
+
+
+def translation_timing(root: Path, name: str) -> None:
+    """Seconds per sentence into both languages, and memory. Needs a quiet machine."""
+    from .resources import footprint, gpu_percent, machine
+
+    settings = config(root)
+    before, busy = footprint()["megabytes"], gpu_percent()
+    engine = Nllb(verify(name, root))
+    engine.translate("Good morning.", "en", tuple(TARGETS))
+    records = data.rows(root, data.PARALLEL, "dev")[
+        : settings["timing"]["recordings"] * 2
+    ]
+    seconds: dict[str, list[float]] = {}
+    for beam in settings["translation"]["beams"]:
+        for record in records:
+            for source in LANGUAGES:
+                started = time.perf_counter()
+                engine.sentence(record[source], source, tuple(TARGETS), beam)
+                seconds.setdefault(f"beam{beam}", []).append(
+                    time.perf_counter() - started
+                )
+    write(
+        root,
+        f"dev/translation-timing-{name}",
+        {
+            "checkpoint": name,
+            "machine": machine(),
+            "gpu_percent_before": busy,
+            "seconds_per_sentence_two_languages": {
+                k: scoring.spread(v) for k, v in seconds.items()
+            },
+            "peak_megabytes": round(footprint()["peak_megabytes"] - before),
+        },
+    )
 
 
 # Streams -------------------------------------------------------------------
@@ -696,7 +729,7 @@ def test_stream(root: Path, settings: dict, chosen: dict, options: dict) -> dict
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = {
-        "timing": timing, "recognition": recognition, "translation": translation,
+        "timing": timing, "recognition": recognition, "translation": translation, "translation-timing": translation_timing,
         "stream": lambda root, ms: stream(root, int(ms)), "noise": noise,
         "select": select, "test": test,
     }  # fmt: skip

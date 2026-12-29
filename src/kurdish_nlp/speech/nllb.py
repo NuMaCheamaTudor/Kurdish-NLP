@@ -154,8 +154,9 @@ def generate(
 ) -> list[list[int]]:
     """Subword numbers for each target language, without the language and end marks.
 
-    ``beam`` 1 is greedy search. Beam search ranks finished hypotheses by their mean
-    log-probability and stops when no open one can win, as Transformers does.
+    ``beam`` 1 is greedy search. Beam search ranks hypotheses by their mean
+    log-probability and stops when no open one can win. Both give the same subwords as
+    ``generate`` of Transformers with ``early_stopping=False`` and length penalty 1.
     """
     memory = network.encode(mx.array([source]))
     memory = repeat(memory, len(targets))
@@ -203,33 +204,41 @@ def _beam(network, scores, memory, past, kept, rows, beam, longest) -> list[list
         values = mx.take_along_axis(flat, best, axis=-1)
         mx.eval(best, values)
         order, tokens, sums = [], [], []
+        size = length + 1  # The language mark counts as a written subword.
         for row, (places, found) in enumerate(
             zip(best.tolist(), values.tolist(), strict=True)
         ):
             ranked = sorted(zip(found, places, strict=True), reverse=True)
             alive = []
-            for total, place in ranked:
+            for rank, (total, place) in enumerate(ranked):
                 parent, column = divmod(place, width)
                 if column == end:
-                    if not done[row] and len(alive) < beam:
-                        finished[row].append((total / length, hypotheses[row][parent]))
+                    if not done[row] and rank < beam:
+                        finished[row].append((total / size, hypotheses[row][parent]))
                 elif len(alive) < beam:
                     alive.append((total, parent, column))
             hypotheses[row] = [hypotheses[row][p] + [kept[c]] for _, p, c in alive]
             order += [row * beam + p for _, p, _ in alive]
             tokens += [c for _, _, c in alive]
             sums += [t for t, _, _ in alive]
+            if not done[row] and length == longest:
+                finished[row] += [
+                    (total / size, written)
+                    for (total, _, _), written in zip(
+                        alive, hypotheses[row], strict=True
+                    )
+                ]
             finished[row] = sorted(finished[row], reverse=True)[:beam]
             if (
                 len(finished[row]) == beam
-                and finished[row][-1][0] >= alive[0][0] / length
+                and finished[row][-1][0] >= ranked[0][0] / size
             ):
                 done[row] = True
-        if all(done):
+        if all(done) or length == longest:
             break
         index = mx.array(order)
         past = [tuple(part[index] for part in layer) for layer in past]
         totals = mx.array(sums)
         ids = network.kept[mx.array(tokens)][:, None]
         scores, past = network.decode(ids, memory, past)
-    return [max(finished[row] or [(0.0, hypotheses[row][0])])[1] for row in range(rows)]
+    return [found[0][1] for found in finished]

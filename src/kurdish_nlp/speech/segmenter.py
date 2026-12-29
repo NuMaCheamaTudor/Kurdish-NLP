@@ -137,4 +137,7 @@ class Segmenter:
     def flush(self) -> list[Closed]:
         """End an open segment now: the speaker paused, stopped or the file ended."""
         self._pending, self._voiced = None, 0
-        return [self._close(self.position, "flush")] if self.id is not None else []
+        if self.id is None:
+            return []
+        heard = max(self.start, self.position - self._silent * FRAME)
+        return [self._close(self.position, "flush", heard)]
