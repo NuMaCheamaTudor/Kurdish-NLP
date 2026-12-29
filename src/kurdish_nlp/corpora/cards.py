@@ -160,6 +160,28 @@ CARDS = {
         "labels_made_by": "The language each source declares",
         "caution": "Test data comes from the same sources as the training data.",
     },
+    "speech-fleurs-v1.0": {
+        "title": "FLEURS (dev and test)",
+        "task": "Speech recognition",
+        "language": "English, Romanian",
+        "script": "Latin",
+        "license": "CC BY 4.0",
+        "reference": "https://huggingface.co/datasets/google/fleurs",
+        "label_quality": "human",
+        "labels_made_by": "Speakers read given sentences aloud",
+        "caution": "Counts are recordings. Read speech, not conversation. All Romanian speakers are labelled male.",
+    },
+    "translation-flores200-v1.0": {
+        "title": "FLORES-200",
+        "task": "Translation",
+        "language": "English, Romanian, Sorani, Kurmanji",
+        "script": "Latin, Arabic",
+        "license": "CC BY-SA 4.0",
+        "reference": "https://arxiv.org/abs/2207.04672",
+        "label_quality": "human",
+        "labels_made_by": "Professional translators, reviewed by a second provider",
+        "caution": "Evaluation only. One reference translation per sentence.",
+    },
 }
 
 

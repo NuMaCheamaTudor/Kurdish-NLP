@@ -25,6 +25,19 @@ experiments = [
     "python-crfsuite>=0.9.11,<0.10",
 ]
 wikimedia = ["mwparserfromhell>=0.7,<1"]
+# Live speech translation on Apple Silicon. Exact versions of everything:
+# configs/speech/requirements-macos-py312.lock.txt
+speech = [
+    "numpy>=2,<3",
+    "scipy>=1.13",
+    "pywhispercpp==1.5.3",
+    "mlx==0.33.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "onnxruntime==1.32.0",
+    "sentencepiece==0.2.0",
+    "websockets>=14,<18",
+    "psutil>=7,<8",
+    "sacrebleu==2.6.0",
+]
 dev = ["pytest>=8,<10", "mwparserfromhell>=0.7,<1"]
 ner = [
     "spacy==3.8.7",

@@ -163,16 +163,16 @@ def test_fetch_authenticates_and_never_overwrites(tmp_path):
 
 def test_tracked_lock_pins_revisions_and_donor_train_only():
     lock = json.loads((ROOT / "configs/corpora/sources.lock.json").read_text("utf-8"))
-    for source in lock["sources"].values():
+    # Published once, at an address without a version: only the hash pins it.
+    pinned_by_hash = {"flores-200"}
+    for name, source in lock["sources"].items():
         assert source["license"].startswith("CC-BY")
         for spec in source["files"].values():
+            assert len(spec["sha256"]) == 64
             # A manual source names a page with a version, not a pinned file.
             manual = source.get("access") == "manual"
-            # An archive without a version in its address is pinned by its hash alone.
-            by_hash = source.get("pinned_by") == "sha256" and len(spec["sha256"]) == 64
-            assert manual or by_hash or source["revision"] in spec["url"]
-    by_hash = {n for n, s in lock["sources"].items() if "pinned_by" in s}
-    assert by_hash == {"flores-200"}
+            versioned = source["revision"] in spec["url"]
+            assert manual or versioned or name in pinned_by_hash
     for donor in ("ud-fa-seraji", "ud-tr-boun"):
         names = " ".join(lock["sources"][donor]["files"])
         assert "test" not in names and "dev" not in names
