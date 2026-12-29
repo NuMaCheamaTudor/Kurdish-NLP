@@ -8,6 +8,7 @@ import { DistillationStudy } from "../features/benchmarks/DistillationStudy";
 import { ParserResults } from "../features/benchmarks/ParserResults";
 import { Name, Section, Table, Value } from "../features/benchmarks/parts";
 import { ScoreChart } from "../features/benchmarks/ScoreChart";
+import { SpeechStudy, type SpeechResponse } from "../features/benchmarks/SpeechStudy";
 import { pairedResult, points, signed, systemName, systemsFor, TASKS, type System } from "../features/benchmarks/systems";
 import { useLatestRequest } from "../hooks/useLatestRequest";
 import { api } from "../lib/api";
@@ -23,6 +24,8 @@ export function BenchmarksPage() {
   const dataCentric = useLatestRequest<DataCentricResponse>();
   const parser = useLatestRequest<ParserResponse>();
   const runParser = parser.run;
+  const speech = useLatestRequest<SpeechResponse>();
+  const runSpeech = speech.run;
   const runDistillation = distillation.run;
   const runDataCentric = dataCentric.run;
   const load = useCallback(() => {
@@ -31,7 +34,8 @@ export function BenchmarksPage() {
     void runDistillation((signal) => api.distillation(signal));
     void runDataCentric((signal) => api.dataCentric(signal));
     void runParser((signal) => api.parser(signal));
-  }, [run, runDatasets, runDistillation, runDataCentric, runParser]);
+    void runSpeech((signal) => api.speech(signal));
+  }, [run, runDatasets, runDistillation, runDataCentric, runParser, runSpeech]);
   useEffect(load, [load]);
 
   return (
@@ -59,6 +63,7 @@ export function BenchmarksPage() {
         {distillation.data && <DistillationStudy data={distillation.data} />}
         {dataCentric.data && <DataCentricStudy data={dataCentric.data} />}
         {parser.data && <ParserResults data={parser.data} />}
+        {speech.data && <SpeechStudy data={speech.data} />}
         {datasets.data && (
           <Section title="Data" note="Every corpus behind these results. Counts are sentences or text segments.">
             <DatasetList datasets={datasets.data.datasets} />

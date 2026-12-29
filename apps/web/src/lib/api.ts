@@ -1,3 +1,4 @@
+import type { SpeechResponse } from "../features/benchmarks/SpeechStudy";
 import type { LiveStatus } from "../features/live/protocol";
 import type {
   AnalyzeRequest,
@@ -94,6 +95,9 @@ export const api = {
   },
   datasets(signal?: AbortSignal): Promise<DatasetsResponse> {
     return request("/api/v1/datasets", { signal });
+  },
+  speech(signal?: AbortSignal): Promise<SpeechResponse> {
+    return request("/api/v1/benchmarks/speech", { signal });
   },
   live(signal?: AbortSignal): Promise<LiveStatus> {
     return request("/api/v1/live", { signal });

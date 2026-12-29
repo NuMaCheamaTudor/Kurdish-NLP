@@ -21,7 +21,9 @@ from app.schemas.benchmarks import (
 )
 from app.schemas.common import ErrorResponse, LanguageDetail
 from app.schemas.detect import DetectRequest, DetectResponse
+from app.schemas.live import SpeechResults
 from app.schemas.models import Limits, ModelsResponse
+from app.services.speech_results import speech_results
 
 DOCUMENTATION_URL = (
     "https://github.com/NuMaCheamaTudor/Kurdish-NLP/blob/main/docs/language-identification.md"
@@ -138,6 +140,15 @@ def damaged_label_result(entry: dict, words: str) -> ControlledArm:
         for kind in ("false_person", "wrong_type", "missing")
     }
     return ControlledArm(f1=entry["mean_f1"], seeds=len(runs), **rates)
+
+
+@router.get("/benchmarks/speech", response_model=SpeechResults, tags=["models"])
+def speech(request: Request) -> SpeechResults:
+    """Recognition, translation and latency of the live speech study."""
+    found = speech_results(request.app.state.settings.results_dir / "speech")
+    if found is None:
+        raise ApiError(404, "no_benchmarks", "No speech results have been published yet.")
+    return found
 
 
 @router.get("/datasets", response_model=DatasetsResponse, tags=["models"])

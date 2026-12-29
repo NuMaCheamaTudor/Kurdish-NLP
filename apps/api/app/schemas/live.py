@@ -59,3 +59,86 @@ class Configure(StrictModel):
 
 class Control(StrictModel):
     type: Literal["pause", "stop"]
+
+
+# Published results of the speech study ---------------------------------------
+
+Interval = tuple[float, float]
+
+
+class SpeechCandidate(BaseModel):
+    checkpoint: str
+    mean_wer: float = Field(description="Development data, mean of English and Romanian.")
+    median_seconds: float = Field(description="For one recording of 4 to 14 seconds.")
+    p95_seconds: float
+    peak_megabytes: int
+    file_megabytes: int
+    chosen: bool
+
+
+class SpeechScore(BaseModel):
+    checkpoint: str
+    language: Literal["en", "ro"]
+    wer: float
+    interval_95: Interval
+    recordings: int
+    chosen: bool
+
+
+class TranslationScore(BaseModel):
+    chrf: float
+    interval_95: Interval
+    bleu: float
+    sentences: int
+
+
+class Difference(BaseModel):
+    difference: float
+    interval_95: Interval
+
+
+class TranslationResult(BaseModel):
+    source: Literal["en", "ro"]
+    target: Literal["ckb", "kmr"]
+    written: TranslationScore = Field(description="Translation of the written sentence.")
+    live: TranslationScore | None = Field(None, description="Translation of what was heard.")
+    true_transcript: TranslationScore | None = None
+    live_minus_true_transcript: Difference | None = None
+
+
+class StreamResult(BaseModel):
+    language: Literal["en", "ro"]
+    wer: float
+    interval_95: Interval
+    language_correct: float
+    without_text: int
+    recordings: int
+
+
+class Spread(BaseModel):
+    count: int
+    median: float
+    p95: float
+    max: float
+
+
+class LatencyResult(BaseModel):
+    chip: str
+    memory_gb: int
+    waits_seconds: dict[str, Spread]
+    limits: dict[str, float]
+    near_real_time: bool
+    real_time_factor: dict[str, float]
+    cpu_mean: dict[str, float] = Field(description="Percent of one core, by spoken language.")
+    gpu_mean: dict[str, float] = Field(description="Percent, all programs together.")
+    gpu_idle: float
+    memory_max_mb: dict[str, float]
+
+
+class SpeechResults(BaseModel):
+    candidates: list[SpeechCandidate]
+    recognition: list[SpeechScore]
+    translation: list[TranslationResult]
+    streams: list[StreamResult]
+    latency: LatencyResult | None = None
+    rated_by_people: Literal[False] = False
