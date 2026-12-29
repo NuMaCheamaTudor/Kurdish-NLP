@@ -1,3 +1,4 @@
+import type { LiveStatus } from "../features/live/protocol";
 import type {
   AnalyzeRequest,
   AnalyzeResponse,
@@ -68,6 +69,13 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return body as T;
 }
 
+/** Same server as the other calls, but over a WebSocket. */
+export function liveSocketUrl(): string {
+  const url = new URL(`${BASE_URL}/api/v1/live/ws`, window.location.href);
+  url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+  return url.href;
+}
+
 export const api = {
   models(signal?: AbortSignal): Promise<ModelsResponse> {
     return request("/api/v1/models", { signal });
@@ -86,6 +94,9 @@ export const api = {
   },
   datasets(signal?: AbortSignal): Promise<DatasetsResponse> {
     return request("/api/v1/datasets", { signal });
+  },
+  live(signal?: AbortSignal): Promise<LiveStatus> {
+    return request("/api/v1/live", { signal });
   },
   detect(body: DetectRequest, signal?: AbortSignal): Promise<DetectResponse> {
     return request("/api/v1/detect", { method: "POST", body: JSON.stringify(body), signal });

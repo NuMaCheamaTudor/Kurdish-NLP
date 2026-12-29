@@ -17,9 +17,10 @@ from app import __version__
 from app.config import Settings
 from app.errors import install_error_handlers
 from app.middleware import BodySizeLimitMiddleware
-from app.routes import health, v1
+from app.routes import health, live, v1
 from app.services.analysis import AnalysisService, legacy_task_specs, sorani_v2_spec
 from app.services.langid import LanguageIdService
+from app.services.live import LiveService
 from app.services.multitask_models import (
     UNIFIED_DEFAULTS,
     distilled_models,
@@ -53,7 +54,11 @@ def build_service(settings: Settings) -> AnalysisService:
     )
 
 
-def create_app(settings: Settings | None = None, service: AnalysisService | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    service: AnalysisService | None = None,
+    live_service: LiveService | None = None,
+) -> FastAPI:
     settings = settings or Settings.from_env()
     analysis = service or build_service(settings)
 
@@ -67,7 +72,9 @@ def create_app(settings: Settings | None = None, service: AnalysisService | None
             # now so /models never reports an unchecked task as ready.
             for model in analysis.task_models:
                 model.prepare()
+        # The speech models load with the first live session, never here.
         yield
+        app.state.live.close()
 
     app = FastAPI(
         title="Kurdish NLP API",
@@ -78,6 +85,7 @@ def create_app(settings: Settings | None = None, service: AnalysisService | None
     )
     app.state.analysis = analysis
     app.state.settings = settings
+    app.state.live = live_service or LiveService(settings.speech_root, enabled=settings.live)
     install_error_handlers(app)
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_body_bytes)
     app.add_middleware(
@@ -89,6 +97,7 @@ def create_app(settings: Settings | None = None, service: AnalysisService | None
     )
     app.include_router(health.router)
     app.include_router(v1.router)
+    app.include_router(live.router)
     return app
 
 

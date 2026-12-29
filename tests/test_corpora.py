@@ -168,7 +168,11 @@ def test_tracked_lock_pins_revisions_and_donor_train_only():
         for spec in source["files"].values():
             # A manual source names a page with a version, not a pinned file.
             manual = source.get("access") == "manual"
-            assert manual or source["revision"] in spec["url"]
+            # An archive without a version in its address is pinned by its hash alone.
+            by_hash = source.get("pinned_by") == "sha256" and len(spec["sha256"]) == 64
+            assert manual or by_hash or source["revision"] in spec["url"]
+    by_hash = {n for n, s in lock["sources"].items() if "pinned_by" in s}
+    assert by_hash == {"flores-200"}
     for donor in ("ud-fa-seraji", "ud-tr-boun"):
         names = " ".join(lock["sources"][donor]["files"])
         assert "test" not in names and "dev" not in names

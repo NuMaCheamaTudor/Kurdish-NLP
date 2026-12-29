@@ -9,3 +9,6 @@ afterEach(() => {
   window.sessionStorage.clear();
   window.history.replaceState(null, "", "/");
 });
+
+// jsdom has no canvas. Components must cope with a missing 2D context anyway.
+HTMLCanvasElement.prototype.getContext = () => null;

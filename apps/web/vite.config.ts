@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
   // Dev and preview servers proxy API calls, so the browser talks to one origin.
   const apiTarget = env.KNLP_API_URL || "http://127.0.0.1:8000";
   const proxy = {
-    "/api": { target: apiTarget, changeOrigin: true },
+    "/api": { target: apiTarget, changeOrigin: true, ws: true },
     "/health": { target: apiTarget, changeOrigin: true },
   };
 

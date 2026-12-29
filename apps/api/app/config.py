@@ -97,6 +97,8 @@ class Settings:
     unified_model_path: Path | None = DEFAULT_UNIFIED_MODEL
     parser_model_path: Path | None = DEFAULT_PARSER_MODEL
     multitask_device: str = "cpu"
+    live: bool = True
+    speech_root: Path = REPO_ROOT  # Holds configs/speech and models/speech.
     results_dir: Path = REPO_ROOT / "docs" / "research" / "results"
     max_text_chars: int = 5000
     max_body_bytes: int = 64 * 1024
@@ -122,6 +124,7 @@ class Settings:
             unified_model_path=_path("KNLP_UNIFIED_MODEL_PATH", DEFAULT_UNIFIED_MODEL),
             parser_model_path=_path("KNLP_SORANI_PARSER_MODEL_PATH", DEFAULT_PARSER_MODEL),
             multitask_device=_device("KNLP_MULTITASK_DEVICE"),
+            live=_bool("KNLP_LIVE", True),
             max_text_chars=max_text_chars,
             # Room for the JSON envelope and up to 4 UTF-8 bytes per character.
             max_body_bytes=_int(
