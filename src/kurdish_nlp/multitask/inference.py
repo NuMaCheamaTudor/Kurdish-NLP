@@ -107,7 +107,9 @@ def inspect(directory: Path, *, verify_files: bool = False, pinned: str | None =
     try:
         manifest = json.loads((directory / "bundle.json").read_text("utf-8"))
         files = manifest["files"]
-        present = {p.name for p in directory.iterdir()} - {"bundle.json"}
+        # Finder writes .DS_Store when somebody opens the folder. No loader reads it.
+        ignored = {"bundle.json", ".DS_Store"}
+        present = {p.name for p in directory.iterdir()} - ignored
     except (OSError, ValueError, KeyError) as error:
         raise BundleError("Model bundle is not installed.") from error
     if pinned is not None and manifest_digest(manifest) != pinned:
