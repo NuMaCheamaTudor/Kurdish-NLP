@@ -111,6 +111,23 @@ test("a denied permission is explained and keeps the earlier transcript", async 
   expect(FakeSocket.all).toHaveLength(1);
 });
 
+test("a permission question without an answer is explained and can be cancelled", async () => {
+  mockApi({ "GET /api/v1/live": () => ({ body: status }) });
+  let grant: (value: unknown) => void = () => {};
+  microphone.open.mockReturnValueOnce(new Promise((resolve) => (grant = resolve)));
+  render(<LivePage />);
+  await user.click(await screen.findByRole("button", { name: "Start microphone" }));
+  expect(await screen.findByText(/Look for a permission question/, {}, { timeout: 4000 })).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Cancel" }));
+  expect(screen.getByRole("button", { name: "Start microphone" })).toBeEnabled();
+  expect(screen.queryByText(/Look for a permission question/)).not.toBeInTheDocument();
+
+  // An answer that comes too late must not leave the microphone open.
+  await act(async () => grant({ label: "Late", close: microphone.close }));
+  expect(microphone.close).toHaveBeenCalledOnce();
+  expect(FakeSocket.all).toHaveLength(0);
+});
+
 test("an unplugged microphone finishes what was said", async () => {
   mockApi({ "GET /api/v1/live": () => ({ body: status }) });
   render(<LivePage />);

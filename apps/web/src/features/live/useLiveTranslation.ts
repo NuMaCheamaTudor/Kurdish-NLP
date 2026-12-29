@@ -9,6 +9,8 @@ import { apply, EMPTY, settle, type Transcript } from "./transcript";
 export type Phase = "idle" | "starting" | "running" | "paused" | "finishing" | "ended";
 
 export const BARS = 160;
+/** After this time the page says what it may be waiting for. */
+const SLOW_START_MS = 2000;
 
 interface Settings {
   source: Source;
@@ -47,6 +49,17 @@ export function useLiveTranslation(settings: Settings) {
   useEffect(() => {
     memory.transcript = transcript;
   }, [transcript]);
+
+  // The system's own permission question can stay hidden behind other windows.
+  const [slowStart, setSlowStart] = useState(false);
+  useEffect(() => {
+    if (phase !== "starting") return;
+    const timer = setTimeout(() => setSlowStart(true), SLOW_START_MS);
+    return () => {
+      clearTimeout(timer);
+      setSlowStart(false);
+    };
+  }, [phase]);
 
   const releaseMicrophone = useCallback(() => {
     mic.current?.close();
@@ -166,7 +179,7 @@ export function useLiveTranslation(settings: Settings) {
     void mic.current?.resume();
   }, []);
 
-  /** Stop waiting for results. What is finished stays. */
+  /** Stop waiting for the microphone or for results. What is finished stays. */
   const cancel = useCallback(() => {
     attempt.current += 1;
     client.current?.close();
@@ -174,7 +187,7 @@ export function useLiveTranslation(settings: Settings) {
     releaseMicrophone();
     setConnection(null);
     setTranscript(settle);
-    setPhase("ended");
+    setPhase(memory.transcript.segments.length ? "ended" : "idle");
   }, [releaseMicrophone]);
 
   const configure = useCallback((change: { source?: Source; targets?: Target[] }) => {
@@ -182,7 +195,7 @@ export function useLiveTranslation(settings: Settings) {
   }, []);
 
   return {
-    phase, connection, transcript, error, microphone, file, processed, levels,
+    phase, slowStart, connection, transcript, error, microphone, file, processed, levels,
     start, stop, pause, resume, cancel, openFile, configure,
   };
 }

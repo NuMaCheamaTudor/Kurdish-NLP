@@ -167,6 +167,7 @@ function Controls({ live, ready }: { live: LiveTranslation; ready: boolean }) {
         <Upload aria-hidden className="size-3.5" />
         Open audio file
       </Button>
+      {live.slowStart && <Button onClick={live.cancel}>Cancel</Button>}
       <input
         ref={inputRef}
         type="file"
@@ -204,10 +205,13 @@ function SignalRow({ live }: { live: LiveTranslation }) {
     <div className="grid items-center gap-x-6 gap-y-2 px-4 py-3 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
       <div className="min-w-0" role="status">
         <StatusBadge tone={tone}>{text}</StatusBadge>
-        <p className="mt-0.5 truncate text-[12px] text-ink-3">
+        <p className={cx("mt-0.5 text-[12px] text-ink-3", !live.slowStart && "truncate")}>
           {file
             ? `${file.name} · ${Math.round(done ? file.seconds : Math.min(processed, file.seconds))} of ${Math.round(file.seconds)} s`
-            : (live.microphone ?? "Your browser asks for permission when you start.")}
+            : (live.microphone ??
+              (live.slowStart
+                ? "No answer yet. Look for a permission question from the browser or the system."
+                : "Your browser asks for permission when you start."))}
         </p>
       </div>
       <Waveform

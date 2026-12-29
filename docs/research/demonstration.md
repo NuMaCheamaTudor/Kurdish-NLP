@@ -91,6 +91,7 @@ Good sentences are short and complete: *"Good morning, everyone. Today I will ta
 | Message | Do this |
 | --- | --- |
 | The browser may not use the microphone | Click the icon left of the address, allow the microphone, start again. Also check the macOS setting above |
+| No answer yet. Look for a permission question | macOS or the browser is asking, perhaps behind another window. Answer it, or press *Cancel* and start again |
 | No microphone was found | Connect one or choose an input in the sound settings |
 | The microphone does not respond | Close other programs that record, for example a video call |
 | Live translation is not available | The page names the missing model or package. Run `checkpoints verify` |

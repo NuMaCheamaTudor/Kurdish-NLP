@@ -6,9 +6,14 @@ import { expect, test, type Page } from "@playwright/test";
 // Real speech models behind the real API. Chromium plays a fixed recording as its
 // microphone: one English sentence, a pause, one Romanian sentence.
 
+// The small headless shell has no microphone at all; the full Chromium behaves like a
+// normal browser, also when it refuses the permission.
+const fullBrowser = process.env.PW_CHANNEL ?? "chromium";
+
 const recording = fileURLToPath(new URL("../../../tests/fixtures/speech/live-en-ro.wav", import.meta.url));
 const fakeDevice = "--use-fake-device-for-media-stream";
-const speakingMicrophone = [fakeDevice, `--use-file-for-fake-audio-capture=${recording}%noloop`];
+// Without the second switch Chromium asks macOS for the microphone, and nobody answers.
+const speakingMicrophone = [fakeDevice, "--use-fake-ui-for-media-stream", `--use-file-for-fake-audio-capture=${recording}%noloop`];
 
 const finals = (page: Page) => page.getByTestId("final-segment");
 
@@ -30,7 +35,7 @@ async function save(page: Page, button: string): Promise<string> {
 }
 
 test.describe("Live microphone", () => {
-  test.use({ launchOptions: { args: speakingMicrophone }, permissions: ["microphone"] });
+  test.use({ channel: fullBrowser, launchOptions: { args: speakingMicrophone }, permissions: ["microphone"] });
   test.setTimeout(90_000);
 
   test("subtitles two languages, marks unfinished text and exports", async ({ page }) => {
@@ -106,7 +111,7 @@ test.describe("Live microphone", () => {
 });
 
 test.describe("Without a permitted microphone", () => {
-  test.use({ launchOptions: { args: [fakeDevice] } });
+  test.use({ channel: fullBrowser, launchOptions: { args: [fakeDevice] } });
 
   test("explains a denied permission and still translates a file", async ({ page }) => {
     test.setTimeout(90_000);

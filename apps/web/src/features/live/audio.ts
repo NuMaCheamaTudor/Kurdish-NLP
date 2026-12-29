@@ -98,6 +98,7 @@ export async function openMicrophone(
       audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true },
     });
   } catch (error) {
+    console.warn("The microphone could not be opened:", error);
     throw microphoneError(error);
   }
   let context: AudioContext | undefined;
@@ -122,7 +123,8 @@ export async function openMicrophone(
     // Some browsers only run nodes that lead to the speakers. The recorder is silent.
     input.connect(recorder).connect(context.destination);
     await context.resume();
-  } catch {
+  } catch (error) {
+    console.warn("Recording could not start:", error);
     close();
     throw new AudioError("unsupported", "This browser cannot record from the microphone.");
   }
