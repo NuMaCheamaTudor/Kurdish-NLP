@@ -40,7 +40,7 @@ session starts, and a server without its packages or models works as before and 
 1. **Capture.** The page records mono audio at 16 kHz and sends blocks of 100 ms. Each block carries the number of its first sample. Files are decoded in the page and take the same way, only faster.
 2. **Voice activity.** Silero VAD gives each 32 ms frame a speech probability.
 3. **Segments.** Speech opens a segment, a pause closes it. After 8 seconds a shorter pause is enough. After 14 seconds the segment is cut at the quietest recent frame. Segments never overlap, so no sound is transcribed as final text twice.
-4. **Partial text.** While a segment is open, Whisper transcribes all of it again whenever 0.6 seconds of new audio have arrived. Words on which two transcriptions in a row agree are shown as stable (LocalAgreement), the rest in grey.
+4. **Partial text.** While a segment is open, Whisper transcribes all of it again whenever 0.6 seconds of new audio have arrived. Its encoder then reads less than the usual 30 seconds; how much less was [chosen on development data](speech-protocol.md#amendment-log), because too short a window makes Whisper repeat itself. Words on which two transcriptions in a row agree are shown as stable (LocalAgreement), the rest in grey.
 5. **Draft subtitles.** The newest partial text is translated with greedy search. Older drafts that still wait are dropped.
 6. **Final text.** When the segment closes, Whisper transcribes it once more with its full window. Text that is empty, very uncertain or a loop is discarded.
 7. **Final subtitle.** Each sentence of the final text is translated once, into all chosen dialects together. Final jobs always go before drafts.
