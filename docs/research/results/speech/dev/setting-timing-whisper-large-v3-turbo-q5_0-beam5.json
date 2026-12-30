@@ -1,0 +1,36 @@
+{
+  "checkpoint": "whisper-large-v3-turbo-q5_0",
+  "file_megabytes": 574,
+  "gpu_percent_before": 0.0,
+  "load_seconds": 1.54,
+  "machine": {
+    "chip": "Apple M1 Pro",
+    "cores": "6 performance, 2 efficiency",
+    "date": "2026-12-30",
+    "macos": "27.0.1",
+    "memory_gb": 16
+  },
+  "peak_megabytes": 844,
+  "real_time_factor_final": 0.13,
+  "seconds": {
+    "detect": {
+      "count": 20,
+      "max": 0.299,
+      "median": 0.298,
+      "p95": 0.299
+    },
+    "final": {
+      "count": 20,
+      "max": 1.335,
+      "median": 1.132,
+      "p95": 1.297
+    },
+    "partial": {
+      "count": 20,
+      "max": 1.57,
+      "median": 0.602,
+      "p95": 1.404
+    }
+  },
+  "setting": "beam5"
+}

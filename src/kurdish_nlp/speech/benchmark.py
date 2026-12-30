@@ -164,9 +164,7 @@ def recognition(root: Path, name: str, setting: str = "greedy") -> dict:
 
 def partial(root: Path, window: str) -> None:
     """Partial text of the chosen checkpoint with another encoder window (A1)."""
-    from .resources import gpu_percent
-
-    settings, chosen, busy = config(root), current(root), gpu_percent()
+    settings, chosen = config(root), current(root)
     name, setting = chosen["recognition"], chosen["recognition_setting"]
     options = settings["recognition"]["settings"][setting]
     engine, scores, seconds = None, {}, []
@@ -201,7 +199,6 @@ def partial(root: Path, window: str) -> None:
             "setting": setting,
             "window": window,
             "split": "dev",
-            "gpu_percent_before": busy,
             "seconds": scoring.spread(seconds),
             "scores": scores,
         },
@@ -210,11 +207,11 @@ def partial(root: Path, window: str) -> None:
 
 def timing(root: Path, name: str, setting: str = "greedy") -> dict:
     """Seconds per call and memory. Run on a quiet machine, one model per process."""
-    from .resources import footprint, gpu_percent, machine
+    from .resources import footprint, gpu_percent_now, machine
 
     settings = config(root)
     low, high = settings["timing"]["seconds"]
-    before, busy = footprint()["megabytes"], gpu_percent()
+    before, busy = footprint()["megabytes"], gpu_percent_now()
     started = time.perf_counter()
     engine = whisper(root, name, settings["recognition"]["settings"][setting])
     loading = time.perf_counter() - started
@@ -320,10 +317,10 @@ def translation(root: Path, name: str) -> None:
 
 def translation_timing(root: Path, name: str) -> None:
     """Seconds per sentence into both languages, and memory. Needs a quiet machine."""
-    from .resources import footprint, gpu_percent, machine
+    from .resources import footprint, gpu_percent_now, machine
 
     settings = config(root)
-    before, busy = footprint()["megabytes"], gpu_percent()
+    before, busy = footprint()["megabytes"], gpu_percent_now()
     engine = Nllb(verify(name, root))
     engine.translate("Good morning.", "en", tuple(TARGETS))
     records = data.rows(root, data.PARALLEL, "dev")[

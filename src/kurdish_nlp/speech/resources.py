@@ -50,13 +50,22 @@ def footprint(pid: int | None = None) -> dict[str, float]:
 
 
 def gpu_percent() -> float | None:
-    """Load of the whole GPU, by all programs together."""
+    """Load of the whole GPU, by all programs together, since the call before.
+
+    The first value after a while is out of date. Use ``gpu_percent_now`` for one value.
+    """
     found = subprocess.run(
         ["/usr/sbin/ioreg", "-r", "-d", "1", "-w", "0", "-c", "IOAccelerator"],
         capture_output=True, text=True, check=False,
     ).stdout  # fmt: skip
     match = re.search(r'"Device Utilization %"=(\d+)', found)
     return float(match.group(1)) if match else None
+
+
+def gpu_percent_now(seconds: float = 2.0) -> float | None:
+    gpu_percent()
+    time.sleep(seconds)
+    return gpu_percent()
 
 
 class Sampler:
@@ -79,6 +88,7 @@ class Sampler:
         import psutil
 
         psutil.cpu_percent()
+        gpu_percent()
         while not self._stop.wait(self.every):
             self.rows.append(
                 {

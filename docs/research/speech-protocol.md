@@ -128,3 +128,6 @@ with the `large-v3-turbo` checkpoints: they repeat words without end, and `turbo
 
 **A3, 2026-12-30: a limit for the memory of the translator.** The first timing runs showed a peak of 5.3 to 6.0 GB for a model of 0.4 to 1.2 GB. MLX had kept 4.5 GB of released buffers. The code now limits them to 256 MB, and the timing of the three
 versions is measured again. The translations do not change: 24 sentences gave the same text with and without the limit. When this was written, all development scores existed except the stream with 800 ms and the test with artificial sounds.
+
+**A4, 2026-12-30: all timing runs repeated.** The files gave a GPU load of up to 97% before each run. That number was out of date: the first reading of the counter covers the time since the previous one. A second reading on the idle machine gives 0. The reader is
+corrected and every timing run is repeated with a valid value. The scores are not affected. The choice of the checkpoint cannot change either: the only one above the time limit, `large-v3-q5_0`, has an error rate more than 0.5 points above the best.

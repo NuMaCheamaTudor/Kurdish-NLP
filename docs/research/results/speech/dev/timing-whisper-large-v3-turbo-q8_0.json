@@ -1,35 +1,36 @@
 {
   "checkpoint": "whisper-large-v3-turbo-q8_0",
   "file_megabytes": 874,
-  "gpu_percent_before": 97.0,
-  "load_seconds": 1.79,
+  "gpu_percent_before": 0.0,
+  "load_seconds": 1.65,
   "machine": {
     "chip": "Apple M1 Pro",
     "cores": "6 performance, 2 efficiency",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "macos": "27.0.1",
     "memory_gb": 16
   },
-  "peak_megabytes": 1097,
-  "real_time_factor_final": 0.106,
+  "peak_megabytes": 1093,
+  "real_time_factor_final": 0.105,
   "seconds": {
     "detect": {
       "count": 20,
-      "max": 0.289,
+      "max": 0.257,
       "median": 0.255,
-      "p95": 0.274
+      "p95": 0.256
     },
     "final": {
       "count": 20,
-      "max": 1.033,
-      "median": 0.945,
+      "max": 1.032,
+      "median": 0.929,
       "p95": 1.014
     },
     "partial": {
       "count": 20,
       "max": 0.931,
       "median": 0.467,
-      "p95": 0.93
+      "p95": 0.928
     }
-  }
+  },
+  "setting": "greedy"
 }

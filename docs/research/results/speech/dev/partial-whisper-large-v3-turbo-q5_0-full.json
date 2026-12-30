@@ -1,6 +1,5 @@
 {
   "checkpoint": "whisper-large-v3-turbo-q5_0",
-  "gpu_percent_before": 94.0,
   "scores": {
     "en": {
       "partial": {

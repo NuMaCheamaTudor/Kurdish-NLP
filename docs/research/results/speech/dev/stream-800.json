@@ -1,0 +1,77 @@
+{
+  "mean_agreement_chrf": 74.26,
+  "min_silence_ms": 800,
+  "scores": {
+    "en": {
+      "agreement_ckb": {
+        "bleu": 59.97,
+        "chrf": 74.97,
+        "interval_95": [
+          68.89,
+          80.69
+        ],
+        "sentences": 100
+      },
+      "agreement_kmr": {
+        "bleu": 64.21,
+        "chrf": 78.53,
+        "interval_95": [
+          74.81,
+          82.55
+        ],
+        "sentences": 100
+      },
+      "discarded": 0,
+      "language_correct": 100.0,
+      "real_time_factor": 0.205,
+      "recognition": {
+        "edits": 135,
+        "interval_95": [
+          4.3,
+          8.61
+        ],
+        "recordings": 100,
+        "wer": 6.31,
+        "words": 2140
+      },
+      "segments": 113,
+      "without_text": 0
+    },
+    "ro": {
+      "agreement_ckb": {
+        "bleu": 53.21,
+        "chrf": 72.09,
+        "interval_95": [
+          67.69,
+          76.71
+        ],
+        "sentences": 100
+      },
+      "agreement_kmr": {
+        "bleu": 56.02,
+        "chrf": 71.46,
+        "interval_95": [
+          66.14,
+          76.49
+        ],
+        "sentences": 100
+      },
+      "discarded": 0,
+      "language_correct": 98.33,
+      "real_time_factor": 0.193,
+      "recognition": {
+        "edits": 278,
+        "interval_95": [
+          9.19,
+          14.98
+        ],
+        "recordings": 100,
+        "wer": 11.99,
+        "words": 2319
+      },
+      "segments": 120,
+      "without_text": 0
+    }
+  },
+  "split": "dev"
+}
