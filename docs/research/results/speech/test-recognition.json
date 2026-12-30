@@ -1,0 +1,65 @@
+{
+  "difference_to_reference": {
+    "en": {
+      "difference": -1.65,
+      "interval_95": [
+        -2.14,
+        -1.22
+      ]
+    },
+    "ro": {
+      "difference": -20.75,
+      "interval_95": [
+        -21.79,
+        -19.7
+      ]
+    }
+  },
+  "scores": {
+    "whisper-large-v3-turbo-q5_0": {
+      "en": {
+        "edits": 877,
+        "interval_95": [
+          5.22,
+          7.1
+        ],
+        "recordings": 647,
+        "wer": 6.14,
+        "words": 14279
+      },
+      "ro": {
+        "edits": 2296,
+        "interval_95": [
+          10.18,
+          12.38
+        ],
+        "recordings": 883,
+        "wer": 11.25,
+        "words": 20406
+      }
+    },
+    "whisper-small-q5_1": {
+      "en": {
+        "edits": 1112,
+        "interval_95": [
+          6.76,
+          8.86
+        ],
+        "recordings": 647,
+        "wer": 7.79,
+        "words": 14279
+      },
+      "ro": {
+        "edits": 6531,
+        "interval_95": [
+          30.49,
+          33.52
+        ],
+        "recordings": 883,
+        "wer": 32.01,
+        "words": 20406
+      }
+    }
+  },
+  "split": "test"
+}

@@ -144,6 +144,17 @@ flowchart LR
   stop, question mark, exclamation mark or new line; a point after a single letter counts as an abbreviation. The scores in the tables use the given words and sentences.
 - **Second check.** `python -m kurdish_nlp.parsing.audit` recomputes the scores with the official script of the CoNLL 2018 shared task.
 
+## Live speech translation
+
+A separate pipeline (`src/kurdish_nlp/speech/`) that shares no model with the ones above and trains nothing. Its design has a page of its own, the [architecture](speech-architecture.md), and its rules are in the
+[protocol](speech-protocol.md).
+
+- **Checkpoints are candidates, not choices.** Eight versions of Whisper and three of NLLB are registered with license, source and hash. Fixed rules pick among them on development data. The limits for time and memory were registered before the first measurement.
+- **The same code runs everywhere.** The state machine of a session has no threads and no clock of its own. The server, the scored streams and the tests drive the same object.
+- **Speech and translation share sentences.** FLEURS recordings are FLORES sentences read aloud. So the live subtitles can be compared with a human translation, and with the translation of what was really said. The difference is the cost of recognition.
+- **Our own network for NLLB.** It was compared with the reference implementation in three ways: the scores of single subwords, the search on random models, and the published chrF++ of the authors on the same test set.
+- **Latency is measured from outside,** by a client that sends sound at the speed of speech through the real WebSocket.
+
 ## Baselines
 
 - **Lexicon.** POS: each word's most frequent training tag. NER: longest match against training

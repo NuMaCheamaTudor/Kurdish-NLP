@@ -1,0 +1,43 @@
+{
+  "live": {
+    "en": {
+      "cut_into_pieces": 45,
+      "loops_in_subtitles": 1,
+      "sentences": 200,
+      "with_a_piece_in_the_wrong_language": 0
+    },
+    "ro": {
+      "cut_into_pieces": 51,
+      "loops_in_subtitles": 5,
+      "sentences": 200,
+      "with_a_piece_in_the_wrong_language": 7
+    }
+  },
+  "registered": false,
+  "translation": {
+    "en-ckb": {
+      "loops": 12,
+      "numbers_kept": 159,
+      "sentences": 1012,
+      "with_numbers": 196
+    },
+    "en-kmr": {
+      "loops": 6,
+      "numbers_kept": 170,
+      "sentences": 1012,
+      "with_numbers": 196
+    },
+    "ro-ckb": {
+      "loops": 22,
+      "numbers_kept": 156,
+      "sentences": 1012,
+      "with_numbers": 194
+    },
+    "ro-kmr": {
+      "loops": 19,
+      "numbers_kept": 162,
+      "sentences": 1012,
+      "with_numbers": 194
+    }
+  }
+}

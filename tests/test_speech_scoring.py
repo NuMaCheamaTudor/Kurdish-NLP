@@ -318,3 +318,11 @@ def test_damaged_and_missing_files_are_reported(tmp_path):
     assert checkpoints.verify("m", tmp_path, lock) == folder
     with pytest.raises(checkpoints.CheckpointError, match="not a registered"):
         checkpoints.verify("other", tmp_path, lock)
+
+
+def test_numbers_are_compared_without_their_spelling():
+    from kurdish_nlp.speech.posthoc import digits
+
+    assert digits("In 2009, 1,200 people") == digits("لە ساڵی ٢٠٠٩ دا ١٢٠٠ کەس")
+    assert digits("3 or 4") != digits("3 an 5")
+    assert digits("nine") == []
