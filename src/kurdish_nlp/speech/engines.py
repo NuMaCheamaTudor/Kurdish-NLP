@@ -237,14 +237,18 @@ class Nllb:
     MLX ties arrays to the thread that made them: create and use this in one thread.
     """
 
+    # MLX keeps released buffers for reuse, without a limit up to several gigabytes.
+    CACHE_BYTES = 256 * 2**20
     LONGEST = 400  # Subwords per sentence. The model was trained on up to 512.
     NUMBERS: ClassVar = {"en": 256047, "ro": 256145, "ckb": 256038, "kmr": 256099}
 
     def __init__(self, folder: Path, *, beam: int = 4) -> None:
+        import mlx.core
         import sentencepiece
 
         from . import nllb
 
+        mlx.core.set_cache_limit(self.CACHE_BYTES)
         self.beam, self.search = beam, nllb.generate
         self.pieces = sentencepiece.SentencePieceProcessor(
             model_file=str(folder / "sentencepiece.bpe.model")

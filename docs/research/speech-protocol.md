@@ -110,7 +110,7 @@ reference in random order, rated for meaning and for fluency from 1 to 5. **No r
 
 ## Amendment log
 
-All entries were written before the lock. At that time no test recording, no devtest reference and no stream had been scored.
+All entries were written before the lock. At that time no test recording and no devtest reference had been scored.
 
 **A1, 2026-12-29: the window for partial text becomes a choice.** We had fixed the short encoder window for all partial text after trials with two recordings. On 100 development sentences per language it fails
 with the `large-v3-turbo` checkpoints: they repeat words without end, and `turbo-q5_0` reaches word error rates of 99 (English) and 253 (Romanian) for partial text, against 5.98 and 12.63 for final text. `medium` is hardly affected.
@@ -120,8 +120,11 @@ with the `large-v3-turbo` checkpoints: they repeat words without end, and `turbo
 - *Seen before writing this*: a trial with 12 of these recordings and `turbo-q5_0`. Mean error rates were 61 (short), 7 (medium) and 4 (full). The tolerance of 2.0 was set with these numbers in view.
 - Choices 1 and 2 are unchanged. They use final text, which has the full window except in the setting *greedy with the short window*.
 
-**A2, 2026-12-29: corrections to the code before it was used for a score.**
+**A2, 2026-12-29: corrections to the code before it was used for a score.** They were made before any translation or stream was scored.
 
 - Beam search differed from Transformers in details (hypotheses still open at the length limit, the length in the ranking, the rule for stopping). It now gives the same subwords, tested on random models.
 - If a stream ends or is paused during a silence, the reported end of speech is now the last frame with speech. Before, it was the end of the stream, which would have made delays look shorter.
 - The speed of translation is measured in a separate run on a quieter machine and no longer during scoring.
+
+**A3, 2026-12-30: a limit for the memory of the translator.** The first timing runs showed a peak of 5.3 to 6.0 GB for a model of 0.4 to 1.2 GB. MLX had kept 4.5 GB of released buffers. The code now limits them to 256 MB, and the timing of the three
+versions is measured again. The translations do not change: 24 sentences gave the same text with and without the limit. When this was written, all development scores existed except the stream with 800 ms and the test with artificial sounds.
