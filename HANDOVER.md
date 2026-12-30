@@ -1,6 +1,6 @@
 # Handover
 
-State of the project for whoever continues it. Updated 2026-12-28. Details are in the
+State of the project for whoever continues it. Updated 2026-12-31. Details are in the
 [research journal](docs/research/journal.md).
 
 ## Where things are
@@ -8,7 +8,7 @@ State of the project for whoever continues it. Updated 2026-12-28. Details are i
 | Item | Location |
 | --- | --- |
 | Validated, merged work | `main` |
-| Work in progress | None |
+| Work in progress | See the live speech study below |
 | Rules of the data-centric study | `docs/research/data-centric-protocol.md` |
 | Runs of that study (not in Git) | `artifacts/datacentric/runs/<arm>-s<seed>/`, `artifacts/parsing/runs/` |
 | Installed Sorani parser (not in Git) | `models/parsing/sorani-parser-v1/` |
@@ -21,7 +21,9 @@ State of the project for whoever continues it. Updated 2026-12-28. Details are i
 | Installed joint model (not in Git) | `models/multitask/kurdish-joint-v1/` |
 | Runs (weights, predictions, logs; not in Git) | `artifacts/multitask/runs/<arm>-s<seed>/` |
 | Corpora (not in Git) | `data/corpora/releases/`, `data/ner/builds/`, `data/langid/builds/` |
+| Speech models, recordings and predictions (not in Git) | `models/speech/`, `data/speech/`, `artifacts/speech/runs/` |
 | Training environment | `.venv-ner` (Python 3.12, PyTorch) |
+| Environment of the Studio with live translation | `.venv-inference` (`configs/speech/requirements-macos-py312.lock.txt`) |
 | Everything else | `.venv` |
 
 ## Experiment status
@@ -41,6 +43,46 @@ State of the project for whoever continues it. Updated 2026-12-28. Details are i
 
 Possible next steps are listed at the end of the
 [results and discussion](docs/research/results-and-discussion.md#what-we-would-do-next).
+
+## Live speech study (milestone 14)
+
+Results: [speech-results.md](docs/research/speech-results.md). Design: [speech-architecture.md](docs/research/speech-architecture.md). Rules: [speech-protocol.md](docs/research/speech-protocol.md) with amendments A1 to A6.
+
+| Step | State |
+| --- | --- |
+| Protocol, 8 Whisper and 3 NLLB versions, two data releases | Finished |
+| Choices on development data, lock | Finished |
+| Test evaluation: recognition, translation, live pipeline | Finished. **Never repeat it** |
+| Waiting time and resources through the real server | **Open.** Needs about 10 minutes on a quiet Mac that is connected to power |
+| Page *Live* in the Studio, API, browser tests | Finished |
+| Rating by native speakers | **Not done.** Forms: `artifacts/speech/rating/` |
+
+| Commit | Content |
+| --- | --- |
+| `5a216be` | Protocol, before the first scored run |
+| `2976295` | Lock, before any test evaluation |
+| `31523de` | Held-out results |
+
+All commands in order, on a Mac with Apple Silicon. Predictions are saved after each recording, so an interrupted run continues:
+
+```bash
+export PYTHONPATH=src; P=.venv-inference/bin/python; B="$P -m kurdish_nlp.speech.benchmark"
+$P -m kurdish_nlp.speech.checkpoints fetch --all && $P -m kurdish_nlp.speech.checkpoints convert --all
+$P -m kurdish_nlp.corpora fetch fleurs-en fleurs-ro flores-200 && $P -m kurdish_nlp.speech.data build
+# Development data. "timing" needs a quiet machine. <whisper> and <nllb>: every candidate in configs/speech/live-v1.json
+$B timing <whisper>; $B recognition <whisper>; $B translation <nllb>; $B translation-timing <nllb>
+$B recognition <chosen> greedy-reduced; $B recognition <chosen> beam5; $B partial medium; $B partial full
+$B stream 400; $B stream 600; $B stream 800; $B noise
+$B select                                                        # commit the lock
+$B test translation; $B test stream; $B test recognition         # once
+$P -m kurdish_nlp.speech.latency                                 # quiet machine, connected to power
+$P -m kurdish_nlp.speech.posthoc && $P -m kurdish_nlp.speech.human sample
+```
+
+`test` refuses to run if `engines.py`, `nllb.py`, `segmenter.py`, `session.py`, `agreement.py`, `audio.py`, `scoring.py`, `data.py` or the configuration changed after the lock. A change to these files needs a new study with its own lock,
+because the published scores belong to the old code.
+
+Ideas for a next study: check translations for loops, translate with the sentence before as context, let a small model write the unfinished text.
 
 ## Data-centric study (milestones 10 to 12)
 
@@ -214,6 +256,7 @@ git add configs/multitask/selection-v1.lock.json && git commit -m "exp(multitask
   (see the dataset cards). Sorani NER scores measure agreement with those labels.
 - The CUDA mixed-precision path has never run on a real GPU. Use the preflight cell of the
   notebooks (`notebooks/multitask_colab.ipynb`, `notebooks/distillation_colab.ipynb`) first.
+- NLLB-200 may be used only non-commercially, so the live translation too. Its quality was measured with chrF++ only.
 - Sorani NER v3 misses more than a third of the organizations in independent news.
 - `docs/research/results/datasets.json` and the API belong together. After regenerating it, restart the API.
 - Kurmanji POS has small test sets, and part of its training tags were derived by rules. Treat it as experimental.

@@ -4,6 +4,19 @@ Newest first. Each entry states what was done, what was tested and what it means
 Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated gap),
 **NO-GO** (not usable as claimed).
 
+## 2026-12-31: Milestone 14, live speech translation
+
+- **Implemented:** the page *Live*. It turns spoken English or Romanian into Sorani and Kurmanji subtitles on this Mac, without a network and without storing audio. It is independent of all other models and routes; no default changed.
+- **Registered first:** the protocol in `5a216be`, the choices in `2976295`, then one evaluation of each part. Six amendments before the lock, all from development data.
+- **Result: recognition.** Word error rate 6.14 for English and 11.25 for Romanian on 1,530 recordings of read speech.
+- **Result: translation.** chrF++ between 33.07 and 40.61 on 1,012 sentences. The two scores that Meta published are matched within 0.4 points.
+- **Result: the live pipeline** loses 1.31 to 2.16 points against translating the true transcript. The translation model is the limit, not the recognizer.
+- **Two of five expectations failed.** Romanian has 1.8 times the error rate of English, not twice. Its errors do not cost more in translation.
+- **Mistakes found on the way:** a short encoder window makes the chosen Whisper repeat itself without end; MLX kept 4.5 GB of unused memory; our reading of the GPU load was out of date; a `.DS_Store` file of the Finder had disabled Sorani NER v2. All are corrected, the first three as amendments.
+- **Limits:** nobody has rated the translations. Between 0.6 and 2.2% of them repeat a phrase many times. NLLB-200 allows non-commercial use only.
+- **Open:** waiting time and resources through the real server. Until they are measured, the system is not called near real time.
+- Verdict: **CONDITIONAL PASS.** The pipeline works and is measured on read speech. Its usefulness for Kurdish readers is unknown.
+
 ## 2026-12-28: Milestone 13, a new default for Kurmanji POS
 
 - **Decision:** the unified model v2 is the Studio's default for Kurmanji parts of speech. All other defaults stay. The joint model is the fallback and can still be chosen.

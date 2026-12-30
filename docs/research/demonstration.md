@@ -40,7 +40,7 @@ after installation.
 
 ## Live translation with a real microphone
 
-The page **Live** turns spoken Romanian or English into Kurdish subtitles. It needs a Mac with Apple Silicon, a microphone and about 4 GB of free memory.
+The page **Live** turns spoken Romanian or English into Kurdish subtitles. It needs a Mac with Apple Silicon, a microphone and about 3 GB of free memory.
 
 ### Install once
 

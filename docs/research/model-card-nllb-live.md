@@ -7,13 +7,13 @@ An external model by Meta AI. We converted the weights to another format and pre
 | | |
 | --- | --- |
 | Task here | English or Romanian to Sorani (`ckb_Arab`) and Kurmanji (`kmr_Latn`) |
-| Checkpoint | @CHECKPOINT@ |
+| Checkpoint | `nllb-200-distilled-600M-kurdish-8bit`, 8-bit weights in groups of 64, 661 MB |
 | Original | [facebook/nllb-200-distilled-600M](https://huggingface.co/facebook/nllb-200-distilled-600M), revision `f8d333a098d19b4fd9a8b18f94170487ad3f821d` |
 | Paper | [NLLB Team, 2022](https://arxiv.org/abs/2207.04672) |
 | License | CC BY-NC 4.0 |
 | Integrity | SHA-256 of the original and of every converted file in `configs/speech/checkpoints.lock.json` |
 | Runtime | MLX 0.33.0 on Apple's GPU, network in `src/kurdish_nlp/speech/nllb.py` |
-| Settings | @SETTINGS@ |
+| Settings | Beam search with 4 for finished sentences, greedy search for drafts. [Chosen on development data](speech-results.md#s2-translation-of-written-sentences) |
 
 ## What we changed
 
@@ -26,7 +26,16 @@ Checks: with 16 bits the scores of each subword differ by at most 0.02 from the 
 
 ## Results
 
-@RESULTS@
+chrF++ on all 1,012 devtest sentences of FLORES-200, with 95% intervals, and on the live output for 200 sentences that were read aloud. Details are in the [results](speech-results.md).
+
+| Direction | Written text | Published by Meta | Live speech |
+| --- | ---: | ---: | ---: |
+| English to Sorani | 40.61 (39.92 to 41.31) | 40.5 | 40.48 |
+| English to Kurmanji | 35.70 (35.03 to 36.33) | 36.1 | 34.29 |
+| Romanian to Sorani | 36.10 (35.41 to 36.81) | - | 35.78 |
+| Romanian to Kurmanji | 33.07 (32.49 to 33.67) | - | 31.44 |
+
+The two kinds of scores use different sentences, so compare them only through the [paired differences](speech-results.md#s3-what-the-live-pipeline-loses). One sentence into both dialects takes about 0.5 seconds on an Apple M1 Pro, at 1.2 GB of memory.
 
 ## Limitations
 
@@ -35,4 +44,6 @@ Checks: with 16 bits the scores of each subword differ by at most 0.02 from the 
 - FLORES is edited encyclopedic and news text. Spoken language differs.
 - Each sentence is translated alone, so pronouns and terms can change from one subtitle to the next.
 - Mistakes of the speech recognizer are translated as if they were meant.
+- In 1 to 2% of the sentences it repeats a word or phrase many times. Nothing removes this yet.
+- Of the sentences with digits, 13 to 20% lose or change a number, or write it as a word.
 - Sentences can come out fluent and wrong, with changed names, numbers or negation. Nothing in the output warns of it.
