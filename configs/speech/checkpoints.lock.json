@@ -291,6 +291,7 @@
     },
     "nllb-200-distilled-600M-kurdish-8bit": {
       "role": "translation",
+      "studio": true,
       "title": "NLLB-200 distilled 600M for Kurdish output, MLX 8bit",
       "license": "CC-BY-NC-4.0",
       "commercial_use": false,
