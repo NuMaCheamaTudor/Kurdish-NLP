@@ -40,8 +40,9 @@ async def play(url: str, audio: np.ndarray, *, live: bool, ahead: float = 30.0) 
     async with connect(url, max_size=None) as socket:
         start = {"type": "start", "source": "auto", "targets": list(TARGETS)}
         await socket.send(json.dumps(start))
-        while json.loads(await socket.recv())["type"] != "ready":
-            pass
+        while (first := json.loads(await socket.recv()))["type"] != "ready":
+            if first["type"] == "error":
+                raise RuntimeError(first["message"])
         began = time.perf_counter()
 
         async def listen() -> None:

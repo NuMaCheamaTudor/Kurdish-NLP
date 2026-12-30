@@ -62,6 +62,11 @@ class Segmenter:
         return self.id is not None
 
     @property
+    def silence(self) -> int:
+        """Samples without speech at the end of the open segment."""
+        return self._silent * FRAME
+
+    @property
     def needed_from(self) -> int:
         """Audio before this sample can be forgotten."""
         if self.id is not None:

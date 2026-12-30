@@ -40,6 +40,8 @@ class SessionConfig:
     partials: bool = True
     first_partial_ms: int = 800  # Speech needed before the first transcription.
     partial_interval_ms: int = 600  # New audio needed before the next one.
+    # In a pause the final text is near and must not wait for another partial one.
+    partial_hold_ms: int = 200
     drafts: bool = True  # Translate unfinished sentences too.
     draft_min_words: int = 3
     detect_ms: int = 1000  # Speech needed to tell the languages apart.
@@ -296,7 +298,8 @@ class LiveSession:
                 if seen
                 else self.config.first_partial_ms * SAMPLE_RATE // 1000
             )
-            if length < wanted:
+            hold = self.config.partial_hold_ms * SAMPLE_RATE // 1000
+            if length < wanted or self.segmenter.silence >= hold:
                 return None
             self._running.add(("asr", segment.id))
             segment.seen = length

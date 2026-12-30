@@ -218,6 +218,17 @@ def test_unknown_session_and_too_many_sessions(client):
             assert c.receive_json()["code"] == "busy"
 
 
+def test_a_reloaded_page_does_not_have_to_wait(client, service):
+    names = []
+    for _ in range(service.MAX_SESSIONS + 2):
+        with client.websocket_connect(URL) as socket:
+            names.append(begin(socket)["session"])
+            speak(socket)
+    assert list(service.runs) == names[-service.MAX_SESSIONS :]
+    with client.websocket_connect(URL) as socket:  # The newest can still come back.
+        begin(socket, resume={"session": names[-1], "seq": 0})
+
+
 def test_an_abandoned_session_is_forgotten(client, service):
     service.KEEP_SECONDS = 0.05
     with client.websocket_connect(URL) as socket:

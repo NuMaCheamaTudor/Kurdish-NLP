@@ -208,6 +208,14 @@ def test_lost_audio_becomes_silence_and_keeps_the_time():
     assert finals[1]["start"] >= 3 * SECOND - frames(240) * FRAME
 
 
+def test_no_partial_text_is_started_in_a_pause():
+    session = LiveSession(loudness, source="en", config=SessionConfig())
+    session.feed(0, sound((2.0, 0.9), (0.3, 0.0)))
+    assert session.next_asr() is None  # Perhaps the end: keep the recognizer free.
+    session.feed(int(2.3 * SECOND), sound((0.2, 0.9)))
+    assert session.next_asr().kind == "partial"  # The speaker went on.
+
+
 def test_a_client_gets_missed_results_again_but_no_outdated_partial():
     session = LiveSession(loudness)
     models = Models(session)

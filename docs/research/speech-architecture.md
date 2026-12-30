@@ -83,7 +83,7 @@ One WebSocket per session. Control messages are JSON, audio is binary: a 32-bit 
 
 ### Limits
 
-- Two sessions at a time. They share the models and wait for each other.
+- Two sessions at a time. They share the models and wait for each other. A new session replaces one that has lost its connection, for example after the page was reloaded.
 - At most 30 seconds of unfinished audio from one browser. A server that falls 120 seconds behind ends the session with an error instead of growing without bound.
 - The server accepts WebSockets only from the addresses in `KNLP_CORS_ORIGINS`, because browsers do not protect local servers from other web pages here.
 

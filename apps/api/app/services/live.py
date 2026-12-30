@@ -196,7 +196,7 @@ class LiveService:
     # Sessions --------------------------------------------------------------
 
     async def open(self, *, source: str, targets: tuple[str, ...]) -> LiveRun:
-        if len(self.runs) >= self.MAX_SESSIONS:
+        if len(self.runs) >= self.MAX_SESSIONS and not self._forget_abandoned():
             raise SessionError("busy", "Other live sessions are using the models. Try again later.")
         # Reserve the place before loading, so waiting clients cannot exceed the limit.
         name = secrets.token_urlsafe(16)
@@ -214,6 +214,15 @@ class LiveService:
             self.runs.pop(name, None)
             raise
         return run
+
+    def _forget_abandoned(self) -> bool:
+        """Make room by ending the oldest session without a connection, for example of a
+        page that was reloaded. If its page returns, it starts a new session by itself."""
+        for run in list(self.runs.values()):
+            if run.abandoned:
+                run.end()
+                return True
+        return False
 
     def resume(self, name: str) -> LiveRun:
         run = self.runs.get(name)
@@ -276,6 +285,10 @@ class LiveRun:
                 self.session.received / SAMPLE_RATE,
                 self.session.sequence,
             )
+
+    @property
+    def abandoned(self) -> bool:
+        return self._expiry is not None
 
     @property
     def complete(self) -> bool:

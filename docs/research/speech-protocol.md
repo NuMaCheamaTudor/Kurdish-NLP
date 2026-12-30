@@ -131,3 +131,10 @@ versions is measured again. The translations do not change: 24 sentences gave th
 
 **A4, 2026-12-30: all timing runs repeated.** The files gave a GPU load of up to 97% before each run. That number was out of date: the first reading of the counter covers the time since the previous one. A second reading on the idle machine gives 0. The reader is
 corrected and every timing run is repeated with a valid value. The scores are not affected. The choice of the checkpoint cannot change either: the only one above the time limit, `large-v3-q5_0`, has an error rate more than 0.5 points above the best.
+
+**A5, 2026-12-30: no partial text is started in a pause.** We rehearsed the complete server with the choices made so far, with the browser tests and with three development sentences per language in real time. The six final subtitles came 2.4 to 3.7 seconds after the
+end of speech and the first text after 1.9 to 2.0 seconds. Partial transcriptions had also been started during the pause that ends a sentence. They cover only silence, their text is never shown, and the final transcription has to wait for them. Now none starts once the speaker has been silent for
+200 ms. The value was set by hand. The scores do not change, because the scored streams run without partial text. The limits of the claim stay as registered.
+
+**A6, 2026-12-30: beam search is not exactly repeatable.** A repeated development stream gave slightly different Romanian text. The reason is whisper.cpp: its beam search draws the candidates at random, and the random numbers continue from one call to the next. Greedy search repeats itself exactly. Of three recordings that were transcribed five times
+in a row with beam search, one had two versions. We keep the choice, because beam search is better by 0.9 points and the tolerance is 0.3. The consequence: a repetition of the study can differ slightly in the scores that contain beam search. All recognized texts are kept locally, so our own scores can be computed again.
