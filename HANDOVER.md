@@ -8,7 +8,7 @@ State of the project for whoever continues it. Updated 2026-12-31. Details are i
 | Item | Location |
 | --- | --- |
 | Validated, merged work | `main` |
-| Work in progress | See the live speech study below |
+| Work in progress | None |
 | Rules of the data-centric study | `docs/research/data-centric-protocol.md` |
 | Runs of that study (not in Git) | `artifacts/datacentric/runs/<arm>-s<seed>/`, `artifacts/parsing/runs/` |
 | Installed Sorani parser (not in Git) | `models/parsing/sorani-parser-v1/` |
@@ -53,7 +53,7 @@ Results: [speech-results.md](docs/research/speech-results.md). Design: [speech-a
 | Protocol, 8 Whisper and 3 NLLB versions, two data releases | Finished |
 | Choices on development data, lock | Finished |
 | Test evaluation: recognition, translation, live pipeline | Finished. **Never repeat it** |
-| Waiting time and resources through the real server | **Open.** Needs about 10 minutes on a quiet Mac that is connected to power |
+| Waiting time and resources through the real server | Finished, measured once. The limit for "near real time" is missed by less than a tenth of a second |
 | Page *Live* in the Studio, API, browser tests | Finished |
 | Rating by native speakers | **Not done.** Forms: `artifacts/speech/rating/` |
 
@@ -256,6 +256,7 @@ git add configs/multitask/selection-v1.lock.json && git commit -m "exp(multitask
   (see the dataset cards). Sorani NER scores measure agreement with those labels.
 - The CUDA mixed-precision path has never run on a real GPU. Use the preflight cell of the
   notebooks (`notebooks/multitask_colab.ipynb`, `notebooks/distillation_colab.ipynb`) first.
+- The final subtitle of the live translation comes 3.08 seconds after the last word (median). Do not call it near real time: the registered limit was 3.0.
 - NLLB-200 may be used only non-commercially, so the live translation too. Its quality was measured with chrF++ only.
 - Sorani NER v3 misses more than a third of the organizations in independent news.
 - `docs/research/results/datasets.json` and the API belong together. After regenerating it, restart the API.

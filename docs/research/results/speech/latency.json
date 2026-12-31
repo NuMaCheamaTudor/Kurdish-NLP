@@ -1,0 +1,187 @@
+{
+  "before": {
+    "cpu_percent_of_one_core": 269.6,
+    "server_megabytes_text_models_only": 536
+  },
+  "claim": {
+    "limits": {
+      "median_first_text_s": 2.0,
+      "median_subtitle_s": 3.0,
+      "p95_subtitle_s": 5.0,
+      "real_time_factor": 1.0
+    },
+    "met": {
+      "median_first_text_s": true,
+      "median_subtitle_s": false,
+      "p95_subtitle_s": true,
+      "real_time_factor": true
+    },
+    "near_real_time": false
+  },
+  "idle": {
+    "cpu_max": 0.4,
+    "cpu_mean": 0.3,
+    "gpu_max": 12.0,
+    "gpu_mean": 11.1,
+    "memory_max_mb": 535.6,
+    "memory_mean_mb": 535.6,
+    "other_programs_cpu_mean": 270.5,
+    "samples": 17
+  },
+  "languages": {
+    "en": {
+      "audio_seconds": 244.5,
+      "load_as_file": {
+        "cpu_max": 97.2,
+        "cpu_mean": 36.5,
+        "gpu_max": 100.0,
+        "gpu_mean": 97.7,
+        "memory_max_mb": 2499.4,
+        "memory_mean_mb": 2447.5,
+        "other_programs_cpu_mean": 96.9,
+        "samples": 83
+      },
+      "load_live": {
+        "cpu_max": 85.0,
+        "cpu_mean": 15.6,
+        "gpu_max": 100.0,
+        "gpu_mean": 91.7,
+        "memory_max_mb": 2465.0,
+        "memory_mean_mb": 2404.4,
+        "other_programs_cpu_mean": 205.8,
+        "samples": 457
+      },
+      "real_time_factor_as_file": 0.183,
+      "segment_seconds": {
+        "count": 26,
+        "max": 12.128,
+        "median": 6.976,
+        "p95": 10.512
+      },
+      "segments_expected": 26,
+      "segments_final": 26,
+      "waits_seconds": {
+        "final_subtitle": {
+          "count": 26,
+          "max": 4.507,
+          "median": 2.922,
+          "p95": 4.393
+        },
+        "final_text": {
+          "count": 26,
+          "max": 2.947,
+          "median": 2.253,
+          "p95": 2.842
+        },
+        "first_subtitle": {
+          "count": 26,
+          "max": 5.377,
+          "median": 3.038,
+          "p95": 4.918
+        },
+        "first_text": {
+          "count": 26,
+          "max": 4.052,
+          "median": 2.008,
+          "p95": 3.792
+        }
+      }
+    },
+    "ro": {
+      "audio_seconds": 261.2,
+      "load_as_file": {
+        "cpu_max": 101.5,
+        "cpu_mean": 42.2,
+        "gpu_max": 100.0,
+        "gpu_mean": 96.4,
+        "memory_max_mb": 2517.3,
+        "memory_mean_mb": 2452.9,
+        "other_programs_cpu_mean": 84.5,
+        "samples": 92
+      },
+      "load_live": {
+        "cpu_max": 94.0,
+        "cpu_mean": 18.6,
+        "gpu_max": 100.0,
+        "gpu_mean": 93.2,
+        "memory_max_mb": 2552.8,
+        "memory_mean_mb": 2435.2,
+        "other_programs_cpu_mean": 34.4,
+        "samples": 492
+      },
+      "real_time_factor_as_file": 0.191,
+      "segment_seconds": {
+        "count": 28,
+        "max": 13.472,
+        "median": 7.952,
+        "p95": 12.046
+      },
+      "segments_expected": 28,
+      "segments_final": 28,
+      "waits_seconds": {
+        "final_subtitle": {
+          "count": 28,
+          "max": 5.403,
+          "median": 3.158,
+          "p95": 4.695
+        },
+        "final_text": {
+          "count": 28,
+          "max": 3.217,
+          "median": 2.482,
+          "p95": 3.107
+        },
+        "first_subtitle": {
+          "count": 28,
+          "max": 5.608,
+          "median": 3.4,
+          "p95": 4.433
+        },
+        "first_text": {
+          "count": 28,
+          "max": 4.433,
+          "median": 1.958,
+          "p95": 4.267
+        }
+      }
+    }
+  },
+  "load_models_seconds": 3.4,
+  "machine": {
+    "chip": "Apple M1 Pro",
+    "cores": "6 performance, 2 efficiency",
+    "date": "2026-12-31",
+    "macos": "27.0.1",
+    "memory_gb": 16
+  },
+  "overall_waits_seconds": {
+    "final_subtitle": {
+      "count": 54,
+      "max": 5.403,
+      "median": 3.082,
+      "p95": 4.539
+    },
+    "final_text": {
+      "count": 54,
+      "max": 3.217,
+      "median": 2.33,
+      "p95": 3.068
+    },
+    "first_subtitle": {
+      "count": 54,
+      "max": 5.608,
+      "median": 3.353,
+      "p95": 4.783
+    },
+    "first_text": {
+      "count": 54,
+      "max": 4.433,
+      "median": 1.995,
+      "p95": 4.042
+    }
+  },
+  "targets": [
+    "ckb",
+    "kmr"
+  ]
+}

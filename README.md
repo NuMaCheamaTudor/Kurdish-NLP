@@ -19,7 +19,7 @@ to be checkable.
 | One joint model for all tasks | Validated; default for Kurmanji NER and Sorani POS in the web app, fallback for Kurmanji POS | No measurable loss on three tasks, -1.31 on Kurmanji POS; [model card](docs/research/model-card-kurdish-joint-v1.md) |
 | Distilled joint model | Experimental option in the web app | Kurmanji POS +3.30, Sorani POS +0.85 over the joint model; no gain on NER; [results](docs/research/distillation-results.md) |
 | Sorani parser: parts of speech, features, dependencies | Experimental option in the web app; trained on **labels by an LLM** | LAS 81.45 and UPOS 96.22 on 500 human-verified sentences; a word list alone reaches UPOS 94.45; [results](docs/research/parsing-results.md) |
-| Live speech translation: spoken English or Romanian to Sorani and Kurmanji subtitles | Experimental; runs locally on Apple Silicon. **Non-commercial use only** (NLLB-200) | Word error rate 6.14 (English) and 11.25 (Romanian), chrF++ 33 to 41; no native speaker has rated the subtitles; [results](docs/research/speech-results.md), [architecture](docs/research/speech-architecture.md) |
+| Live speech translation: spoken English or Romanian to Sorani and Kurmanji subtitles | Experimental; runs locally on Apple Silicon. **Non-commercial use only** (NLLB-200) | Word error rate 6.14 (English) and 11.25 (Romanian), chrF++ 33 to 41; the subtitle is final about 3 seconds after the last word; no native speaker has rated the subtitles; [results](docs/research/speech-results.md), [architecture](docs/research/speech-architecture.md) |
 | Lemmatization, Kurmanji dependency parsing | Not available | Historical v1 weights are missing |
 
 See the [capability inventory](docs/research/inventory.md) for the full list and the

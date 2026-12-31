@@ -12,7 +12,7 @@ Can one Mac, without a network, turn spoken English or Romanian into Sorani and 
 | S1. Recognition | Word error rate 6.14 for English and 11.25 for Romanian |
 | S2. Translation of written sentences | chrF++ 40.61 (English to Sorani), 35.70 (English to Kurmanji), 36.10 (Romanian to Sorani), 33.07 (Romanian to Kurmanji) |
 | S3. Loss through the live pipeline | 1.31 to 2.16 chrF++ points against translating the true transcript |
-| S4. Waiting time and resources | Not measured yet |
+| S4. Waiting time and resources | A subtitle is final 3.08 seconds after the last word (median). **We had set 3.0 as the limit for calling the system near real time, so we do not call it that.** It needs about 2 GB of memory and most of the GPU |
 
 ## S1: Recognition
 
@@ -80,7 +80,29 @@ So most of the distance to a good subtitle comes from the translation model, not
 
 ## S4: Waiting time and resources
 
-Not measured yet. Until then we do not call the system near real time.
+Measured once through the real server and its WebSocket, with 20 development sentences per language sent at the speed of speech. Everything was on: detection of the language, unfinished text, drafts, both dialects. All 54 segments arrived.
+
+| Seconds | Median | 95th percentile | Longest | Limit set before |
+| --- | ---: | ---: | ---: | --- |
+| First text, from the first word | 2.00 | 4.04 | 4.43 | Median 2.0: met, just |
+| First subtitle, from the first word | 3.35 | 4.78 | 5.61 | - |
+| Final text, after the last word | 2.33 | 3.07 | 3.22 | - |
+| **Final subtitle, after the last word** | 3.08 | 4.54 | 5.40 | Median 3.0: **missed**. 95th percentile 5.0: met |
+
+| | English | Romanian |
+| --- | ---: | ---: |
+| Computing time per second of sound (limit: below 1) | 0.18 | 0.19 |
+| CPU of the server, percent of one core | 15.6 | 18.6 |
+| GPU of the whole Mac, percent | 91.7 | 93.2 |
+| Memory of the server at most | 2,465 MB | 2,553 MB |
+
+- **Three of four limits are met, one is missed by less than a tenth of a second.** The rule asks for all four. We did not repeat the measurement to get a better number.
+- **The Mac was not idle.** A browser was playing something. Other programs used 11% of the GPU and between 0.3 and 2.7 processor cores. This probably cost some time, but we cannot say how much. A demonstration also runs next to a browser.
+- **The system keeps up.** A file is processed five times faster than it plays, so it can catch up after a long sentence.
+- **Where the time goes.** 2.33 of the 3.08 seconds pass before the final text exists: the pause of 0.6 seconds that marks the end, and the transcription of the whole segment. Translation takes most of the rest.
+- **The GPU is the bottleneck,** because unfinished text is transcribed again and again. Choosing one dialect should shorten the delay. We did not measure that.
+- The server took 536 MB before the first session, with the language identification loaded. The speech models add about 2 GB. Loading them took 3.4 seconds.
+- The microphone, the browser and the screen add a delay that is not in these numbers.
 
 ## Expectations, checked
 
@@ -90,7 +112,7 @@ Not measured yet. Until then we do not call the system near real time.
 | 2. Larger checkpoints win clearly on Romanian, precision hardly matters | Met |
 | 3. Translation is better from English than from Romanian | Met, by 4.5 points for Sorani and 2.6 for Kurmanji |
 | 4. Recognition errors cost more for Romanian than for English | **Not met.** The losses are about equal, although Romanian has more errors |
-| 5. The pause and the final transcription make up most of the delay | Not measured yet |
+| 5. The pause and the final transcription make up most of the delay | Met: 2.33 of 3.08 seconds (medians) |
 
 ## Typical errors
 

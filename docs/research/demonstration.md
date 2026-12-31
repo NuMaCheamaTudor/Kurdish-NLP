@@ -75,13 +75,14 @@ fastText needs the extra build step from the [README](../../README.md#run). Afte
 | 5 | Press *Pause*, talk, press *Resume* | Nothing is recorded during a pause |
 | 6 | Open the fullscreen subtitles, leave with Escape | For a projector |
 | 7 | *Stop*, then export SRT or WebVTT | The file is made in the browser |
-| 8 | *Open audio file* with `tests/fixtures/speech/live-en-ro.wav` | The fallback if the room is too loud. It uses the same path |
+| 8 | *Open audio file* with `tests/fixtures/speech/live-en-ro.wav` | The fallback if the room is too loud. It uses the same path. In two of six trials the second Sorani subtitle repeated one word many times: a real example of the known error |
 | 9 | Page **Benchmarks**, speech sections | Measured error rates, chrF++ and waiting times, with their limits |
 
 Good sentences are short and complete: *"Good morning, everyone. Today I will talk about language technology."* and *"Bună ziua. Astăzi vorbim despre limba kurdă."*
 
 ### What to be honest about
 
+- A subtitle is final about three seconds after the last word. That is slightly more than our own limit for "near real time", so do not use these words.
 - The subtitles contain mistakes, and no native speaker has checked their quality.
 - Error rates were measured on read speech in quiet rooms, not on a talk in a hall.
 - The translation model may be used only non-commercially.

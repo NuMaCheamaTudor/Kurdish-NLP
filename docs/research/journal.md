@@ -14,7 +14,7 @@ Verdicts: **PASS** (validated), **CONDITIONAL PASS** (validated with a stated ga
 - **Two of five expectations failed.** Romanian has 1.8 times the error rate of English, not twice. Its errors do not cost more in translation.
 - **Mistakes found on the way:** a short encoder window makes the chosen Whisper repeat itself without end; MLX kept 4.5 GB of unused memory; our reading of the GPU load was out of date; a `.DS_Store` file of the Finder had disabled Sorani NER v2. All are corrected, the first three as amendments.
 - **Limits:** nobody has rated the translations. Between 0.6 and 2.2% of them repeat a phrase many times. NLLB-200 allows non-commercial use only.
-- **Open:** waiting time and resources through the real server. Until they are measured, the system is not called near real time.
+- **Result: waiting time.** The final subtitle comes 3.08 seconds after the last word (median), the first text after 2.00. We had set 3.0 seconds as the limit for the words "near real time". **It is missed by less than a tenth of a second, so we do not use them.** The other three limits are met. Another program was using 11% of the GPU.
 - Verdict: **CONDITIONAL PASS.** The pipeline works and is measured on read speech. Its usefulness for Kurdish readers is unknown.
 
 ## 2026-12-28: Milestone 13, a new default for Kurmanji POS
