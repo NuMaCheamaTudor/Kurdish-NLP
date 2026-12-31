@@ -60,4 +60,18 @@ describe("Models page", () => {
     render(<App />);
     expect(await screen.findByRole("alert")).toHaveTextContent("Can't reach the analysis server.");
   });
+
+  it("names the license limit of the live translation model", async () => {
+    window.history.replaceState(null, "", "/models");
+    const model = { role: "Translation", id: "n", title: "NLLB-200", license: "CC-BY-NC-4.0", commercial_use: false, publisher: "Meta AI", url: "https://example.org", megabytes: 661 };
+    mockApi({
+      "GET /api/v1/models": () => ({ body: fixtures.models }),
+      "GET /api/v1/live": () => ({ body: { available: true, reason: null, loaded: false, models: [model] } }),
+    });
+    render(<App />);
+    const row = within((await screen.findByRole("heading", { name: "NLLB-200" })).closest("li")!);
+    expect(row.getByText("Non-commercial use only")).toBeInTheDocument();
+    expect(row.getByText("Installed")).toBeInTheDocument();
+    expect(row.getByText(/CC-BY-NC-4\.0/)).toBeInTheDocument();
+  });
 });

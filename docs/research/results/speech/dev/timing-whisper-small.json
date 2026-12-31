@@ -1,0 +1,36 @@
+{
+  "checkpoint": "whisper-small",
+  "file_megabytes": 488,
+  "gpu_percent_before": 0.0,
+  "load_seconds": 0.68,
+  "machine": {
+    "chip": "Apple M1 Pro",
+    "cores": "6 performance, 2 efficiency",
+    "date": "2026-12-30",
+    "macos": "27.0.1",
+    "memory_gb": 16
+  },
+  "peak_megabytes": 727,
+  "real_time_factor_final": 0.036,
+  "seconds": {
+    "detect": {
+      "count": 20,
+      "max": 0.057,
+      "median": 0.056,
+      "p95": 0.057
+    },
+    "final": {
+      "count": 20,
+      "max": 0.444,
+      "median": 0.296,
+      "p95": 0.431
+    },
+    "partial": {
+      "count": 20,
+      "max": 1.014,
+      "median": 0.192,
+      "p95": 0.375
+    }
+  },
+  "setting": "greedy"
+}

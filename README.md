@@ -19,6 +19,7 @@ to be checkable.
 | One joint model for all tasks | Validated; default for Kurmanji NER and Sorani POS in the web app, fallback for Kurmanji POS | No measurable loss on three tasks, -1.31 on Kurmanji POS; [model card](docs/research/model-card-kurdish-joint-v1.md) |
 | Distilled joint model | Experimental option in the web app | Kurmanji POS +3.30, Sorani POS +0.85 over the joint model; no gain on NER; [results](docs/research/distillation-results.md) |
 | Sorani parser: parts of speech, features, dependencies | Experimental option in the web app; trained on **labels by an LLM** | LAS 81.45 and UPOS 96.22 on 500 human-verified sentences; a word list alone reaches UPOS 94.45; [results](docs/research/parsing-results.md) |
+| Live speech translation: spoken English or Romanian to Sorani and Kurmanji subtitles | Experimental; runs locally on Apple Silicon. **Non-commercial use only** (NLLB-200) | Word error rate 6.14 (English) and 11.25 (Romanian), chrF++ 33 to 41; the subtitle is final about 3 seconds after the last word; no native speaker has rated the subtitles; [results](docs/research/speech-results.md), [architecture](docs/research/speech-architecture.md) |
 | Lemmatization, Kurmanji dependency parsing | Not available | Historical v1 weights are missing |
 
 See the [capability inventory](docs/research/inventory.md) for the full list and the
@@ -88,6 +89,7 @@ src/kurdish_nlp/
   distillation/ teachers, noise-aware training, controlled label noise, label review
   datacentric/ new data, teacher ensembles, trust weights, unified model
   parsing/     Sorani parser: tags, features, dependency trees
+  speech/      live translation: voice detection, Whisper, NLLB, sessions, study
 apps/api/      FastAPI service
 apps/web/      Kurdish NLP Studio (React)
 configs/       experiment definitions and hash locks
@@ -148,6 +150,12 @@ npm run dev            # http://localhost:5173, proxies /api to port 8000
 
 Optional settings live in `apps/api/.env.example` and `apps/web/.env.example`
 (artifact path, default model, text limit, CORS origins, API URL).
+
+### Live translation
+
+The page **Live** needs a Mac with Apple Silicon and an environment of its own, because MLX and whisper.cpp are not part of the other environments.
+Follow the [demonstration guide](docs/research/demonstration.md#live-translation-with-a-real-microphone). Without these packages or models everything else works, and the page says what is missing.
+No audio is stored.
 
 ### Test
 

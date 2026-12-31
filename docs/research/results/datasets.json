@@ -220,6 +220,40 @@
       "script": "Arabic, Latin",
       "task": "Language identification",
       "title": "Language ID Dataset V1"
+    },
+    {
+      "caution": "Counts are recordings. Read speech, not conversation. All Romanian speakers are labelled male.",
+      "label_quality": "human",
+      "labels_made_by": "Speakers read given sentences aloud",
+      "language": "English, Romanian",
+      "license": "CC BY 4.0",
+      "records": {
+        "dev": 781,
+        "test": 1530,
+        "train": 0
+      },
+      "reference": "https://huggingface.co/datasets/google/fleurs",
+      "release": "speech-fleurs-v1.0",
+      "script": "Latin",
+      "task": "Speech recognition",
+      "title": "FLEURS (dev and test)"
+    },
+    {
+      "caution": "Evaluation only. One reference translation per sentence.",
+      "label_quality": "human",
+      "labels_made_by": "Professional translators, reviewed by a second provider",
+      "language": "English, Romanian, Sorani, Kurmanji",
+      "license": "CC BY-SA 4.0",
+      "records": {
+        "dev": 997,
+        "test": 1012,
+        "train": 0
+      },
+      "reference": "https://arxiv.org/abs/2207.04672",
+      "release": "translation-flores200-v1.0",
+      "script": "Latin, Arabic",
+      "task": "Translation",
+      "title": "FLORES-200"
     }
   ]
 }

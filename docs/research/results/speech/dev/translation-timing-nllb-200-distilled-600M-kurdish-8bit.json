@@ -1,0 +1,26 @@
+{
+  "checkpoint": "nllb-200-distilled-600M-kurdish-8bit",
+  "gpu_percent_before": 0.0,
+  "machine": {
+    "chip": "Apple M1 Pro",
+    "cores": "6 performance, 2 efficiency",
+    "date": "2026-12-30",
+    "macos": "27.0.1",
+    "memory_gb": 16
+  },
+  "peak_megabytes": 1210,
+  "seconds_per_sentence_two_languages": {
+    "beam1": {
+      "count": 40,
+      "max": 0.309,
+      "median": 0.155,
+      "p95": 0.291
+    },
+    "beam4": {
+      "count": 40,
+      "max": 0.9,
+      "median": 0.468,
+      "p95": 0.882
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "checkpoint": "whisper-large-v3-turbo-q5_0",
+  "scores": {
+    "en": {
+      "partial": {
+        "edits": 136,
+        "interval_95": [
+          4.36,
+          8.57
+        ],
+        "recordings": 100,
+        "wer": 6.36,
+        "words": 2140
+      }
+    },
+    "ro": {
+      "partial": {
+        "edits": 422,
+        "interval_95": [
+          11.12,
+          28.75
+        ],
+        "recordings": 100,
+        "wer": 18.2,
+        "words": 2319
+      }
+    }
+  },
+  "seconds": {
+    "count": 200,
+    "max": 2.332,
+    "median": 0.8,
+    "p95": 1.182
+  },
+  "setting": "beam5",
+  "split": "dev",
+  "window": "medium"
+}

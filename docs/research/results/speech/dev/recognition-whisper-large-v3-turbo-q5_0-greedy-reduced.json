@@ -1,0 +1,52 @@
+{
+  "checkpoint": "whisper-large-v3-turbo-q5_0",
+  "mean_wer": 54.88,
+  "scores": {
+    "en": {
+      "final": {
+        "edits": 950,
+        "interval_95": [
+          32.11,
+          58.65
+        ],
+        "recordings": 100,
+        "wer": 44.39,
+        "words": 2140
+      },
+      "partial": {
+        "edits": 3352,
+        "interval_95": [
+          102.32,
+          217.67
+        ],
+        "recordings": 100,
+        "wer": 156.64,
+        "words": 2140
+      }
+    },
+    "ro": {
+      "final": {
+        "edits": 1516,
+        "interval_95": [
+          48.78,
+          85.26
+        ],
+        "recordings": 100,
+        "wer": 65.37,
+        "words": 2319
+      },
+      "partial": {
+        "edits": 2855,
+        "interval_95": [
+          91.06,
+          159.05
+        ],
+        "recordings": 100,
+        "wer": 123.11,
+        "words": 2319
+      }
+    }
+  },
+  "setting": "greedy-reduced",
+  "split": "dev"
+}

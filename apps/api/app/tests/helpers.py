@@ -38,5 +38,6 @@ def make_settings(**overrides: object) -> Settings:
         sorani_v3_model_path=None,
         unified_model_path=None,
         parser_model_path=None,
+        live=False,
     )
     return replace(base, **overrides)  # type: ignore[arg-type]

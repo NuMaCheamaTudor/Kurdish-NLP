@@ -2,6 +2,7 @@ import { ArrowUpRight, RotateCcw, WifiOff } from "lucide-react";
 
 import { Button } from "../components/Button";
 import { StatusBadge, Tag } from "../components/StatusBadge";
+import { LiveModels } from "../features/models/LiveModels";
 import type { Capabilities } from "../hooks/useCapabilities";
 import { useDelayedFlag } from "../hooks/useDelayedFlag";
 import { formatBytes, formatMetric, formatNumber } from "../lib/format";
@@ -52,6 +53,7 @@ export function ModelsPage({ capabilities }: { capabilities: Capabilities }) {
       )}
       {showLoading && <p className="text-[13px] text-ink-3">Loading models…</p>}
       {data && <ModelSections data={data} />}
+      <LiveModels />
     </div>
   );
 }

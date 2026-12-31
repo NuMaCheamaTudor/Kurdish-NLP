@@ -4,6 +4,8 @@
 # configs/ner/requirements-inference-py312.lock.txt (see docs/sorani-ner-v2-deployment.md).
 fastapi>=0.115,<1
 uvicorn>=0.30,<1
+# Live translation: the WebSocket. Its models need configs/speech/requirements-macos-py312.lock.txt.
+websockets>=14,<18
 # Tests
 httpx>=0.27,<1
 pytest>=8,<10

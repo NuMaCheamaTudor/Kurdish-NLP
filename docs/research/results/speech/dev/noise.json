@@ -1,0 +1,41 @@
+{
+  "seconds_each": 60,
+  "sounds": {
+    "chords": {
+      "false_subtitles": [],
+      "segments": 0,
+      "whisper_alone_confidence": 0.66,
+      "whisper_alone_writes": "so"
+    },
+    "key clicks": {
+      "false_subtitles": [],
+      "segments": 0,
+      "whisper_alone_confidence": 0.67,
+      "whisper_alone_writes": "Thank you."
+    },
+    "mains hum": {
+      "false_subtitles": [],
+      "segments": 0,
+      "whisper_alone_confidence": 0.44,
+      "whisper_alone_writes": "you"
+    },
+    "pink noise": {
+      "false_subtitles": [],
+      "segments": 0,
+      "whisper_alone_confidence": 0.82,
+      "whisper_alone_writes": "so"
+    },
+    "silence": {
+      "false_subtitles": [],
+      "segments": 0,
+      "whisper_alone_confidence": 0.6,
+      "whisper_alone_writes": "you"
+    },
+    "white noise": {
+      "false_subtitles": [],
+      "segments": 0,
+      "whisper_alone_confidence": 0.83,
+      "whisper_alone_writes": "so"
+    }
+  }
+}

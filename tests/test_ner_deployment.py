@@ -130,6 +130,17 @@ def test_changed_installed_files_are_rejected(export, member):
         deployment.inspect_installation(destination, verify_files=True)
 
 
+def test_opening_the_folder_in_finder_does_not_disable_the_model(export):
+    archive, manifest, destination, _ = export
+    deployment.install(archive, manifest, destination)
+    for folder in (destination, destination / "model", destination / "model/transformer"):
+        (folder / ".DS_Store").write_bytes(b"view settings")
+    assert deployment.inspect_installation(destination, verify_files=True)
+    (destination / "model" / "extra").write_bytes(b"")
+    with pytest.raises(deployment.DeploymentError, match="unexpected"):
+        deployment.inspect_installation(destination)
+
+
 def test_missing_installation_has_actionable_error(tmp_path):
     with pytest.raises(deployment.DeploymentError, match="deployment install"):
         deployment.inspect_installation(tmp_path / "absent")

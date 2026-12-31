@@ -180,3 +180,8 @@ tmp/
 /artifacts/parsing/
 /models/multitask/
 /models/parsing/
+
+# Speech checkpoints, benchmark audio, predictions and logs.
+/models/speech/
+/artifacts/speech/
+/data/speech/

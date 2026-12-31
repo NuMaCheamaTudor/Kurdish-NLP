@@ -21,6 +21,12 @@ PAGES = (
     "model-card-kurdish-distilled-v1.md",
     "inventory.md",
 )
+# These result files hold percent, seconds and chrF++ points, not fractions.
+SPEECH_PAGES = (
+    "speech-results.md",
+    "model-card-whisper-live.md",
+    "model-card-nllb-live.md",
+)
 NUMBER = re.compile(r"(?<![\d.,/])[+-]?\d+\.\d{2}(?![\d.])")
 
 
@@ -41,16 +47,37 @@ def published() -> set[str]:
     return {f"{abs(100 * v):.2f}" for v in values} | temperatures
 
 
+def published_speech() -> set[str]:
+    """The lock holds the means that decided a choice."""
+    files = [
+        *(RESEARCH / "results/speech").rglob("*.json"),
+        ROOT / "configs/speech/selection-v1.lock.json",
+    ]
+    values = [v for f in files for v in leaves(json.loads(f.read_text("utf-8")))]
+    return {f"{abs(v):.2f}" for v in values}
+
+
 @pytest.mark.parametrize("page", PAGES)
 def test_every_score_is_in_a_generated_result_file(page):
     text = (RESEARCH / page).read_text("utf-8")
     found = [n.lstrip("+-") for n in NUMBER.findall(text)]
     assert found
     known = published()
+    if page == "inventory.md":
+        known |= published_speech()
     assert [n for n in found if n not in known] == []
 
 
-@pytest.mark.parametrize("page", PAGES)
+@pytest.mark.parametrize("page", SPEECH_PAGES)
+def test_every_speech_score_is_in_a_generated_result_file(page):
+    text = (RESEARCH / page).read_text("utf-8")
+    found = [n.lstrip("+-") for n in NUMBER.findall(text)]
+    assert found
+    known = published_speech()
+    assert [n for n in found if n not in known] == []
+
+
+@pytest.mark.parametrize("page", PAGES + SPEECH_PAGES + ("speech-architecture.md",))
 def test_every_local_link_and_figure_exists(page):
     text = (RESEARCH / page).read_text("utf-8")
     links = re.findall(r"\]\(([^)#]+)", text)

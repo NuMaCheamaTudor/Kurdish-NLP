@@ -141,6 +141,7 @@ def test_bundle_round_trip_detects_any_change(project):
 
     with (bundle / "model.safetensors").open("ab") as stream:
         stream.write(b"x")
+    (bundle / ".DS_Store").write_bytes(b"view settings of the Finder")
     inference.inspect(bundle)  # The cheap check does not hash weights.
     with pytest.raises(inference.BundleError, match="SHA-256"):
         inference.inspect(bundle, verify_files=True)

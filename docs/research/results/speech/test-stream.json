@@ -1,0 +1,148 @@
+{
+  "min_silence_ms": 600,
+  "scores": {
+    "en": {
+      "ckb": {
+        "from_true_transcript": {
+          "bleu": 10.23,
+          "chrf": 42.15,
+          "interval_95": [
+            40.69,
+            43.54
+          ],
+          "sentences": 200
+        },
+        "live": {
+          "bleu": 8.72,
+          "chrf": 40.48,
+          "interval_95": [
+            39.07,
+            41.78
+          ],
+          "sentences": 200
+        },
+        "live_minus_true_transcript": {
+          "difference": -1.67,
+          "interval_95": [
+            -2.46,
+            -0.9
+          ]
+        }
+      },
+      "discarded": 0,
+      "kmr": {
+        "from_true_transcript": {
+          "bleu": 9.61,
+          "chrf": 36.45,
+          "interval_95": [
+            35.01,
+            37.93
+          ],
+          "sentences": 200
+        },
+        "live": {
+          "bleu": 7.61,
+          "chrf": 34.29,
+          "interval_95": [
+            32.84,
+            35.67
+          ],
+          "sentences": 200
+        },
+        "live_minus_true_transcript": {
+          "difference": -2.16,
+          "interval_95": [
+            -2.82,
+            -1.47
+          ]
+        }
+      },
+      "language_correct": 100.0,
+      "real_time_factor": 0.2,
+      "recognition": {
+        "edits": 320,
+        "interval_95": [
+          5.74,
+          8.6
+        ],
+        "recordings": 200,
+        "wer": 7.1,
+        "words": 4504
+      },
+      "segments": 254,
+      "without_text": 1
+    },
+    "ro": {
+      "ckb": {
+        "from_true_transcript": {
+          "bleu": 6.65,
+          "chrf": 37.09,
+          "interval_95": [
+            35.65,
+            38.69
+          ],
+          "sentences": 200
+        },
+        "live": {
+          "bleu": 5.64,
+          "chrf": 35.78,
+          "interval_95": [
+            34.36,
+            37.11
+          ],
+          "sentences": 200
+        },
+        "live_minus_true_transcript": {
+          "difference": -1.31,
+          "interval_95": [
+            -2.36,
+            -0.34
+          ]
+        }
+      },
+      "discarded": 0,
+      "kmr": {
+        "from_true_transcript": {
+          "bleu": 7.3,
+          "chrf": 33.48,
+          "interval_95": [
+            32.11,
+            34.83
+          ],
+          "sentences": 200
+        },
+        "live": {
+          "bleu": 5.58,
+          "chrf": 31.44,
+          "interval_95": [
+            30.3,
+            32.6
+          ],
+          "sentences": 200
+        },
+        "live_minus_true_transcript": {
+          "difference": -2.04,
+          "interval_95": [
+            -2.84,
+            -1.24
+          ]
+        }
+      },
+      "language_correct": 97.28,
+      "real_time_factor": 0.203,
+      "recognition": {
+        "edits": 576,
+        "interval_95": [
+          10.37,
+          13.64
+        ],
+        "recordings": 200,
+        "wer": 11.95,
+        "words": 4819
+      },
+      "segments": 257,
+      "without_text": 0
+    }
+  },
+  "split": "test"
+}

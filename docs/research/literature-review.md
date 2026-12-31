@@ -118,6 +118,15 @@ is not a claim to be first.
 - **Lakshminarayanan et al. (2016)** average the probabilities of networks that differ only in their random start. The average is better calibrated than one network. Our
   teachers are such ensembles of three.
 
+## Speech recognition and translation
+
+- **Radford et al. (2022)** train Whisper on 680,000 hours of web audio with weak labels. It recognizes about 100 languages, Romanian among them and Kurdish not. It always reads 30 seconds at once and was not made for streams.
+- **Macháček et al. (2023)** turn it into a streaming system: the model transcribes a growing piece of audio again and again, and text counts as stable when two transcriptions in a row agree. We use this rule for unfinished text.
+- **Koenecke et al. (2024)** find that Whisper sometimes writes whole phrases that nobody said, more often when the audio contains long pauses. We therefore remove pauses with a separate voice detector and discard text that is uncertain or repeats itself.
+- **NLLB Team (2022)** publish one translation model for about 200 languages, with Sorani and Kurmanji among them, and FLORES-200 for its evaluation. **Conneau et al. (2022)** let people read FLORES sentences aloud (FLEURS), so the same sentence exists as speech and as
+  human translation.
+- **Popović (2017)** proposes chrF++, which compares characters and words. It suits languages with many word forms better than BLEU, but it still measures only the overlap with a reference.
+
 ## References
 
 - Abdalla, B., Nabi, R. M., Eshkiki, H., Caraffini, F. (2025). *Named Entity Recognition
@@ -137,14 +146,16 @@ is not a claim to be first.
   Multi-Task Networks for Natural Language Understanding.* arXiv:1907.04829.
 - Conneau, A., et al. (2020). *Unsupervised Cross-lingual Representation Learning at
   Scale.* ACL. aclanthology.org/2020.acl-main.747
+- Conneau, A., et al. (2022). *FLEURS: Few-shot Learning Evaluation of Universal Representations of
+  Speech.* arXiv:2205.12446.
 - Dozat, T., Manning, C. D. (2017). *Deep Biaffine Attention for Neural Dependency Parsing.* ICLR.
   arXiv:1611.01734.
 - Glavaš, G., Vulić, I. (2021). *Is Supervised Syntactic Parsing Beneficial for Language
   Understanding Tasks? An Empirical Investigation.* EACL. aclanthology.org/2021.eacl-main.270
-- Gökırmak, M., Tyers, F. M. (2017). *A Dependency Treebank for Kurmanji Kurdish.*
-  Depling. aclanthology.org/W17-6509
 - Guo, C., Pleiss, G., Sun, Y., Weinberger, K. Q. (2017). *On Calibration of Modern Neural
   Networks.* arXiv:1706.04599.
+- Gökırmak, M., Tyers, F. M. (2017). *A Dependency Treebank for Kurmanji Kurdish.*
+  Depling. aclanthology.org/W17-6509
 - Haig, G., Vollmer, M., Thiele, H. (2023). *Multi-CAST Northern Kurdish.* In Haig, G., Schnell, S.
   (eds.), Multi-CAST, version 2311. University of Bamberg. multicast.aspra.uni-bamberg.de/#nkurd
 - Hinton, G., Vinyals, O., Dean, J. (2015). *Distilling the Knowledge in a Neural Network.*
@@ -157,12 +168,16 @@ is not a claim to be first.
   Weigh Losses for Scene Geometry and Semantics.* arXiv:1705.07115.
 - Kim, T., Oh, J., Kim, N., Cho, S., Yun, S.-Y. (2021). *Comparing Kullback-Leibler Divergence and
   Mean Squared Error Loss in Knowledge Distillation.* arXiv:2105.08919.
+- Koenecke, A., Choi, A. S. G., Mei, K. X., Schellmann, H., Sloane, M. (2024). *Careless Whisper:
+  Speech-to-Text Hallucination Harms.* arXiv:2402.08021.
 - Kondratyuk, D., Straka, M. (2019). *75 Languages, 1 Model: Parsing Universal
   Dependencies Universally.* EMNLP-IJCNLP. aclanthology.org/D19-1279
 - Lakshminarayanan, B., Pritzel, A., Blundell, C. (2016). *Simple and Scalable Predictive Uncertainty
   Estimation using Deep Ensembles.* arXiv:1612.01474.
 - Liang, C., et al. (2020). *BOND: BERT-Assisted Open-Domain Named Entity Recognition with Distant
   Supervision.* arXiv:2006.15509.
+- Macháček, D., Dabre, R., Bojar, O. (2023). *Turning Whisper into Real-Time Transcription System.*
+  arXiv:2307.14743.
 - Meng, Y., et al. (2021). *Distantly-Supervised Named Entity Recognition with Noise-Robust
   Learning and Language Model Augmented Self-Training.* arXiv:2109.05003.
 - Morad, P., Ahmadi, S., Gatti, L. (2024). *Part-of-Speech Tagging for Northern Kurdish.*
@@ -171,12 +186,17 @@ is not a claim to be first.
   in Kurmanji Kurdish.* WiNLP, 41-45. aclanthology.org/2025.winlp-main.8
 - Nivre, J., et al. (2020). *Universal Dependencies v2: An Evergrowing Multilingual
   Treebank Collection.* LREC, 4034-4043. aclanthology.org/2020.lrec-1.497
+- NLLB Team (2022). *No Language Left Behind: Scaling Human-Centered Machine Translation.*
+  arXiv:2207.04672.
 - Northcutt, C. G., Jiang, L., Chuang, I. L. (2021). *Confident Learning: Estimating Uncertainty in
   Dataset Labels.* arXiv:1911.00068.
 - Oliver, A., Odena, A., Raffel, C., Cubuk, E. D., Goodfellow, I. J. (2018). *Realistic Evaluation of
   Deep Semi-Supervised Learning Algorithms.* arXiv:1804.09170.
 - Pires, T., Schlinger, E., Garrette, D. (2019). *How Multilingual is Multilingual BERT?*
   ACL. aclanthology.org/P19-1493
+- Popović, M. (2017). *chrF++: words helping character n-grams.* WMT, 612-618. aclanthology.org/W17-4770
+- Radford, A., Kim, J. W., Xu, T., Brockman, G., McLeavey, C., Sutskever, I. (2022). *Robust Speech
+  Recognition via Large-Scale Weak Supervision.* arXiv:2212.04356.
 - Rawf, K. M., Abdullah, A., Hussein, A., Mohammed, H. (2025). *KurCorpus 2B: A Multidialectal
   2-Billion-Token Corpus for Kurdish Language Modeling.* Mendeley Data. 10.17632/fb5xhhn6m5.1.
 - Sabr, S. S., et al. (2025). *A Comprehensive Part-of-Speech Tagging to Standardize

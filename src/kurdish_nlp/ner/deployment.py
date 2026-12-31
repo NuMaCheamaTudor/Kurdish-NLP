@@ -122,7 +122,10 @@ def inspect_installation(directory: Path, *, verify_files: bool = False) -> dict
         expected = provenance["model_files"]
         model = directory / "model"
         actual = {
-            p.relative_to(model).as_posix() for p in model.rglob("*") if p.is_file()
+            p.relative_to(model).as_posix()
+            for p in model.rglob("*")
+            # Finder writes .DS_Store when somebody opens the folder. No loader reads it.
+            if p.is_file() and p.name != ".DS_Store"
         }
         if actual != set(expected):
             raise DeploymentError("Deployment model files are missing or unexpected.")

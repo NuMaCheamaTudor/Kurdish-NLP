@@ -1,6 +1,6 @@
 # Capability inventory
 
-What exists, how far it is validated, and what is missing. Updated 2026-12-28.
+What exists, how far it is validated, and what is missing. Updated 2026-12-31.
 
 - **Validated**: evaluated on held-out data under fixed rules.
 - **Tested**: the code passes its tests; no quality claim is made.
@@ -16,6 +16,8 @@ What exists, how far it is validated, and what is missing. Updated 2026-12-28.
 | Unified model v2 | Experimental: Sorani NER and POS | Experimental: NER, and the default for POS | [Model card](model-card-kurdish-unified-v2.md) |
 | Distilled joint model | Experimental | Experimental (82.72 on UD) | [Model card](model-card-kurdish-distilled-v1.md); exploratory study |
 | Morphology and parsing | Experimental: LAS 81.45 on verified sentences, learned from an LLM's labels | Missing | [Results](parsing-results.md) |
+| Live subtitles from English and Romanian speech | Experimental: chrF++ 40.48 and 35.78 | Experimental: chrF++ 34.29 and 31.44 | [Results](speech-results.md). External models, nothing trained here. Final 3.08 seconds after the last word (median), which misses our limit for near real time. Not rated by native speakers |
+| Speech recognition for Kurdish | Missing | Missing | Whisper does not support it |
 | Lemmas | Missing | Missing | v1 weights are lost and its evaluation was invalid |
 
 | Infrastructure | State | Evidence or gap |
@@ -33,4 +35,6 @@ What exists, how far it is validated, and what is missing. Updated 2026-12-28.
 | Sorani parser | Tested | Exact tree decoder; scores confirmed by the official CoNLL 2018 script |
 | Review of suspected label errors | **Not done** | Form, protocol and scoring are ready; needs Sorani speakers |
 | API and Studio | Tested | Multitask analyzers appear only when a bundle is installed. A missing or damaged default is replaced by the next model; a model chosen by name never is |
+| Live speech pipeline | Tested | Scripted models in CI; real models, a fake microphone and a dropped connection in local browser tests |
+| Rating of the translations by people | **Not done** | Blind forms, protocol and scoring are ready; needs native speakers of both dialects |
 | Continuous integration | Tested | Python, neural CPU, API and web jobs |

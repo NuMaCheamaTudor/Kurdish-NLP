@@ -29,6 +29,8 @@ export default defineConfig({
   webServer: [
     {
       command: `${python} -m uvicorn app.main:app --app-dir ../api --host 127.0.0.1 --port ${apiPort}`,
+      // The live WebSocket accepts only pages from these addresses.
+      env: { KNLP_CORS_ORIGINS: `http://127.0.0.1:${webPort},http://localhost:${webPort}` },
       url: `http://127.0.0.1:${apiPort}/health`,
       reuseExistingServer: true,
       timeout: 60_000,

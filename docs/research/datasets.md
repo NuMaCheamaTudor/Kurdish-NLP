@@ -23,6 +23,8 @@ python -m kurdish_nlp.corpora verify
 | `ud-relatives-v1.0` | Mukri Sorani and Zazaki POS | 230 / 0 / 0 | - | UD annotators |
 | `sorani-ud-darbest-v1.0` | Sorani UPOS, morphology, dependencies | 54,810 / 6,866 / 500 | 8,509 | **LLM** with expert correction; the test part was verified by people |
 | `kurmanji-text-v1.0`, `sorani-text-v1.0` | Text without labels | 8,000 / 0 / 0 each | - | Nobody |
+| `speech-fleurs-v1.0` | Speech recognition, English and Romanian | 0 / 781 / 1,530 recordings | - | Speakers who read given sentences |
+| `translation-flores200-v1.0` | Translation between English, Romanian, Sorani and Kurmanji | 0 / 997 / 1,012 | - | Professional translators |
 | `dataset-v1` | Language ID, 7 classes | see `docs/language-identification.md` | - | Source-derived |
 
 Rules shared by all releases:
@@ -173,6 +175,33 @@ in a browser; all five files match the published SHA-256.
 never by a model: 6 to 45 tokens, a final mark, at most two sentences per article and two per sentence pattern, because bots wrote many pages.
 An article is dropped if any of its sentences overlaps a held-out set. This removed 15,173 of 46,142 sampled Kurmanji articles and 4,097 of 39,740 Sorani ones, almost
 all because the language ID data came from the same dumps. Any label on this text comes from a model and is never reported as an annotation.
+
+## speech-fleurs-v1.0 (FLEURS)
+
+[FLEURS](https://huggingface.co/datasets/google/fleurs) (Conneau et al. 2022, Google), CC BY 4.0, revision `70bb2e84b976b7e960aa89f1c648e09c59f894dd`. People read sentences of FLORES aloud. We use the development
+and test parts of English and Romanian, and never the training part. Build: `python -m kurdish_nlp.speech.data build`.
+
+| Part | Recordings | Different sentences | Hours | Recordings labelled female |
+| --- | ---: | ---: | ---: | ---: |
+| English dev | 394 | 150 | 1.0 | 245 |
+| English test | 647 | 350 | 1.8 | 412 |
+| Romanian dev | 387 | 147 | 1.1 | 0 |
+| Romanian test | 883 | 348 | 2.5 | 0 |
+
+- **No Romanian speaker in these parts is labelled female.** Error rates for women can differ, and we cannot measure it.
+- Every sentence was recorded by up to three speakers. Intervals are therefore computed over sentences, not over recordings.
+- **All 500 English and 495 Romanian sentences belong to FLORES devtest**, also those of FLEURS dev. Each recording therefore has a human translation into both dialects.
+- Read speech, mostly from quiet rooms. It says little about conversation.
+
+## translation-flores200-v1.0 (FLORES-200)
+
+[FLORES-200](https://arxiv.org/abs/2207.04672) (NLLB Team 2022, Meta), CC BY-SA 4.0. English sentences from Wikinews, Wikijunior and Wikivoyage with professional translations. We use four of its languages: `eng_Latn`, `ron_Latn`, `ckb_Arab` and `kmr_Latn`.
+The archive has no version in its address, so it is pinned by its SHA-256.
+
+- 997 development sentences for choices, 1,012 devtest sentences for results. It has no training part, and we train nothing on it.
+- The makers of NLLB used the development part while building their model. Scores on it can be too high.
+- One reference per sentence. A different and equally good translation gets a lower score.
+- It is not used in any other study of this project.
 
 ## Considered and not used
 

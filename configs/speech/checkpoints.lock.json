@@ -1,0 +1,364 @@
+{
+  "format": 1,
+  "retrieved": "2026-12-29",
+  "checkpoints": {
+    "whisper-base": {
+      "role": "asr",
+      "title": "Whisper base",
+      "license": "MIT",
+      "commercial_use": true,
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "publisher": "OpenAI; converted by the whisper.cpp project",
+      "derived_from": "https://huggingface.co/openai/whisper-base",
+      "repository": "https://huggingface.co/ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "quantization": "none (float16)",
+      "citation": "https://arxiv.org/abs/2212.04356",
+      "files": {
+        "ggml-base.bin": {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin",
+          "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
+          "bytes": 147951465
+        }
+      }
+    },
+    "whisper-small-q5_1": {
+      "role": "asr",
+      "title": "Whisper small-q5_1",
+      "license": "MIT",
+      "commercial_use": true,
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "publisher": "OpenAI; converted by the whisper.cpp project",
+      "derived_from": "https://huggingface.co/openai/whisper-small",
+      "repository": "https://huggingface.co/ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "quantization": "q5_1",
+      "citation": "https://arxiv.org/abs/2212.04356",
+      "files": {
+        "ggml-small-q5_1.bin": {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin",
+          "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+          "bytes": 190085487
+        }
+      }
+    },
+    "whisper-small": {
+      "role": "asr",
+      "title": "Whisper small",
+      "license": "MIT",
+      "commercial_use": true,
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "publisher": "OpenAI; converted by the whisper.cpp project",
+      "derived_from": "https://huggingface.co/openai/whisper-small",
+      "repository": "https://huggingface.co/ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "quantization": "none (float16)",
+      "citation": "https://arxiv.org/abs/2212.04356",
+      "files": {
+        "ggml-small.bin": {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin",
+          "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+          "bytes": 487601967
+        }
+      }
+    },
+    "whisper-medium-q5_0": {
+      "role": "asr",
+      "title": "Whisper medium-q5_0",
+      "license": "MIT",
+      "commercial_use": true,
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "publisher": "OpenAI; converted by the whisper.cpp project",
+      "derived_from": "https://huggingface.co/openai/whisper-medium",
+      "repository": "https://huggingface.co/ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "quantization": "q5_0",
+      "citation": "https://arxiv.org/abs/2212.04356",
+      "files": {
+        "ggml-medium-q5_0.bin": {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-medium-q5_0.bin",
+          "sha256": "19fea4b380c3a618ec4723c3eef2eb785ffba0d0538cf43f8f235e7b3b34220f",
+          "bytes": 539212467
+        }
+      }
+    },
+    "whisper-large-v3-turbo-q5_0": {
+      "role": "asr",
+      "studio": true,
+      "title": "Whisper large-v3-turbo-q5_0",
+      "license": "MIT",
+      "commercial_use": true,
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "publisher": "OpenAI; converted by the whisper.cpp project",
+      "derived_from": "https://huggingface.co/openai/whisper-large-v3-turbo",
+      "repository": "https://huggingface.co/ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "quantization": "q5_0",
+      "citation": "https://arxiv.org/abs/2212.04356",
+      "files": {
+        "ggml-large-v3-turbo-q5_0.bin": {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin",
+          "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+          "bytes": 574041195
+        }
+      }
+    },
+    "whisper-large-v3-turbo-q8_0": {
+      "role": "asr",
+      "title": "Whisper large-v3-turbo-q8_0",
+      "license": "MIT",
+      "commercial_use": true,
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "publisher": "OpenAI; converted by the whisper.cpp project",
+      "derived_from": "https://huggingface.co/openai/whisper-large-v3-turbo",
+      "repository": "https://huggingface.co/ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "quantization": "q8_0",
+      "citation": "https://arxiv.org/abs/2212.04356",
+      "files": {
+        "ggml-large-v3-turbo-q8_0.bin": {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q8_0.bin",
+          "sha256": "317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1",
+          "bytes": 874188075
+        }
+      }
+    },
+    "whisper-large-v3-turbo": {
+      "role": "asr",
+      "title": "Whisper large-v3-turbo",
+      "license": "MIT",
+      "commercial_use": true,
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "publisher": "OpenAI; converted by the whisper.cpp project",
+      "derived_from": "https://huggingface.co/openai/whisper-large-v3-turbo",
+      "repository": "https://huggingface.co/ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "quantization": "none (float16)",
+      "citation": "https://arxiv.org/abs/2212.04356",
+      "files": {
+        "ggml-large-v3-turbo.bin": {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin",
+          "sha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69",
+          "bytes": 1624555275
+        }
+      }
+    },
+    "whisper-large-v3-q5_0": {
+      "role": "asr",
+      "title": "Whisper large-v3-q5_0",
+      "license": "MIT",
+      "commercial_use": true,
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "publisher": "OpenAI; converted by the whisper.cpp project",
+      "derived_from": "https://huggingface.co/openai/whisper-large-v3",
+      "repository": "https://huggingface.co/ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "quantization": "q5_0",
+      "citation": "https://arxiv.org/abs/2212.04356",
+      "files": {
+        "ggml-large-v3-q5_0.bin": {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-q5_0.bin",
+          "sha256": "d75795ecff3f83b5faa89d1900604ad8c780abd5739fae406de19f23ecd98ad1",
+          "bytes": 1081140203
+        }
+      }
+    },
+    "nllb-200-distilled-600M": {
+      "role": "translation",
+      "title": "NLLB-200 distilled 600M",
+      "license": "CC-BY-NC-4.0",
+      "commercial_use": false,
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "publisher": "Meta AI",
+      "repository": "https://huggingface.co/facebook/nllb-200-distilled-600M",
+      "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+      "quantization": "none (float32)",
+      "citation": "https://arxiv.org/abs/2207.04672",
+      "studio": true,
+      "files": {
+        "config.json": {
+          "url": "https://huggingface.co/facebook/nllb-200-distilled-600M/resolve/f8d333a098d19b4fd9a8b18f94170487ad3f821d/config.json",
+          "sha256": "f9b4081d3d108e9d06532ea8d92b932c04ed3a15ff2f87e6982f8e14db51fbc5",
+          "bytes": 846
+        },
+        "generation_config.json": {
+          "url": "https://huggingface.co/facebook/nllb-200-distilled-600M/resolve/f8d333a098d19b4fd9a8b18f94170487ad3f821d/generation_config.json",
+          "sha256": "0bb604cdb8392649176935a447ce994128f170a6908c135a17d0e3dfb8113cb2",
+          "bytes": 189
+        },
+        "pytorch_model.bin": {
+          "url": "https://huggingface.co/facebook/nllb-200-distilled-600M/resolve/f8d333a098d19b4fd9a8b18f94170487ad3f821d/pytorch_model.bin",
+          "sha256": "c266c2cfd19758b6d09c1fc31ecdf1e485509035f6b51dfe84f1ada83eefcc42",
+          "bytes": 2460457927
+        },
+        "sentencepiece.bpe.model": {
+          "url": "https://huggingface.co/facebook/nllb-200-distilled-600M/resolve/f8d333a098d19b4fd9a8b18f94170487ad3f821d/sentencepiece.bpe.model",
+          "sha256": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a",
+          "bytes": 4852054
+        },
+        "special_tokens_map.json": {
+          "url": "https://huggingface.co/facebook/nllb-200-distilled-600M/resolve/f8d333a098d19b4fd9a8b18f94170487ad3f821d/special_tokens_map.json",
+          "sha256": "992bd4ed610d644d6823081937bcc91bb8878dd556cea4ae5327f2480361330e",
+          "bytes": 3548
+        },
+        "tokenizer.json": {
+          "url": "https://huggingface.co/facebook/nllb-200-distilled-600M/resolve/f8d333a098d19b4fd9a8b18f94170487ad3f821d/tokenizer.json",
+          "sha256": "e316b82de11d0f951f370943b3c438311629547285129b0b81dadabd01bca665",
+          "bytes": 17331176
+        },
+        "tokenizer_config.json": {
+          "url": "https://huggingface.co/facebook/nllb-200-distilled-600M/resolve/f8d333a098d19b4fd9a8b18f94170487ad3f821d/tokenizer_config.json",
+          "sha256": "d1aa8c3697d3e35674f97b5b7e9c99d22b010f528e80140257d97316be90d044",
+          "bytes": 564
+        }
+      }
+    },
+    "silero-vad-v6.3": {
+      "role": "vad",
+      "title": "Silero VAD v6.3",
+      "license": "MIT",
+      "commercial_use": true,
+      "license_url": "https://github.com/snakers4/silero-vad/blob/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/LICENSE",
+      "publisher": "Silero Team",
+      "repository": "https://github.com/snakers4/silero-vad",
+      "revision": "63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01",
+      "quantization": "none (float32)",
+      "citation": "https://github.com/snakers4/silero-vad",
+      "studio": true,
+      "files": {
+        "silero_vad.onnx": {
+          "url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad.onnx",
+          "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+          "bytes": 2204103
+        }
+      }
+    },
+    "whisper-normalizer": {
+      "role": "evaluation",
+      "title": "Spelling table of Whisper's English text normalizer",
+      "license": "MIT",
+      "commercial_use": true,
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "publisher": "OpenAI",
+      "repository": "https://huggingface.co/openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "quantization": "not a model",
+      "citation": "https://arxiv.org/abs/2212.04356",
+      "files": {
+        "normalizer.json": {
+          "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/normalizer.json",
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+          "bytes": 52666
+        }
+      }
+    }
+  },
+  "derived": {
+    "nllb-200-distilled-600M-kurdish-float16": {
+      "role": "translation",
+      "title": "NLLB-200 distilled 600M for Kurdish output, MLX float16",
+      "license": "CC-BY-NC-4.0",
+      "commercial_use": false,
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "publisher": "Meta AI; converted by this project",
+      "derived_from": "nllb-200-distilled-600M",
+      "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+      "quantization": "none (float16)",
+      "citation": "https://arxiv.org/abs/2207.04672",
+      "converter": {
+        "tool": "mlx",
+        "version": "0.33.0",
+        "bits": null,
+        "outputs": {
+          "file": "configs/speech/target-vocabulary-v1.json",
+          "sha256": "12e98dc030fdefa9c6f47ad807131fb7b617005bdbb8afe08bb4b8a8ab8e2bc0"
+        }
+      },
+      "files": {
+        "config.json": {
+          "sha256": "9770dd30730c9eec23dd59effa1ae6818af4438cb67ff5db57df9507717b8701",
+          "bytes": 116
+        },
+        "model.safetensors": {
+          "sha256": "c28e64957c7001000d5ba593df9bbe431bfd7bbf9ba4461a2ca64b3f804ee5ff",
+          "bytes": 1294936472
+        },
+        "sentencepiece.bpe.model": {
+          "sha256": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a",
+          "bytes": 4852054
+        }
+      }
+    },
+    "nllb-200-distilled-600M-kurdish-8bit": {
+      "role": "translation",
+      "studio": true,
+      "title": "NLLB-200 distilled 600M for Kurdish output, MLX 8bit",
+      "license": "CC-BY-NC-4.0",
+      "commercial_use": false,
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "publisher": "Meta AI; converted by this project",
+      "derived_from": "nllb-200-distilled-600M",
+      "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+      "quantization": "8 bits, groups of 64",
+      "citation": "https://arxiv.org/abs/2207.04672",
+      "converter": {
+        "tool": "mlx",
+        "version": "0.33.0",
+        "bits": 8,
+        "outputs": {
+          "file": "configs/speech/target-vocabulary-v1.json",
+          "sha256": "12e98dc030fdefa9c6f47ad807131fb7b617005bdbb8afe08bb4b8a8ab8e2bc0"
+        }
+      },
+      "files": {
+        "config.json": {
+          "sha256": "34839bf8bbe0048ac5d8af12071c479f6f55bc60752e7cae61dc32405ac9b3c3",
+          "bytes": 113
+        },
+        "model.safetensors": {
+          "sha256": "3168676e1d53f702cce62f05c88eb945cc78095c3da42aab40e81a3856b8df50",
+          "bytes": 688436384
+        },
+        "sentencepiece.bpe.model": {
+          "sha256": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a",
+          "bytes": 4852054
+        }
+      }
+    },
+    "nllb-200-distilled-600M-kurdish-4bit": {
+      "role": "translation",
+      "title": "NLLB-200 distilled 600M for Kurdish output, MLX 4bit",
+      "license": "CC-BY-NC-4.0",
+      "commercial_use": false,
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "publisher": "Meta AI; converted by this project",
+      "derived_from": "nllb-200-distilled-600M",
+      "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+      "quantization": "4 bits, groups of 64",
+      "citation": "https://arxiv.org/abs/2207.04672",
+      "converter": {
+        "tool": "mlx",
+        "version": "0.33.0",
+        "bits": 4,
+        "outputs": {
+          "file": "configs/speech/target-vocabulary-v1.json",
+          "sha256": "12e98dc030fdefa9c6f47ad807131fb7b617005bdbb8afe08bb4b8a8ab8e2bc0"
+        }
+      },
+      "files": {
+        "config.json": {
+          "sha256": "ace557db1c3b51e2efbba91a7237774d6cc622dabd28b8b39cc372ab9d580d3f",
+          "bytes": 113
+        },
+        "model.safetensors": {
+          "sha256": "e9004e1fa284b8a664014e1924196c70ea05da077a603aa071aae18cad986b59",
+          "bytes": 364946432
+        },
+        "sentencepiece.bpe.model": {
+          "sha256": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a",
+          "bytes": 4852054
+        }
+      }
+    }
+  }
+}

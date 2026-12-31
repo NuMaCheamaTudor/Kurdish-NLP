@@ -1,0 +1,52 @@
+{
+  "checkpoint": "whisper-small-q5_1",
+  "mean_wer": 24.54,
+  "scores": {
+    "en": {
+      "final": {
+        "edits": 192,
+        "interval_95": [
+          6.75,
+          11.38
+        ],
+        "recordings": 100,
+        "wer": 8.97,
+        "words": 2140
+      },
+      "partial": {
+        "edits": 245,
+        "interval_95": [
+          8.9,
+          14.18
+        ],
+        "recordings": 100,
+        "wer": 11.45,
+        "words": 2140
+      }
+    },
+    "ro": {
+      "final": {
+        "edits": 930,
+        "interval_95": [
+          35.98,
+          44.43
+        ],
+        "recordings": 100,
+        "wer": 40.1,
+        "words": 2319
+      },
+      "partial": {
+        "edits": 3810,
+        "interval_95": [
+          120.37,
+          214.97
+        ],
+        "recordings": 100,
+        "wer": 164.29,
+        "words": 2319
+      }
+    }
+  },
+  "setting": "greedy",
+  "split": "dev"
+}

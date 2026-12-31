@@ -157,3 +157,37 @@ def test_tracked_results_match_the_schema() -> None:
         assert get(folder, "benchmarks/distillation").status_code == 200
     if (folder / "datacentric" / "test.json").is_file():
         assert get(folder, "benchmarks/data-centric").status_code == 200
+
+
+def test_speech_results_appear_part_by_part(tmp_path) -> None:
+    assert get(tmp_path, "benchmarks/speech").status_code == 404
+    folder = tmp_path / "speech"
+    (folder / "dev").mkdir(parents=True)
+
+    def save(name, value):
+        (folder / f"{name}.json").write_text(json.dumps(value))
+
+    seconds = {"final": {"median": 0.3, "p95": 0.4}}
+    save(
+        "dev/timing-w",
+        {"checkpoint": "w", "seconds": seconds, "peak_megabytes": 5, "file_megabytes": 4},
+    )
+    save("dev/recognition-w-greedy", {"mean_wer": 20.0})
+    body = get(tmp_path, "benchmarks/speech").json()
+    assert body["candidates"][0]["mean_wer"] == 20.0 and not body["candidates"][0]["chosen"]
+    assert body["recognition"] == body["translation"] == [] and body["latency"] is None
+
+    wer = {"wer": 9.0, "interval_95": [8, 10], "edits": 9, "words": 100, "recordings": 3}
+    save("test-recognition", {"scores": {"w": {"en": wer}, "small": {"en": wer}}})
+    chrf = {"chrf": 40.0, "interval_95": [39, 41], "bleu": 12.0, "sentences": 2}
+    save("test-translation", {"scores": {"en-ckb": chrf, "ro-ckb": chrf}})
+    gap = {"difference": -2.0, "interval_95": [-3, -1]}
+    heard = {"live": chrf, "from_true_transcript": chrf, "live_minus_true_transcript": gap}
+    stream = {"recognition": wer, "language_correct": 99.0, "without_text": 0, "ckb": heard}
+    save("test-stream", {"scores": {"en": stream}})
+    body = get(tmp_path, "benchmarks/speech").json()
+    assert body["candidates"][0]["chosen"]
+    assert [r["chosen"] for r in body["recognition"]] == [True, False]
+    english, romanian = body["translation"]
+    assert english["live_minus_true_transcript"]["difference"] == -2.0
+    assert romanian["live"] is None and body["rated_by_people"] is False
